@@ -93,7 +93,6 @@ f1_keywords:
   - "CS8095"
   - "CS8096"
   - "CS8099"
-  - "CS8103"
   - "CS8104"
 helpviewer_keywords:
   - "errors [C#], additional information"

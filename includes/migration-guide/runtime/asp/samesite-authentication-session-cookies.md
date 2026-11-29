@@ -1,0 +1,73 @@
+---
+ms.topic: include
+ai-usage: ai-assisted
+---
+
+### ASP.NET SameSite behavior for forms authentication and session state cookies
+
+#### Details
+
+When you install .NET Framework 4.7.2 or 4.8 on a machine, ASP.NET replaces `System.Web` in place. After you also install the December 2019 .NET Framework SameSite servicing updates (previewed in the November 2019 Preview of Quality Rollup), the `Set-Cookie` response headers that your application emits can change, even when the application still targets an earlier .NET Framework version (such as `<httpRuntime targetFramework="4.5.2" />`).
+
+Specifically, these servicing updates change the default `SameSite` value from `None` to `Lax`, so ASP.NET adds `SameSite=Lax` by default to the `Set-Cookie` headers for both:
+
+- **Forms authentication cookies** (named `.ASPXAUTH` by default), configured through the `cookieSameSite` attribute on `<forms>` (<xref:System.Web.Configuration.FormsAuthenticationConfiguration.CookieSameSite?displayProperty=nameWithType> and <xref:System.Web.Security.FormsAuthentication.CookieSameSite?displayProperty=nameWithType>).
+- **Session state cookies** (named `ASP.NET_SessionId` by default), configured through the `cookieSameSite` attribute on `<sessionState>` (<xref:System.Web.Configuration.SessionStateSection.CookieSameSite?displayProperty=nameWithType>).
+
+Earlier .NET Framework runtimes, including the initial .NET Framework 4.7.2 and 4.8 releases without these servicing updates, omitted the `SameSite` attribute on these cookies. Because this behavior depends on the installed .NET Framework runtime and its servicing level rather than solely on the application's target framework, an app with an unchanged target such as .NET Framework 4.5.2 can still emit `SameSite=Lax` after you install a serviced .NET Framework 4.8.
+
+In addition, the servicing level of the installed .NET Framework 4.7.2 or 4.8 runtime changes how ASP.NET handles <xref:System.Web.SameSiteMode.None?displayProperty=nameWithType>:
+
+- **Before the December 2019 .NET Framework SameSite servicing updates** (initial .NET Framework 4.7.2 and 4.8 releases, which followed the 2016 `SameSite` draft): With `cookieSameSite="None"` or <xref:System.Web.SameSiteMode.None?displayProperty=nameWithType>, ASP.NET **omitted** the `SameSite` attribute from the `Set-Cookie` header.
+- **Starting with the December 2019 .NET Framework SameSite servicing updates** (previewed in the November 2019 Preview of Quality Rollup): With `cookieSameSite="None"` or <xref:System.Web.SameSiteMode.None?displayProperty=nameWithType>, ASP.NET explicitly emits `SameSite=None` in the `Set-Cookie` header instead of omitting the attribute.
+
+This distinction affects client compatibility:
+
+- **Modern browsers** reject cookies that emit `SameSite=None` unless the cookie also includes the `Secure` attribute (HTTPS).
+- **Older clients** that implemented the 2016 `SameSite` draft (such as Safari on iOS 12 and some earlier versions of Chrome and Safari) treat an explicit `SameSite=None` value as `SameSite=Strict` or reject the cookie. A `cookieSameSite="None"` workaround that omitted the attribute on an unpatched .NET Framework 4.8 installation begins to emit `SameSite=None` after you install servicing updates and can break those older clients.
+
+#### Suggestion
+
+To configure `SameSite` cookie behavior in a supported way, retarget your application to .NET Framework 4.7.2 or later (for example, `<httpRuntime targetFramework="4.8" />`) and install the December 2019 or later .NET Framework servicing updates. ASP.NET does not support `SameSite` configuration attributes in apps that target .NET Framework versions earlier than 4.7.2.
+
+In *web.config*, configure forms authentication and session state separately through their respective `cookieSameSite` attributes:
+
+```xml
+<configuration>
+  <system.web>
+    <authentication mode="Forms">
+      <forms cookieSameSite="Lax" />
+    </authentication>
+    <sessionState cookieSameSite="Lax" />
+  </system.web>
+</configuration>
+```
+
+When your application requires cross-site cookies on patched runtimes, set `cookieSameSite="None"` and ensure the cookies are also marked `Secure` (for example, set `requireSSL="true"` on `<forms>` and `<httpCookies>`).
+
+To omit the `SameSite` attribute on patched runtimes (for example, to support incompatible older clients):
+
+- In *web.config*, the `"Unspecified"` value is only supported on `<httpCookies sameSite="Unspecified" />` (<xref:System.Web.Configuration.HttpCookiesSection.SameSite?displayProperty=nameWithType>). The `cookieSameSite` attributes on `<forms>` and `<sessionState>` do not support `"Unspecified"`.
+- To omit the `SameSite` attribute on forms authentication or session state cookies—or conditionally for incompatible user agents—set <xref:System.Web.HttpCookie.SameSite?displayProperty=nameWithType> to `(SameSiteMode)(-1)` in code.
+- As a temporary mitigation on patched runtimes, set `cookieSameSite="None"` on both `<forms>` and `<sessionState>`, and add `<add key="aspnet:SuppressSameSiteNone" value="true" />` under `<appSettings>`. This switch only suppresses an emitted `SameSite=None`, so ASP.NET then omits the `SameSite` attribute from these cookies. With `cookieSameSite="Lax"`, as in the earlier example, the cookies still emit `SameSite=Lax`.
+
+For more information about `SameSite` support, servicing updates, and browser-compatibility guidance, see:
+
+- [What's new in .NET Framework 4.7.2 (ASP.NET)](~/docs/framework/whats-new/index.md#asp-net472)
+- [Work with SameSite cookies in ASP.NET](/aspnet/samesite/system-web-samesite)
+- [KB articles that support SameSite in .NET Framework](/aspnet/samesite/kbs-samesite)
+
+| Name    | Value   |
+|:--------|:--------|
+| Scope   | Minor   |
+| Version | 4.8     |
+| Type    | Runtime |
+
+#### Affected APIs
+
+- <xref:System.Web.Configuration.FormsAuthenticationConfiguration.CookieSameSite?displayProperty=nameWithType>
+- <xref:System.Web.Configuration.HttpCookiesSection.SameSite?displayProperty=nameWithType>
+- <xref:System.Web.Configuration.SessionStateSection.CookieSameSite?displayProperty=nameWithType>
+- <xref:System.Web.HttpCookie.SameSite?displayProperty=nameWithType>
+- <xref:System.Web.SameSiteMode?displayProperty=nameWithType>
+- <xref:System.Web.Security.FormsAuthentication.CookieSameSite?displayProperty=nameWithType>

@@ -1,25 +1,21 @@
 ---
 title: Predefined configuration profiles (code analysis)
 description: Learn about using predefined analysis modes and category properties to configure code analysis in .NET projects.
-ms.date: 11/01/2026
+ms.date: 11/30/2026
 ---
 # Predefined configuration profiles
 
 Predefined configuration profiles make it quick and easy to enable specific categories of code quality rules, such as security, performance, or design rules. By configuring targeted categories, you can identify specific conditions and tailor analysis aggression to your project needs.
 
-Starting in .NET 5, code analysis is built directly into the .NET SDK. Instead of manually copying individual EditorConfig or legacy rule set files from package cache directories, you configure predefined analysis profiles using MSBuild properties in your project file or a *Directory.Build.props* file.
+Starting in .NET 5, code analysis is built directly into the .NET SDK and is enabled by default for SDK-style projects that target .NET 5 or later. For SDK-style projects that target earlier versions of .NET, .NET Standard, or .NET Framework, set [`EnableNETAnalyzers`](../../core/project-sdk/msbuild-props.md#enablenetanalyzers) to `true`. For projects that don't use the SDK-style project format, see [Enable code analysis in legacy projects](overview.md#enable-code-analysis-in-legacy-projects).
+
+For SDK-style projects, instead of manually copying individual EditorConfig or legacy rule set files from package cache directories, you configure predefined analysis profiles using MSBuild properties in your project file or a *Directory.Build.props* file.
 
 ## Analysis mode profiles
 
-You can enable a predefined configuration profile across all rule categories using the [`<AnalysisMode>`](../../core/project-sdk/msbuild-props.md#analysismode) property. The supported profile modes include:
+You can enable a predefined configuration profile across all rule categories using the [`<AnalysisMode>`](../../core/project-sdk/msbuild-props.md#analysismode) property. The following table shows the available values, listed in increasing order of the number of rules they enable:
 
-| Analysis mode | Description |
-| --- | --- |
-| `Default` | Uses default rule severities and only enables high-priority rules by default as build warnings. |
-| `Minimum` | Enables a minimal set of critical rules as build warnings. |
-| `Recommended` | Enables the recommended set of rules, including standard quality, reliability, and security practices. |
-| `All` | Enables all rules across all categories as warnings. |
-| `None` | Disables all rules by default. |
+[!INCLUDE [analysis-model-levels](includes/analysis-model-levels.md)]
 
 For example, to enable the recommended profile for your project, add the following to your project file:
 
@@ -59,9 +55,12 @@ The following table lists the MSBuild properties for each rule category:
 | `<AnalysisModeStyle>` | [Code-style (IDEXXXX) rules](style-rules/index.md) |
 | `<AnalysisModeUsage>` | [Usage rules](quality-rules/usage-warnings.md) |
 
-## Exporting an EditorConfig file
+> [!NOTE]
+> Unlike code-quality rules, code-style rules aren't analyzed during build by default. For `<AnalysisModeStyle>` to produce build diagnostics, also set [`EnforceCodeStyleInBuild`](../../core/project-sdk/msbuild-props.md#enforcecodestyleinbuild) to `true`.
 
-If you need a physical *.editorconfig* file to check into version control or customize individual rule severities:
+## Create an EditorConfig file
+
+If you need a physical *.editorconfig* file to check into version control or customize individual rule severities, you can generate a code-style baseline. These options don't export the rules that an analysis profile such as `Recommended` enables. To see the rules a profile enables, inspect the profile's *.globalconfig* file in the SDK, as described in the [analysis mode table](#analysis-mode-profiles).
 
 1. In Visual Studio, navigate to **Tools** > **Options** > **Text Editor** > **C#** (or **Visual Basic**) > **Code Style** > **General**, and select **Generate .editorconfig file from settings**.
 1. Alternatively, you can create a baseline configuration using the .NET CLI:

@@ -1,7 +1,8 @@
 ---
 description: "abstract - C# Reference"
 title: "abstract keyword"
-ms.date: 06/06/2026
+ms.date: 11/30/2026
+ai-usage: ai-assisted
 f1_keywords: 
   - "abstract"
   - "abstract_CSharpKeyword"
@@ -93,6 +94,20 @@ The `Shape` class is declared `abstract`, which means you can't instantiate it d
   In this case, the `Shape` constructor takes a `color` parameter and initializes the `Color` property. It also prints a message to the console.
   The `public Square(string color, double side) : base(color)` part calls the base class's constructor (`Shape`) and passes the `color` argument to it.
 - In the `Shape` class, the defined constructor takes a color as a parameter `protected Shape(string color)`. This means C# no longer provides a default parameterless constructor automatically. Derived classes must use the `: base(color)` expression to invoke the base constructor. Setting the default value to color `protected Shape(string color="green")` allows omitting the `: base(color)` expression in derived classes. The constructor `protected Shape(string color="green")` sets the color to green.
+
+## Abstract properties
+
+An abstract property declares the accessors that a derived class must implement. Put `abstract` on the property declaration, not on individual accessors. Semicolon accessors declare the contract rather than an auto-implemented property with storage:
+
+:::code language="csharp" source="snippets/properties/Program.cs" id="Abstract":::
+
+`Shape.Area` requires a getter. `Square` supplies the implementation with `override`, so a caller can read the area through a `Shape` reference:
+
+:::code language="csharp" source="snippets/properties/Program.cs" id="AbstractUsage":::
+
+An abstract property can also declare a setter. Each non-abstract derived class must implement all inherited abstract accessors. The following override converts between meters and centimeters through its `get` and `set` accessors:
+
+:::code language="csharp" source="snippets/properties/Program.cs" id="AbstractGetSet":::
 
 ## C# Language Specification
 

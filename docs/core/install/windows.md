@@ -292,14 +292,6 @@ The .NET WinGet packages are:
 - `Microsoft.DotNet.AspNetCore.10`&mdash;ASP.NET Core Runtime 10.0
 - `Microsoft.DotNet.DesktopRuntime.10`&mdash;.NET Desktop Runtime 10.0
 - `Microsoft.DotNet.SDK.10`&mdash;.NET SDK 10.0
-- `Microsoft.DotNet.Runtime.9`&mdash;.NET Runtime 9.0
-- `Microsoft.DotNet.AspNetCore.9`&mdash;ASP.NET Core Runtime 9.0
-- `Microsoft.DotNet.DesktopRuntime.9`&mdash;.NET Desktop Runtime 9.0
-- `Microsoft.DotNet.SDK.9`&mdash;.NET SDK 9.0
-- `Microsoft.DotNet.Runtime.8`&mdash;.NET Runtime 8.0
-- `Microsoft.DotNet.AspNetCore.8`&mdash;ASP.NET Core Runtime 8.0
-- `Microsoft.DotNet.DesktopRuntime.8`&mdash;.NET Desktop Runtime 8.0
-- `Microsoft.DotNet.SDK.8`&mdash;.NET SDK 8.0
 
 ### Install the SDK
 

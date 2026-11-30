@@ -152,6 +152,7 @@ If you're using Visual Studio to develop .NET apps, the following table describe
 
 | .NET SDK version      | Visual Studio version                       |
 | --------------------- | ------------------------------------------- |
+| 11                    | Visual Studio 2026 version 18.12 or higher. |
 | 10                    | Visual Studio 2026 version 18.0 or higher.  |
 | 9                     | Visual Studio 2022 version 17.12 or higher. |
 | 8                     | Visual Studio 2022 version 17.8 or higher.  |
@@ -259,6 +260,7 @@ The installer executables always install new content before removing the previou
 | .NET version | Registry key | Name | Type | Value |
 | -------------- | :--------- | :---------- | :---------- | :---------- |
 | All | HKLM\SOFTWARE\Microsoft\\.NET | RemovePreviousVersion | REG_SZ | `always`, `never`, or `nextSession` |
+| .NET 11 | HKLM\SOFTWARE\Microsoft\\.NET\11.0 | RemovePreviousVersion | REG_SZ | `always`, `never`, or `nextSession` |
 | .NET 10 | HKLM\SOFTWARE\Microsoft\\.NET\10.0 | RemovePreviousVersion | REG_SZ | `always`, `never`, or `nextSession` |
 | .NET 9 | HKLM\SOFTWARE\Microsoft\\.NET\9.0 | RemovePreviousVersion | REG_SZ | `always`, `never`, or `nextSession` |
 | .NET 8 | HKLM\SOFTWARE\Microsoft\\.NET\8.0 | RemovePreviousVersion | REG_SZ | `always`, `never`, or `nextSession` |
@@ -282,18 +284,14 @@ You can install and manage .NET through the Windows Package Manager service, usi
 
 The .NET WinGet packages are:
 
+- `Microsoft.DotNet.Runtime.11`&mdash;.NET Runtime 11.0
+- `Microsoft.DotNet.AspNetCore.11`&mdash;ASP.NET Core Runtime 11.0
+- `Microsoft.DotNet.DesktopRuntime.11`&mdash;.NET Desktop Runtime 11.0
+- `Microsoft.DotNet.SDK.11`&mdash;.NET SDK 11.0
 - `Microsoft.DotNet.Runtime.10`&mdash;.NET Runtime 10.0
 - `Microsoft.DotNet.AspNetCore.10`&mdash;ASP.NET Core Runtime 10.0
 - `Microsoft.DotNet.DesktopRuntime.10`&mdash;.NET Desktop Runtime 10.0
 - `Microsoft.DotNet.SDK.10`&mdash;.NET SDK 10.0
-- `Microsoft.DotNet.Runtime.9`&mdash;.NET Runtime 9.0
-- `Microsoft.DotNet.AspNetCore.9`&mdash;ASP.NET Core Runtime 9.0
-- `Microsoft.DotNet.DesktopRuntime.9`&mdash;.NET Desktop Runtime 9.0
-- `Microsoft.DotNet.SDK.9`&mdash;.NET SDK 9.0
-- `Microsoft.DotNet.Runtime.8`&mdash;.NET Runtime 8.0
-- `Microsoft.DotNet.AspNetCore.8`&mdash;ASP.NET Core Runtime 8.0
-- `Microsoft.DotNet.DesktopRuntime.8`&mdash;.NET Desktop Runtime 8.0
-- `Microsoft.DotNet.SDK.8`&mdash;.NET SDK 8.0
 
 ### Install the SDK
 
@@ -341,9 +339,10 @@ Microsoft .NET SDK 3.1          Microsoft.DotNet.SDK.3_1     3.1.426            
 Microsoft .NET SDK 5.0          Microsoft.DotNet.SDK.5       5.0.408                 winget
 Microsoft .NET SDK 6.0          Microsoft.DotNet.SDK.6       6.0.428                 winget
 Microsoft .NET SDK 7.0          Microsoft.DotNet.SDK.7       7.0.410                 winget
-Microsoft .NET SDK 8.0          Microsoft.DotNet.SDK.8       8.0.415                 winget
-Microsoft .NET SDK 9.0          Microsoft.DotNet.SDK.9       9.0.306                 winget
-Microsoft .NET SDK 10.0         Microsoft.DotNet.SDK.10      10.0.100                winget
+Microsoft .NET SDK 8.0          Microsoft.DotNet.SDK.8       8.0.428                 winget
+Microsoft .NET SDK 9.0          Microsoft.DotNet.SDK.9       9.0.321                 winget
+Microsoft .NET SDK 10.0         Microsoft.DotNet.SDK.10      10.0.404                winget
+Microsoft .NET SDK 11.0         Microsoft.DotNet.SDK.11      11.0.100                winget
 ```
 
 ### Install preview versions

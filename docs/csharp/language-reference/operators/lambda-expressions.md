@@ -331,7 +331,7 @@ You can also apply the `static` modifier to anonymous methods defined with the `
 
 A static anonymous function:
 
-- Cannot capture local variables, parameters, or `this` from enclosing scopes. If a static lambda attempts to reference an outer variable, the compiler reports error [CS8828](../../misc/sorry-we-don-t-have-specifics-on-this-csharp-error.md) (*A static anonymous function cannot contain a reference to '`variable`'*) or [CS8829](../../misc/sorry-we-don-t-have-specifics-on-this-csharp-error.md) (*A static anonymous function cannot contain a reference to 'this' or 'base'*).
+- Cannot capture local variables, parameters, or `this` from enclosing scopes. If a static lambda attempts to reference an outer variable, the compiler reports error [CS8820](../compiler-messages/lambda-expression-errors.md#syntax-limitations-in-lambda-expressions) (*A static anonymous function cannot contain a reference to '`variable`'*) or [CS8821](../compiler-messages/lambda-expression-errors.md#syntax-limitations-in-lambda-expressions) (*A static anonymous function cannot contain a reference to 'this' or 'base'*).
 - Can reference `static` members from the enclosing class, constant definitions (`const`), and `nameof` expressions.
 
 The following example demonstrates a static lambda that accesses constants and static members without creating a closure allocation:

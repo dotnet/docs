@@ -1,7 +1,7 @@
 ---
 title: Configuration
 description: Learn how to use the Configuration API to configure .NET applications. Explore various inbuilt configuration providers.
-ms.date: 11/01/2026
+ms.date: 11/30/2026
 ms.topic: overview
 ai-usage: ai-assisted
 ---
@@ -55,7 +55,7 @@ dotnet add package Microsoft.Extensions.Hosting
 ```
 
 > [!NOTE]
-> The <xref:Microsoft.Extensions.Hosting.Host.CreateApplicationBuilder(System.String[])?displayProperty=nameWithType> method requires the `Microsoft.Extensions.Hosting` package version 7.0 or later (introduced in .NET 7). If your project targets .NET 6 or earlier, use <xref:Microsoft.Extensions.Hosting.Host.CreateDefaultBuilder(System.String[])?displayProperty=nameWithType> instead. For more information, see [.NET Generic Host](generic-host.md).
+> The <xref:Microsoft.Extensions.Hosting.Host.CreateApplicationBuilder(System.String[])?displayProperty=nameWithType> method requires the `Microsoft.Extensions.Hosting` package version 7.0 or later. That package version also supports projects that target .NET 6, .NET Standard 2.0, and .NET Framework 4.6.2 or later. If your project uses a `Microsoft.Extensions.Hosting` package version earlier than 7.0, use <xref:Microsoft.Extensions.Hosting.Host.CreateDefaultBuilder(System.String[])?displayProperty=nameWithType> instead. For more information, see [.NET Generic Host](generic-host.md).
 
 Modify the *Program.cs* file to match the following code:
 

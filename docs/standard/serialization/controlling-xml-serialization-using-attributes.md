@@ -325,33 +325,9 @@ Instead of unconditionally ignoring a property with <xref:System.Xml.Serializati
 
 To conditionally serialize a property based on runtime state (such as whether an array or collection is non-empty, or whether a value meets specific criteria), define a `public` parameterless method on the class that returns a `bool` and begins with the prefix `ShouldSerialize`, followed by the exact property name:
 
-```csharp
-public class InventoryItem
-{
-    public string Name { get; set; } = string.Empty;
+:::code language="csharp" source="./snippets/controlling-xml-serialization-using-attributes/csharp/Program.cs" id="ShouldSerialize":::
 
-    public string[] Tags { get; set; } = Array.Empty<string>();
-
-    // The method must be public, return bool, take no parameters,
-    // and match the pattern ShouldSerialize<PropertyName>().
-    public bool ShouldSerializeTags()
-    {
-        return Tags is not null && Tags.Length > 0;
-    }
-}
-```
-
-```vb
-Public Class InventoryItem
-    Public Property Name As String = String.Empty
-
-    Public Property Tags As String() = Array.Empty(Of String)()
-
-    Public Function ShouldSerializeTags() As Boolean
-        Return Tags IsNot Nothing AndAlso Tags.Length > 0
-    End Function
-End Class
-```
+:::code language="vb" source="./snippets/controlling-xml-serialization-using-attributes/vb/Program.vb" id="ShouldSerialize":::
 
 When <xref:System.Xml.Serialization.XmlSerializer> serializes an instance of `InventoryItem`, it invokes `ShouldSerializeTags()`. If the method returns `false`, the `Tags` element is omitted from the serialized XML.
 
@@ -362,29 +338,11 @@ When <xref:System.Xml.Serialization.XmlSerializer> serializes an instance of `In
 
 For value types (such as `int`, <xref:System.DateTime>, or enum fields) where the property cannot be `null`, you can define a companion `public` boolean property or field named `{PropertyName}Specified`:
 
-```csharp
-public class Order
-{
-    public int OrderId { get; set; }
+:::code language="csharp" source="./snippets/controlling-xml-serialization-using-attributes/csharp/Program.cs" id="Specified":::
 
-    public DateTime DeliveryDate { get; set; }
+:::code language="vb" source="./snippets/controlling-xml-serialization-using-attributes/vb/Program.vb" id="Specified":::
 
-    // When DeliveryDateSpecified is false, DeliveryDate is not serialized.
-    public bool DeliveryDateSpecified { get; set; }
-}
-```
-
-```vb
-Public Class Order
-    Public Property OrderId As Integer
-
-    Public Property DeliveryDate As DateTime
-
-    Public Property DeliveryDateSpecified As Boolean
-End Class
-```
-
-When `DeliveryDateSpecified` is `false`, the `DeliveryDate` element is omitted from the serialized output. When deserializing XML that lacks the `DeliveryDate` element, `XmlSerializer` automatically sets `DeliveryDateSpecified` to `false`. The [XML Schema Definition Tool (Xsd.exe)](xml-schema-definition-tool-xsd-exe.md) generates `{PropertyName}Specified` members automatically for optional schema elements (`minOccurs="0"`).
+When `DeliveryDateSpecified` is `false`, the `DeliveryDate` element is omitted from the serialized output. Apply <xref:System.Xml.Serialization.XmlIgnoreAttribute> to the companion member; otherwise, `XmlSerializer` also writes a `DeliveryDateSpecified` element. When deserializing XML that lacks the `DeliveryDate` element, `XmlSerializer` automatically sets `DeliveryDateSpecified` to `false`. The [XML Schema Definition Tool (Xsd.exe)](xml-schema-definition-tool-xsd-exe.md) generates `{PropertyName}Specified` members automatically for optional schema elements (`minOccurs="0"`).
 
 ## See also
 

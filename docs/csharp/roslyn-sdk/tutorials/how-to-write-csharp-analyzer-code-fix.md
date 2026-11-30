@@ -58,7 +58,7 @@ The analyzer with code fix template creates five projects:
 In the second Visual Studio instance that you just started, create a new C# Console Application project (any target framework will work -- analyzers work at the source level).
 
 > [!NOTE]
-> The default C# Console Application template uses [top-level statements](../../fundamentals/program-structure/top-level-statements.md) and does not include an explicit class declaration in *Program.cs*. Because the template analyzer checks for lowercase letters in named type declarations, add a class declaration like `class MyClass { }` to *Program.cs* (or uncheck **Do not use top-level statements** when creating the project) to observe the initial analyzer warning.
+> The default C# Console Application template uses [top-level statements](../../fundamentals/program-structure/top-level-statements.md) and does not include an explicit class declaration in *Program.cs*. Because the template analyzer checks for lowercase letters in named type declarations, add a class declaration like `class MyClass { }` to *Program.cs* (or select **Do not use top-level statements** when creating the project) to observe the initial analyzer warning.
 
 Hover over the token with a wavy underline, and the warning text provided by the analyzer appears. The template creates an analyzer that reports a warning on each type declaration where the type name contains lowercase letters, as shown in the following figure:
 

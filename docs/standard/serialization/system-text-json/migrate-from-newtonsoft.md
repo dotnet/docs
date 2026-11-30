@@ -483,17 +483,15 @@ public class ByteArrayAsNumberArrayConverter : JsonConverter<byte[]>
         throw new JsonException("Expected string or start of array.");
     }
 
+    // Keep the default Base64 string format when serializing.
     public override void Write(Utf8JsonWriter writer, byte[] value, JsonSerializerOptions options)
     {
-        writer.WriteStartArray();
-        foreach (byte b in value)
-        {
-            writer.WriteNumberValue(b);
-        }
-        writer.WriteEndArray();
+        writer.WriteBase64StringValue(value);
     }
 }
 ```
+
+The converter accepts both formats when deserializing, and it still writes `byte[]` values as Base64 strings, so registering it doesn't change the serialized output.
 
 ### Handle missing members
 

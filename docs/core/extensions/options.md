@@ -154,8 +154,11 @@ This recomputation occurs whenever an options instance is first resolved in a ne
 To select the right options abstraction for your scenario:
 
 - **Static configuration**: If your configuration never changes after application startup, use <xref:Microsoft.Extensions.Options.IOptions`1>. It is a singleton service whose value is computed once for the entire application lifetime.
-- **Reloadable configuration with high throughput**: If you need to observe configuration updates but want to avoid re-evaluating options on every request scope, use <xref:Microsoft.Extensions.Options.IOptionsMonitor`1>. `IOptionsMonitor` is a singleton service that caches options instances and only recomputes them when the underlying configuration source fires a change token notification.
+- **Reloadable configuration with high throughput**: If you need to observe configuration updates but want to avoid re-evaluating options on every request scope, use <xref:Microsoft.Extensions.Options.IOptionsMonitor`1>. `IOptionsMonitor` is a singleton service that caches options instances and recomputes an instance only after its cache entry is invalidated. A change token notification from a configuration source is one cause of invalidation; explicit calls to <xref:Microsoft.Extensions.Options.IOptionsMonitorCache`1.TryRemove*> or <xref:Microsoft.Extensions.Options.IOptionsMonitorCache`1.Clear*> are another.
 - **Consistent scope snapshots from an options monitor**: If your application requires a value that does not change during the execution of a single request, but you want to avoid per-scope recomputation, consider capturing <xref:Microsoft.Extensions.Options.IOptionsMonitor`1.CurrentValue> once at the start of the scope (such as in middleware) or registering a scoped service that resolves the current value from `IOptionsMonitor<TOptions>`.
+
+> [!IMPORTANT]
+> The `IOptionsMonitor<TOptions>` recommendations apply only to options pipelines that don't depend on scoped services. If any configure, post-configure, or validation step uses a scoped service (see [Use DI services to configure options](#use-di-services-to-configure-options)), keep using `IOptionsSnapshot<TOptions>`. `IOptionsMonitor<TOptions>` is a singleton, so it would resolve those dependencies from the root service provider, which can fail scope validation or capture a scoped service for the lifetime of the app. Wrapping the monitor in a scoped service doesn't restore the scoped dependencies.
 
 ## IOptionsMonitor
 

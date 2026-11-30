@@ -1,7 +1,7 @@
 ---
 title: Introduction to delegates and events
 description: The first in a series of articles about C# delegates and events. This article introduces basic concepts and discusses language design goals for delegates.
-ms.date: 03/24/2022
+ms.date: 11/30/2026
 ms.subservice: fundamentals
 ---
 
@@ -58,11 +58,11 @@ The result of all that work was the delegate and event support in C# and
 
 When working with late binding in C#, distinguishing between types, targets, and syntactic forms avoids confusion:
 
-- **Delegate type** &mdash; A reference type that specifies a method signature (parameter types and return type). You define custom delegate types using the `delegate` keyword (such as `delegate int Comparison(Star x, Star y);`), or use built-in generic delegate types such as <xref:System.Func%602> and <xref:System.Action%601>.
+- **Delegate type** &mdash; A reference type that specifies a method signature (parameter types and return type). You define custom delegate types using the `delegate` keyword (such as `delegate int Comparison(Star x, Star y);`), or use built-in generic delegate types such as <xref:System.Func`2> and <xref:System.Action`1>.
 - **Delegate instance** &mdash; An object created from a delegate type that holds a callable reference to one or more methods (along with their target object instances for instance methods).
 - **Named method** &mdash; A standard declared method with an explicit identifier and body defined in a class, struct, or interface (for example, `static bool IsBright(Star s) => s.Magnitude < 2.0;`).
 - **Method group** &mdash; The set of all methods bearing the same name in a type. When you pass a method name without parentheses (for example, `Sort(CompareStars)`), the compiler performs *method group conversion* by selecting the overload matching the target delegate signature.
-- **Anonymous method (anonymous delegate)** &mdash; An inline method defined without a name using the `delegate` keyword and parameter list (such as `delegate(int x) { return x * 2; }`). Introduced in C# 2.0, anonymous methods are valid for backward compatibility.
+- **Anonymous method (anonymous delegate)** &mdash; An inline method defined without a name using the `delegate` keyword and an optional parameter list (such as `delegate(int x) { return x * 2; }`). Introduced in C# 2.0. If you omit the parameter list (`delegate { ... }`), the anonymous method converts to a delegate type with any parameter list, which is the one capability that lambda expressions don't have. For more information, see the [`delegate` operator](language-reference/operators/delegate-operator.md).
 - **Lambda expression** &mdash; A modern, compact syntax using the arrow operator `=>` (such as `x => x * 2`). Introduced in C# 3.0, lambda expressions supersede anonymous methods for nearly all scenarios because they provide clearer syntax and compiler type inference.
 
 ## Multicast delegate semantics and nuances

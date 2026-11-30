@@ -2,7 +2,6 @@
 title: "Breaking change: BindingSource.SortDescriptions doesn't return null"
 description: Learn about the breaking change in .NET 9 for Windows Forms where BindingSource.SortDescriptions no longer returns null if the data source is not an IBindingListView.
 ms.date: 01/16/2024
-ms.update-cycle: 3650-days
 ---
 # BindingSource.SortDescriptions doesn't return null
 

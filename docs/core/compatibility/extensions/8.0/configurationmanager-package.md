@@ -2,7 +2,6 @@
 title: "Breaking change: ConfigurationManager package no longer references System.Security.Permissions"
 description: Learn about the .NET 8 breaking change in .NET extensions where the System.Configuration.ConfigurationManager package no longer references the System.Security.Permissions package.
 ms.date: 08/22/2023
-ms.update-cycle: 3650-days
 ---
 # ConfigurationManager package no longer references System.Security.Permissions
 

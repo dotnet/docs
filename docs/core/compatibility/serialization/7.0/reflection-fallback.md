@@ -2,7 +2,6 @@
 title: "Breaking change: System.Text.Json source generator fallback"
 description: Learn about the .NET 7 breaking change in serialization where the System.Text.Json source generator no longer fall backs to reflection-based serialization for unrecognized types.
 ms.date: 09/12/2022
-ms.update-cycle: 3650-days
 ---
 # System.Text.Json source generator fallback
 

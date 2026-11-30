@@ -249,7 +249,7 @@ Struct types have specific rules for constructors and field initialization. For 
 To fix these errors, try the following suggestions:
 
 - Upgrade to C# 10 or later if you encounter **CS0568** or **CS0573**, because these errors occur only in older versions of C#. Modern C# allows explicit parameterless constructors and field initializers in structs.
-- Add the `public` access modifier to any parameterless struct constructor, because parameterless struct constructors must be public to ensure the `default` expression and array allocation can properly initialize struct instances (**CS8958**).
+- Add the `public` access modifier to any parameterless struct constructor (**CS8958**). A public constructor allows generic code to construct the struct through a type parameter with a `new()` or `struct` constraint. A `default` expression and array allocation instead produce default values without calling the constructor.
 - Add a `: this(...)` initializer to explicitly declared constructors in a struct that has a primary constructor, because all non-parameterless constructors must chain to the primary constructor or another explicitly declared constructor to ensure consistent initialization (**CS8982**).
 - Declare an explicit constructor when your struct uses field initializers, because the compiler requires an explicit constructor to ensure field initializers are invoked (**CS8983**). This constructor can be a parameterless constructor with an empty body.
 

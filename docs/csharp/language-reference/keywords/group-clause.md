@@ -61,7 +61,7 @@ Use a composite key when you want to group elements by more than one key. Create
 group person by new {name = person.surname, city = person.city};
 ```
 
-Use a named type if you need to pass the query variable to another method. Create a special class with automatically implemented properties for the keys, and then override the <xref:System.Object.Equals*> and <xref:System.Object.GetHashCode*> methods. You can also use a struct, which doesn't strictly require those method overrides. For more information, see [How to implement a lightweight class with automatically implemented properties](../../programming-guide/classes-and-structs/how-to-implement-a-lightweight-class-with-auto-implemented-properties.md) and [How to query for duplicate files in a directory tree](../../linq/how-to-query-files-and-directories.md). The latter article has a code example that demonstrates how to use a composite key with a named type.
+Use a named type if you need to pass the query variable to another method. Create a special class with automatically implemented properties for the keys, and then override the <xref:System.Object.Equals*> and <xref:System.Object.GetHashCode*> methods. You can also use a struct, which doesn't strictly require those method overrides. For more information, see [Declare and initialize properties](../../fundamentals/classes/properties.md#initialize-a-get-only-property-in-a-constructor) and [How to query for duplicate files in a directory tree](../../linq/how-to-query-files-and-directories.md). The latter article has a code example that demonstrates how to use a composite key with a named type.
 
 ## Examples
 

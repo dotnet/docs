@@ -1,7 +1,7 @@
 ---
 title: Declare and initialize properties
 description: Learn how to declare auto-implemented, computed, and field-backed properties in C#, control accessor access, and use init and required for initialization.
-ms.date: 11/25/2026
+ms.date: 11/30/2026
 ms.topic: concept-article
 ai-usage: ai-generated
 f1_keywords:
@@ -14,6 +14,8 @@ helpviewer_keywords:
 
 # Declare and initialize properties
 
+A *property* is a member that exposes a value through methods called *accessors*. Use properties to expose a class's data while the class controls how callers read or change it. A property can store a value, calculate a result, or validate an assignment without changing how callers use the member.
+
 If you know another programming language and are new to C#, use this article to declare properties, supply initial values, and control later changes. Start with [Class members and instances](index.md) for an introduction to members.
 
 ## Declare an auto-implemented property
@@ -22,7 +24,7 @@ The following class exposes a title and a duration:
 
 :::code language="csharp" source="snippets/properties/Program.cs" id="AutoDeclaration":::
 
-A *property* is a member that exposes a value through methods called *accessors*. The [`get`](../../language-reference/keywords/get.md) accessor returns the value when you read the property. The [`set`](../../language-reference/keywords/set.md) accessor receives a new value when you assign to the property.
+The [`get`](../../language-reference/keywords/get.md) accessor returns the value when you read the property. The [`set`](../../language-reference/keywords/set.md) accessor receives a new value when you assign to the property.
 
 An *auto-implemented property* declares accessors with semicolons instead of bodies. The compiler supplies the accessors and a private *backing field*, a field that stores the property's value. For the complete property rules, see [Properties in the C# specification](~/_csharpstandard/standard/classes.md#157-properties).
 
@@ -72,19 +74,19 @@ A declaration initializer such as `= 50` writes the backing field directly, with
 
 For a field-backed property, you can implement `get`, `set`, or `init`, or combine an implemented accessor with a semicolon accessor. You can also declare a separate private backing field when your implementation needs one. Callers use the same property syntax regardless of how you store or calculate the value.
 
-## Restrict accessor access
+## Initialize a get-only property in a constructor
 
-To let callers read a property while your class controls updates, give the `set` accessor a more restrictive access level:
+To supply a value once from within the class, declare an auto-implemented property with only `get` and assign it in a constructor:
 
-:::code language="csharp" source="snippets/properties/Program.cs" id="PrivateSetDeclaration":::
+:::code language="csharp" source="snippets/properties/Program.cs" id="GetOnlyDeclaration":::
 
-The `public` property makes `get` accessible to callers. The `private set` accessor allows assignments only inside `Counter`. The `Increment` method can update `Count` after construction:
+The caller supplies the constructor argument and then reads the property:
 
-:::code language="csharp" source="snippets/properties/Program.cs" id="PrivateSetUsage":::
+:::code language="csharp" source="snippets/properties/Program.cs" id="GetOnlyUsage":::
 
-By default, an accessor has the accessibility of its property. When a property has both `get` and `set` (or `get` and `init`), you can restrict one accessor. That accessor must be more restrictive than the property. For example, a `public` property can have `private set`, but a `private` property can't have `public set`. See [Class accessibility](access-modifiers.md) for access levels.
+Unlike the computed `Area` property, `Code` stores a value. A get-only auto-implemented property permits assignments in its declaration or the containing type's instance constructors, but not in other methods or object initializers. See [Constructors](../../programming-guide/classes-and-structs/constructors.md).
 
-An auto-implemented property can also declare only `get`. Assign its initial value in the declaration or in the containing type's constructor. Unlike `private set`, a get-only auto-implemented property doesn't permit assignment in other methods. See [Constructors](../../programming-guide/classes-and-structs/constructors.md) for constructor initialization.
+A class can also expose a *factory method*, a method that creates and returns an instance, to call a private constructor. The same get-only property rules apply. See [Factory methods and get-only properties](../../language-reference/keywords/get.md#factory-methods-and-get-only-properties).
 
 ## Allow initialization with init
 
@@ -101,6 +103,18 @@ After initialization, `export.Format = "pdf";` is a compile-time error. In contr
 An `init` accessor permits an initial assignment; it doesn't require one. The final line creates options without an object initializer, so `Format` keeps its declaration initializer value, `"png"`.
 
 An init-only property prevents reassignment of the property. If the property holds a reference to a mutable object, that object can still change. For example, an init-only list property doesn't prevent callers from adding list items.
+
+## Restrict accessor access
+
+To let callers read a property while your class controls later updates, give the `set` accessor a more restrictive access level:
+
+:::code language="csharp" source="snippets/properties/Program.cs" id="PrivateSetDeclaration":::
+
+The `public` property makes `get` accessible to callers. The `private set` accessor allows assignments only inside `Counter`. Unlike `init`, `private set` lets the `Increment` method update `Count` after construction:
+
+:::code language="csharp" source="snippets/properties/Program.cs" id="PrivateSetUsage":::
+
+By default, an accessor has the accessibility of its property. When a property has both `get` and `set` (or `get` and `init`), you can restrict one accessor. That accessor must be more restrictive than the property. For example, a `public` property can have `private set`, but a `private` property can't have `public set`. See [Class accessibility](access-modifiers.md) for access levels and the [`set` reference](../../language-reference/keywords/set.md#accessor-accessibility) for inheritance and interface rules.
 
 ## Require an initial assignment
 
@@ -134,11 +148,39 @@ To enforce a rule at runtime, write validation in the accessor. The following fi
 
 :::code language="csharp" source="snippets/properties/Program.cs" id="ValidatedInitUsage":::
 
-For constructors that take responsibility for required members through <xref:System.Diagnostics.CodeAnalysis.SetsRequiredMembersAttribute>, see the [`required` reference](../../language-reference/keywords/required.md). That attribute tells the compiler that the constructor initializes all required members; the compiler doesn't verify the assertion.
+### Initialize required properties in a constructor
+
+To let a constructor supply required values, mark it with <xref:System.Diagnostics.CodeAnalysis.SetsRequiredMembersAttribute>. Add `using System.Diagnostics.CodeAnalysis;` to use the short attribute name, `[SetsRequiredMembers]`, as in the following example:
+
+:::code language="csharp" source="snippets/properties/Program.cs" id="RequiredConstructorDeclaration":::
+
+Callers can choose the constructor or an object initializer:
+
+:::code language="csharp" source="snippets/properties/Program.cs" id="RequiredConstructorUsage":::
+
+An unannotated constructor doesn't satisfy the caller's `required` obligation, even if its body assigns every required property. `[SetsRequiredMembers]` tells the compiler to trust the constructor to initialize **all** required members, including inherited ones. The compiler doesn't verify those assignments. Nullable analysis can still warn about a non-nullable member left uninitialized.
+
+If a constructor calls an annotated constructor through `this(...)` or `base(...)`, it must also have `[SetsRequiredMembers]`. A derived constructor must initialize any required members it adds as well. See the [`required` reference](../../language-reference/keywords/required.md) for the full rules.
+
+## Properties in type contracts
+
+Properties can also belong to a type rather than an instance, or participate in inheritance:
+
+- A [`static` property](../../language-reference/keywords/static.md) belongs to the type. Access it through the type name.
+- A [`virtual` property](../../language-reference/keywords/virtual.md) lets a derived class replace its behavior with an [`override`](../../language-reference/keywords/override.md). A `sealed override` prevents further overrides.
+- An [`abstract` property](../../language-reference/keywords/abstract.md#abstract-properties) declares accessors that a non-abstract derived class must implement.
+- An [interface property](../../language-reference/keywords/interface.md#interface-properties) declares a contract for implementing types. Semicolon accessors in an interface don't create instance storage.
+
+For properties split between a declaration and an implementation, see [Partial properties](../../language-reference/keywords/partial-member.md). Apply modifiers such as `static`, `virtual`, and `abstract` to the property, not to individual accessors. A class property can't combine `static` with `virtual`, `abstract`, or `override`.
+
+Keep property reads predictable and inexpensive. If a calculation is expensive, a getter can cache its result and reuse it while it remains valid. See [Cached property values](../../language-reference/keywords/get.md#cached-property-values) for examples. A setter can also notify callers of a change, for example through an [event](../../language-reference/keywords/event.md).
 
 ## Next steps
 
+Use get-only properties for constructor-supplied values, `init` for caller initialization, and `private set` for class-controlled updates. Add `required` when callers must supply an initial value.
+
 - [Fields and constants](fields-constants.md) explains the storage that your type manages.
 - [Object and collection initializers](../../programming-guide/classes-and-structs/object-and-collection-initializers.md) covers more ways to supply initial values.
-- [Using properties](../../programming-guide/classes-and-structs/using-properties.md) contains applied and inheritance examples.
+- [The `get` reference](../../language-reference/keywords/get.md) covers cached values and constructor-based creation.
+- [The `set` reference](../../language-reference/keywords/set.md) covers accessor accessibility in inheritance.
 - [Records](../types/records.md) introduces data-focused types with compiler-generated members.

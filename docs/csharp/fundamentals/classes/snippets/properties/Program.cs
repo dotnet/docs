@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+
 // <AutoUsage>
 var untitled = new AudioClip();
 Console.WriteLine(untitled.Title); // => Untitled
@@ -39,11 +41,10 @@ catch (ArgumentOutOfRangeException)
 }
 // </FieldUsage>
 
-// <PrivateSetUsage>
-var counter = new Counter();
-counter.Increment();
-Console.WriteLine(counter.Count); // => 1
-// </PrivateSetUsage>
+// <GetOnlyUsage>
+var ticket = new Ticket("A12");
+Console.WriteLine(ticket.Code); // => A12
+// </GetOnlyUsage>
 
 // <InitUsage>
 var export = new ExportOptions { Format = "svg" };
@@ -51,6 +52,12 @@ Console.WriteLine(export.Format); // => svg
 Console.WriteLine(export.Extension); // => .svg
 Console.WriteLine(new ExportOptions().Format); // => png
 // </InitUsage>
+
+// <PrivateSetUsage>
+var counter = new Counter();
+counter.Increment();
+Console.WriteLine(counter.Count); // => 1
+// </PrivateSetUsage>
 
 // <RequiredUsage>
 var playlist = new Playlist { Title = "Focus" };
@@ -69,6 +76,14 @@ Console.WriteLine(caption.Text is null); // => True
 var label = new Label { Text = "  Draft  " };
 Console.WriteLine(label.Text); // => Draft
 // </ValidatedInitUsage>
+
+// <RequiredConstructorUsage>
+var fromConstructor = new Track("Overture");
+Console.WriteLine(fromConstructor.Title); // => Overture
+
+var fromInitializer = new Track { Title = "Finale" };
+Console.WriteLine(fromInitializer.Title); // => Finale
+// </RequiredConstructorUsage>
 
 // <AutoDeclaration>
 public class AudioClip
@@ -102,6 +117,15 @@ public class Volume
     } = 50;
 }
 // </FieldDeclaration>
+
+// <GetOnlyDeclaration>
+public class Ticket
+{
+    public Ticket(string code) => Code = code;
+
+    public string Code { get; }
+}
+// </GetOnlyDeclaration>
 
 // <PrivateSetDeclaration>
 public class Counter
@@ -148,3 +172,15 @@ public class Label
     }
 }
 // </ValidatedInitDeclaration>
+
+// <RequiredConstructorDeclaration>
+public class Track
+{
+    public Track() { }
+
+    [SetsRequiredMembers]
+    public Track(string title) => Title = title;
+
+    public required string Title { get; init; }
+}
+// </RequiredConstructorDeclaration>

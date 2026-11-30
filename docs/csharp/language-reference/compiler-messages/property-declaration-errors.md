@@ -219,7 +219,7 @@ These errors enforce the structural requirements of property and indexer declara
 - Ensure the property body contains only valid accessor keywords—`get`, `set`, or `init` (**CS1014**). Property bodies can't contain arbitrary statements or member declarations. Move fields and methods outside the property to the class or struct body.
 - Use proper property accessor syntax with braces or expression bodies (**CS1043**). Accessor bodies must use curly braces `{ }`, expression-bodied accessors must use `=>` syntax, and auto-implemented properties must end with a semicolon after the accessor token.
 
-For more information, see [Properties](../../fundamentals/classes/properties.md), [Auto-Implemented Properties](../../fundamentals/classes/properties.md#declare-an-auto-implemented-property), and [Using Properties](../../programming-guide/classes-and-structs/using-properties.md).
+For more information, see [Properties](../../fundamentals/classes/properties.md), [Auto-Implemented Properties](../../fundamentals/classes/properties.md#declare-an-auto-implemented-property), and [Accessor accessibility](../keywords/set.md#accessor-accessibility).
 
 ## Property overrides
 
@@ -236,7 +236,7 @@ These errors enforce the rules for overriding properties in derived classes. For
 - Match the type of the overriding property to the type of the overridden member (**CS1715**). Read-only (`get`-only) properties support covariant return types beginning with C# 9, so the override can return a more derived type. However, properties that have a `set` or `init` accessor require an exact type match because the setter accepts values of the declared type. If you need a different type on a property with a setter, change the property type in the derived class to match the base class declaration, or remove the setter and use a covariant return type instead.
 - Include all accessors from the base property when overriding with an auto-implemented property (**CS8080**). Auto-implemented properties generate both storage and accessor implementations, so they must override all accessors present in the base class. If the base property has both `get` and `set`, the auto-implemented override must also have both. To override only specific accessors, implement the property with explicit accessor bodies and an explicit backing field instead of using auto-implementation. If the base class property has a `private` accessor, you can't override the property with an auto-implemented property. Use explicit accessor bodies instead.
 
-For more information, see [Inheritance](../../fundamentals/object-oriented/inheritance.md), [Properties](../../fundamentals/classes/properties.md), and [Using Properties](../../programming-guide/classes-and-structs/using-properties.md).
+For more information, see [Inheritance](../../fundamentals/object-oriented/inheritance.md), [Properties](../../fundamentals/classes/properties.md), and [Abstract properties](../keywords/abstract.md#abstract-properties).
 
 ## Field-backed properties
 

@@ -3,7 +3,7 @@ Option Strict On
 
 ' <Main>
 Imports System.Globalization
-Imports System.Text.REgularExpressions
+Imports System.Text
 
 Module MillisecondDisplay
     Public Sub Main()
@@ -31,8 +31,8 @@ Module MillisecondDisplay
             ' Create a format similar to .fff but based on the current culture's decimal separator.
             Dim millisecondFormat As String = $"'{NumberFormatInfo.CurrentInfo.NumberDecimalSeparator}'fff"
 
-            ' Append millisecond pattern to current culture's full date time pattern by matching seconds specifiers outside quoted literals.
-            fullPattern = Regex.Replace(fullPattern, "(?<!s)(s{1,2})(?!s)(?=(?:[^'""""\]|\.|'[^']*'|""""[^""""]*"""")*$)", $"$1{millisecondFormat}")
+            ' Append millisecond pattern to current culture's full date time pattern after its seconds specifier.
+            fullPattern = AddMilliseconds(fullPattern, millisecondFormat)
 
             ' Display Millisecond component with modified full date and time pattern.
             Console.WriteLine("Modified full date time pattern: {0}", _
@@ -43,6 +43,48 @@ Module MillisecondDisplay
             Console.WriteLine("Unable to convert {0} to a date.", dateString)
         End Try
     End Sub
+
+    ' Scans the pattern from left to right, copies quoted and backslash-escaped literal text unchanged,
+    ' and appends the millisecond pattern after each seconds specifier (s or ss).
+    Private Function AddMilliseconds(pattern As String, millisecondFormat As String) As String
+        Dim result As New StringBuilder()
+        Dim i As Integer = 0
+        While i < pattern.Length
+            Dim c As Char = pattern(i)
+            If c = "\"c AndAlso i + 1 < pattern.Length Then
+                ' Escaped literal character.
+                result.Append(c).Append(pattern(i + 1))
+                i += 2
+            ElseIf c = "'"c OrElse c = """"c Then
+                ' Quoted literal string, which can itself contain escaped characters.
+                result.Append(c)
+                i += 1
+                While i < pattern.Length AndAlso pattern(i) <> c
+                    If pattern(i) = "\"c AndAlso i + 1 < pattern.Length Then
+                        result.Append(pattern(i))
+                        i += 1
+                    End If
+                    result.Append(pattern(i))
+                    i += 1
+                End While
+                If i < pattern.Length Then
+                    result.Append(c)
+                    i += 1
+                End If
+            ElseIf c = "s"c Then
+                ' Seconds specifier.
+                Dim start As Integer = i
+                While i < pattern.Length AndAlso pattern(i) = "s"c
+                    i += 1
+                End While
+                result.Append(pattern, start, i - start).Append(millisecondFormat)
+            Else
+                result.Append(c)
+                i += 1
+            End If
+        End While
+        Return result.ToString()
+    End Function
 End Module
 ' The example displays the following output if the current culture is en-US:
 '    Millisecond component only: 126

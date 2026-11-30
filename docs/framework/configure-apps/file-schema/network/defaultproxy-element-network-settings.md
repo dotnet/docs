@@ -13,9 +13,9 @@ helpviewer_keywords:
 
 Configures the Hypertext Transfer Protocol (HTTP) proxy server.
 
-[**\<configuration>**](../configuration-element.md)
-&nbsp;&nbsp;[**\<system.net>**](system-net-element-network-settings.md)
-&nbsp;&nbsp;&nbsp;&nbsp;**\<defaultProxy>**
+[`<configuration>`](../configuration-element.md)
+&nbsp;&nbsp;[`<system.net>`](system-net-element-network-settings.md)
+&nbsp;&nbsp;&nbsp;&nbsp;`<defaultProxy>`
 
 > [!NOTE]
 > If you're migrating to .NET 6+, configure the proxy server using the <xref:System.Net.Http.HttpClient.DefaultProxy?displayProperty=nameWithType> property.
@@ -61,7 +61,7 @@ Configures the Hypertext Transfer Protocol (HTTP) proxy server.
 
  If the `defaultProxy` element is empty, the system proxy settings are used.
 
- An exception is thrown if the [module](module-element-network-settings.md) element specifies a non-public type, the type is not deriving from the <xref:System.Net.IWebProxy> class, an exception from the parameterless constructor of this object occurred, or an exception occurred while retrieving the system-specified default proxy. The <xref:System.Exception.InnerException%2A> property on the exception should have more information about the root cause of the error.
+ An exception is thrown if the [module](module-element-network-settings.md) element specifies a non-public type, the type is not deriving from the <xref:System.Net.IWebProxy> class, an exception from the parameterless constructor of this object occurred, or an exception occurred while retrieving the system-specified default proxy. The <xref:System.Exception.InnerException> property on the exception should have more information about the root cause of the error.
 
 ## Configuration files
 
@@ -81,7 +81,7 @@ The following example uses the defaults from the system proxy, specifies the pro
         bypassonlocal="True"
       />
       <bypasslist>
-        <add address="[a-z]+\.contoso\.com$" />
+        <add address="[a-zA-Z0-9_-]+\.contoso\.com$" />
       </bypasslist>
     </defaultProxy>
   </system.net>

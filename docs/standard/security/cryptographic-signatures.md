@@ -30,7 +30,7 @@ This topic explains how to generate and verify digital signatures using classes 
 
 ## Generate a signature
 
-Digital signatures are usually applied to hash values that represent larger data. The following example applies a digital signature to a hash value. First, a new instance of the <xref:System.Security.Cryptography.RSA> class is created to generate a public/private key pair. Next, the <xref:System.Security.Cryptography.RSA> is passed to a new instance of the <xref:System.Security.Cryptography.RSAPKCS1SignatureFormatter> class. This transfers the private key to the <xref:System.Security.Cryptography.RSAPKCS1SignatureFormatter>, which actually performs the digital signing. Before you can sign the hash code, you must specify a hash algorithm to use. This example uses the `SHA256` algorithm. Finally, the <xref:System.Security.Cryptography.AsymmetricSignatureFormatter.CreateSignature%2A> method is called to perform the signing.
+Digital signatures are usually applied to hash values that represent larger data. The following example applies a digital signature to a hash value. First, a new instance of the <xref:System.Security.Cryptography.RSA> class is created to generate a public/private key pair. Next, the <xref:System.Security.Cryptography.RSA> is passed to a new instance of the <xref:System.Security.Cryptography.RSAPKCS1SignatureFormatter> class. This transfers the private key to the <xref:System.Security.Cryptography.RSAPKCS1SignatureFormatter>, which actually performs the digital signing. Before you can sign the hash code, you must specify a hash algorithm to use. This example uses the `SHA256` algorithm. Finally, the <xref:System.Security.Cryptography.AsymmetricSignatureFormatter.CreateSignature*> method is called to perform the signing.
 
 ```vb
 Imports System.Security.Cryptography
@@ -47,9 +47,10 @@ Module Program
         Dim sharedParameters As RSAParameters
         Dim signedHash As Byte()
 
-        ' Generate signature
+        ' Generate signature with Pkcs1 padding.
+        ' When creating RSA signatures, choose a padding mode that is appropriate to your needs.
         Using rsa As RSA = RSA.Create()
-            sharedParameters = rsa.ExportParameters(True)
+            sharedParameters = rsa.ExportParameters(False)
             Dim rsaFormatter As New RSAPKCS1SignatureFormatter(rsa)
             rsaFormatter.SetHashAlgorithm(NameOf(SHA256))
 
@@ -67,13 +68,14 @@ using System.Text;
 
 using SHA256 alg = SHA256.Create();
 
-byte[] data = Encoding.ASCII.GetBytes("Hello, from the .NET Docs!");
+byte[] data = Encoding.UTF8.GetBytes("Hello, from the .NET Docs!");
 byte[] hash = alg.ComputeHash(data);
 
 RSAParameters sharedParameters;
 byte[] signedHash;
 
-// Generate signature
+// Generate signature with Pkcs1 padding.
+// When creating RSA signatures, choose a padding mode that is appropriate to your needs.
 using (RSA rsa = RSA.Create())
 {
     sharedParameters = rsa.ExportParameters(false);
@@ -96,13 +98,13 @@ To verify that data was signed by a particular party, you must have the followin
 - The data that was signed.
 - The hash algorithm used by the signer.
 
-To verify a signature signed by the <xref:System.Security.Cryptography.RSAPKCS1SignatureFormatter> class, use the <xref:System.Security.Cryptography.RSAPKCS1SignatureDeformatter> class. The <xref:System.Security.Cryptography.RSAPKCS1SignatureDeformatter> class must be supplied the public key of the signer. For RSA, you will need at a minimal the values of the <xref:System.Security.Cryptography.RSAParameters.Modulus?displayProperty=nameWithType> and the <xref:System.Security.Cryptography.RSAParameters.Exponent?displayProperty=nameWithType> to specify the public key. One way to achieve this is to call <xref:System.Security.Cryptography.RSA.ExportParameters%2A?displayProperty=nameWithType> during signature creation and then call <xref:System.Security.Cryptography.RSA.ImportParameters%2A?displayProperty=nameWithType> during the verification process. The party that generated the public/private key pair should provide these values. First create an <xref:System.Security.Cryptography.RSA> object to hold the public key that will verify the signature, and then initialize an <xref:System.Security.Cryptography.RSAParameters> structure to the modulus and exponent values that specify the public key.
+To verify a signature signed by the <xref:System.Security.Cryptography.RSAPKCS1SignatureFormatter> class, use the <xref:System.Security.Cryptography.RSAPKCS1SignatureDeformatter> class. The <xref:System.Security.Cryptography.RSAPKCS1SignatureDeformatter> class must be supplied the public key of the signer. For RSA, you will need at a minimal the values of the <xref:System.Security.Cryptography.RSAParameters.Modulus?displayProperty=nameWithType> and the <xref:System.Security.Cryptography.RSAParameters.Exponent?displayProperty=nameWithType> to specify the public key. One way to achieve this is to call <xref:System.Security.Cryptography.RSA.ExportParameters*?displayProperty=nameWithType> during signature creation and then call <xref:System.Security.Cryptography.RSA.ImportParameters*?displayProperty=nameWithType> during the verification process. The party that generated the public/private key pair should provide these values. First create an <xref:System.Security.Cryptography.RSA> object to hold the public key that will verify the signature, and then initialize an <xref:System.Security.Cryptography.RSAParameters> structure to the modulus and exponent values that specify the public key.
 
 The following code shows the sharing of an <xref:System.Security.Cryptography.RSAParameters> structure. The `RSA` responsible for creating the signature exports its parameters. The parameters are then imported into the new `RSA` instance that is responsible for verifying the signature.
 
 The <xref:System.Security.Cryptography.RSA> instance is, in turn, passed to the constructor of an <xref:System.Security.Cryptography.RSAPKCS1SignatureDeformatter> to transfer the key.
 
-The following example illustrates this process. In this example, imagine that `sharedParameters`, `hash`, and `signedHash` are provided by a remote party. The remote party has signed `hash` using the `SHA256` algorithm to produce the digital signature `signedHash`. The <xref:System.Security.Cryptography.RSAPKCS1SignatureDeformatter.VerifySignature%2A?displayProperty=nameWithType> method verifies that the digital signature is valid and was used to sign `hash`.
+The following example illustrates this process. In this example, imagine that `sharedParameters`, `hash`, and `signedHash` are provided by a remote party. The remote party has signed `hash` using the `SHA256` algorithm to produce the digital signature `signedHash`. The <xref:System.Security.Cryptography.RSAPKCS1SignatureDeformatter.VerifySignature*?displayProperty=nameWithType> method verifies that the digital signature is valid and was used to sign `hash`.
 
 :::code language="vb" source="./snippets/cryptographic-signatures/vb/Program.vb":::
 :::code language="csharp" source="./snippets/cryptographic-signatures/csharp/Program.cs":::

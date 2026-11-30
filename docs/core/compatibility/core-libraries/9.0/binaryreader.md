@@ -1,11 +1,11 @@
 ---
-title: "Breaking change:BinaryReader.GetString() returns '\uFFFD' on malformed sequences"
-description: Learn about the .NET 9 breaking change in core .NET libraries where BinaryReader.GetString() returns "\uFFFD" on malformed encoded string sequences.
+title: "Breaking change: BinaryReader.ReadString() returns '\uFFFD' on malformed sequences"
+description: Learn about the .NET 9 breaking change in core .NET libraries where BinaryReader.ReadString() returns "\uFFFD" on malformed encoded string sequences.
 ms.date: 10/03/2024
 ---
-# BinaryReader.GetString() returns "\uFFFD" on malformed sequences
+# BinaryReader.ReadString() returns "\uFFFD" on malformed sequences
 
-A a minor breaking change was introduced that only affects malformed encoded payloads.
+A minor breaking change was introduced that only affects malformed encoded payloads.
 
 Prior to .NET 9, a malformed encoded string `[0x01, 0xC2]` that was parsed with <xref:System.IO.BinaryReader.ReadString?displayProperty=nameWithType> returned an empty string.
 

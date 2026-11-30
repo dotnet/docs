@@ -1,7 +1,7 @@
 ---
 title: Microsoft.Extensions.AI libraries
 description: Learn how to use the Microsoft.Extensions.AI libraries to integrate and interact with various AI services in your .NET applications.
-ms.date: 12/10/2025
+ms.date: 09/14/2026
 ---
 
 # Microsoft.Extensions.AI libraries
@@ -57,12 +57,12 @@ You can start building with `Microsoft.Extensions.AI` in the following ways:
 - **Application developers**: Use the abstractions to simplify integration into your apps. This enables portability across models and services, facilitates testing and mocking, leverages middleware provided by the ecosystem, and maintains a consistent API throughout your app, even if you use different services in different parts of your application.
 - **Ecosystem contributors**: If you're interested in contributing to the ecosystem, consider writing custom middleware components.
 
-For more samples, see the [dotnet/ai-samples](https://aka.ms/meai-samples) GitHub repository. For an end-to-end sample, see [eShopSupport](https://github.com/dotnet/eShopSupport).
+For an end-to-end sample, see [eShopSupport](https://github.com/dotnet/eShopSupport).
 
 ## See also
 
 - [Request a response with structured output](./quickstarts/structured-output.md)
 - [Build an AI chat app with .NET](./quickstarts/build-chat-app.md)
-- [Dependency injection in .NET](../core/extensions/dependency-injection.md)
+- [Dependency injection in .NET](../core/extensions/dependency-injection/overview.md)
 - [Caching in .NET](../core/extensions/caching.md)
 - [Rate limit an HTTP handler in .NET](../core/extensions/http-ratelimiter.md)

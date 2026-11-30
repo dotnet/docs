@@ -125,7 +125,8 @@ public static class AccountExtensions
 {
     extension(ref Account account)
     {
-        // ref keyword can also appear before the this keyword
+        // account is the receiver (analogous to the this parameter in extension methods).
+        // The ref modifier on the extension block means the receiver is passed by reference.
         public void Deposit(float amount)
         {
             account.balance += amount;
@@ -170,7 +171,7 @@ public static class ExtensionMemberUsage
             First is a passing grade.
             Second is not a passing grade.
 
-            Raising the bar!
+            Raising the bar. Passing grade is now C!
 
             First is not a passing grade.
             Second is not a passing grade.

@@ -19,7 +19,7 @@ dotnet watch [<command>]
   [--list] [--no-hot-reload] [--no-self-contained]
   [--non-interactive] [--project <PROJECT>] [--sc|--self-contained]
   [-q|--quiet] [-v|--verbose] [--version]
-  [--] <forwarded arguments> 
+  [--] <forwarded arguments>
 
 dotnet watch -?|-h|--help
 ```
@@ -63,15 +63,15 @@ As an alternative to disabling response compression, manually add the browser re
 
 ## Options
 
-- [!INCLUDE [artifacts-path](../../../includes/cli-artifacts-path.md)]
+- [!INCLUDE [artifacts-path](includes/cli-artifacts-path.md)]
 
-- [!INCLUDE [disable-build-servers](../../../includes/cli-disable-build-servers.md)]
+- [!INCLUDE [disable-build-servers](includes/cli-disable-build-servers.md)]
 
 - **`--list`**
 
   Lists all discovered files without starting the watcher.
 
-- [!INCLUDE [no-self-contained](../../../includes/cli-no-self-contained.md)]
+- [!INCLUDE [no-self-contained](includes/cli-no-self-contained.md)]
 
 - **`--no-hot-reload`**
 
@@ -85,7 +85,7 @@ As an alternative to disabling response compression, manually add the browser re
 
   Specifies the path of the project file to run (folder only or including the project file name). If not specified, it defaults to the current directory.
 
-- [!INCLUDE [self-contained](../../../includes/cli-self-contained.md)]
+- [!INCLUDE [self-contained](includes/cli-self-contained.md)]
 
 - **`-q|--quiet`**
 
@@ -103,7 +103,7 @@ As an alternative to disabling response compression, manually add the browser re
 
   The [double-dash option ('--')](../../standard/commandline/syntax.md#the----token) can be used to delimit `dotnet watch` options from arguments that will be passed to the child process. Its use is optional. When the double-dash option isn't used, `dotnet watch` considers the first unrecognized argument to be the beginning of arguments that it should pass into the child `dotnet` process.
 
-- [!INCLUDE [help](../../../includes/cli-help.md)]
+- [!INCLUDE [help](includes/cli-help.md)]
 
 ## Environment variables
 
@@ -115,7 +115,7 @@ As an alternative to disabling response compression, manually add the browser re
 
 - **`DOTNET_USE_POLLING_FILE_WATCHER`**
 
-  When set to `1` or `true`, `dotnet watch` uses a polling file watcher instead of <xref:System.IO.FileSystemWatcher?displayProperty=nameWithType>. Polling is required for some file systems, such as network shares, Docker mounted volumes, and other virtual file systems. The <xref:Microsoft.Extensions.FileProviders.PhysicalFileProvider> class uses `DOTNET_USE_POLLING_FILE_WATCHER` to determine whether the <xref:Microsoft.Extensions.FileProviders.PhysicalFileProvider.Watch%2A?displayProperty=nameWithType> method will rely on the <xref:Microsoft.Extensions.FileProviders.Physical.PollingFileChangeToken>.
+  When set to `1` or `true`, `dotnet watch` uses a polling file watcher instead of <xref:System.IO.FileSystemWatcher?displayProperty=nameWithType>. Polling is required for some file systems, such as network shares, Docker mounted volumes, and other virtual file systems. The <xref:Microsoft.Extensions.FileProviders.PhysicalFileProvider> class uses `DOTNET_USE_POLLING_FILE_WATCHER` to determine whether the <xref:Microsoft.Extensions.FileProviders.PhysicalFileProvider.Watch*?displayProperty=nameWithType> method will rely on the <xref:Microsoft.Extensions.FileProviders.Physical.PollingFileChangeToken>.
 
 - **`DOTNET_WATCH`**
 
@@ -159,7 +159,7 @@ As an alternative to disabling response compression, manually add the browser re
 - **`DOTNET_WATCH_SUPPRESS_STATIC_FILE_HANDLING`**
 
   When set to `1` or `true`, `dotnet watch` won't do special handling for static content files. `dotnet watch` sets MSBuild property `DotNetWatchContentFiles` to `false`.
-  
+
 - **`DOTNET_WATCH_RESTART_ON_RUDE_EDIT`**
 
   When set to `1` or `true`, `dotnet watch` will always restart on rude edits instead of asking.
@@ -267,7 +267,7 @@ For information about what kinds of changes are considered rude edits, see [Edit
 To disable hot reload when you run `dotnet watch`, use the `--no-hot-reload` option, as shown in the following example:
 
 ```.NET CLI
-dotnet watch --no-hot-reload 
+dotnet watch --no-hot-reload
 ```
 
 ## Examples

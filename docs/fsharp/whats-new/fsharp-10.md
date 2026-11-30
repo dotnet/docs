@@ -59,7 +59,7 @@ Script behavior has also changed.
 Previously, when you added a `#nowarn` directive anywhere in a script, it applied to the whole compilation.
 Now, its behavior in scripts matches that in `.fs` files, applying only until the end of the file or a corresponding `#warnon`.
 
-This feature implements [RFC FS-1146](https://github.com/fsharp/fslang-design/blob/main/RFCs/FS-1146-scoped-nowarn.md).
+This feature implements [RFC FS-1146](https://github.com/fsharp/fslang-design/blob/main/FSharp-10.0/FS-1146-scoped-nowarn.md).
 
 ## Access modifiers on auto property accessors
 
@@ -91,7 +91,7 @@ type Ledger() =
     member private Balance : decimal with set
 ```
 
-This feature implements [RFC FS-1141](https://github.com/fsharp/fslang-design/blob/main/RFCs/FS-1141-Allow-access-modifiers-to-auto-properties-getters-and-setters.md).
+This feature implements [RFC FS-1141](https://github.com/fsharp/fslang-design/blob/main/FSharp-10.0/FS-1141-Allow-access-modifiers-to-auto-properties-getters-and-setters.md).
 
 ## ValueOption optional parameters
 
@@ -129,7 +129,7 @@ This feature strengthens parity with other F# language constructs that already s
 ## Tail-call support in computation expressions
 
 F# 10 adds [tail-call](../language-reference/functions/recursive-functions-the-rec-keyword.md#tail-recursion) optimizations for [computation expressions](../language-reference/computation-expressions.md).
-Computation-expression builders can now opt into these optimizations by implementing special methods.
+Computation-expression builders can now opt in to these optimizations by implementing special methods.
 
 When the compiler translates computation expressions into regular F# code (a process called desugaring), it recognizes when an expression like `return!`, `yield!`, or `do!` appears in a tail position.
 If your builder provides the following methods, the compiler routes those calls to optimized entry points:
@@ -137,6 +137,9 @@ If your builder provides the following methods, the compiler routes those calls 
 * `ReturnFromFinal` - called for a tail `return!` (falls back to `ReturnFrom` if absent)
 * `YieldFromFinal` - called for a tail `yield!` (falls back to `YieldFrom` if absent)
 * For a terminal `do!`, the compiler prefers `ReturnFromFinal`, then `YieldFromFinal`, before falling back to the normal `Bind` pathway
+
+> [!NOTE]
+> F# 11 corrects terminal `do!` translation to use `Bind`. See the maintained [custom-builder tail-operation contract](../language-reference/computation-expressions.md#tail-operations-in-custom-builders) before relying on the F# 10 behavior.
 
 These `*Final` members are optional and exist purely to enable optimization.
 Builders that do not provide these members keep their existing semantics unchanged.
@@ -165,7 +168,7 @@ This change can be breaking if a computation expression builder already defines 
 In most cases, existing builders continue to work without modification when compiled with F# 10.
 Older compilers will ignore the new `*Final` methods, so builders that must remain compatible with earlier compiler versions should not assume the compiler will invoke these methods.
 
-This feature implements [RFC FS-1330](https://github.com/fsharp/fslang-design/blob/main/RFCs/FS-1330-support-tailcalls-in-computation-expressions.md).
+This feature implements [RFC FS-1330](https://github.com/fsharp/fslang-design/blob/main/FSharp-10.0/FS-1330-support-tailcalls-in-computation-expressions.md).
 
 ## Typed bindings in computation expressions without parentheses
 
@@ -268,7 +271,7 @@ If you want to suppress this warning, use the `NoWarn` property in your project 
 The explicit `seq` form improves code clarity and consistency with other computation expressions.
 Future versions of F# may make this an error, so we recommend adopting the explicit syntax when you update your code.
 
-This feature implements [RFC FS-1033](https://github.com/fsharp/fslang-design/blob/main/RFCs/FS-1033-Deprecate-places-where-seq-can-be-omitted.md).
+This feature implements [RFC FS-1033](https://github.com/fsharp/fslang-design/blob/main/FSharp-10.0/FS-1033-Deprecate-places-where-seq-can-be-omitted.md).
 
 ## Attribute target enforcement
 
@@ -365,6 +368,9 @@ Starting with .NET 10, three features: graph-based type checking, parallel IL co
 
 F# 10 enables this setting by default for projects using `LangVersion=Preview`.
 We plan to enable it for all projects in .NET 11.
+
+> [!NOTE]
+> In F# 11, parallel compilation is enabled by default and works with deterministic builds. The F# 10 opt-in settings below describe that earlier compiler; use the maintained [parallel compilation guidance](../language-reference/compiler-options.md#parallel-compilation) for F# 11.
 
 Be sure to give it a try and see if it speeds up your compilation.
 To enable parallel compilation in F# 10:

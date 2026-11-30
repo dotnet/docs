@@ -1,9 +1,9 @@
 ---
 title: Quickstart - Create a minimal MCP client using .NET
 description: Learn to create a minimal MCP client and connect it to an MCP server using .NET
-ms.date: 05/27/2025
+ms.date: 03/04/2026
 ms.topic: quickstart
-author: alexwolfmsft
+ai-usage: ai-assisted
 ---
 
 # Create a minimal MCP client using .NET
@@ -42,8 +42,8 @@ Complete the following steps to create a .NET console app. The app acts as a hos
    dotnet add package Azure.AI.OpenAI --prerelease
    dotnet add package Azure.Identity
    dotnet add package Microsoft.Extensions.AI
-   dotnet add package Microsoft.Extensions.AI.OpenAI --prerelease
-   dotnet add package ModelContextProtocol --prerelease
+   dotnet add package Microsoft.Extensions.AI.OpenAI
+   dotnet add package ModelContextProtocol
    ```
 
 1. Open the project folder in your editor of choice, such as Visual Studio Code:

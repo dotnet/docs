@@ -1,7 +1,7 @@
 ---
-description: "Advanced C# Compiler Options. These options are used in advanced scenarios."
+description: "Advanced C# Compiler Options. Learn options for application entry point selection (StartupObject / -main), PDB files, path mapping, and assembly configuration."
 title: "Compiler Options - advanced scenarios"
-ms.date: 08/22/2025
+ms.date: 11/01/2026
 f1_keywords:
   - "cs.build.options"
 helpviewer_keywords:
@@ -52,17 +52,25 @@ You add any of these options in a `<PropertyGroup>` element in your `*.csproj` f
     <StartupObject>...</StartupObject>
     ...
 </PropertyGroup>
-``````
+```
 
 ## StartupObject
 
-This option specifies the class that contains the entry point to the program when your project includes more than one type with a `Main` method. When there's exactly one acceptable `Main` method in the project, this option is ignored.
+The **StartupObject** option specifies the type (class, struct, or record) that contains the entry point (`Main` method) to the program when your project includes more than one type with a `Main` method. When there's exactly one acceptable `Main` method in the project, this option is ignored.
 
 ```xml
 <StartupObject>MyNamespace.Program</StartupObject>
 ```
 
 Where `Program` is the type that contains the `Main` method. When this option is required (multiple `Main` methods exist), the provided class name must be fully qualified; it must include the full namespace containing the class, followed by the class name. For example, when the `Main` method is located inside the `Program` class in the `MyApplication.Core` namespace, the compiler option has to be `-main:MyApplication.Core.Program`. If the class is in the global namespace, the fully qualified name is the same as the simple class name (for example, `Program` instead of `MyNamespace.Program`).
+
+### Configure StartupObject in Visual Studio
+
+You can also set this property in Visual Studio:
+
+1. In **Solution Explorer**, right-click the project node and select **Properties**.
+1. Navigate to **Application** > **General**.
+1. In the **Startup object** drop-down list, select the class containing the entry point.
 
 > [!NOTE]
 > This option can't be used for a project that includes [top-level statements](../../fundamentals/program-structure/top-level-statements.md), even if that project contains one or more `Main` methods.
@@ -245,20 +253,9 @@ Specifies the minimum version of the subsystem on which the executable file runs
 <SubsystemVersion>major.minor</SubsystemVersion>
 ```
 
-The `major.minor` specify the minimum required version of the subsystem, as expressed in a dot notation for major and minor versions. For example, you can specify that an application can't run on an operating system that's older than Windows 7. Set the value of this option to 6.01, as the table later in this article describes. You specify the values for `major` and `minor` as integers. Leading zeroes in the `minor` version don't change the version, but trailing zeroes do. For example, 6.1 and 6.01 refer to the same version, but 6.10 refers to a different version. We recommend expressing the minor version as two digits to avoid confusion.
+The `major.minor` value specifies the minimum required version of the subsystem, expressed as a dot-separated major and minor version. For example, to prevent your application from running on operating systems older than Windows 7, set this option to `6.01`. Specify the values for `major` and `minor` as integers. Leading zeroes in the `minor` version don't change the version, but trailing zeroes do. For example, 6.1 and 6.01 refer to the same version, but 6.10 refers to a different version. Express the minor version as two digits to avoid confusion.
 
-The following table lists common subsystem versions of Windows.
-
-|Windows version|Subsystem version|
-|---------------------|-----------------------|
-|Windows Server 2003|5.02|
-|Windows Vista|6.00|
-|Windows 7|6.01|
-|Windows Server 2008|6.01|
-|Windows 8|6.02|
-|Windows 8.1|6.03|
-|Windows 10|6.04|
-|Windows 11|6.04|
+For more information about Windows subsystem versions, see [Operating System Version](/windows/win32/sysinfo/operating-system-version).
 
 The default value of the **SubsystemVersion** compiler option depends on the conditions in the following list:
 

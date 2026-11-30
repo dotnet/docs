@@ -1,7 +1,8 @@
 ---
 title: Code quality rule configuration options
 description: Learn how to specify additional configuration options for code quality rules.
-ms.date: 01/31/2025
+ms.date: 03/24/2026
+ai-usage: ai-assisted
 no-loc: ["EditorConfig"]
 ---
 # Code quality rule configuration options
@@ -71,7 +72,7 @@ The syntax for configuring an option for a *specific* rule is as follows:
 
 ## Options
 
-This section lists the available configuration options for code analyzers. For more information, see [Analyzer configuration](https://github.com/dotnet/roslyn-analyzers/blob/main/docs/Analyzer%20Configuration.md).
+This section lists the available configuration options for code analyzers. For more information, see [Analyzer configuration](https://github.com/dotnet/sdk/blob/main/src/Microsoft.CodeAnalysis.NetAnalyzers/docs/analyzer-configuration.md).
 
 - [additional_enum_none_names](#additional_enum_none_names)
 - [additional_inheritance_excluded_symbol_names](#additional_inheritance_excluded_symbol_names)
@@ -111,7 +112,7 @@ This section lists the available configuration options for code analyzers. For m
 
 | Description                              | Allowable values | Default value | Configurable rules |
 |------------------------------------------|------------------|---------------|--------------------|
-| Which part of the API surface to analyze | `public` (applies to `public` and `protected` APIs)<br/>`internal` or `friend` (applies to `internal` and `private protected` APIs)<br/>`private` (applies to `private` APIs)<br/>`all` (applies to all APIs)<br/><br/>Separate multiple values with a comma (,) | `public` | [CA1000](quality-rules/ca1000.md) [CA1002](quality-rules/ca1002.md) [CA1003](quality-rules/ca1003.md) [CA1005](quality-rules/ca1005.md) [CA1008](quality-rules/ca1008.md) [CA1010](quality-rules/ca1010.md) [CA1012](quality-rules/ca1012.md) [CA1021](quality-rules/ca1021.md) [CA1024](quality-rules/ca1024.md) [CA1027](quality-rules/ca1027.md) [CA1028](quality-rules/ca1028.md) [CA1030](quality-rules/ca1030.md) [CA1036](quality-rules/ca1036.md) [CA1040](quality-rules/ca1040.md) [CA1041](quality-rules/ca1041.md) [CA1043](quality-rules/ca1043.md) [CA1044](quality-rules/ca1044.md) [CA1045](quality-rules/ca1045.md) [CA1046](quality-rules/ca1046.md) [CA1047](quality-rules/ca1047.md) [CA1051](quality-rules/ca1051.md) [CA1052](quality-rules/ca1052.md) [CA1054](quality-rules/ca1054.md) [CA1055](quality-rules/ca1055.md) [CA1056](quality-rules/ca1056.md) [CA1058](quality-rules/ca1058.md) [CA1062](quality-rules/ca1062.md) [CA1063](quality-rules/ca1063.md) [CA1068](quality-rules/ca1068.md) [CA1070](quality-rules/ca1070.md) [CA1700](quality-rules/ca1700.md) [CA1707](quality-rules/ca1707.md) [CA1708](quality-rules/ca1708.md) [CA1710](quality-rules/ca1710.md) [CA1711](quality-rules/ca1711.md) [CA1714](quality-rules/ca1714.md) [CA1715](quality-rules/ca1715.md) [CA1716](quality-rules/ca1716.md) [CA1717](quality-rules/ca1717.md) [CA1720](quality-rules/ca1720.md) [CA1721](quality-rules/ca1721.md) [CA1725](quality-rules/ca1725.md) [CA1801](quality-rules/ca1801.md) [CA1802](quality-rules/ca1802.md) [CA1815](quality-rules/ca1815.md) [CA1819](quality-rules/ca1819.md) [CA1822](quality-rules/ca1822.md) [CA1859](quality-rules/ca1859.md) [CA2208](quality-rules/ca2208.md) [CA2217](quality-rules/ca2217.md) [CA2225](quality-rules/ca2225.md) [CA2226](quality-rules/ca2226.md) [CA2231](quality-rules/ca2231.md) [CA2234](quality-rules/ca2234.md) |
+| Which part of the API surface to analyze | `public` (applies to `public` and `protected` APIs)<br/>`internal` or `friend` (applies to `internal` and `private protected` APIs)<br/>`private` (applies to `private` APIs)<br/>`all` (applies to all APIs)<br/>`none` (applies to no APIs)<br/><br/>Separate multiple values with a comma (,) | `public` | [CA1000](quality-rules/ca1000.md) [CA1002](quality-rules/ca1002.md) [CA1003](quality-rules/ca1003.md) [CA1005](quality-rules/ca1005.md) [CA1008](quality-rules/ca1008.md) [CA1010](quality-rules/ca1010.md) [CA1012](quality-rules/ca1012.md) [CA1021](quality-rules/ca1021.md) [CA1024](quality-rules/ca1024.md) [CA1027](quality-rules/ca1027.md) [CA1028](quality-rules/ca1028.md) [CA1030](quality-rules/ca1030.md) [CA1036](quality-rules/ca1036.md) [CA1040](quality-rules/ca1040.md) [CA1041](quality-rules/ca1041.md) [CA1043](quality-rules/ca1043.md) [CA1044](quality-rules/ca1044.md) [CA1045](quality-rules/ca1045.md) [CA1046](quality-rules/ca1046.md) [CA1047](quality-rules/ca1047.md) [CA1051](quality-rules/ca1051.md) [CA1052](quality-rules/ca1052.md) [CA1054](quality-rules/ca1054.md) [CA1055](quality-rules/ca1055.md) [CA1056](quality-rules/ca1056.md) [CA1058](quality-rules/ca1058.md) [CA1062](quality-rules/ca1062.md) [CA1063](quality-rules/ca1063.md) [CA1068](quality-rules/ca1068.md) [CA1070](quality-rules/ca1070.md) [CA1700](quality-rules/ca1700.md) [CA1707](quality-rules/ca1707.md) [CA1708](quality-rules/ca1708.md) [CA1710](quality-rules/ca1710.md) [CA1711](quality-rules/ca1711.md) [CA1714](quality-rules/ca1714.md) [CA1715](quality-rules/ca1715.md) [CA1716](quality-rules/ca1716.md) [CA1717](quality-rules/ca1717.md) [CA1720](quality-rules/ca1720.md) [CA1721](quality-rules/ca1721.md) [CA1725](quality-rules/ca1725.md) [CA1801](quality-rules/ca1801.md) [CA1802](quality-rules/ca1802.md) [CA1815](quality-rules/ca1815.md) [CA1819](quality-rules/ca1819.md) [CA1822](quality-rules/ca1822.md) [CA1859](quality-rules/ca1859.md) [CA2208](quality-rules/ca2208.md) [CA2217](quality-rules/ca2217.md) [CA2225](quality-rules/ca2225.md) [CA2226](quality-rules/ca2226.md) [CA2231](quality-rules/ca2231.md) [CA2234](quality-rules/ca2234.md) |
 
 ### exclude_async_void_methods
 
@@ -334,7 +335,7 @@ The options in this section configure dataflow analysis rules. The options are:
 - [copy_analysis](#copy_analysis)
 - [sufficient_IterationCount_for_weak_KDF_algorithm](#sufficient_iterationcount_for_weak_kdf_algorithm)
 
-For more information about dataflow analysis, see [Writing dataflow analysis based analyzers](https://github.com/dotnet/roslyn-analyzers/blob/main/docs/Analyzer%20Configuration.md#dataflow-analysis).
+For more information about dataflow analysis, see [Writing dataflow analysis based analyzers](https://github.com/dotnet/sdk/blob/main/src/Microsoft.CodeAnalysis.NetAnalyzers/docs/analyzer-configuration.md#dataflow-analysis).
 
 ### dispose_analysis_kind
 
@@ -376,13 +377,13 @@ For more information about dataflow analysis, see [Writing dataflow analysis bas
 
 | Description | Allowable values | Default value | Configurable rules |
 |-------------|------------------|---------------|--------------------|
-| Specifies whether to perform [PointsToAnalysis](https://github.com/dotnet/roslyn-analyzers/blob/main/docs/Writing%20dataflow%20analysis%20based%20analyzers.md) | `None`, `PartialWithoutTrackingFieldsAndProperties`, `Complete` | *Specific to each rule* | [CA1062](quality-rules/ca1062.md), [CA1303](quality-rules/ca1303.md), [CA1508](quality-rules/ca1508.md), [CA2000](quality-rules/ca2000.md), [CA2100](quality-rules/ca2100.md), [CA2213](quality-rules/ca2213.md) |
+| Specifies whether to perform [PointsToAnalysis](https://github.com/dotnet/sdk/blob/main/src/Microsoft.CodeAnalysis.NetAnalyzers/docs/writing-dataflow-analysis-based-analyzers.md) | `None`, `PartialWithoutTrackingFieldsAndProperties`, `Complete` | *Specific to each rule* | [CA1062](quality-rules/ca1062.md), [CA1303](quality-rules/ca1303.md), [CA1508](quality-rules/ca1508.md), [CA2000](quality-rules/ca2000.md), [CA2100](quality-rules/ca2100.md), [CA2213](quality-rules/ca2213.md) |
 
 ### copy_analysis
 
 | Description | Allowable values | Default value | Configurable rules |
 |-------------|------------------|---------------|--------------------|
-| Specifies whether to perform [copy analysis](https://github.com/dotnet/roslyn-analyzers/blob/main/docs/Writing%20dataflow%20analysis%20based%20analyzers.md) (tracks value and reference copies) | `true` or `false` | `true` for most rules | [CA1062](quality-rules/ca1062.md), [CA1303](quality-rules/ca1303.md), [CA1508](quality-rules/ca1508.md), [CA2000](quality-rules/ca2000.md), [CA2100](quality-rules/ca2100.md), [CA2213](quality-rules/ca2213.md) |
+| Specifies whether to perform [copy analysis](https://github.com/dotnet/sdk/blob/main/src/Microsoft.CodeAnalysis.NetAnalyzers/docs/writing-dataflow-analysis-based-analyzers.md) (tracks value and reference copies) | `true` or `false` | `true` for most rules | [CA1062](quality-rules/ca1062.md), [CA1303](quality-rules/ca1303.md), [CA1508](quality-rules/ca1508.md), [CA2000](quality-rules/ca2000.md), [CA2100](quality-rules/ca2100.md), [CA2213](quality-rules/ca2213.md) |
 
 ### sufficient_IterationCount_for_weak_KDF_algorithm
 

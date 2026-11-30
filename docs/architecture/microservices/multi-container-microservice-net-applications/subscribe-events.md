@@ -315,8 +315,8 @@ If the "redelivered" flag is set, the receiver must take that into account, beca
 
 ### Additional resources
 
-- **Forked eShopOnContainers using NServiceBus (Particular Software)** \
-    <https://go.particular.net/eShopOnContainers>
+- **NServiceBus Outbox pattern to ensure message consistency in distributed systems** \
+    <https://docs.particular.net/nservicebus/outbox/>
 
 - **Event Driven Messaging** \
     <https://patterns.arcitura.com/soa-patterns/design_patterns/event_driven_messaging>
@@ -344,9 +344,6 @@ If the "redelivered" flag is set, the receiver must take that into account, beca
 
 - **Introducing Event Sourcing** \
     [https://learn.microsoft.com/previous-versions/msp-n-p/jj591559(v=pandp.10)](/previous-versions/msp-n-p/jj591559(v=pandp.10))
-
-- **Event Store database**. Official site. \
-    <https://geteventstore.com/>
 
 - **Patrick Nommensen. Event-Driven Data Management for Microservices** \
     <https://dzone.com/articles/event-driven-data-management-for-microservices-1>

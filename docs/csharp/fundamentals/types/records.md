@@ -1,66 +1,123 @@
 ---
-title: "Record types"
-description: Learn about C# record types and how to create them. A record is a class that provides value semantics.
-ms.date: 08/15/2025
-helpviewer_keywords: 
-  - "records [C#]"
-  - "C# language, records"
+title: "C# record types"
+description: Use record classes for data-focused reference types with positional declarations, generated value equality, and shallow copies through with expressions.
+ms.date: 11/16/2026
+ms.topic: concept-article
+ai-usage: ai-assisted
 ---
-# Introduction to record types in C\#
 
-A [record](../../language-reference/builtin-types/record.md) in C# is a [class](../../language-reference/keywords/class.md) or [struct](../../language-reference/builtin-types/struct.md) that provides special syntax and behavior for working with data models. The `record` modifier instructs the compiler to synthesize members that are useful for types whose primary role is storing data. These members include an overload of <xref:System.Object.ToString> and members that support value equality.
+# C# record types
+
+> [!TIP]
+> **New to developing software?** Start with the [Get started](../../tour-of-csharp/tutorials/index.md) tutorials first, then read [C# classes](classes.md).
+
+Use a *record class* for a data-focused reference type when you want the compiler to provide value equality, formatted output, and copy support. The [`record` reference](../../language-reference/builtin-types/record.md) describes the full feature.
+
+Record classes follow the class rules for instances, accessibility, and static members. Assignment copies a reference, not the object. Their generated equality and `with` expressions add behavior without changing that reference-type foundation.
 
 ## When to use records
 
-Consider using a record in place of a class or struct in the following scenarios:
+Choose a record class when the type's main purpose is to store data and its members' values should determine equality. For example, two routes with the same start and end can represent equal data even when they're different objects. Prefer an ordinary class when object identity is the equality behavior you need.
 
-* You want to define a data model that depends on [value equality](../../programming-guide/statements-expressions-operators/equality-comparisons.md#value-equality).
-* You want to define a type for which objects are immutable.
+Records support init-only properties, but they don't require immutable state. Choose the properties that suit your type; don't assume that `record` makes every reachable object immutable.
 
-### Value equality
+Avoid records for entity types in [Entity Framework Core](/ef/core/), which depends on reference equality to track entities.
 
-For records, value equality means that two variables of a record type are equal if the types match and all property and field values compare equal. For other reference types such as classes, equality means [reference equality](../../programming-guide/statements-expressions-operators/equality-comparisons.md#reference-equality) by default, unless [value equality](../../programming-guide/statements-expressions-operators/how-to-define-value-equality-for-a-type.md) was implemented. That is, two variables of a class type are equal if they refer to the same object. Methods and operators that determine equality of two record instances use value equality.
+## Declare a record
 
-Not all data models work well with value equality. For example, [Entity Framework Core](/ef/core/) depends on reference equality to ensure that it uses only one instance of an entity type for what is conceptually one entity. For this reason, record types aren't appropriate for use as entity types in Entity Framework Core.
+Writing `record` alone is shorthand for `record class`:
 
-### Immutability
+:::code language="csharp" source="snippets/records/RecordClasses.cs" id="PositionalRecordClass":::
 
-An immutable type is one that prevents you from changing any property or field values of an object after it's instantiated. Immutability can be useful when you need a type to be thread-safe or you're depending on a hash code remaining the same in a hash table. Records provide concise syntax for creating and working with immutable types.
+The equivalent declaration starts with `public record class Route`. A *positional record* lists parameters in its declaration, and the compiler uses those parameters to generate a constructor, properties, and deconstruction support.
 
-Immutability isn't appropriate for all data scenarios. [Entity Framework Core](/ef/core/), for example, doesn't support updating with immutable entity types.
+For `Route`, the compiler normally generates:
 
-## How records differ from classes and structs
+- A public constructor that accepts `Start` and `End`.
+- Public `Start` and `End` properties with `get` and `init` accessors.
+- A `Deconstruct` method that exposes those values in parameter order.
+- Equality methods, a hash-code method, and `==` and `!=` operators.
+- A `ToString` method that includes the type name and public data members.
+- Copy support that `with` expressions use to create another instance.
 
-The same syntax that [declares](classes.md#declaring-classes) and [instantiates](classes.md#creating-objects) classes or structs can be used with records. Just substitute the `class` keyword with the `record`, or use `record struct` instead of `struct`. Likewise, record classes support the same syntax for expressing inheritance relationships. Records differ from classes in the following ways:
+An *init-only property* permits assignment during object initialization but not through an ordinary assignment afterward. See [`init`](../../language-reference/keywords/init.md) for its rules. An init-only property that holds a reference doesn't make the referenced object immutable.
 
-* You can use [positional parameters](../../language-reference/builtin-types/record.md#positional-syntax-for-property-and-field-definition) in a [primary constructor](../../programming-guide/classes-and-structs/instance-constructors.md#primary-constructors) to create and instantiate a type with immutable properties.
-* The same methods and operators that indicate reference equality or inequality in classes (such as <xref:System.Object.Equals(System.Object)?displayProperty=nameWithType> and `==`), indicate [value equality or inequality](../../language-reference/builtin-types/record.md#value-equality) in records.
-* You can use a [`with` expression](../../language-reference/builtin-types/record.md#nondestructive-mutation) to create a copy of an immutable object with new values in selected properties.
-* A record's `ToString` method creates a formatted string that shows an object's type name and the names and values of all its public properties.
-* A record can [inherit from another record](../../language-reference/builtin-types/record.md#inheritance). A record can't inherit from a class, and a class can't inherit from a record.
+For accessor mechanics and custom declarations, see [Properties](../../programming-guide/classes-and-structs/properties.md). For initialization mechanics, see [Constructors](../../programming-guide/classes-and-structs/constructors.md). Positional record parameters normally generate properties; ordinary class [primary constructors](../../whats-new/tutorials/primary-constructors.md) don't automatically generate public properties.
 
-Record structs differ from structs in that the compiler synthesizes the methods for equality, and `ToString`. The compiler synthesizes a `Deconstruct` method for positional record structs.
+You can also declare properties in a record body, including read-write properties:
 
-The compiler synthesizes a public init-only property for each primary constructor parameter in a `record class`. In a `record struct`, the compiler synthesizes a public read-write property. The compiler doesn't create properties for primary constructor parameters in `class` and `struct` types that don't include `record` modifier.
+:::code language="csharp" source="snippets/records/FirstRecord.cs" id="RecordWithBody":::
 
-## Examples
+The [`required`](../../language-reference/keywords/required.md) modifier means you must supply `Name` when you initialize a `Product`. `Name` is init-only, while `Price` can change after initialization because it has a `set` accessor. `record` doesn't change that accessor's behavior.
 
-The following example defines a public record that uses positional parameters to declare and instantiate a record. It then prints the type name and property values:
+## Value equality
 
-:::code language="csharp" source="./snippets/records/FirstRecord.cs" id="FirstRecord":::
+*Value equality* means that two instances compare equal according to their data rather than their identity. Record classes generate this behavior:
 
-The following example demonstrates value equality in records:
+:::code language="csharp" source="snippets/records/RecordClasses.cs" id="RecordClassEquality":::
 
-:::code language="csharp" source="./snippets/records/EqualityTest.cs" id="EqualityTest":::
+`outward` and `sameRoute` refer to distinct objects. Their generated `==` operator compares the stored values, so the two routes are equal. An ordinary class without customized equality compares references by default.
 
-The following example demonstrates use of a `with` expression to copy an immutable object and change one of the properties:
+The constructor initializes `Start` and `End`. After construction, `outward.End = "West";` doesn't compile because `End` is init-only.
 
-:::code language="csharp" source="./snippets/records/ImmutableRecord.cs" id="ImmutableRecord":::
+Generated record equality compares the instance fields, including fields that store auto-implemented properties, and requires matching run-time types. Each member's type determines how its value compares. It isn't a recursive comparison of every object reachable from the record.
 
-In the preceding examples, all properties are independent. None of the properties are computed from other property values. A `with` expression first copies the existing record instance, then modifies any properties or fields specified in the `with` expression. Computed properties in `record` types should be computed on access, not initialized when the instance is created. Otherwise, a property could return the computed value based on the original instance, not the modified copy. If you must initialize a computed property rather than compute on access, you should consider a [`class`](./classes.md) instead of a record.
+Use [Equality comparisons](../expressions/equality.md#use-records-for-value-equality) for the full equality lesson and guidance on records with collection members.
 
-For more information, see [Records (C# reference)](../../language-reference/builtin-types/record.md).
-  
-## C# Language Specification
+## Nondestructive mutation with `with` expressions
 
-[!INCLUDE[CSharplangspec](~/includes/csharplangspec-md.md)]  
+*Nondestructive mutation* creates a modified copy instead of changing the original object's members. A [`with` expression](../../language-reference/operators/with-expression.md) creates a record-class copy and applies the specified member initializers:
+
+:::code language="csharp" source="snippets/records/RecordClasses.cs" id="RecordClassWith":::
+
+The expression creates a different `Route` object, even though its properties are init-only. The initializer sets `End` on that new object; `outward.End` stays `"South"`.
+
+### Assignment and shallow copies
+
+For reference-valued members, distinguish a new record object from a new copy of everything it references. Consider a record with an array:
+
+:::code language="csharp" source="snippets/records/RecordClasses.cs" id="ReferenceMemberRecord":::
+
+Assignment shares the record object. A `with` expression creates a different record object but performs a *shallow copy*: it copies member values, including references, without copying the referenced objects.
+
+:::code language="csharp" source="snippets/records/RecordClasses.cs" id="ShallowRecordClassCopy":::
+
+`alias` refers to `original` itself. `copy` is a distinct record object, but all three variables reach the same array. The init-only `Samples` property prevents ordinary replacement of the array reference after initialization; it doesn't prevent changes to array elements.
+
+The records remain equal after the element changes because they hold the same array reference. By default, arrays compare references rather than their elements. A separately allocated array with the same contents doesn't make another record equal:
+
+:::code language="csharp" source="snippets/records/RecordClasses.cs" id="RecordClassArrayEquality":::
+
+For collection equality choices, see [Records with reference-type members](../expressions/equality.md#records-with-reference-type-members).
+
+## Positional records and deconstruction
+
+*Deconstruction* extracts values into separate variables. A positional record's generated `Deconstruct` method supports this syntax:
+
+:::code language="csharp" source="snippets/records/RecordClasses.cs" id="RecordClassDeconstruction":::
+
+See [Deconstruct tuples and other types](../patterns/deconstruct.md) for the complete lesson.
+
+## `record class` vs. `record struct`
+
+The `record` modifier also applies to structs. Use `record struct` to declare a value type:
+
+:::code language="csharp" source="snippets/records/RecordStruct.cs" id="RecordStructDecl":::
+
+A positional `record struct` normally generates read-write properties; a `readonly record struct` normally generates init-only properties. Unlike record-class assignment, record-struct assignment copies the value:
+
+:::code language="csharp" source="snippets/records/RecordStruct.cs" id="RecordClassVsStruct":::
+
+Record structs also support generated value equality and `with` expressions. See [Structs](structs.md) for value-type semantics.
+
+## Record inheritance
+
+A record class can inherit from another record class, but not from an ordinary class other than <xref:System.Object>. An ordinary class can't inherit from a record class. The generated equality includes the run-time type.
+
+For the declaration rules and examples, see [Inheritance in records](../../language-reference/builtin-types/record.md#inheritance). For the underlying class mechanics, see [Inheritance](../object-oriented/inheritance.md).
+
+## Next steps
+
+- [Use record types](../tutorials/records.md) applies records to temperature calculations.
+- [Class members and instances](../classes/index.md) explains the class foundation.
+- [Records (C# reference)](../../language-reference/builtin-types/record.md) supplies the detailed rules.

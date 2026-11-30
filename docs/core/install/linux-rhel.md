@@ -3,7 +3,7 @@ title: Install .NET on RHEL and CentOS Stream
 description: Learn about which versions of .NET are supported, and how to install .NET on Red Hat Enterprise Linux and CentOS Stream.
 author: adegeo
 ms.author: adegeo
-ms.date: 11/14/2025
+ms.date: 11/11/2026
 ms.custom: linux-related-content
 ---
 
@@ -24,13 +24,15 @@ To install .NET from Red Hat on RHEL, you first need to register using the Red H
 
 The following table is a list of currently supported .NET releases on both RHEL and CentOS Stream. These versions remain supported until either the version of [.NET reaches end-of-support](https://dotnet.microsoft.com/platform/support/policy/dotnet-core) or the Linux distribution is no longer supported.
 
-| Distribution                          | .NET     |
-|---------------------------------------|----------|
-| [RHEL 10](#rhel-10)                   | 10, 9, 8 |
-| [RHEL 9](#rhel-9)                     | 10, 9, 8 |
-| [RHEL 8](#rhel-8)                     | 10, 9, 8 |
-| [CentOS Stream 10](#centos-stream-10) | 10, 9, 8 |
-| [CentOS Stream 9](#centos-stream-9)   | 10, 9, 8 |
+<!-- Note, even though RHEL 8 is out of support, they are still publishing .NET for it -->
+
+| Distribution                          | .NET   |
+|---------------------------------------|--------|
+| [RHEL 10](#rhel-10)                   | 11, 10 |
+| [RHEL 9](#rhel-9)                     | 11, 10 |
+| [RHEL 8](#rhel-8)                     | 11, 10 |
+| [CentOS Stream 10](#centos-stream-10) | 11, 10 |
+| [CentOS Stream 9](#centos-stream-9)   | 11, 10 |
 
 [!INCLUDE [versions-not-supported](includes/versions-not-supported.md)]
 
@@ -118,4 +120,4 @@ For more information about solving these problems, see [Troubleshoot `fxr`, `lib
 
 - [.NET CLI overview](../tools/index.md)
 - [How to enable TAB completion for the .NET CLI](../tools/enable-tab-autocomplete.md)
-- [Tutorial: Create a console application with .NET SDK using Visual Studio Code](../tutorials/with-visual-studio-code.md)
+- [Tutorial: Create a console application with .NET](../tutorials/create-console-app.md)

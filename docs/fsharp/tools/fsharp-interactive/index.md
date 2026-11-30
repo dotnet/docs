@@ -67,6 +67,20 @@ val it : unit = ()
 
 The code's formatting is preserved, and there is a double semicolon (`;;`) terminating the input. F# Interactive then evaluated the code and printed the results!
 
+## Core build and asynchronous disposal
+
+For asynchronous disposal in task expressions, update to the F# 11 toolset with the [modern Core packaging fix](../../fsharp-core-targeting.md#f-interactive-and-asynchronous-disposal). An application package reference doesn't change FSI's bundled Core.
+
+## Display version information
+
+Starting with F# 11, enter `#version;;` to display version information for the current F# Interactive session without restarting it:
+
+```fsharp
+#version;;
+```
+
+Include this output when you report a compiler or scripting problem.
+
 ## Scripting with F\#
 
 Evaluating code interactively in F# Interactive can be a great learning tool, but you'll quickly find that it's not as productive as writing code in a normal editor. To support normal code editing, you can write F# scripts.
@@ -168,6 +182,12 @@ Examples:
 #r "nuget:fsharp.data,6.6.0,usepackagetargets=false"
 #r "nuget:fsharp.data,6.6.0,usepackagetargets=true"
 ```
+
+> [!IMPORTANT]
+> Referencing packages with `#r` carries the same security considerations as any other form of package reference.
+> Only include dependencies from sources you trust.
+>
+> [NuGet documentation](/nuget/concepts/security-best-practices) describes best practices for securing your software supply chain.
 
 ### Specifying a package source
 

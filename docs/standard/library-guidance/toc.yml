@@ -5,11 +5,15 @@
     href: get-started.md
   - name: Cross-platform targeting
     href: cross-platform-targeting.md
+  - name: Dependency versions
+    href: dependencies-net.md
   - name: Strong naming
     href: strong-naming.md
   - name: NuGet
     href: nuget.md
     items:
+    - name: Package compatibility rules
+      href: nuget-package-compatibility-rules.md
     - name: Dependencies
       href: dependencies.md
     - name: Source Link

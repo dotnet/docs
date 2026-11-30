@@ -117,7 +117,7 @@ That prints to console: `Attribute on MyClass: ObsoleteAttribute`. Try adding ot
 
 ### Read and act on custom attribute data
 
-To extract data from your own custom attributes, use the generic <xref:System.Reflection.CustomAttributeExtensions.GetCustomAttribute%60%601(System.Reflection.MemberInfo)> method. This method returns an instance of the specific attribute type, enabling you to read its constructor parameters and properties directly.
+To extract data from your own custom attributes, use the generic <xref:System.Reflection.CustomAttributeExtensions.GetCustomAttribute``1(System.Reflection.MemberInfo)> method. This method returns an instance of the specific attribute type, enabling you to read its constructor parameters and properties directly.
 
 Consider the following example of a custom validation attribute applied to a class property:
 

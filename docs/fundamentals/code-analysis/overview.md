@@ -297,7 +297,7 @@ To add `Microsoft.Extensions.StaticAnalysis` to your project:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Microsoft.Extensions.StaticAnalysis" Version="<version>">
+  <PackageReference Include="Microsoft.Extensions.StaticAnalysis" Version="11.0.1">
     <PrivateAssets>all</PrivateAssets>
     <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
   </PackageReference>

@@ -27,10 +27,10 @@ The compiler selects matching members based on overload resolution rules and the
 
 1. Instance members declared directly on the class or struct (including inherited base class members) take precedence over extension methods.
 1. When a variable is typed as the class, calling a method invokes the class's implementation rather than an extension method with the same signature.
-1. When a variable is typed as the interface, the compiler can resolve only members declared on that interface or extension methods defined for that interface. If a class provides a specialized implementation of an extension method without declaring it on the interface, the compiler can't see the class's method through the interface reference and resolves to the extension method instead.
+1. When a variable is typed as the interface, the compiler can resolve only the members accessible through that interface type (including members inherited from base interfaces and members of `object`) and applicable extension methods, such as extensions for that interface, a base interface, or `object`. If a class provides a specialized implementation of an extension method without declaring it on the interface, the compiler can't see the class's method through the interface reference and resolves to the extension method instead.
 1. Interface members with default implementations participate directly in virtual method dispatch. When you access an object through its interface reference, method calls invoke the class's overriding implementation if one exists, or fall back to the interface's default implementation.
 
-In addition, extension methods are accessible wherever their containing namespace is imported, meaning classes can't opt out of extension members. By contrast, default interface methods let class authors control whether to implement the interface and choose whether to override default behaviors.
+In addition, extension methods are available wherever their containing namespace is imported, as long as the extension method and its containing static class are accessible from the calling code. This means classes can't opt out of extension members. By contrast, default interface methods let class authors control whether to implement the interface and choose whether to override default behaviors.
 
 When you declare default implementations as interface members, implementing classes automatically inherit those behaviors while retaining the ability to override them with specialized algorithms.
 

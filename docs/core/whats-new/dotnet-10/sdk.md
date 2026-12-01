@@ -255,11 +255,10 @@ The `dotnet` CLI now supports generating native tab-completion scripts for popul
 ```powershell
 Register-ArgumentCompleter -Native -CommandName dotnet -ScriptBlock {
     param($wordToComplete, $commandAst, $cursorPosition)
-    $completionScript = dotnet completions script pwsh | Out-String
-    if (-not $completionScript) { return }
-    Invoke-Expression $completionScript
-    $script = $commandAst.Extent.StartScriptPosition.GetFullScript()
-    (TabExpansion2 $script $cursorPosition).CompletionMatches
+    $completions = dotnet completions script pwsh | Out-String
+    if ($LASTEXITCODE) { return }
+    Invoke-Expression $completions
+    (TabExpansion2 $commandAst.Extent.StartScriptPosition.GetFullScript() $cursorPosition).CompletionMatches
 }
 ```
 

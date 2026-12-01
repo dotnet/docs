@@ -47,6 +47,29 @@ The following definitions and examples assume a base class named `Base` and a de
 
  In general, a covariant type parameter can be used as the return type of a delegate, and contravariant type parameters can be used as parameter types. For an interface, covariant type parameters can be used as the return types of the interface's methods, and contravariant type parameters can be used as the parameter types of the interface's methods.
 
+ The following declarations illustrate those positions for both a generic interface and a generic delegate, using `in` (`In` in Visual Basic) for contravariant input and `out` (`Out` in Visual Basic) for covariant output:
+
+```csharp
+// Contravariant input (in) and covariant output (out)
+public interface ITransformer<in TInput, out TOutput>
+{
+    TOutput Transform(TInput input);
+}
+
+public delegate TOutput Transformer<in TInput, out TOutput>(TInput input);
+```
+
+```vb
+' Contravariant input (In) and covariant output (Out)
+Public Interface ITransformer(Of In TInput, Out TOutput)
+    Function Transform(input As TInput) As TOutput
+End Interface
+
+Public Delegate Function Transformer(Of In TInput, Out TOutput)(input As TInput) As TOutput
+```
+
+ Because `TInput` is contravariant and `TOutput` is covariant, an instance of `ITransformer<Base, Derived>` or `Transformer<Base, Derived>` (`ITransformer(Of Base, Derived)` or `Transformer(Of Base, Derived)` in Visual Basic) can be assigned safely to `ITransformer<Derived, Base>` or `Transformer<Derived, Base>`. Calling the resulting interface or delegate passes a `Derived` argument (which is valid where `Base` is expected) and receives a `Derived` return value (which is valid where `Base` is expected).
+
  Covariance and contravariance are collectively referred to as *variance*. A generic type parameter that is not marked covariant or contravariant is referred to as *invariant*. A brief summary of facts about variance in the common language runtime:
 
 - Variant type parameters are restricted to generic interface and generic delegate types.

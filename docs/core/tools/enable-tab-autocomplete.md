@@ -71,7 +71,7 @@ Register-ArgumentCompleter -Native -CommandName dotnet -ScriptBlock {
 }
 ```
 
-To keep PowerShell startup fast, this code waits until the first time you press <kbd>Tab</kbd> after `dotnet` in a session to load the completion script. The script always matches the SDK that's currently installed.
+To keep PowerShell startup fast, this code waits until the first time you press <kbd>Tab</kbd> after `dotnet` in a session to load the completion script. The script matches the SDK that `dotnet` uses at that point. To reload completions after you switch or update SDKs, start a new PowerShell session.
 
 If you'd rather load the completion script at startup, you can use the following line instead, which makes PowerShell slower to start:
 

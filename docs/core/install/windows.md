@@ -302,7 +302,7 @@ If you install the SDK, you don't need to install the corresponding runtime.
 01. Run the `winget install` command and pass the name of the SDK package:
 
     ```cmd
-    winget install Microsoft.DotNet.SDK.10
+    winget install Microsoft.DotNet.SDK.11
     ```
 
 To learn how to use the .NET CLI, see [.NET CLI overview](../tools/index.md).
@@ -313,11 +313,11 @@ There are different runtimes you can install. Refer to the [Choose the correct r
 
 01. [Install WinGet](/windows/package-manager/winget/#install-winget).
 01. Open a terminal, such as **PowerShell** or **Command Prompt**.
-01. Run the `winget install` command and pass the name of the SDK package:
+01. Run the `winget install` command and pass the name of the runtime package:
 
     ```cmd
-    winget install Microsoft.DotNet.DesktopRuntime.10
-    winget install Microsoft.DotNet.AspNetCore.10
+    winget install Microsoft.DotNet.DesktopRuntime.11
+    winget install Microsoft.DotNet.AspNetCore.11
     ```
 
 To learn how to use the .NET CLI, see [.NET CLI overview](../tools/index.md).
@@ -402,9 +402,8 @@ As an alternative to the installers and package managers, you can download and m
 
 Download a **binary** release for either the SDK or the runtime from one of the following sites. The .NET SDK includes the corresponding runtime:
 
+- ✔️ [.NET 11 downloads](https://dotnet.microsoft.com/download/dotnet/11.0)
 - ✔️ [.NET 10 downloads](https://dotnet.microsoft.com/download/dotnet/10.0)
-- ✔️ [.NET 9 downloads](https://dotnet.microsoft.com/download/dotnet/9.0)
-- ✔️ [.NET 8 downloads](https://dotnet.microsoft.com/download/dotnet/8.0)
 - [All .NET downloads](https://dotnet.microsoft.com/download/dotnet)
 
 After you download the binary release, follow these steps to extract it and configure the environment so the .NET CLI commands are available in the terminal:

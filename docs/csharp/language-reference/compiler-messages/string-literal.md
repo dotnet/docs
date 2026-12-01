@@ -51,7 +51,7 @@ helpviewer_keywords:
   - "CS9047"
   - "CS9274"
   - "CS9315"
-ms.date: 11/01/2026
+ms.date: 11/30/2026
 ai-usage: ai-assisted
 ---
 # Resolve errors and warnings for string literal declarations
@@ -171,4 +171,4 @@ To resolve these diagnostics, apply the following techniques:
   ```
 
 - Disable the experimental data section string literals feature if your project encounters a hash collision (**CS9274**). This error indicates that two distinct string literals produced the same XXHash128 value, preventing the optimization from functioning.
-- Restart your application after modifying string literals during a debugging session when the data section feature is enabled (**CS9315**). The runtime cannot dynamically update string literals stored in the data section without a full restart.
+- Restart your application when you get **CS9315** during an Edit and Continue (Hot Reload) session. Each applied update adds its string literals to the running module's metadata, so the strings accumulated across the session can exceed the UserString heap limit even if the project builds without error. When an update needs a new string literal and the compiler can't emit it into either the UserString heap or a data section, it reports **CS9315**. Restarting rebuilds the assembly and resets the accumulated metadata.

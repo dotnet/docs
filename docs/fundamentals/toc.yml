@@ -335,6 +335,9 @@ items:
           - name: Overview
             displayName: numeric types
             href: ../standard/numerics.md
+          - name: IEEE 754 floating-point
+            displayName: float, double, Half, BFloat16, NaN
+            href: ../standard/floating-point.md
           - name: Tensor shapes, storage, and NumPy differences
             href: ../standard/tensor-shapes-and-storage.md
       - name: Dates, times, and time zones

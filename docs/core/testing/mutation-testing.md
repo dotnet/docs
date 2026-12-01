@@ -127,7 +127,7 @@ After running Stryker.NET, you'll receive a report that categorizes mutants as *
 
 You can seamlessly integrate mutation testing into your continuous integration and delivery workflows. For instance, you can configure Stryker.NET to run within your Azure Pipelines or GitHub Actions setup, allowing you to enforce quality thresholds as part of your automated testing process.
 
-Add the following to your `stryker-config.json` file to set mutation score thresholds:
+To set mutation score thresholds, add a `thresholds` property inside the existing `stryker-config` object in your `stryker-config.json` file. Keep your other settings and don't add a second `stryker-config` object. If you don't have a configuration file yet, create one with the following content:
 
 ```json
 {
@@ -143,13 +143,22 @@ Add the following to your `stryker-config.json` file to set mutation score thres
 
 The `high` and `low` values only control the colors in the report. Stryker.NET fails the run (nonzero exit code) when the mutation score is strictly below `break`, so in this example the CI step fails if the score drops below 65%. A `break` value of `0` never fails the run because of the score.
 
+If Stryker.NET can't calculate a mutation score, for example, because no valid mutants remain, the break-threshold check doesn't fail. If your CI workflow requires a mutation score, add a separate check that confirms Stryker.NET produced one.
+
 ## Customization
 
 Besides setting thresholds for your pipeline, Stryker.NET offers the possibility of having different configurations for each of your project needs. You can customize behavior using the _stryker-config.json_ file.
 
+Extend the same `stryker-config` object with the options you need. The following example preserves the thresholds from the preceding example:
+
 ```json
 {
   "stryker-config": {
+    "thresholds": {
+      "high": 85,
+      "low": 65,
+      "break": 65
+    },
     "ignore-mutations": [
       "string",
       "logical"

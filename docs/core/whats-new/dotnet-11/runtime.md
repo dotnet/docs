@@ -4,7 +4,6 @@ description: Learn about the new features introduced in the .NET 11 runtime.
 titleSuffix: ""
 ms.date: 11/10/2026
 ai-usage: ai-assisted
-ms.update-cycle: 3650-days
 ---
 
 # What's new in the .NET 11 runtime

@@ -4,7 +4,6 @@ description: Learn about the new .NET SDK features introduced in .NET 10.
 titleSuffix: ""
 ms.date: 11/07/2025
 ai-usage: ai-assisted
-ms.update-cycle: 3650-days
 ---
 
 # What's new in the SDK and tooling for .NET 10

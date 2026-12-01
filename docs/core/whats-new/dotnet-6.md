@@ -2,7 +2,6 @@
 title: What's new in .NET 6
 description: Learn about the new features introduced in .NET 6.
 ms.date: 11/08/2021
-ms.update-cycle: 3650-days
 ---
 # What's new in .NET 6
 

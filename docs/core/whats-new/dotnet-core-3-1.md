@@ -6,7 +6,6 @@ author: adegeo
 ms.author: adegeo
 dev_langs:
   - "csharp"
-ms.update-cycle: 3650-days
 ---
 
 # What's new in .NET Core 3.1

@@ -94,7 +94,7 @@ public static partial void WarningLogMethod(
 ```
 
 > [!IMPORTANT]
-> The warnings emitted provide details as to the correct usage of the `LoggerMessageAttribute`. In the preceding example, the `WarningLogMethod` reports a `DiagnosticSeverity.Warning` of `SYSLIB0025`.
+> The warnings emitted provide details as to the correct usage of the `LoggerMessageAttribute`. In the preceding example, the `WarningLogMethod` reports a `DiagnosticSeverity.Warning` of [SYSLIB1013](../../../fundamentals/syslib-diagnostics/syslib1013.md).
 >
 > ```console
 > Don't include a template for `ex` in the logging message since it is implicitly taken care of.

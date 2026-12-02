@@ -4,7 +4,7 @@ description: This article teaches you how to enable tab completion for the .NET 
 author: adegeo
 ms.author: adegeo
 ms.topic: how-to
-ms.date: 11/14/2025
+ms.date: 12/01/2026
 ai-usage: ai-assisted
 ---
 
@@ -59,7 +59,21 @@ Add the appropriate command to your shell's profile to enable native completions
 
 #### PowerShell
 
-Add the following line to your PowerShell profile (`$PROFILE`):
+Add the following code to your PowerShell profile (`$PROFILE`):
+
+```powershell
+Register-ArgumentCompleter -Native -CommandName dotnet -ScriptBlock {
+    param($wordToComplete, $commandAst, $cursorPosition)
+    $completions = dotnet completions script pwsh | Out-String
+    if ($LASTEXITCODE) { return }
+    Invoke-Expression $completions
+    (TabExpansion2 $commandAst.Extent.StartScriptPosition.GetFullScript() $cursorPosition).CompletionMatches
+}
+```
+
+To keep PowerShell startup fast, this code waits until the first time you press <kbd>Tab</kbd> after `dotnet` in a session to load the completion script. The script matches the SDK that `dotnet` uses at that point. To reload completions after you switch or update SDKs, start a new PowerShell session.
+
+If you'd rather load the completion script at startup, you can use the following line instead, which makes PowerShell slower to start:
 
 ```powershell
 dotnet completions script pwsh | Out-String | Invoke-Expression

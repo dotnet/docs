@@ -2,7 +2,7 @@
 title: What's new in the SDK and tooling for .NET 10
 description: Learn about the new .NET SDK features introduced in .NET 10.
 titleSuffix: ""
-ms.date: 11/07/2025
+ms.date: 12/01/2026
 ai-usage: ai-assisted
 ---
 
@@ -253,8 +253,16 @@ The `--interactive` flag is now enabled by default for CLI commands in interacti
 The `dotnet` CLI now supports generating native tab-completion scripts for popular shells using the `dotnet completions script [SHELL]` command. Supported shells include `bash`, `fish`, `nushell`, `powershell`, and `zsh`. These scripts improve usability by providing faster and more integrated tab-completion features. For example, in PowerShell, you can enable completions by adding the following to your `$PROFILE`:
 
 ```powershell
-dotnet completions script pwsh | Out-String | Invoke-Expression
+Register-ArgumentCompleter -Native -CommandName dotnet -ScriptBlock {
+    param($wordToComplete, $commandAst, $cursorPosition)
+    $completions = dotnet completions script pwsh | Out-String
+    if ($LASTEXITCODE) { return }
+    Invoke-Expression $completions
+    (TabExpansion2 $commandAst.Extent.StartScriptPosition.GetFullScript() $cursorPosition).CompletionMatches
+}
 ```
+
+For more information, see [How to enable tab completion for the .NET CLI](../../tools/enable-tab-autocomplete.md).
 
 ## Console apps can natively create container images
 

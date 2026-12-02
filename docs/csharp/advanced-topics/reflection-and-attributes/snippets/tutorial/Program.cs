@@ -50,6 +50,24 @@ public class Program
             Console.WriteLine($"Property '{prop!.Name}' must be between {rangeAttr.Minimum} and {rangeAttr.Maximum}.");
         }
         // </ReadCustomAttributeValues>
+
+        // <AttributeInstantiationExample>
+        // Instantiating PlayerAccount doesn't instantiate RangeValidationAttribute.
+        var account = new PlayerAccount { Level = 150 };
+
+        PropertyInfo? levelProp = typeof(PlayerAccount).GetProperty(nameof(PlayerAccount.Level));
+
+        // Each reflection lookup creates a new RangeValidationAttribute instance.
+        var firstLookup = levelProp?.GetCustomAttribute<RangeValidationAttribute>();
+        var secondLookup = levelProp?.GetCustomAttribute<RangeValidationAttribute>();
+
+        Console.WriteLine($"Same attribute instance? {ReferenceEquals(firstLookup, secondLookup)}");
+
+        if (firstLookup is not null && (account.Level < firstLookup.Minimum || account.Level > firstLookup.Maximum))
+        {
+            Console.WriteLine($"Validation failed: '{levelProp!.Name}' value {account.Level} must be between {firstLookup.Minimum} and {firstLookup.Maximum}.");
+        }
+        // </AttributeInstantiationExample>
     }
 }
 

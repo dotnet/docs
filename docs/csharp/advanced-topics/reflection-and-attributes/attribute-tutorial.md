@@ -135,7 +135,18 @@ Property 'Level' must be between 1 and 100.
 
 By reading custom attributes at runtime, frameworks and libraries implement declarative behaviors like object-relational mapping, validation rules, dependency injection bindings, and automated routing.
 
-It's important to note that these `Attribute` objects are instantiated lazily. That is, they aren't instantiated until you use `GetCustomAttribute` or `GetCustomAttributes`. They're also instantiated each time. Calling `GetCustomAttributes` twice in a row returns two different instances of `ObsoleteAttribute`.
+It's important to note that these `Attribute` objects are instantiated lazily. That is, they aren't instantiated until you use `GetCustomAttribute` or `GetCustomAttributes`. They're also instantiated each time. Calling `GetCustomAttribute` or `GetCustomAttributes` twice in a row returns two different instances of the attribute.
+
+The following example extends `PlayerAccount` and `RangeValidationAttribute` to demonstrate that each lookup creates a distinct attribute instance, and then uses the attribute metadata to validate an instance property:
+
+:::code language="csharp" source="./snippets/tutorial/Program.cs" id="AttributeInstantiationExample":::
+
+The output from this code is:
+
+```output
+Same attribute instance? False
+Validation failed: 'Level' value 150 must be between 1 and 100.
+```
 
 ## Common attributes in the runtime
 

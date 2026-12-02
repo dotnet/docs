@@ -1,7 +1,7 @@
 ---
 title: "Implement a Dispose method"
 description: In this article, learn to implement the Dispose method, which releases unmanaged resources used by your code in .NET.
-ms.date: 10/22/2025
+ms.date: 12/02/2026
 dev_langs:
   - "csharp"
   - "vb"
@@ -110,7 +110,7 @@ Here's an example for implementing the dispose pattern for a base class that ove
 > [!NOTE]
 >
 > - The previous example uses <xref:System.Runtime.InteropServices.Marshal.AllocHGlobal*> to allocate 10 bytes on the unmanaged heap in the constructor and free the buffer in `Dispose(bool)` by calling <xref:System.Runtime.InteropServices.Marshal.FreeHGlobal*>. This is a dummy allocation for illustrational purpose.
-> - Again, it's recommended to avoid implementing a finalizer. See [Implement the dispose pattern using a custom safe handle](#implement-the-dispose-pattern-using-a-custom-safe-handle) for an equivalent of the previous example that delegates non-deterministic finalization and synchronization to <xref:System.Runtime.InteropServices.SafeHandle>.
+> - Again, it's recommended to avoid implementing a finalizer. See [Implement the dispose pattern using a custom safe handle](#implement-the-dispose-pattern-using-a-custom-safe-handle) for an equivalent of the previous example that delegates non-deterministic finalization to <xref:System.Runtime.InteropServices.SafeHandle>.
 
 > [!TIP]
 > In C#, you implement a finalization by providing a [finalizer](../../csharp/programming-guide/classes-and-structs/finalizers.md), not by overriding <xref:System.Object.Finalize*?displayProperty=nameWithType>. In Visual Basic, you create a finalizer with `Protected Overrides Sub Finalize()`.
@@ -154,7 +154,7 @@ The following code demonstrates how to handle unmanaged resources by implementin
 > The behavior of the `DisposableBaseWithSafeHandle` class is equivalent to the behavior of the [`DisposableBaseWithFinalizer` class in a previous example](#base-class-with-unmanaged-resources), however the approach demonstrated here is safer:
 >
 > - There is no need to implement a finalizer, because <xref:System.Runtime.InteropServices.SafeHandle> will take care of finalization.
-> - There is no need for synchronization to guarantee thread safety. Even though there is a race condition in the `Dispose` implementation of `DisposableBaseWithSafeHandle`, <xref:System.Runtime.InteropServices.SafeHandle> guarantees that <xref:System.Runtime.InteropServices.SafeHandle.ReleaseHandle*?displayProperty=nameWithType> is called only once.
+> - <xref:System.Runtime.InteropServices.SafeHandle> guarantees that <xref:System.Runtime.InteropServices.SafeHandle.ReleaseHandle*?displayProperty=nameWithType> is called only once, so no synchronization is needed to protect the handle itself. The example still uses <xref:System.Threading.Interlocked.CompareExchange*?displayProperty=nameWithType> because it also disposes a managed <xref:System.IO.MemoryStream>, and that disposal must not run concurrently from multiple threads. The synchronization guards the other resources, not the handle.
 
 ### Built-in safe handles in .NET
 

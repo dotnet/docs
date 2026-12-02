@@ -37,7 +37,7 @@ Public Class DisposableBaseWithSafeHandle
 
     ' Managed disposable objects owned by this class
     Private _safeHandle As LocalAllocHandle = LocalAllocHandle.Allocate(10)
-    Private _otherUnmanagedResource As Stream = New MemoryStream()
+    Private _otherResource As Stream = New MemoryStream()
 
     ' Public implementation of Dispose pattern callable by consumers.
     Public Sub Dispose() Implements IDisposable.Dispose
@@ -49,12 +49,14 @@ Public Class DisposableBaseWithSafeHandle
     Protected Overridable Sub Dispose(disposing As Boolean)
         ' In case _isDisposed is 0, atomically set it to 1.
         ' Enter the branch only if the original value is 0.
+        ' The synchronization guards disposal of the managed MemoryStream;
+        ' the SafeHandle itself needs no synchronization.
         If Interlocked.CompareExchange(_isDisposed, 1, 0) = 0 Then
             If disposing Then
                 ' Dispose managed state.
-                _otherUnmanagedResource?.Dispose()
+                _otherResource?.Dispose()
                 _safeHandle?.Dispose()
-                _otherUnmanagedResource = Nothing
+                _otherResource = Nothing
                 _safeHandle = Nothing
             End If
         End If

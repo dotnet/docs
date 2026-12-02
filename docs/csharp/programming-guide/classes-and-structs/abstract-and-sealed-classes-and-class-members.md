@@ -1,6 +1,6 @@
 ---
 title: "Abstract and Sealed Classes and Class Members"
-description: Learn how to use the abstract and sealed modifiers in C# to create incomplete base classes or prevent class and member inheritance.
+description: Learn how to use the abstract and sealed modifiers in C# to create incomplete base classes or prevent class inheritance and further overriding of virtual members.
 ms.date: 11/01/2026
 helpviewer_keywords: 
   - "abstract classes [C#]"
@@ -54,7 +54,7 @@ You can also seal an individual member on a derived class that is overriding a v
 
 [!code-csharp[csProgGuideInheritance#17](~/samples/snippets/csharp/VS_Snippets_VBCSharp/csProgGuideInheritance/CS/Inheritance.cs#17)]
 
-In the preceding example, class `Z` inherits from class `Y`, but `Z` cannot override the virtual method `DoWork` because class `Y` declared it `sealed`.
+In the preceding example, any class derived from `D` inherits `DoWork`, but cannot override it because `D` declared it `sealed`.
 
 ## See also
 

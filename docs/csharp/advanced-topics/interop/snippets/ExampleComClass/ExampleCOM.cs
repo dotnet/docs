@@ -49,16 +49,18 @@ namespace ManagedComServer
 
         public double Add(double a, double b)
         {
-            _currentValue = a + b;
-            CalculationCompleted?.Invoke(_currentValue);
-            return _currentValue;
+            double result = a + b;
+            _currentValue = result;
+            CalculationCompleted?.Invoke(result);
+            return result;
         }
 
         public double Multiply(double a, double b)
         {
-            _currentValue = a * b;
-            CalculationCompleted?.Invoke(_currentValue);
-            return _currentValue;
+            double result = a * b;
+            _currentValue = result;
+            CalculationCompleted?.Invoke(result);
+            return result;
         }
 
         public void Clear()

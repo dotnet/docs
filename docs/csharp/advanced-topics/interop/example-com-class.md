@@ -24,7 +24,7 @@ Class members must follow these rules to be visible to COM:
 
 The following example defines a `Calculator` COM class that exposes calculations, properties, and completion events to COM clients:
 
-:::code language="csharp" source="./snippets/ExampleCOMClass/ExampleCOM.cs":::
+:::code language="csharp" source="./snippets/ExampleComClass/ExampleCOM.cs":::
 
 ## See also
 

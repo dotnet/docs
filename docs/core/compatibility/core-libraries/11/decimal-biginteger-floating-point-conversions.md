@@ -1,7 +1,7 @@
 ---
 title: "Breaking change: Decimal and BigInteger floating-point conversions are correctly rounded"
 description: "Learn about the breaking change in .NET 11 where conversions between Decimal and binary floating-point types, and conversions from BigInteger to binary floating-point types, produce correctly rounded results."
-ms.date: 11/10/2026
+ms.date: 12/02/2026
 ai-usage: ai-assisted
 ---
 
@@ -151,6 +151,32 @@ decimal fromDouble = ConvertToDecimalLikePrevious(-123.4567);     // -123.4567
 The span-based implementation doesn't allocate. Values outside the range of `decimal` continue to throw an exception during parsing, as they did during conversion.
 
 Update tests and serialized expected values that encoded the previous, incorrectly rounded result. This includes code that depended on `BigInteger` conversion truncation toward zero. If an application requires a specific legacy `float`, `double`, `Half`, or `BFloat16` bit pattern for a protocol or file format, encode that bit pattern explicitly rather than reproduce it through a numeric conversion.
+
+### Unit tests
+
+Parameterized tests can fail even when production code already uses `decimal` end to end. Test frameworks pass attribute arguments to the test method, and C# doesn't allow `decimal` constants as attribute arguments, so a floating-point literal such as `0.1` is a `double` that is converted to `decimal` when it binds to a `decimal` parameter. That conversion now uses the new rounding described above.
+
+For example, this xUnit test passed on .NET 10 and fails on .NET 11:
+
+```csharp
+[Theory]
+[InlineData(0.1)]
+public void Rate(decimal rate)
+{
+    // On .NET 11, rate is 0.1000000000000000055511151231m, not 0.1m.
+    Assert.Equal(0.1m, rate);
+}
+```
+
+Prefer test data that is `decimal` from the start. For xUnit, use `TheoryData<decimal>` or `MemberData` with `decimal` values such as `0.1m`, or string data parsed with `decimal.Parse`. For NUnit, pass the value as a string so it parses as `decimal`:
+
+```csharp
+[TestCase("0.1")]
+public void Rate(decimal rate)
+{
+    Assert.That(rate, Is.EqualTo(0.1m));
+}
+```
 
 There's no compatibility switch to restore the previous conversion algorithms.
 

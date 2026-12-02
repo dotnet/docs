@@ -1,7 +1,7 @@
 ---
 title: Testing ASP.NET Core services and web apps
 description: .NET Microservices Architecture for Containerized .NET Applications | Explore an architecture for testing ASP.NET Core services and web apps in containers.
-ms.date: 01/13/2021
+ms.date: 12/02/2026
 ---
 
 # Testing ASP.NET Core services and web apps
@@ -65,22 +65,19 @@ Unlike unit testing, integration tests frequently involve application infrastruc
 
 Because integration tests exercise larger segments of code than unit tests, and because integration tests rely on infrastructure elements, they tend to be orders of magnitude slower than unit tests. Thus, it is a good idea to limit how many integration tests you write and run.
 
-ASP.NET Core includes a built-in test web host that can be used to handle HTTP requests without network overhead, meaning that you can run those tests faster than when using a real web host. The test web host (TestServer) is available in a NuGet component as Microsoft.AspNetCore.TestHost. It can be added to integration test projects and used to host ASP.NET Core applications.
+ASP.NET Core includes a built-in test web host that can be used to handle HTTP requests without network overhead, meaning that you can run those tests faster than when using a real web host. The recommended way to use the test host is through <xref:Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1>, which is available in the Microsoft.AspNetCore.Mvc.Testing NuGet package. Unlike creating a `TestServer` directly, the factory builds the server from the application's `Startup` class and loads its configuration, including *appsettings.json*, from the application's content root, so configuration is available to the code under test.
 
 As you can see in the following code, when you create integration tests for ASP.NET Core controllers, you instantiate the controllers through the test host. This functionality is comparable to an HTTP request, but it runs faster.
 
 ```csharp
-public class PrimeWebDefaultRequestShould
+public class PrimeWebDefaultRequestShould : IClassFixture<WebApplicationFactory<Startup>>
 {
-    private readonly TestServer _server;
     private readonly HttpClient _client;
 
-    public PrimeWebDefaultRequestShould()
+    public PrimeWebDefaultRequestShould(WebApplicationFactory<Startup> factory)
     {
         // Arrange
-        _server = new TestServer(new WebHostBuilder()
-           .UseStartup<Startup>());
-        _client = _server.CreateClient();
+        _client = factory.CreateClient();
     }
 
     [Fact]

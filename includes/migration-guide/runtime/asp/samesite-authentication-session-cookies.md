@@ -43,7 +43,7 @@ In *web.config*, configure forms authentication and session state separately thr
 </configuration>
 ```
 
-When your application requires cross-site cookies on patched runtimes, set `cookieSameSite="None"` and ensure the cookies are also marked `Secure` (for example, set `requireSSL="true"` on `<forms>` and `<httpCookies>`).
+When your application requires cross-site cookies on patched runtimes, set `cookieSameSite="None"` and mark the cookies `Secure`, because modern browsers reject `SameSite=None` cookies that aren't `Secure`. For the forms authentication cookie, set `requireSSL="true"` on `<forms>`. For the session state cookie, set `requireSSL="true"` on `<httpCookies>`, because `<sessionState>` doesn't have a `requireSSL` attribute.
 
 To omit the `SameSite` attribute on patched runtimes (for example, to support incompatible older clients):
 

@@ -1,7 +1,7 @@
 ---
 title: Service lifetimes (dependency injection)
 description: "Learn about the three different services lifetimes in dependency injection in .NET: transient, scoped, and singleton."
-ms.date: 10/21/2025
+ms.date: 12/03/2026
 ---
 
 # Service lifetimes

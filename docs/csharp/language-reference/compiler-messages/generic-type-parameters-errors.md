@@ -391,7 +391,7 @@ For more information, see [Generic Methods](../../programming-guide/generics/gen
 ## Type parameter variance
 
 - **CS1960**: *Invalid variance modifier. Only interface and delegate type parameters can be specified as variant.*
-- **CS1961**: *Invalid variance: The type parameter '{0}' must be covariantly / contravariantly / invariantly valid on '{1}'. '{0}' is {2}.*
+- **CS1961**: *Invalid variance: The type parameter 'T' must be covariantly / contravariantly / invariantly valid on 'Type1'. 'T' is Type2.*
 - **CS8427**: *Enums, classes, and structures cannot be declared in an interface that has an 'in' or 'out' type parameter.*
 
 Variance modifiers (`in` for contravariance, `out` for covariance) control how you can use type parameters in interface and delegate declarations. Only interfaces and delegates support variance. A covariant (`out`) type parameter can only appear in output positions (return types), while a contravariant (`in`) type parameter can only appear in input positions (parameter types).

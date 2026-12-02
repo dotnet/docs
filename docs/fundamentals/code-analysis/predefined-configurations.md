@@ -58,20 +58,28 @@ The following table lists the MSBuild properties for each rule category:
 > [!NOTE]
 > Unlike code-quality rules, code-style rules aren't analyzed during build by default. For `<AnalysisModeStyle>` to produce build diagnostics, also set [`EnforceCodeStyleInBuild`](../../core/project-sdk/msbuild-props.md#enforcecodestyleinbuild) to `true`.
 
-## Create an EditorConfig file
+## When to create an EditorConfig file
 
-If you need a physical *.editorconfig* file to check into version control or customize individual rule severities, you can generate a code-style baseline. These options don't export the rules that an analysis profile such as `Recommended` enables. To see the rules a profile enables, inspect the profile's *.globalconfig* file in the SDK, as described in the [analysis mode table](#analysis-mode-profiles).
+Create a physical *.editorconfig* file only when your scenario requires configuration beyond what predefined analysis profiles provide—for example, when you need to:
+
+- Override the severity of individual rules within a profile (such as promoting a specific warning to an error or disabling a rule).
+- Configure per-rule options, code-style preferences, or naming conventions.
+- Apply different rule severities to specific folders or file patterns (such as test projects or generated code).
+
+In general, if a predefined `<AnalysisMode>` or `<AnalysisMode<Category>>` profile meets your needs, you don't need to create an *.editorconfig* file. Putting those MSBuild properties in your project file or *Directory.Build.props* ensures the same analyzer settings apply to everyone building the project, without maintaining an extra configuration file as a separate source of truth.
+
+When you do need an *.editorconfig* file, you can generate a code-style baseline using one of the following approaches:
 
 1. In Visual Studio, navigate to **Tools** > **Options** > **Text Editor** > **C#** (or **Visual Basic**) > **Code Style** > **General**, and select **Generate .editorconfig file from settings**.
-1. Alternatively, you can create a baseline configuration using the .NET CLI:
+1. Alternatively, create a baseline configuration using the .NET CLI:
 
    ```dotnetcli
    dotnet new editorconfig
    ```
 
-1. Reference and source configurations for the official .NET analyzers are also published in the [dotnet/roslyn-analyzers](https://github.com/dotnet/roslyn-analyzers) repository.
-
 > [!NOTE]
+> These options generate a code-style baseline rather than exporting the rules enabled by an analysis profile such as `Recommended`. To inspect the rules a profile enables, view the profile's *.globalconfig* file in the SDK as described in the [analysis mode table](#analysis-mode-profiles), or see the reference configurations in the [dotnet/roslyn-analyzers](https://github.com/dotnet/roslyn-analyzers) repository.
+>
 > Legacy `.ruleset` files are deprecated in SDK-style projects in favor of EditorConfig and MSBuild properties.
 
 ## See also

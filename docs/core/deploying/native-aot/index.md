@@ -104,14 +104,14 @@ Check out the [Native AOT samples](https://github.com/dotnet/samples/tree/main/c
 
 You can publish a Native AOT application directly from Visual Studio:
 
-1. Ensure the required prerequisites are installed, including the **Desktop development with C++** workload in the Visual Studio Installer.
+1. Ensure the required prerequisites are installed, including the **Desktop development with C++** workload in the Visual Studio Installer. If you're cross-compiling between architectures on Windows (for example, targeting **win-arm64** from an x64 machine), also install the target architecture's C++ build tools component (such as **C++ ARM64/ARM64EC build tools**) as described in [Cross-compilation](cross-compile.md#windows).
 1. Add `<PublishAot>true</PublishAot>` to your project file (`.csproj`).
 1. In Solution Explorer, right-click the project and select **Publish...**.
 1. In the **Publish** dialog, choose **Folder** as the target, specify a folder location, and select **Finish**.
 1. In the Publish Profile summary page, select the **Edit** icon (pencil) next to **Settings**:
    - **Configuration**: Select **Release**.
    - **Deployment mode**: Select **Self-contained**. Native AOT requires self-contained deployment because it compiles all code and runtime components into a single native image.
-   - **Target runtime**: Select a specific runtime identifier for your target platform (for example, **win-x64** or **win-arm64**). Native AOT compilation does not support portable (`any`) runtimes.
+   - **Target runtime**: Select a specific runtime identifier for your target platform (for example, **win-x64** or **win-arm64**). Native AOT compilation doesn't support portable (`any`) runtimes, and cross-architecture publishing requires the corresponding C++ build tools component.
 1. Select **Save** to update the publish profile (`.pubxml`).
 1. Select **Publish**. Visual Studio compiles the project into a native binary and outputs the executable to the target publish folder.
 

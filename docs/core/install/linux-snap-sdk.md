@@ -41,6 +41,8 @@ Your Linux distribution might already include snap. Try running `snap` from a te
 
 To install the .NET SDK, use version-specific snap package identifiers because this approach lets you install and manage multiple SDK versions side by side. For example, use `dotnet-sdk-100` for .NET 10 and `dotnet-sdk-110` for .NET 11. The SDK includes both the ASP.NET Core and .NET runtime, versioned to the SDK. This article uses the .NET 11 SDK snap package; if you're using a different package, substitute it.
 
+If the .NET 11 SDK snap isn't available for your system, use the [install script](linux-scripted-manual.md#scripted-install) instead.
+
 > [!TIP]
 > The Snapcraft .NET SDK package page ([.NET 8](https://snapcraft.io/dotnet-sdk-80), [.NET 9](https://snapcraft.io/dotnet-sdk-90), [.NET 10](https://snapcraft.io/dotnet-sdk-100), [.NET 11](https://snapcraft.io/dotnet-sdk-110)) includes distribution-specific instructions on how to install Snapcraft and .NET.
 

@@ -321,7 +321,7 @@ The following rules apply to variable scope in lambda expressions:
 
 ### Static anonymous functions
 
-Starting in C# 9, you can apply the `static` modifier to a lambda expression or [anonymous method](delegate-operator.md) to prevent the unintentional capture of local variables or instance state (`this`):
+Starting in C# 9, you can apply the `static` modifier to a lambda expression or [anonymous method](delegate-operator.md) to prevent the unintentional capture of local variables or instance state (`this`, or fields of `this` instance):
 
 :::code language="csharp" source="snippets/lambda-expressions/GeneralExamples.cs" id="SnippetStatic":::
 

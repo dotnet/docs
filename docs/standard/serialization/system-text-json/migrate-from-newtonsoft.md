@@ -460,38 +460,19 @@ However, during deserialization, `Newtonsoft.Json` can deserialize both Base64 s
 
 To deserialize a JSON number array into a `byte[]` with `System.Text.Json`, use a custom converter:
 
-```csharp
-public class ByteArrayAsNumberArrayConverter : JsonConverter<byte[]>
-{
-    public override byte[] Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
-    {
-        if (reader.TokenType == JsonTokenType.String)
-        {
-            return reader.GetBytesFromBase64();
-        }
+:::code language="csharp" source="snippets/how-to-contd/csharp/ByteArrayAsNumberArrayConverter.cs" id="ConverterOnly":::
 
-        if (reader.TokenType == JsonTokenType.StartArray)
-        {
-            var byteList = new List<byte>();
-            while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
-            {
-                byteList.Add(reader.GetByte());
-            }
-            return byteList.ToArray();
-        }
+Register the converter in <xref:System.Text.Json.JsonSerializerOptions>. The converter accepts both formats when deserializing, and it still writes `byte[]` values as Base64 strings, so registering it doesn't change the serialized output:
 
-        throw new JsonException("Expected string or start of array.");
-    }
+:::code language="csharp" source="snippets/how-to-contd/csharp/ByteArrayAsNumberArrayConverter.cs" id="Usage":::
 
-    // Keep the default Base64 string format when serializing.
-    public override void Write(Utf8JsonWriter writer, byte[] value, JsonSerializerOptions options)
-    {
-        writer.WriteBase64StringValue(value);
-    }
-}
+The preceding example produces the following output:
+
+```output
+From number array: [1, 2, 3]
+From Base64 string: [1, 2, 3]
+Serialized: "AQID"
 ```
-
-The converter accepts both formats when deserializing, and it still writes `byte[]` values as Base64 strings, so registering it doesn't change the serialized output.
 
 ### Handle missing members
 

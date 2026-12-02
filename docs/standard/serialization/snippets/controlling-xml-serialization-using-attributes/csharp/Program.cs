@@ -1,16 +1,34 @@
 using System.Xml.Serialization;
 
-var item = new InventoryItem { Name = "Widget" };
-Serialize(item);
-// The Tags element is omitted because ShouldSerializeTags() returns false.
+var basicOrder = new XmlIgnoreExample.Order
+{
+    OrderId = 1,
+    InternalNotes = "Reviewed by billing"
+};
+Serialize(basicOrder);
+// InternalNotes is omitted because of [XmlIgnore].
 
-var order = new Order { OrderId = 1, DeliveryDate = new DateTime(2026, 1, 15) };
-Serialize(order);
-// The DeliveryDate element is omitted because DeliveryDateSpecified is false.
+var conditionalOrder = new ShouldSerializeExample.Order
+{
+    OrderId = 2
+};
+Serialize(conditionalOrder);
+// Tags is omitted because ShouldSerializeTags() returns false.
 
-order.DeliveryDateSpecified = true;
-Serialize(order);
-// The DeliveryDate element is included.
+conditionalOrder.Tags = ["Priority", "Fragile"];
+Serialize(conditionalOrder);
+// Tags is included because it has items.
+
+var scheduledOrder = new SpecifiedExample.Order
+{
+    OrderId = 3
+};
+Serialize(scheduledOrder);
+// DeliveryDate is omitted because DeliveryDateSpecified computes to false.
+
+scheduledOrder.DeliveryDate = new DateTime(2026, 1, 15);
+Serialize(scheduledOrder);
+// DeliveryDate is included because DeliveryDateSpecified computes to true.
 
 static void Serialize<T>(T value)
 {
@@ -20,32 +38,69 @@ static void Serialize<T>(T value)
     Console.WriteLine(writer);
 }
 
-// <ShouldSerialize>
-public class InventoryItem
+namespace XmlIgnoreExample
 {
-    public string Name { get; set; } = string.Empty;
-
-    public string[] Tags { get; set; } = Array.Empty<string>();
-
-    // The method must be public, return bool, take no parameters,
-    // and match the pattern ShouldSerialize<PropertyName>().
-    public bool ShouldSerializeTags()
+    // <XmlIgnore>
+    public class Order
     {
-        return Tags is not null && Tags.Length > 0;
+        // Serialized by default because it is public.
+        public int OrderId { get; set; }
+
+        // Never serialized because XmlIgnore is applied.
+        [XmlIgnore]
+        public string InternalNotes { get; set; } = string.Empty;
     }
+    // </XmlIgnore>
 }
-// </ShouldSerialize>
 
-// <Specified>
-public class Order
+namespace ShouldSerializeExample
 {
-    public int OrderId { get; set; }
+    // <ShouldSerialize>
+    public class Order
+    {
+        public int OrderId { get; set; }
 
-    public DateTime DeliveryDate { get; set; }
+        [XmlIgnore]
+        public string InternalNotes { get; set; } = string.Empty;
 
-    // When DeliveryDateSpecified is false, DeliveryDate is not serialized.
-    // XmlIgnore keeps the flag itself out of the XML.
-    [XmlIgnore]
-    public bool DeliveryDateSpecified { get; set; }
+        public string[] Tags { get; set; } = [];
+
+        // The method must be public, return bool, take no parameters,
+        // and match the pattern ShouldSerialize<PropertyName>().
+        public bool ShouldSerializeTags()
+        {
+            return Tags is { Length: > 0 };
+        }
+    }
+    // </ShouldSerialize>
 }
-// </Specified>
+
+namespace SpecifiedExample
+{
+    // <Specified>
+    public class Order
+    {
+        public int OrderId { get; set; }
+
+        [XmlIgnore]
+        public string InternalNotes { get; set; } = string.Empty;
+
+        public DateTime DeliveryDate { get; set; }
+
+        // Computed from DeliveryDate so unset default dates are omitted.
+        // XmlIgnore prevents serializing the companion flag itself.
+        [XmlIgnore]
+        public bool DeliveryDateSpecified
+        {
+            get => DeliveryDate != default;
+            set
+            {
+                if (!value)
+                {
+                    DeliveryDate = default;
+                }
+            }
+        }
+    }
+    // </Specified>
+}

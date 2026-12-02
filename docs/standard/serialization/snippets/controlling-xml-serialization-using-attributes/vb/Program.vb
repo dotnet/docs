@@ -3,17 +3,32 @@ Imports System.Xml.Serialization
 
 Module Program
     Sub Main()
-        Dim item As New InventoryItem With {.Name = "Widget"}
-        Serialize(item)
-        ' The Tags element is omitted because ShouldSerializeTags() returns False.
+        Dim basicOrder As New XmlIgnoreExample.Order With {
+            .OrderId = 1,
+            .InternalNotes = "Reviewed by billing"
+        }
+        Serialize(basicOrder)
+        ' InternalNotes is omitted because of <XmlIgnore>.
 
-        Dim order As New Order With {.OrderId = 1, .DeliveryDate = New DateTime(2026, 1, 15)}
-        Serialize(order)
-        ' The DeliveryDate element is omitted because DeliveryDateSpecified is False.
+        Dim conditionalOrder As New ShouldSerializeExample.Order With {
+            .OrderId = 2
+        }
+        Serialize(conditionalOrder)
+        ' Tags is omitted because ShouldSerializeTags() returns False.
 
-        order.DeliveryDateSpecified = True
-        Serialize(order)
-        ' The DeliveryDate element is included.
+        conditionalOrder.Tags = {"Priority", "Fragile"}
+        Serialize(conditionalOrder)
+        ' Tags is included because it has items.
+
+        Dim scheduledOrder As New SpecifiedExample.Order With {
+            .OrderId = 3
+        }
+        Serialize(scheduledOrder)
+        ' DeliveryDate is omitted because DeliveryDateSpecified computes to False.
+
+        scheduledOrder.DeliveryDate = New DateTime(2026, 1, 15)
+        Serialize(scheduledOrder)
+        ' DeliveryDate is included because DeliveryDateSpecified computes to True.
     End Sub
 
     Private Sub Serialize(Of T)(value As T)
@@ -25,27 +40,59 @@ Module Program
     End Sub
 End Module
 
-' <ShouldSerialize>
-Public Class InventoryItem
-    Public Property Name As String = String.Empty
+Namespace XmlIgnoreExample
+    ' <XmlIgnore>
+    Public Class Order
+        ' Serialized by default because it is public.
+        Public Property OrderId As Integer
 
-    Public Property Tags As String() = Array.Empty(Of String)()
+        ' Never serialized because XmlIgnore is applied.
+        <XmlIgnore>
+        Public Property InternalNotes As String = String.Empty
+    End Class
+    ' </XmlIgnore>
+End Namespace
 
-    Public Function ShouldSerializeTags() As Boolean
-        Return Tags IsNot Nothing AndAlso Tags.Length > 0
-    End Function
-End Class
-' </ShouldSerialize>
+Namespace ShouldSerializeExample
+    ' <ShouldSerialize>
+    Public Class Order
+        Public Property OrderId As Integer
 
-' <Specified>
-Public Class Order
-    Public Property OrderId As Integer
+        <XmlIgnore>
+        Public Property InternalNotes As String = String.Empty
 
-    Public Property DeliveryDate As DateTime
+        Public Property Tags As String() = Array.Empty(Of String)()
 
-    ' When DeliveryDateSpecified is False, DeliveryDate is not serialized.
-    ' XmlIgnore keeps the flag itself out of the XML.
-    <XmlIgnore>
-    Public Property DeliveryDateSpecified As Boolean
-End Class
-' </Specified>
+        Public Function ShouldSerializeTags() As Boolean
+            Return Tags IsNot Nothing AndAlso Tags.Length > 0
+        End Function
+    End Class
+    ' </ShouldSerialize>
+End Namespace
+
+Namespace SpecifiedExample
+    ' <Specified>
+    Public Class Order
+        Public Property OrderId As Integer
+
+        <XmlIgnore>
+        Public Property InternalNotes As String = String.Empty
+
+        Public Property DeliveryDate As DateTime
+
+        ' Computed from DeliveryDate so unset default dates are omitted.
+        ' XmlIgnore prevents serializing the companion flag itself.
+        <XmlIgnore>
+        Public Property DeliveryDateSpecified As Boolean
+            Get
+                Return DeliveryDate <> Nothing
+            End Get
+            Set(value As Boolean)
+                If Not value Then
+                    DeliveryDate = Nothing
+                End If
+            End Set
+        End Property
+    End Class
+    ' </Specified>
+End Namespace

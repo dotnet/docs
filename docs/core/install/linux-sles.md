@@ -3,7 +3,7 @@ title: Install .NET on SUSE Enterprise Linux
 description: Learn about which versions of .NET SDK and .NET Runtime are supported, and how to install .NET on SUSE Enterprise Linux (SLES).
 author: adegeo
 ms.author: wiwagn
-ms.date: 11/11/2026
+ms.date: 12/02/2026
 ms.custom: linux-related-content
 ---
 
@@ -39,6 +39,12 @@ The following table is a list of currently supported .NET releases on SLES. Thes
 ```bash
 sudo rpm -Uvh https://packages.microsoft.com/config/sles/16/packages-microsoft-prod.rpm
 ```
+
+# [.NET 11](#tab/dotnet11)
+
+[!INCLUDE [linux-install-package-manager-x64-arm64](includes/linux-install-package-manager-x64-arm64.md)]
+
+[!INCLUDE [linux-zyp-install-110](includes/linux-install-110-zyp.md)]
 
 # [.NET 10](#tab/dotnet10)
 
@@ -77,6 +83,12 @@ Currently, the SLES 15 Microsoft repository setup package installs the `microsof
 ```bash
 sudo ln -s /etc/yum.repos.d/microsoft-prod.repo /etc/zypp/repos.d/microsoft-prod.repo
 ```
+
+# [.NET 11](#tab/dotnet11)
+
+[!INCLUDE [linux-install-package-manager-x64-arm64](includes/linux-install-package-manager-x64-arm64.md)]
+
+[!INCLUDE [linux-zyp-install-110](includes/linux-install-110-zyp.md)]
 
 # [.NET 10](#tab/dotnet10)
 

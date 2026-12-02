@@ -3,7 +3,7 @@ title: .NET and Ubuntu overview
 description: Learn about the ways you can install .NET on Ubuntu, either from the built-in package feed, the .NET backports repository, or the Microsoft repository.
 author: adegeo
 ms.author: wiwagn
-ms.date: 11/11/2026
+ms.date: 12/02/2026
 ms.custom: updateeachrelease, linux-related-content
 ---
 
@@ -21,11 +21,11 @@ The following table is a list of currently supported .NET releases and the versi
 
 | Ubuntu                                                             | Supported .NET versions | Available in<br>built-in Ubuntu feed | [Available in<br>.NET backports<br>Ubuntu feed](#register-the-ubuntu-net-backports-package-repository) | [Available in<br>Microsoft feed](#register-the-microsoft-package-repository) |
 |--------------------------------------------------------------------|-------------------------|--------------------------------------|--------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------|
-| [26.04 (LTS)](linux-ubuntu-install.md?pivots=os-linux-ubuntu-2604) | 11.0, 10.0              | 10.0                                 | 9.0, 8.0                                                                                               | None                                                                         |
+| [26.04 (LTS)](linux-ubuntu-install.md?pivots=os-linux-ubuntu-2604) | 11.0, 10.0              | 10.0                                 | 11.0, 9.0, 8.0                                                                                               | None                                                                         |
 | [25.10](linux-ubuntu-install.md?pivots=os-linux-ubuntu-2510)       | None                    | 10.0, 9.0, 8.0                       | None                                                                                                   | None                                                                         |
 | [25.04](linux-ubuntu-install.md?pivots=os-linux-ubuntu-2504)       | None                    | 10.0, 9.0, 8.0                       | None                                                                                                   | None                                                                         |
-| [24.04 (LTS)](linux-ubuntu-install.md?pivots=os-linux-ubuntu-2404) | 11.0, 10.0              | 10.0, 8.0                            | 9.0, 7.0, 6.0                                                                                          | None                                                                         |
-| [22.04 (LTS)](linux-ubuntu-install.md?pivots=os-linux-ubuntu-2204) | 11.0, 10.0              | 8.0, 7.0, 6.0                        | 10.0, 9.0                                                                                              | 8.0, 7.0, 6.0, 3.1                                                           |
+| [24.04 (LTS)](linux-ubuntu-install.md?pivots=os-linux-ubuntu-2404) | 11.0, 10.0              | 10.0, 8.0                            | 11.0, 9.0, 7.0, 6.0                                                                                          | None                                                                         |
+| [22.04 (LTS)](linux-ubuntu-install.md?pivots=os-linux-ubuntu-2204) | 11.0, 10.0              | 8.0, 7.0, 6.0                        | 11.0, 10.0, 9.0                                                                                              | 8.0, 7.0, 6.0, 3.1                                                           |
 
 When an [Ubuntu version](https://wiki.ubuntu.com/Releases) reaches the end of its support period, .NET is no longer supported with that particular Ubuntu version.
 
@@ -136,7 +136,7 @@ Starting with .NET 8 on Ubuntu 22.04, Canonical supports .NET for the IBM System
 
 Install .NET through the built-in Ubuntu feed. For more information, see the following page:
 
-- [Install .NET 10 on Ubuntu 26.04](linux-ubuntu-install.md?pivots=os-linux-ubuntu-2604&tabs=dotnet10).
+- [Install .NET 11 on Ubuntu 26.04](linux-ubuntu-install.md?pivots=os-linux-ubuntu-2604&tabs=dotnet11).
 
 ## Register a package repository
 
@@ -242,10 +242,13 @@ The following sections describe how to manage .NET through the package manager.
 
 ### Install .NET
 
-Install .NET through the package manager with the `sudo apt install <package-name>` command. Replace `<package-name>` with the name of the .NET package you want to install. For example, to install .NET SDK 10.0, use the command `sudo apt install dotnet-sdk-10.0`. The following table lists the currently supported .NET packages (which [might vary by your Ubuntu version](#supported-distributions)):
+Install .NET through the package manager with the `sudo apt install <package-name>` command. Replace `<package-name>` with the name of the .NET package you want to install. For example, to install .NET SDK 11.0, use the command `sudo apt install dotnet-sdk-11.0`. The following table lists the currently supported .NET packages (which [might vary by your Ubuntu version](#supported-distributions)):
 
 || Product      | Type    | Package                    |
 |---------|--------------|---------|----------------------------|
+| **11.0**   | ASP.NET Core | Runtime | `aspnetcore-runtime-11.0` |
+| **11.0**   | .NET         | Runtime | `dotnet-runtime-11.0`     |
+| **11.0**   | .NET         | SDK     | `dotnet-sdk-11.0`         |
 | **10.0**   | ASP.NET Core | Runtime | `aspnetcore-runtime-10.0` |
 | **10.0**   | .NET         | Runtime | `dotnet-runtime-10.0`     |
 | **10.0**   | .NET         | SDK     | `dotnet-sdk-10.0`         |
@@ -273,11 +276,11 @@ For more information, see [Uninstall .NET](remove-runtime-sdk-versions.md?pivots
 
 ### Update .NET
 
-If you installed .NET through a package manager, you can upgrade the package with the `apt upgrade` command. For example, the following commands upgrade the `dotnet-sdk-10.0` package with the latest version:
+If you installed .NET through a package manager, you can upgrade the package with the `apt upgrade` command. For example, the following commands upgrade the `dotnet-sdk-11.0` package with the latest version:
 
 ```bash
 sudo apt update
-sudo apt upgrade dotnet-sdk-10.0
+sudo apt upgrade dotnet-sdk-11.0
 ```
 
 > [!TIP]

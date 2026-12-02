@@ -3,7 +3,7 @@ title: Install .NET on openSUSE Leap
 description: Learn about which versions of .NET SDK and .NET Runtime are supported, and how to install .NET on openSUSE Leap.
 author: adegeo
 ms.author: wiwagn
-ms.date: 11/11/2026
+ms.date: 12/02/2026
 ms.custom: linux-related-content
 ---
 
@@ -42,6 +42,12 @@ wget https://packages.microsoft.com/config/opensuse/16/prod.repo
 sudo mv prod.repo /etc/zypp/repos.d/microsoft-prod.repo
 sudo chown root:root /etc/zypp/repos.d/microsoft-prod.repo
 ```
+
+# [.NET 11](#tab/dotnet11)
+
+[!INCLUDE [linux-install-package-manager-x64-arm64](includes/linux-install-package-manager-x64-arm64.md)]
+
+[!INCLUDE [linux-zyp-install-110](includes/linux-install-110-zyp.md)]
 
 # [.NET 10](#tab/dotnet10)
 

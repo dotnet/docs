@@ -25,27 +25,11 @@ To resolve SYSLIB1009:
 
 - Declare the logging method as `static partial` and include an `ILogger` instance as one of the method parameters:
 
-  ```csharp
-  [LoggerMessage(EventId = 1, Level = LogLevel.Information, Message = "Processing item {Name}")]
-  public static partial void LogProcessingItem(ILogger logger, string name);
-  ```
+  :::code language="csharp" source="./snippets/syslib1009/csharp/LoggingWorkarounds.cs" id="StaticWorkaround":::
 
 - Alternatively, remove the `ILogger` parameter and keep the method as an instance `partial` method on a `partial` class that has a single `ILogger` field:
 
-  ```csharp
-  public partial class MyService
-  {
-      private readonly ILogger<MyService> _logger;
-
-      public MyService(ILogger<MyService> logger)
-      {
-          _logger = logger;
-      }
-
-      [LoggerMessage(EventId = 1, Level = LogLevel.Information, Message = "Processing item {Name}")]
-      public partial void LogProcessingItem(string name);
-  }
-  ```
+  :::code language="csharp" source="./snippets/syslib1009/csharp/LoggingWorkarounds.cs" id="InstanceWorkaround":::
 
   Starting in .NET 9, the generated code can instead get the logger from an `ILogger` primary constructor parameter of the containing class. If the class has both an `ILogger` field and an `ILogger` primary constructor parameter, the generated code uses the field.
 

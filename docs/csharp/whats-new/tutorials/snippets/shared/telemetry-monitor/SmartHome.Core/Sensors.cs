@@ -13,9 +13,9 @@ public sealed record class Humidity(double Percent) : Sensor;
 public record class Contact(bool Open) : Sensor;
 // </ClosedSensor>
 
+// <SensorExhaustive>
 public static class SensorReporter
 {
-    // <SensorExhaustive>
     public static string Describe(Sensor sensor) => sensor switch
     {
         Temperature temperature => $"{temperature.Celsius:F1}°C",
@@ -23,5 +23,5 @@ public static class SensorReporter
         Contact contact => contact.Open ? "open" : "closed",
         // No default arm is needed. Sensor is closed, so these cases are exhaustive.
     };
-    // </SensorExhaustive>
 }
+// </SensorExhaustive>

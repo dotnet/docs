@@ -109,7 +109,7 @@ The switch over `Single<T>` and `Group<T>` is exhaustive because `Report<T>` is 
 
 ## Run the sample
 
-The console app builds each sensor and report, then prints them through the exhaustive switches. Open `Program.cs` and add the following code:
+The console app builds each sensor and report, then prints them through the exhaustive switches. Open `Program.cs` in `SmartHome.App` and replace its contents with the following code (removing the `DoorContact` statements you added earlier so they aren't duplicated):
 
 :::code language="csharp" source="snippets/shared/telemetry-monitor/SmartHome.App/Program.cs" id="ClosedMain":::
 

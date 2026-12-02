@@ -6,8 +6,8 @@ string dateString = "7/16/2008 8:32:45.126 AM";
 
 try
 {
-    DateTime dateValue = DateTime.Parse(dateString);
-    DateTimeOffset dateOffsetValue = DateTimeOffset.Parse(dateString);
+    DateTime dateValue = DateTime.Parse(dateString, CultureInfo.InvariantCulture);
+    DateTimeOffset dateOffsetValue = DateTimeOffset.Parse(dateString, CultureInfo.InvariantCulture);
 
     // Display Millisecond component alone.
     Console.WriteLine($"Millisecond component only: {dateValue.ToString("fff")}");
@@ -18,12 +18,17 @@ try
     Console.WriteLine($"Date and Time with Milliseconds: {dateOffsetValue.ToString("MM/dd/yyyy hh:mm:ss.fff tt")}");
 
     string fullPattern = DateTimeFormatInfo.CurrentInfo.FullDateTimePattern;
-    
-    // Create a format similar to .fff but based on the current culture's decimal separator.
-    string millisecondFormat = $"'{NumberFormatInfo.CurrentInfo.NumberDecimalSeparator}'fff";
+
+    // Create a format similar to .fff, escaping each separator character so quotes or backslashes remain literals.
+    var millisecondFormat = new StringBuilder();
+    foreach (char ch in NumberFormatInfo.CurrentInfo.NumberDecimalSeparator)
+    {
+        millisecondFormat.Append('\\').Append(ch);
+    }
+    millisecondFormat.Append("fff");
 
     // Append millisecond pattern to current culture's full date time pattern after its seconds specifier.
-    fullPattern = AddMilliseconds(fullPattern, millisecondFormat);
+    fullPattern = AddMilliseconds(fullPattern, millisecondFormat.ToString());
 
     // Display Millisecond component with modified full date and time pattern.
     Console.WriteLine($"Modified full date time pattern: {dateValue.ToString(fullPattern)}");
@@ -35,6 +40,7 @@ catch (FormatException)
 }
 
 // Scans the pattern from left to right, copies quoted and backslash-escaped literal text unchanged,
+// leaves patterns that already contain an unquoted fractional-seconds specifier (f or F) unchanged,
 // and appends the millisecond pattern after each seconds specifier (s or ss).
 static string AddMilliseconds(string pattern, string millisecondFormat)
 {
@@ -69,6 +75,11 @@ static string AddMilliseconds(string pattern, string millisecondFormat)
                 result.Append(c);
                 i++;
             }
+        }
+        else if (c == 'f' || c == 'F')
+        {
+            // Pattern already includes fractional seconds.
+            return pattern;
         }
         else if (c == 's')
         {

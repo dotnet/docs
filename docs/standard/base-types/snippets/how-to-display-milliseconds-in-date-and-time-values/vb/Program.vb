@@ -11,8 +11,8 @@ Module MillisecondDisplay
         Dim dateString As String = "7/16/2008 8:32:45.126 AM"
 
         Try
-            Dim dateValue As Date = Date.Parse(dateString)
-            Dim dateOffsetValue As DateTimeOffset = DateTimeOffset.Parse(dateString)
+            Dim dateValue As Date = Date.Parse(dateString, CultureInfo.InvariantCulture)
+            Dim dateOffsetValue As DateTimeOffset = DateTimeOffset.Parse(dateString, CultureInfo.InvariantCulture)
 
             ' Display Millisecond component alone.
             Console.WriteLine("Millisecond component only: {0}", _
@@ -28,11 +28,15 @@ Module MillisecondDisplay
 
             Dim fullPattern As String = DateTimeFormatInfo.CurrentInfo.FullDateTimePattern
 
-            ' Create a format similar to .fff but based on the current culture's decimal separator.
-            Dim millisecondFormat As String = $"'{NumberFormatInfo.CurrentInfo.NumberDecimalSeparator}'fff"
+            ' Create a format similar to .fff, escaping each separator character so quotes or backslashes remain literals.
+            Dim millisecondFormat As New StringBuilder()
+            For Each ch As Char In NumberFormatInfo.CurrentInfo.NumberDecimalSeparator
+                millisecondFormat.Append("\"c).Append(ch)
+            Next
+            millisecondFormat.Append("fff")
 
             ' Append millisecond pattern to current culture's full date time pattern after its seconds specifier.
-            fullPattern = AddMilliseconds(fullPattern, millisecondFormat)
+            fullPattern = AddMilliseconds(fullPattern, millisecondFormat.ToString())
 
             ' Display Millisecond component with modified full date and time pattern.
             Console.WriteLine("Modified full date time pattern: {0}", _
@@ -45,6 +49,7 @@ Module MillisecondDisplay
     End Sub
 
     ' Scans the pattern from left to right, copies quoted and backslash-escaped literal text unchanged,
+    ' leaves patterns that already contain an unquoted fractional-seconds specifier (f or F) unchanged,
     ' and appends the millisecond pattern after each seconds specifier (s or ss).
     Private Function AddMilliseconds(pattern As String, millisecondFormat As String) As String
         Dim result As New StringBuilder()
@@ -71,6 +76,9 @@ Module MillisecondDisplay
                     result.Append(c)
                     i += 1
                 End If
+            ElseIf c = "f"c OrElse c = "F"c Then
+                ' Pattern already includes fractional seconds.
+                Return pattern
             ElseIf c = "s"c Then
                 ' Seconds specifier.
                 Dim start As Integer = i

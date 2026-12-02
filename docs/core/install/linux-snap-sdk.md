@@ -39,7 +39,7 @@ Your Linux distribution might already include snap. Try running `snap` from a te
 
 ## 1. Install the SDK
 
-To install the .NET SDK, use version-specific snap package identifiers because this approach lets you install and manage multiple SDK versions side by side. For example, use `dotnet-sdk-80` for .NET 8 and `dotnet-sdk-100` for .NET 10. The SDK includes both the ASP.NET Core and .NET runtime, versioned to the SDK. This article uses the .NET 10 SDK snap package; if you're using a different package, substitute it.
+To install the .NET SDK, use version-specific snap package identifiers because this approach lets you install and manage multiple SDK versions side by side. For example, use `dotnet-sdk-100` for .NET 10 and `dotnet-sdk-110` for .NET 11. The SDK includes both the ASP.NET Core and .NET runtime, versioned to the SDK. This article uses the .NET 11 SDK snap package; if you're using a different package, substitute it.
 
 > [!TIP]
 > The Snapcraft .NET SDK package page ([.NET 8](https://snapcraft.io/dotnet-sdk-80), [.NET 9](https://snapcraft.io/dotnet-sdk-90), [.NET 10](https://snapcraft.io/dotnet-sdk-100), [.NET 11](https://snapcraft.io/dotnet-sdk-110)) includes distribution-specific instructions on how to install Snapcraft and .NET.
@@ -47,10 +47,10 @@ To install the .NET SDK, use version-specific snap package identifiers because t
 01. Open a terminal.
 01. Use `snap install` to install the .NET SDK snap package.
 
-    The following command installs .NET SDK 10:
+    The following command installs .NET SDK 11:
 
     ```bash
-    sudo snap install dotnet-sdk-100
+    sudo snap install dotnet-sdk-110
     ```
 
 The following table lists the .NET SDK snap packages you can install:
@@ -69,7 +69,7 @@ Because Snap doesn't create an unversioned `dotnet` command, create a symbolic l
 If `/usr/local/bin/dotnet` already exists, remove it before you create the link.
 
 ```bash
-sudo ln -s /snap/dotnet-sdk-100/current/usr/bin/dotnet /usr/local/bin/dotnet
+sudo ln -s /snap/dotnet-sdk-110/current/usr/bin/dotnet /usr/local/bin/dotnet
 ```
 
 ## 3. Export the install location
@@ -77,10 +77,10 @@ sudo ln -s /snap/dotnet-sdk-100/current/usr/bin/dotnet /usr/local/bin/dotnet
 Configure the `DOTNET_ROOT` environment variable in your shell profile because tools use it to determine where .NET is installed. Snap installations don't set this variable automatically. The path uses the following format: `/snap/{package}/current/usr/lib/dotnet`.
 
 ```bash
-export DOTNET_ROOT=/snap/dotnet-sdk-100/current/usr/lib/dotnet
+export DOTNET_ROOT=/snap/dotnet-sdk-110/current/usr/lib/dotnet
 ```
 
-Replace `100` with the SDK version you installed, such as `80` for .NET 8 or `90` for .NET 9.
+Replace `110` with the SDK version you installed, such as `100` for .NET 10.
 
 ### Export the environment variable permanently
 
@@ -94,7 +94,7 @@ You can edit your shell profile to permanently add the commands. There are many 
 
 Edit the appropriate source file for your shell, add the export command for your installed .NET version, and save your changes.
 
-For example: `export DOTNET_ROOT=/snap/dotnet-sdk-100/current/usr/lib/dotnet`.
+For example: `export DOTNET_ROOT=/snap/dotnet-sdk-110/current/usr/lib/dotnet`.
 
 ## 4. Use the .NET CLI
 

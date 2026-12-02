@@ -5,6 +5,7 @@ author: adegeo
 ms.author: wiwagn
 ms.date: 11/11/2026
 ms.custom: linux-related-content
+ai-usage: ai-assisted
 ---
 
 # Install the .NET SDK or the .NET Runtime on Debian
@@ -34,6 +35,8 @@ The following table is a list of currently supported .NET releases and the versi
 
 ## Debian 13
 
+For the scripted .NET 11 installation, skip the package repository setup and select the .NET 11 tab.
+
 [!INCLUDE [linux-prep-intro-apt](includes/linux-prep-intro-apt.md)]
 
 ```bash
@@ -41,6 +44,10 @@ wget https://packages.microsoft.com/config/debian/13/packages-microsoft-prod.deb
 sudo dpkg -i packages-microsoft-prod.deb
 rm packages-microsoft-prod.deb
 ```
+
+# [.NET 11](#tab/dotnet11)
+
+[!INCLUDE [linux-install-110-script](includes/linux-install-110-script.md)]
 
 # [.NET 10](#tab/dotnet10)
 

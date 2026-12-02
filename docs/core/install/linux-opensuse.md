@@ -5,6 +5,7 @@ author: adegeo
 ms.author: wiwagn
 ms.date: 11/11/2026
 ms.custom: linux-related-content
+ai-usage: ai-assisted
 ---
 
 # Install the .NET SDK or the .NET Runtime on openSUSE Leap
@@ -33,6 +34,8 @@ The following table is a list of currently supported .NET releases on openSUSE L
 
 ## openSUSE Leap 16
 
+For the scripted .NET 11 installation, skip the package repository setup and select the .NET 11 tab.
+
 [!INCLUDE [linux-prep-intro-generic](includes/linux-prep-intro-generic.md)]
 
 ```bash
@@ -42,6 +45,10 @@ wget https://packages.microsoft.com/config/opensuse/16/prod.repo
 sudo mv prod.repo /etc/zypp/repos.d/microsoft-prod.repo
 sudo chown root:root /etc/zypp/repos.d/microsoft-prod.repo
 ```
+
+# [.NET 11](#tab/dotnet11)
+
+[!INCLUDE [linux-install-110-script](includes/linux-install-110-script.md)]
 
 # [.NET 10](#tab/dotnet10)
 

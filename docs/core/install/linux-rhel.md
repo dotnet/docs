@@ -5,6 +5,7 @@ author: adegeo
 ms.author: wiwagn
 ms.date: 11/11/2026
 ms.custom: linux-related-content
+ai-usage: ai-assisted
 ---
 
 # Install the .NET SDK or the .NET Runtime on RHEL and CentOS Stream
@@ -15,7 +16,7 @@ ms.custom: linux-related-content
 
 ## Register your Red Hat subscription
 
-To install .NET from Red Hat on RHEL, you first need to register using the Red Hat Subscription Manager. If this hasn't been done on your system, or if you're unsure, see the [Red Hat Product Documentation for .NET](https://access.redhat.com/documentation/en-us/net/10.0).
+To install .NET from Red Hat on RHEL, you first need to register using the Red Hat Subscription Manager. If this hasn't been done on your system, or if you're unsure, see the [Red Hat Product Documentation for .NET](https://docs.redhat.com/documentation/net/).
 
 > [!IMPORTANT]
 > The previous statement doesn't apply to CentOS Stream.
@@ -48,31 +49,71 @@ The following table is a list of currently supported .NET releases on both RHEL 
 
 .NET is included in the [AppStream repositories](https://access.redhat.com/support/policy/updates/rhel-app-streams-life-cycle) for RHEL 10.
 
+# [.NET 11](#tab/dotnet11)
+
+[!INCLUDE [linux-dnf-install-110](includes/linux-install-110-dnf.md)]
+
+# [.NET 10](#tab/dotnet10)
+
 [!INCLUDE [linux-dnf-install-100](includes/linux-install-100-dnf.md)]
+
+---
 
 ## RHEL 9
 
 .NET is included in the [AppStream repositories](https://access.redhat.com/support/policy/updates/rhel-app-streams-life-cycle) for RHEL 9.
 
+# [.NET 11](#tab/dotnet11)
+
+[!INCLUDE [linux-dnf-install-110](includes/linux-install-110-dnf.md)]
+
+# [.NET 10](#tab/dotnet10)
+
 [!INCLUDE [linux-dnf-install-100](includes/linux-install-100-dnf.md)]
+
+---
 
 ## RHEL 8
 
 .NET is included in the [AppStream repositories](https://access.redhat.com/support/policy/updates/rhel-app-streams-life-cycle) for RHEL 8.
 
+# [.NET 11](#tab/dotnet11)
+
+[!INCLUDE [linux-dnf-install-110](includes/linux-install-110-dnf.md)]
+
+# [.NET 10](#tab/dotnet10)
+
 [!INCLUDE [linux-dnf-install-100](includes/linux-install-100-dnf.md)]
+
+---
 
 ## CentOS Stream 10
 
 .NET is included in the AppStream repositories for CentOS Stream 10.
 
+# [.NET 11](#tab/dotnet11)
+
+[!INCLUDE [linux-dnf-install-110](includes/linux-install-110-dnf.md)]
+
+# [.NET 10](#tab/dotnet10)
+
 [!INCLUDE [linux-dnf-install-100](includes/linux-install-100-dnf.md)]
+
+---
 
 ## CentOS Stream 9
 
 .NET is included in the AppStream repositories for CentOS Stream 9.
 
+# [.NET 11](#tab/dotnet11)
+
+[!INCLUDE [linux-dnf-install-110](includes/linux-install-110-dnf.md)]
+
+# [.NET 10](#tab/dotnet10)
+
 [!INCLUDE [linux-dnf-install-100](includes/linux-install-100-dnf.md)]
+
+---
 
 ## Where is CentOS Linux
 

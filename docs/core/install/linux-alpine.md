@@ -5,6 +5,7 @@ author: adegeo
 ms.author: wiwagn
 ms.date: 11/11/2026
 ms.custom: linux-related-content
+ai-usage: ai-assisted
 ---
 
 # Install the .NET SDK or the .NET Runtime on Alpine
@@ -31,6 +32,12 @@ The following table is a list of currently supported .NET releases and the versi
 [!INCLUDE [versions-not-supported](includes/versions-not-supported.md)]
 
 ## Install .NET
+
+# [.NET 11](#tab/dotnet11)
+
+.NET 11 is supported on Alpine 3.23 and 3.24.
+
+[!INCLUDE [linux-install-110-script](includes/linux-install-110-script.md)]
 
 # [.NET 10](#tab/dotnet10)
 

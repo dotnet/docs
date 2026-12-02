@@ -5,6 +5,7 @@ author: adegeo
 ms.author: wiwagn
 ms.date: 11/11/2026
 ms.custom: linux-related-content
+ai-usage: ai-assisted
 ---
 
 # Install the .NET SDK or the .NET Runtime on SLES
@@ -34,11 +35,17 @@ The following table is a list of currently supported .NET releases on SLES. Thes
 
 ## SLES 16
 
+For the scripted .NET 11 installation, skip the package repository setup and select the .NET 11 tab.
+
 [!INCLUDE [linux-prep-intro-generic](includes/linux-prep-intro-generic.md)]
 
 ```bash
 sudo rpm -Uvh https://packages.microsoft.com/config/sles/16/packages-microsoft-prod.rpm
 ```
+
+# [.NET 11](#tab/dotnet11)
+
+[!INCLUDE [linux-install-110-script](includes/linux-install-110-script.md)]
 
 # [.NET 10](#tab/dotnet10)
 
@@ -66,6 +73,8 @@ SUSE Enterprise Linux 16 is newly supported with .NET. The packages for .NET 8 a
 
 ## SLES 15
 
+For the scripted .NET 11 installation, skip the package repository setup and select the .NET 11 tab.
+
 [!INCLUDE [linux-prep-intro-generic](includes/linux-prep-intro-generic.md)]
 
 ```bash
@@ -77,6 +86,10 @@ Currently, the SLES 15 Microsoft repository setup package installs the `microsof
 ```bash
 sudo ln -s /etc/yum.repos.d/microsoft-prod.repo /etc/zypp/repos.d/microsoft-prod.repo
 ```
+
+# [.NET 11](#tab/dotnet11)
+
+[!INCLUDE [linux-install-110-script](includes/linux-install-110-script.md)]
 
 # [.NET 10](#tab/dotnet10)
 

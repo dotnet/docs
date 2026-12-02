@@ -21,9 +21,11 @@ The following table lists the support status of each version of .NET (and .NET C
 
 | ✔️ Supported | ❌ Out of support |
 |---------------|-------------------|
-|   10 (LTS)    | 7                 |
-|   9 (STS)     | 6                 |
-|   8 (LTS)     | 5                 |
+|   11 (STS)    | 9                 |
+|   10 (LTS)    | 8                 |
+|               | 7                 |
+|               | 6                 |
+|               | 5                 |
 |               | 3.1               |
 |               | 3.0               |
 |               | 2.2               |
@@ -107,10 +109,10 @@ To install .NET Runtime instead of the SDK, use the `--runtime` parameter.
 ./dotnet-install.sh --version latest --runtime aspnetcore
 ```
 
-You can install a specific major version with the `--channel` parameter to indicate the specific version. The following command installs .NET 9.0 SDK.
+You can install a specific major version with the `--channel` parameter to indicate the specific version. The following command installs the .NET 11 SDK.
 
 ```bash
-./dotnet-install.sh --channel 9.0
+./dotnet-install.sh --channel 11.0
 ```
 
 For more information, see [dotnet-install scripts reference](../tools/dotnet-install-script.md).

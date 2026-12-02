@@ -16,14 +16,17 @@ Specifically, these servicing updates change the default `SameSite` value from `
 
 Earlier .NET Framework runtimes, including the initial .NET Framework 4.7.2 and 4.8 releases without these servicing updates, omitted the `SameSite` attribute on these cookies. Because this behavior depends on the installed .NET Framework runtime and its servicing level rather than solely on the application's target framework, an app with an unchanged target such as .NET Framework 4.5.2 can still emit `SameSite=Lax` after you install a serviced .NET Framework 4.8.
 
-In addition, the servicing level of the installed .NET Framework 4.7.2 or 4.8 runtime changes how ASP.NET handles <xref:System.Web.SameSiteMode.None?displayProperty=nameWithType>:
+In addition, the installed runtime and its servicing level change the default and how ASP.NET handles <xref:System.Web.SameSiteMode.None?displayProperty=nameWithType>:
 
-- **Before the December 2019 .NET Framework SameSite servicing updates** (initial .NET Framework 4.7.2 and 4.8 releases, which followed the 2016 `SameSite` draft): With `cookieSameSite="None"` or <xref:System.Web.SameSiteMode.None?displayProperty=nameWithType>, ASP.NET **omitted** the `SameSite` attribute from the `Set-Cookie` header.
-- **Starting with the December 2019 .NET Framework SameSite servicing updates** (previewed in the November 2019 Preview of Quality Rollup): With `cookieSameSite="None"` or <xref:System.Web.SameSiteMode.None?displayProperty=nameWithType>, ASP.NET explicitly emits `SameSite=None` in the `Set-Cookie` header instead of omitting the attribute.
+| Installed runtime | Forms/session default | `None` emits |
+|:------------------|:----------------------|:-------------|
+| .NET Framework 4.x earlier than 4.7.2 | No attribute (no `SameSite` support) | n/a |
+| .NET Framework 4.7.2 or 4.8 before the December 2019 update | No attribute | No attribute |
+| .NET Framework 4.7.2 or 4.8 with the December 2019 or later updates, and all .NET Framework 4.8.1 releases | `SameSite=Lax` | `SameSite=None` |
 
 This distinction affects client compatibility:
 
-- **Modern browsers** reject cookies that emit `SameSite=None` unless the cookie also includes the `Secure` attribute (HTTPS).
+- **Modern browsers** reject cookies that emit `SameSite=None` unless the cookie also includes the `Secure` attribute (HTTPS). Chromium-based browsers, such as Chrome and Edge, also treat a cookie without a `SameSite` attribute as `SameSite=Lax`, so omitting the attribute doesn't restore cross-site behavior in those browsers. With `Lax`, browsers don't send the cookies on cross-site POSTs (such as OpenID Connect or WS-Federation `form_post` responses and returns from payment providers) or in cross-site iframes.
 - **Older clients** that implemented the 2016 `SameSite` draft (such as Safari on iOS 12 and some earlier versions of Chrome and Safari) treat an explicit `SameSite=None` value as `SameSite=Strict` or reject the cookie. A `cookieSameSite="None"` workaround that omitted the attribute on an unpatched .NET Framework 4.8 installation begins to emit `SameSite=None` after you install servicing updates and can break those older clients.
 
 #### Suggestion

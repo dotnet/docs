@@ -1,4 +1,3 @@
-Imports System.Runtime.ExceptionServices
 Imports Microsoft.Extensions.Logging
 
 Public Class ResourceWorker
@@ -10,25 +9,34 @@ Public Class ResourceWorker
 
     ' <CleanupExample>
     Public Sub Run()
-        Dim cleanupException As Exception = Nothing
+        Dim primarySucceeded As Boolean = False
 
+        Try
+            PerformPrimaryOperation()
+            primarySucceeded = True
+        Finally
+            Try
+                CleanupResource()
+            Catch ex As Exception When Not primarySucceeded
+                ' The primary operation already failed. Log on a best-effort basis
+                ' and swallow the cleanup exception so it doesn't mask the original failure.
+                TryLogCleanupFailure(ex)
+            End Try
+        End Try
+    End Sub
+
+    Public Sub RunWithBestEffortCleanup()
         Try
             PerformPrimaryOperation()
         Finally
             Try
                 CleanupResource()
             Catch ex As Exception
-                ' Don't throw here: a new exception would mask any in-flight exception.
-                cleanupException = ex
+                ' Best-effort cleanup: log without throwing so neither success nor
+                ' an in-flight exception from PerformPrimaryOperation is affected.
                 TryLogCleanupFailure(ex)
             End Try
         End Try
-
-        ' This line runs only when PerformPrimaryOperation succeeded.
-        ' Report the cleanup failure instead of returning success.
-        If cleanupException IsNot Nothing Then
-            ExceptionDispatchInfo.Throw(cleanupException)
-        End If
     End Sub
 
     Private Sub TryLogCleanupFailure(ex As Exception)

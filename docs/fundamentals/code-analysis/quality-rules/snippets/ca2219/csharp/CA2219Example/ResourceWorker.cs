@@ -1,4 +1,3 @@
-using System.Runtime.ExceptionServices;
 using Microsoft.Extensions.Logging;
 
 public class ResourceWorker
@@ -13,8 +12,30 @@ public class ResourceWorker
     // <CleanupExample>
     public void Run()
     {
-        Exception? cleanupException = null;
+        bool primarySucceeded = false;
 
+        try
+        {
+            PerformPrimaryOperation();
+            primarySucceeded = true;
+        }
+        finally
+        {
+            try
+            {
+                CleanupResource();
+            }
+            catch (Exception ex) when (!primarySucceeded)
+            {
+                // The primary operation already failed. Log on a best-effort basis
+                // and swallow the cleanup exception so it doesn't mask the original failure.
+                TryLogCleanupFailure(ex);
+            }
+        }
+    }
+
+    public void RunWithBestEffortCleanup()
+    {
         try
         {
             PerformPrimaryOperation();
@@ -27,17 +48,10 @@ public class ResourceWorker
             }
             catch (Exception ex)
             {
-                // Don't throw here: a new exception would mask any in-flight exception.
-                cleanupException = ex;
+                // Best-effort cleanup: log without throwing so neither success nor
+                // an in-flight exception from PerformPrimaryOperation is affected.
                 TryLogCleanupFailure(ex);
             }
-        }
-
-        // This line runs only when PerformPrimaryOperation succeeded.
-        // Report the cleanup failure instead of returning success.
-        if (cleanupException is not null)
-        {
-            ExceptionDispatchInfo.Throw(cleanupException);
         }
     }
 

@@ -7,7 +7,7 @@ ai-usage: ai-assisted
 
 #### Details
 
-When you install .NET Framework 4.7.2 or 4.8 on a machine, ASP.NET replaces `System.Web` in place. After you also install the December 2019 .NET Framework SameSite servicing updates (previewed in the November 2019 Preview of Quality Rollup), the `Set-Cookie` response headers that your application emits can change, even when the application still targets an earlier .NET Framework version (such as `<httpRuntime targetFramework="4.5.2" />`).
+.NET Framework 4.x releases are in-place updates, so all ASP.NET apps that run on .NET Framework 4.x on a machine share the same `System.Web.dll`, regardless of their `targetFramework`. On .NET Framework 4.7.2 or later with the December 2019 .NET Framework SameSite servicing update (previewed in the November 2019 Preview of Quality Rollup) or any later cumulative update, including every .NET Framework 4.8.1 release, the `Set-Cookie` response headers that your application emits can change, even when the application still targets an earlier .NET Framework version (such as `<httpRuntime targetFramework="4.5.2" />`).
 
 Specifically, these servicing updates change the default `SameSite` value from `None` to `Lax`, so ASP.NET adds `SameSite=Lax` by default to the `Set-Cookie` headers for both:
 

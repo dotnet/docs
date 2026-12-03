@@ -22,9 +22,9 @@ You can declare identifiers that match C# keywords by using the `@` prefix on th
 For a complete definition of valid identifiers, see the [Identifiers article in the C# Language Specification](~/_csharpstandard/standard/lexical-structure.md#643-identifiers).
 
 > [!IMPORTANT]
-> [The C# language specification](~/_csharpstandard/standard/lexical-structure.md#643-identifiers) allows letter (Lu, Ll, Lt, Lm, Lo, or Nl), digit (Nd), connecting (Pc), combining (Mn or Mc), and formatting (Cf) categories in identifiers, subject to the rules for the first character. The underscore (`_`) is also allowed. The compiler reports an error for invalid characters in identifiers.
+> [The C# language specification](~/_csharpstandard/standard/lexical-structure.md#643-identifiers) incorrectly allows letter (Lu, Ll, Lt, Lm, Lo, or Nl), digit (Nd), connecting (Pc), combining (Mn or Mc), and formatting (Cf) categories in identifiers. The compiler correctly reports an error for invalid characters in identifiers.
 >
-> The compiler doesn't currently support characters outside the Basic Multilingual Plane (code points above U+FFFF) in identifiers. This limitation applies regardless of Unicode category. For example, `价` (U+4EF7, Lo) is a valid identifier, but `𠀀` (U+20000, Lo) and `𐐀` (U+10400, Lu) aren't supported. For more information, see [dotnet/csharplang#1742](https://github.com/dotnet/csharplang/issues/1742).
+> C# doesn't currently support characters outside the Basic Multilingual Plane (code points above U+FFFF) in identifiers. This limitation applies regardless of Unicode category. For example, `价` (U+4EF7, Lo) is a valid identifier, but `𠀀` (U+20000, Lo) and `𐐀` (U+10400, Lu) aren't supported. For more information, see [dotnet/csharplang#1742](https://github.com/dotnet/csharplang/issues/1742).
 
 ## Naming conventions
 

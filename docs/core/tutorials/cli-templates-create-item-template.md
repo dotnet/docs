@@ -2,11 +2,11 @@
 title: Create an item template for dotnet new - .NET CLI
 titleSuffix: ""
 description: Learn how to create an item template for the dotnet new command. Item templates can contain any number of files.
-author: adegeo
+author: BillWagner
 ms.date: 10/23/2025
 ai-usage: ai-assisted
 ms.topic: tutorial
-ms.author: adegeo
+ms.author: wiwagn
 ---
 
 # Tutorial: Create an item template

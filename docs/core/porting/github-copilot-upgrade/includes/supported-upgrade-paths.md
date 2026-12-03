@@ -1,6 +1,6 @@
 ---
-author: adegeo
-ms.author: adegeo
+author: BillWagner
+ms.author: wiwagn
 ms.date: 07/07/2026
 ms.topic: include
 ---

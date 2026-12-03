@@ -2,7 +2,7 @@
 title: "NETSDK1247: A file required for publishing was not found"
 description: Learn how to resolve .NET SDK error NETSDK1247 when single-file publishing with --no-build can't find a required input file.
 ms.topic: error-reference
-ms.date: 11/16/2026
+ms.date: 12/03/2026
 ai-usage: ai-generated
 f1_keywords:
 - NETSDK1247
@@ -15,25 +15,48 @@ This error occurs when you publish a single-file app with `--no-build` and a fil
 
 ## Common causes
 
+- The properties that influence restore didn't have the same values for every command. For example, you passed a runtime identifier to `dotnet restore` and `dotnet publish` but not to `dotnet build`, so the build didn't produce the runtime-specific inputs that publishing needs.
+- The build and publish commands used different configurations. For projects that target .NET 8 or later, `dotnet build` uses the `Debug` configuration by default, but `dotnet publish` uses the `Release` configuration by default.
 - Build outputs or intermediate files, such as the assembly in the `obj` directory, were deleted or weren't copied to the environment where you run `dotnet publish`.
-- The earlier build didn't produce the inputs needed for the requested configuration, target framework, runtime identifier, or self-contained setting.
 
 ## Resolve the error
 
-To regenerate the required inputs, remove `--no-build` and publish again. For example:
+Build and publish depend on restore getting the correct inputs. To fix the error, set every property that influences restore at restore time, and use the same values in your later build and publish commands. These properties include the target framework, the runtime identifier, and publish properties such as `PublishSingleFile`, `PublishSelfContained`, `PublishTrimmed`, `PublishAot`, and `PublishReadyToRun`.
 
-```dotnetcli
-dotnet publish -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true
+To keep these values consistent, set them in your project file instead of on the command line. For example:
+
+```xml
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PublishSingleFile>true</PublishSingleFile>
+    <PublishSelfContained>true</PublishSelfContained>
+  </PropertyGroup>
+
+</Project>
 ```
 
-To keep separate build and publish steps, ensure the earlier build produces the inputs required by the publish operation's `Configuration`, `TargetFramework`, `RuntimeIdentifier`, and `SelfContained` values. Preserve the required build outputs and intermediate files between steps. For example, run both commands from the same project directory:
+To publish for more than one runtime, list them in the `RuntimeIdentifiers` property instead, so that restore gets the assets for each one. Then pass the same `-r` option to each later command.
+
+With these properties in the project file, restore the project, and then publish it:
 
 ```dotnetcli
-dotnet build -c Release -r win-x64 --self-contained false
-dotnet publish -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true --no-build
+dotnet restore
+dotnet publish -c Release --no-restore
 ```
 
-You can enable `PublishSingleFile` at publish time if all required build inputs exist. For a self-contained app, use `--self-contained true` for both commands.
+For a framework-dependent app, you can also build and publish in separate steps. Use the same configuration for both commands, and keep the build outputs and intermediate files between the steps:
+
+```dotnetcli
+dotnet restore
+dotnet build -c Release --no-restore
+dotnet publish -c Release --no-build --no-restore
+```
+
+Don't publish a self-contained app with `--no-build`. `PublishSelfContained` applies only when you publish, so a separate `dotnet build` produces framework-dependent outputs, and the published app might not start. Instead, let `dotnet publish` build the app.
 
 ## See also
 

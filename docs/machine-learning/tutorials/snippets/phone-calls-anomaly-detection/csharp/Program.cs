@@ -41,7 +41,9 @@ int DetectPeriod(MLContext mlContext, IDataView phoneCalls)
     Console.WriteLine($"Period of the series is: {period}.");
     // </SnippetDisplayPeriod>
 
+    // <SnippetReturnPeriod>
     return period;
+    // </SnippetReturnPeriod>
 }
 
 void DetectAnomaly(MLContext mlContext, IDataView phoneCalls, int period)
@@ -53,7 +55,7 @@ void DetectAnomaly(MLContext mlContext, IDataView phoneCalls, int period)
     var options = new SrCnnEntireAnomalyDetectorOptions()
     {
         Threshold = 0.3,
-        Sensitivity = 64.0,
+        Sensitivity = 87.0,
         DetectMode = SrCnnDetectMode.AnomalyAndMargin,
         Period = period,
     };
@@ -70,7 +72,7 @@ void DetectAnomaly(MLContext mlContext, IDataView phoneCalls, int period)
     // </SnippetCreateEnumerableForResult>
 
     // <SnippetDisplayHeader>
-    Console.WriteLine("Index,Data,Anomaly,AnomalyScore,Mag,ExpectedValue,BoundaryUnit,UpperBoundary,LowerBoundary");
+    Console.WriteLine("Index,Anomaly,ExpectedValue,UpperBoundary,LowerBoundary");
     // </SnippetDisplayHeader>
 
     // <SnippetDisplayAnomalyDetectionResults>

@@ -17,7 +17,7 @@ In this tutorial, you learn how to:
 > * Detect period for a time series
 > * Detect anomaly for a periodical time series
 
-You can find the source code for this tutorial at the [dotnet/samples](https://github.com/dotnet/samples/tree/main/machine-learning/tutorials/PhoneCallsAnomalyDetection) repository.
+To run the [completed sample project](https://github.com/dotnet/docs/tree/main/docs/machine-learning/tutorials/snippets/phone-calls-anomaly-detection/csharp) as-is, use the .NET 11 SDK.
 
 ## Prerequisites
 
@@ -29,23 +29,23 @@ You can find the source code for this tutorial at the [dotnet/samples](https://g
 
 1. Create a C# **Console Application** called "PhoneCallsAnomalyDetection". Select **Next**.
 
-2. Choose .NET 8 as the target framework. Select **Create**.
+1. Choose .NET 8 as the target framework. Select **Create**.
 
-3. Create a directory named *Data* in your project to save your data set files.
+1. Create a directory named *Data* in your project to save your data set files.
 
-4. Install the **Microsoft.ML NuGet Package** version **1.5.2**:
+1. Install version **6.0.0** of the **Microsoft.ML** NuGet package:
 
     1. In Solution Explorer, right-click on your project and select **Manage NuGet Packages**.
     1. Choose "nuget.org" as the Package source.
     1. Select the **Browse** tab.
     1. Search for **Microsoft.ML**.
-    1. Select **Microsoft.ML** from the list of packages and choose version **1.5.2** from the **Version** dropdown.
+    1. Select **Microsoft.ML** from the list of packages and choose version **6.0.0** from the **Version** dropdown.
     1. Select the **Install** button.
     1. Select the **OK** button on the **Preview Changes** dialog and then select the **I Accept** button on the **License Acceptance** dialog if you agree with the license terms for the packages listed.
 
-    Repeat these steps for **Microsoft.ML.TimeSeries** version **1.5.2**.
+    Repeat these steps for **Microsoft.ML.TimeSeries** version **6.0.0**.
 
-5. Add the following `using` directives at the top of your *Program.cs* file:
+1. Add the following `using` directives at the top of your *Program.cs* file:
 
     [!code-csharp[AddUsings](./snippets/phone-calls-anomaly-detection/csharp/Program.cs#AddUsings "Add necessary usings")]
 
@@ -152,7 +152,7 @@ In the first step, you invoke the `DetectSeasonality` function to determine the 
 
 4. Return the period value.
 
-    [!code-csharp[ReturnPeriod](./snippets/phone-calls-anomaly-detection/csharp/Program.cs#L52)]
+    :::code language="csharp" source="./snippets/phone-calls-anomaly-detection/csharp/Program.cs" id="SnippetReturnPeriod":::
 
 5. Add the following call to the `DetectPeriod` method below the call to the `LoadFromTextFile()` method:
 
@@ -197,13 +197,13 @@ In this step, you use the <xref:Microsoft.ML.TimeSeriesCatalog.DetectEntireAnoma
 
     [!code-csharp[DisplayHeader](./snippets/phone-calls-anomaly-detection/csharp/Program.cs#DisplayHeader)]
 
-    You'll display the following information in your change point detection results:
+    The anomaly detection results contain these columns:
 
     * `Index` is the index of each point.
     * `Anomaly` is the indicator of whether each point is detected as anomaly.
     * `ExpectedValue` is the estimated value of each point.
-    * `LowerBoundary` is the lowest value each point can be to not be an anomaly.
     * `UpperBoundary` is the highest value each point can be to not be an anomaly.
+    * `LowerBoundary` is the lowest value each point can be to not be an anomaly.
 
 6. Iterate through the `predictions` `IEnumerable` and display the results with the following code:
 
@@ -215,48 +215,28 @@ In this step, you use the <xref:Microsoft.ML.TimeSeriesCatalog.DetectEntireAnoma
 
 ## Anomaly detection results
 
-Run the application. Your results should be similar to the following. During processing, messages are displayed. You may see warnings or processing messages. Some messages have been removed from the following results for clarity.
+Run the application. It detects a period of 7 and flags points at indices 28, 44, 56, and 70. The following excerpt shows the first three rows and all four anomalies. Your boundary values might differ slightly.
 
 ```console
 Detect period of the series
 Period of the series is: 7.
 Detect anomaly points in the series
-Index   Data    Anomaly AnomalyScore    Mag     ExpectedValue   BoundaryUnit    UpperBoundary   LowerBoundary
-0,0,36.841787256739266,41.14206982401966,32.541504689458876
-1,0,35.67303618137362,39.97331874865401,31.372753614093227
-2,0,34.710132999891826,39.029491313022824,30.390774686760828
-3,0,33.44765248883495,37.786086547816545,29.10921842985335
-4,0,28.937110922276364,33.25646923540736,24.61775260914537
-5,0,5.143895892785781,9.444178460066171,0.843613325505391
-6,0,5.163325228419392,9.463607795699783,0.8630426611390014
-7,0,36.76414836240396,41.06443092968435,32.46386579512357
-8,0,35.77908590657007,40.07936847385046,31.478803339289676
-9,0,34.547259536635245,38.847542103915636,30.246976969354854
-10,0,33.55193524820608,37.871293561337076,29.23257693507508
-11,0,29.091800129624648,33.392082696905035,24.79151756234426
-12,0,5.154836630338823,9.455119197619213,0.8545540630584334
-13,0,5.234332502492464,9.534615069772855,0.934049935212073
-14,0,36.54992549471526,40.85020806199565,32.24964292743487
-15,0,35.79526470980883,40.095547277089224,31.494982142528443
-16,0,34.34099013096804,38.64127269824843,30.040707563687647
-17,0,33.61201516582131,37.9122977331017,29.31173259854092
-18,0,29.223563320561812,33.5238458878422,24.923280753281425
-19,0,5.170512168851533,9.470794736131923,0.8702296015711433
-20,0,5.2614938889462834,9.561776456226674,0.9612113216658926
-21,0,36.37103858487317,40.67132115215356,32.07075601759278
-22,0,35.813544599026855,40.113827166307246,31.513262031746464
-23,0,34.05600492733225,38.356287494612644,29.755722360051863
-24,0,33.65828319077884,37.95856575805923,29.358000623498448
-25,0,29.381125690882463,33.681408258162854,25.080843123602072
-26,0,5.261543539820418,9.561826107100808,0.9612609725400283
-27,0,5.4873712582971805,9.787653825577571,1.1870886910167897
-28,1,36.504694001629254,40.804976568909645,32.20441143434886  <-- alert is on, detected anomaly
+Index,Anomaly,ExpectedValue,UpperBoundary,LowerBoundary
+0,0,36.841787256739266,41.00205318674157,32.68152132673696
+1,0,35.67303618137362,39.83330211137592,31.512770251371315
+2,0,34.710132999891826,38.88885357195777,30.531412427825884
+...
+28,1,36.504694001629254,40.66495993163156,32.34442807162695,  <-- alert is on! detected anomaly
+...
+44,1,33.06370143379212,37.07343550868988,29.053967358894358,  <-- alert is on! detected anomaly
+...
+56,1,34.35814874418968,38.299823545241985,30.41647394313737,  <-- alert is on! detected anomaly
+...
+70,1,35.22957940044675,39.369768224785425,31.089390576108084,  <-- alert is on! detected anomaly
 ...
 ```
 
 Congratulations! You've now successfully built machine learning models for detecting period and anomaly on a periodical series.
-
-You can find the source code for this tutorial at the [dotnet/samples](https://github.com/dotnet/samples/tree/main/machine-learning/tutorials/PhoneCallsAnomalyDetection) repository.
 
 In this tutorial, you learned how to:
 > [!div class="checklist"]

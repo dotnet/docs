@@ -1,11 +1,11 @@
 ---
 title: Create a project template for dotnet new
 description: Learn how to create a project template for the dotnet new command.
-author: adegeo
+author: BillWagner
 ms.date: 10/23/2025
 ai-usage: ai-assisted
 ms.topic: tutorial
-ms.author: adegeo
+ms.author: wiwagn
 ---
 
 # Tutorial: Create a project template

@@ -11,7 +11,6 @@ helpviewer_keywords:
   - "warnings, portability"
   - "interoperability rules"
   - "warnings, interoperability"
-author: gewarren
 ---
 # Portability and interoperability rules
 

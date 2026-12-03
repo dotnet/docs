@@ -7,7 +7,6 @@ helpviewer_keywords:
   - "interoperation with unmanaged code, exposing .NET Core components"
   - "COM interop, exposing COM components"
 ms.assetid: 21271167-fe7f-46ba-a81f-a6812ea649d4
-author: "jkoritzinsky"
 ---
 
 # Expose .NET Core components to COM

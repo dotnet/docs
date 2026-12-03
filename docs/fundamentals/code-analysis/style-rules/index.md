@@ -2,7 +2,6 @@
 title: Code-style rules overview
 description: Learn about the different .NET code-style rules and categories.
 ms.date: 07/09/2026
-author: gewarren
 ---
 # Code-style rules
 

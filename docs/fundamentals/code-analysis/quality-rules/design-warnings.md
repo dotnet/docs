@@ -8,7 +8,6 @@ helpviewer_keywords:
 - design rules
 - managed code analysis rules, design rules
 - rules, design
-author: gewarren
 ---
 # Design rules
 

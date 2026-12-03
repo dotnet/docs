@@ -1,7 +1,6 @@
 ---
 title: Explore union types in C#
 description: "Union types let a single value hold one of a fixed set of types. Learn to declare union types, match their cases exhaustively, build custom unions, and use them with generics."
-author: billwagner
 ms.service: dotnet-csharp
 ms.topic: tutorial
 ms.date: 10/19/2026

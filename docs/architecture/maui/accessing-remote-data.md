@@ -1,7 +1,6 @@
 ---
 title: Accessing Remote Data
 description: Communicating with Web APIs in .NET MAUI
-author: michaelstonis
 no-loc: [MAUI]
 ms.date: 05/30/2024
 ---

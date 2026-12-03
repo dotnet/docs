@@ -2,7 +2,6 @@
 title: "How to: Read application settings"
 description: Learn how to read application settings from an app.config file in .NET Framework.
 ms.author: gewarren
-author: gewarren
 ms.date: 03/10/2022
 ---
 # How to: Read application settings

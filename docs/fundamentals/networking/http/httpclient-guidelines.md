@@ -1,7 +1,6 @@
 ---
 title: HttpClient guidelines for .NET
 description: Learn about using HttpClient instances to send HTTP requests and how you can manage clients using IHttpClientFactory in your .NET apps.
-author: gewarren
 ms.date: 10/22/2025
 ai-usage: ai-assisted
 ---

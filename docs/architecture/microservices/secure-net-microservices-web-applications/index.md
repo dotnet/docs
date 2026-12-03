@@ -1,7 +1,6 @@
 ---
 title: Securing .NET Microservices and Web Applications
 description: Security in .NET Microservices and Web Applications - Get to know the authentication options in ASP.NET Core web applications.
-author: mjrousos
 ms.date: 11/03/2026
 ms.custom: sfi-ropc-nochange
 ---

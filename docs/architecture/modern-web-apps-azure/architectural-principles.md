@@ -1,7 +1,6 @@
 ---
 title: Architectural principles
 description: Architect Modern Web Applications with ASP.NET Core and Azure | Architectural principles
-author: ardalis
 ms.date: 12/12/2021
 ---
 # Architectural principles

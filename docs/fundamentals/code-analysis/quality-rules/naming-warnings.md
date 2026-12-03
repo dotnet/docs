@@ -8,7 +8,6 @@ helpviewer_keywords:
 - managed code analysis rules, naming rules
 - naming rules
 - rules, naming
-author: gewarren
 ---
 # Naming rules
 

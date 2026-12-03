@@ -1,7 +1,6 @@
 ---
 title: .NET samples and tutorials
 description: Information on samples and tutorials for .NET Core, ASP.NET Core, and the C# language that help you learn about .NET.
-author: BillWagner
 ms.date: 02/01/2021
 ---
 

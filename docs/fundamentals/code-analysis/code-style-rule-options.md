@@ -2,7 +2,6 @@
 title: .NET code style rule options
 description: Learn how to specify .NET code style options.
 ms.date: 10/22/2025
-author: gewarren
 ai-usage: ai-assisted
 ---
 # Code-style rule options

@@ -1,7 +1,6 @@
 ---
 title: Common client-side web technologies
 description: Architect Modern Web Applications with ASP.NET Core and Azure | Common client-side web technologies
-author: ardalis
 no-loc: [Blazor]
 ms.date: 12/12/2021
 ---

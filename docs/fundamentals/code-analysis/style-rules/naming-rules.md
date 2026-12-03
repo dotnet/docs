@@ -2,7 +2,6 @@
 title: Code-style naming rules
 description: Learn about the .NET code-style rules for naming code elements.
 ms.date: 09/25/2020
-author: gewarren
 dev_langs:
 - CSharp
 - VB

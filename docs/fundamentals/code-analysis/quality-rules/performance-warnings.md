@@ -9,7 +9,6 @@ helpviewer_keywords:
 - performance rules
 - performance, rules
 - managed code analysis rules, performance rules
-author: gewarren
 ---
 # Performance rules
 

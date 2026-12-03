@@ -14,7 +14,6 @@ helpviewer.keywords:
   - "IXCLRDataProcess::GetRuntimeNameByAddress Method [.NET Framework debugging]"
 topic_type:
   - "apiref"
-author: "tommcdon"
 ---
 # IXCLRDataProcess::GetRuntimeNameByAddress Method
 

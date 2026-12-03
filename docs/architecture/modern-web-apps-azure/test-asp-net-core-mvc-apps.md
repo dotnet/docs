@@ -1,7 +1,6 @@
 ---
 title: Test ASP.NET Core MVC apps
 description: Architect Modern Web Applications with ASP.NET Core and Azure | Test ASP.NET Core MVC Apps
-author: ardalis
 ms.date: 12/12/2021
 ---
 

@@ -9,7 +9,6 @@ helpviewer_keywords:
 - naming rules
 - rules, naming
 author: gewarren
-ms.author: gewarren
 ---
 # Naming rules
 

@@ -2,7 +2,6 @@
 title: Developing ASP.NET Core MVC apps
 description: Architect Modern Web Applications with ASP.NET Core and Azure | developing ASP.NET Core MVC Apps
 author: ardalis
-ms.author: wiwagn
 ms.date: 10/30/2026
 no-loc: [Blazor, WebAssembly]
 ms.custom: sfi-ropc-nochange

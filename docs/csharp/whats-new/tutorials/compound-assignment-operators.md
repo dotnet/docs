@@ -2,7 +2,6 @@
 title: Explore user-defined instance compound assignment operators
 description: "C# 14 enables user-defined instance compound assignment operators. These operators can provide better performance by minimizing allocations or copy operations. Learn how to create these operators."
 author: billwagner
-ms.author: wiwagn
 ms.service: dotnet-csharp
 ms.topic: tutorial
 ms.date: 11/14/2025

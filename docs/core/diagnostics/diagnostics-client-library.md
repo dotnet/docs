@@ -3,7 +3,6 @@ title: Diagnostics client library
 description: In this article, you'll learn how to use Microsoft.Diagnostics.NETCore.Client library to write your custom diagnostic tool.
 ms.date: 06/22/2021
 author: tommcdon
-ms.author: tommcdon
 ---
 
 # Diagnostics client library

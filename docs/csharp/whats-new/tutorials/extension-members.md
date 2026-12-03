@@ -2,7 +2,6 @@
 title: Explore extension members in C# 14 and C# 15 to enhance existing types
 description: "C# 14 extension members add properties and operators to existing types. C# 15 extension indexers add indexed access. Learn both with runnable Point and Path examples."
 author: billwagner
-ms.author: wiwagn
 ms.service: dotnet-csharp
 ms.topic: tutorial
 ms.date: 10/19/2026

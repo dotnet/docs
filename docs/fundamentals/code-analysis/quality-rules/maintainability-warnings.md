@@ -9,7 +9,6 @@ helpviewer_keywords:
 - managed code analysis rules, maintainability rules
 - maintainability rules
 author: gewarren
-ms.author: gewarren
 ---
 # Maintainability rules
 

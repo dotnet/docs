@@ -2,7 +2,6 @@
 title: Unit testing F# in .NET with dotnet test and TUnit
 description: Learn unit test concepts for F# in .NET through an interactive experience building a sample solution step-by-step using dotnet test and TUnit.
 author: thomhurst
-ms.author: wiwagn
 ms.date: 11/03/2026
 ai-usage: ai-assisted
 dev_langs:

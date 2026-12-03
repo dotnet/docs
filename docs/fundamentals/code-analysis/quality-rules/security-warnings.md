@@ -10,7 +10,6 @@ helpviewer_keywords:
 - managed code analysis rules, security rules
 - rules, security
 author: gewarren
-ms.author: gewarren
 ---
 # Security rules
 

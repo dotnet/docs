@@ -6,7 +6,6 @@ author: BillWagner
 ms.date: 10/23/2025
 ai-usage: ai-assisted
 ms.topic: tutorial
-ms.author: wiwagn
 ---
 
 # Tutorial: Create an item template

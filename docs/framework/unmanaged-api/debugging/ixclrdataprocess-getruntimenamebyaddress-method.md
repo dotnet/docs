@@ -15,7 +15,6 @@ helpviewer.keywords:
 topic_type:
   - "apiref"
 author: "tommcdon"
-ms.author: "tommcdon"
 ---
 # IXCLRDataProcess::GetRuntimeNameByAddress Method
 

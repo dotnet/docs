@@ -2,7 +2,6 @@
 title: Get started with Visual Basic and MSTest
 description: Learn unit test concepts in .NET through an interactive experience building a sample Visual Basic solution step-by-step using MSTest.
 author: billwagner
-ms.author: wiwagn
 ms.date: 11/05/2026
 ai-usage: ai-assisted
 ---

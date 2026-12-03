@@ -2,7 +2,6 @@
 title: Explore closed hierarchies in C#
 description: "A closed hierarchy restricts a base type's direct subtypes to one assembly so the compiler can verify exhaustive matches. Learn to declare closed hierarchies, decide what to seal, and use them with generics."
 author: billwagner
-ms.author: wiwagn
 ms.service: dotnet-csharp
 ms.topic: tutorial
 ms.date: 10/19/2026

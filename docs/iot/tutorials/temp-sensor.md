@@ -1,7 +1,6 @@
 ---
 title: Read environmental conditions from a sensor
 description: Learn how to read temperature, barometric pressure, and humidity with the .NET IoT Libraries.
-author: camsoper
 ms.date: 03/07/2026
 ms.topic: tutorial
 ---

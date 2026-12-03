@@ -2,7 +2,6 @@
 title: Best practices for writing unit tests
 description: Learn best practices for writing unit tests that drive code quality and resilience for .NET Core and .NET Standard projects.
 author: jpreese
-ms.author: wiwagn
 ms.date: 11/05/2026
 ms.custom: devdivchpfy22
 ai-usage: ai-assisted

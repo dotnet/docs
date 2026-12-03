@@ -1,7 +1,6 @@
 ---
 title: Read values from an analog-to-digital converter
 description: Learn how to read variable voltage values using an analog-to-digital converter.
-author: camsoper
 ms.date: 03/07/2026
 ms.topic: tutorial
 ---

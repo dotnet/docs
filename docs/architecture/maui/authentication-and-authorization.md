@@ -1,7 +1,6 @@
 ---
 title: Authentication and Authorization
 description: Providing security and identity management for .NET MAUI application
-author: michaelstonis
 no-loc: [MAUI]
 ms.date: 10/30/2026
 ms.custom: sfi-image-nochange

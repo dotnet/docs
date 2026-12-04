@@ -76,6 +76,19 @@ When you define a new type, the kind you choose shapes how your code behaves. Us
 
 More than one option is often reasonable.
 
+### Type comparison matrix
+
+The following table summarizes the key default characteristics and differences between `class`, `struct`, `record class`, and `record struct`:
+
+| Feature | `class` | `struct` | `record class` (`record`) | `record struct` |
+| --- | --- | --- | --- | --- |
+| **Category** | Reference type (heap allocated) | Value type (inline storage) | Reference type (heap allocated) | Value type (inline storage) |
+| **Default equality** | Reference equality (<xref:System.Object.ReferenceEquals*>) | Value equality (reflection-based field comparison via <xref:System.ValueType.Equals*>) | Synthesized value equality (strongly typed, efficient member comparison) | Synthesized value equality (strongly typed, efficient member comparison) |
+| **Inheritance** | Single class inheritance; multiple interfaces | No struct inheritance; multiple interfaces | Single record class inheritance; multiple interfaces | No struct inheritance; multiple interfaces |
+| **Nondestructive mutation (`with`)** | Not supported | Supported via `with` expressions | Supported via `with` expressions | Supported via `with` expressions |
+
+In addition, `record` types (`record class` and `record struct`) include a compiler-generated `ToString` override that formats the type name and public property and field values. See [Classes](classes.md), [Structs](structs.md), and [Records](records.md) for more details as you choose a type.
+
 ## Compile-time type and run-time type
 
 A variable can have different types at compile time and run time. The *compile-time type* is the declared or inferred type in source code. The *run-time type* is the actual type of the instance the variable refers to. The run-time type must be the same as the compile-time type, or a type that derives from it or implements it. An assignment is only valid when an implicit conversion exists from the run-time type to the compile-time type, such as an identity, reference, boxing, or numeric conversion.

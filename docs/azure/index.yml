@@ -33,9 +33,9 @@ highlightedContent:
     - itemType: tutorial
       title: Authentication end-to-end in App Service
       url: /azure/app-service/app-service-web-tutorial-auth-aad
-    - itemType: learn
-      title: Secure custom APIs with Microsoft Identity
-      url: /training/modules/identity-secure-custom-api/
+    - itemType: quickstart
+      title: Protect an ASP.NET Core web API with Microsoft Identity
+      url: /entra/msidweb/getting-started/quickstart-webapi
     - itemType: get-started
       title: Azure SDK for .NET
       url: sdk/azure-sdk-for-dotnet.md
@@ -56,12 +56,12 @@ conceptualContent:
         - itemType: learn
           text: Host a web app with Azure App Service
           url: /training/modules/host-a-web-app-with-azure-app-service/
-        - itemType: learn
-          text: Develop, test, and deploy an Azure Function with Visual Studio
-          url: /training/modules/develop-test-deploy-azure-functions-with-visual-studio/
-        - itemType: learn
-          text: Publish and manage your APIs with Azure API Management
-          url: /training/modules/publish-manage-apis-with-azure-api-management/
+        - itemType: how-to-guide
+          text: Develop Azure Functions with Visual Studio
+          url: /azure/azure-functions/functions-develop-vs?pivots=isolated
+        - itemType: tutorial
+          text: Import and publish an API with Azure API Management
+          url: /azure/api-management/import-and-publish
         - itemType: tutorial
           text: ASP.NET Core web app with App Service and Azure SQL Database
           url: /azure/app-service/app-service-web-tutorial-dotnet-sqldatabase
@@ -83,13 +83,13 @@ conceptualContent:
           text: Deploy an app to Azure Kubernetes Service
           url: /azure/aks/automatic/quick-automatic-from-code
         - itemType: learn
-          text: Create and deploy a cloud-native ASP.NET Core microservice
-          url: /training/modules/microservices-aspnet-core/
-        - itemType: tutorial
-          text: Dynamic configuration and feature flags using Azure App Config
-          url: /azure/azure-app-configuration/use-feature-flags-dotnet-core
+          text: Create cloud-native apps and services with .NET and ASP.NET Core
+          url: /training/paths/create-microservices-with-dotnet/
+        - itemType: reference
+          text: Feature management in .NET with Azure App Configuration
+          url: /azure/azure-app-configuration/feature-management-dotnet-reference
         - itemType: how-to-guide
-          text: Deploy a .NET Core app to Azure Container Registry
+          text: Deploy an ASP.NET Core app to Azure Container Registry
           url: /visualstudio/containers/hosting-web-apps-in-docker
     - title: Create intelligent apps with AI
       links:
@@ -133,12 +133,12 @@ conceptualContent:
           url: /azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=csharp
     - title: Create mobile apps
       links:
-        - itemType: learn
+        - itemType: how-to-guide
           text: Consume REST web services in .NET MAUI apps
-          url: /training/modules/consume-rest-services-maui/
-        - itemType: overview
-          text: Mobile architecture design
-          url: /azure/architecture/guide/mobile/mobile-start-here
+          url: /dotnet/maui/data-cloud/rest
+        - itemType: tutorial
+          text: Send push notifications to .NET MAUI apps with Azure Notification Hubs
+          url: /dotnet/maui/data-cloud/push-notifications
     - title: Work with storage & data
       links:
         - itemType: concept
@@ -150,32 +150,32 @@ conceptualContent:
         - itemType: quickstart
           text: Use .NET to query Azure Database for PostgreSQL
           url: /azure/postgresql/connectivity/connect-csharp
-        - itemType: concept
-          text: Use the Repository Pattern with Azure Cosmos DB
-          url: https://devblogs.microsoft.com/cosmosdb/azure-cosmos-db-repository-net-sdk-v-1-0-4/
+        - itemType: how-to-guide
+          text: Get started with Azure Cosmos DB for NoSQL using .NET
+          url: /azure/cosmos-db/how-to-dotnet-get-started
         - itemType: learn
-          text: Persist and retrieve relational data with Entity Framework Core
-          url: /training/modules/persist-data-ef-core/
-        - itemType: learn
-          text: Build a .NET Core app with Azure Cosmos DB in Visual Studio Code
-          url: /training/modules/build-cosmos-db-app-with-vscode/
-        - itemType: learn
-          text: Store application data with Azure Blob storage
-          url: /training/modules/store-app-data-with-azure-blob-storage/
+          text: Use a database with minimal API and Entity Framework Core
+          url: /training/modules/build-web-api-minimal-database/
+        - itemType: quickstart
+          text: Use Azure Cosmos DB for NoSQL with .NET
+          url: /azure/cosmos-db/quickstart-dotnet
+        - itemType: quickstart
+          text: Store application data with Azure Blob Storage and .NET
+          url: /azure/storage/blobs/storage-quickstart-blobs-dotnet
     - title: Authentication and security
       links:
         - itemType: overview
-          text: Microsoft identity platform (Azure AD) overview
+          text: Microsoft identity platform and Microsoft Entra ID overview
           url: /azure/active-directory/develop/
-        - itemType: learn
-          text: Secure your application by using OpenID Connect and Azure AD
-          url: /training/modules/secure-app-with-oidc-and-azure-ad/
-        - itemType: learn
-          text: Secure custom APIs with Microsoft Identity
-          url: /training/modules/identity-secure-custom-api/
-        - itemType: learn
-          text: Secure an ASP.NET Core web app with the ASP.NET Identity framework
-          url: /training/modules/secure-aspnet-core-identity/
+        - itemType: concept
+          text: OpenID Connect on the Microsoft identity platform
+          url: /entra/identity-platform/v2-protocols-oidc
+        - itemType: tutorial
+          text: Build and secure an ASP.NET Core web API with Microsoft Identity
+          url: /entra/identity-platform/tutorial-web-api-dotnet-core-build-app
+        - itemType: overview
+          text: Introduction to ASP.NET Core Identity
+          url: /aspnet/core/security/authentication/identity
         - itemType: tutorial
           text: Add sign-in to Microsoft to an ASP.NET web app
           url: /azure/active-directory/develop/tutorial-v2-asp-webapp
@@ -185,9 +185,9 @@ conceptualContent:
         - itemType: tutorial
           text: Use Azure Key Vault with ASP.NET Core
           url: /azure/key-vault/tutorial-net-create-vault-azure-web-app
-        - itemType: tutorial
-          text: Integrate Azure AD B2C with a web API
-          url: /azure/active-directory-b2c/tutorial-single-page-app-webapi
+        - itemType: quickstart
+          text: Sign in users in an ASP.NET Core app with Microsoft Entra External ID
+          url: /entra/identity-platform/quickstart-web-app-sign-in?pivots=external&tabs=asp-dot-net-core-external
         - itemType: reference
           text: Azure Identity client library for .NET
           url: /dotnet/api/overview/azure/identity-readme?view=azure-dotnet
@@ -222,9 +222,9 @@ conceptualContent:
         - itemType: how-to-guide
           text: Enable OpenTelemetry with Application Insights
           url: /azure/azure-monitor/app/opentelemetry-enable?tabs=aspnetcore
-        - itemType: learn
-          text: Capture and view page load times in your Azure web app
-          url: /training/modules/capture-page-load-times-application-insights/
+        - itemType: how-to-guide
+          text: Monitor web app performance with Application Insights
+          url: /azure/azure-monitor/app/javascript-sdk
         - itemType: how-to-guide
           text: Troubleshoot ASP.NET Core on Azure App Service and IIS
           url: /aspnet/core/test/troubleshoot-azure-iis
@@ -235,8 +235,8 @@ conceptualContent:
           text: Application Insights for .NET worker services
           url: https://github.com/microsoft/ApplicationInsights-dotnet/blob/main/NETCORE/WorkerService.md
         - itemType: how-to-guide
-          text: Troubleshoot an app in Azure App Service using Visual Studio
-          url: /azure/app-service/troubleshoot-dotnet-visual-studio
+          text: Remote debug an ASP.NET Core app in Azure App Service with Visual Studio
+          url: /visualstudio/debugger/remote-debugging-azure-app-service
     - title: Developer tools
       links:
         - itemType: download

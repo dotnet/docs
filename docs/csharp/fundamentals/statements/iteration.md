@@ -61,10 +61,10 @@ The `continue` statement skips the rest of the current iteration and moves on to
 
 ### Labeled `break` and `continue`
 
-In nested loops, `break` and `continue` statements apply only to the innermost loop by default. Starting in C# 15 (.NET 11), you can prefix an enclosing loop with a label and specify that label in a `break` or `continue` statement to control the outer loop directly:
+In nested loops, `break` and `continue` statements apply only to the containing loop by default. Starting in C# 15 (.NET 11), you can prefix an enclosing loop with a label and specify that label in a `break` or `continue` statement to control any containing loop directly:
 
 - A labeled `break` (such as `break outer;`) terminates the labeled enclosing loop or `switch` statement immediately.
-- A labeled `continue` (such as `continue outer;`) skips the rest of the inner execution and begins the next iteration of the labeled enclosing loop.
+- A labeled `continue` (such as `continue outer;`) skips the rest of the loop execution and begins the next iteration of the labeled enclosing loop.
 
 :::code language="csharp" source="./snippets/iteration-statements/Program.cs" id="LabeledBreakContinue":::
 

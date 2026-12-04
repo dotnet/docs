@@ -9,7 +9,8 @@ metadata:
   description: Samples, tutorials, and education for .NET on Azure
   ms.topic: hub-page
   ms.service: dotnet-azure
-  ms.date: 03/20/2026
+  ms.date: 12/04/2026
+  ai-usage: ai-assisted
 
 highlightedContent:
   # itemType: architecture | concept | deploy | download | get-started | how-to-guide | learn | overview | quickstart | reference | tutorial | whats-new
@@ -79,14 +80,11 @@ conceptualContent:
           url: https://aspire.dev/get-started/first-app/
           text: Build your first Aspire app
         - itemType: quickstart
-          text: Run and debug a microservice in Kubernetes
-          url: /azure/dev-spaces/quickstart-netcore-visualstudio
+          text: Deploy an app to Azure Kubernetes Service
+          url: /azure/aks/automatic/quick-automatic-from-code
         - itemType: learn
           text: Create and deploy a cloud-native ASP.NET Core microservice
           url: /training/modules/microservices-aspnet-core/
-        - itemType: tutorial
-          text: Deploy and debug multiple containers in AKS
-          url: /azure/dev-spaces/multi-service-netcore-visualstudio
         - itemType: tutorial
           text: Dynamic configuration and feature flags using Azure App Config
           url: /azure/azure-app-configuration/use-feature-flags-dotnet-core
@@ -119,6 +117,20 @@ conceptualContent:
         - itemType: overview
           text: Learning resources and samples
           url: ../ai/resources/azure-ai.md
+    - title: Build agents
+      links:
+        - itemType: quickstart
+          text: Create an agent with Microsoft Agent Framework for .NET
+          url: /agent-framework/get-started/your-first-agent?pivots=programming-language-csharp
+        - itemType: how-to-guide
+          text: Use MCP tools with .NET agents
+          url: /agent-framework/agents/tools/local-mcp-tools?pivots=programming-language-csharp
+        - itemType: quickstart
+          text: Build a remote MCP server with C#
+          url: /azure/azure-functions/scenario-custom-remote-mcp-server?pivots=programming-language-csharp
+        - itemType: quickstart
+          text: Deploy a hosted agent with C#
+          url: /azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=csharp
     - title: Create mobile apps
       links:
         - itemType: learn
@@ -136,14 +148,11 @@ conceptualContent:
           text: Use .NET to query an Azure SQL Database or Azure SQL Managed Instance
           url: /azure/azure-sql/database/connect-query-dotnet-core
         - itemType: quickstart
-          text: Use .NET to query Azure PostgreSQL
-          url: /azure/postgresql/connect-csharp
+          text: Use .NET to query Azure Database for PostgreSQL
+          url: /azure/postgresql/connectivity/connect-csharp
         - itemType: concept
           text: Use the Repository Pattern with Azure Cosmos DB
           url: https://devblogs.microsoft.com/cosmosdb/azure-cosmos-db-repository-net-sdk-v-1-0-4/
-        - itemType: tutorial
-          text: Connect to and query an Azure Database for PostgreSQL database
-          url: /azure/postgresql/connect-csharp
         - itemType: learn
           text: Persist and retrieve relational data with Entity Framework Core
           url: /training/modules/persist-data-ef-core/
@@ -210,9 +219,9 @@ conceptualContent:
           url: /azure/event-grid/custom-event-quickstart
     - title: Diagnostics and monitoring
       links:
-        - itemType: quickstart
-          text: "Azure Monitor Application Insights quickstart"
-          url: /azure/azure-monitor/app/dotnet-quickstart
+        - itemType: how-to-guide
+          text: Enable OpenTelemetry with Application Insights
+          url: /azure/azure-monitor/app/opentelemetry-enable?tabs=aspnetcore
         - itemType: learn
           text: Capture and view page load times in your Azure web app
           url: /training/modules/capture-page-load-times-application-insights/
@@ -220,14 +229,31 @@ conceptualContent:
           text: Troubleshoot ASP.NET Core on Azure App Service and IIS
           url: /aspnet/core/test/troubleshoot-azure-iis
         - itemType: how-to-guide
-          text: Capture Application Insights telemetry with .NET Core ILogger
-          url: /azure/azure-monitor/app/ilogger
+          text: Send custom events with ILogger
+          url: /azure/azure-monitor/app/opentelemetry-add-modify?tabs=aspnetcore#collect-custom-telemetry
         - itemType: how-to-guide
-          text: Application Insights for Worker Service applications
-          url: /azure/azure-monitor/app/worker-service
+          text: Application Insights for .NET worker services
+          url: https://github.com/microsoft/ApplicationInsights-dotnet/blob/main/NETCORE/WorkerService.md
         - itemType: how-to-guide
           text: Troubleshoot an app in Azure App Service using Visual Studio
           url: /azure/app-service/troubleshoot-dotnet-visual-studio
+    - title: Developer tools
+      links:
+        - itemType: download
+          text: Tools checklist
+          url: dotnet-dev-env-checklist.md
+        - itemType: overview
+          text: Azure Developer CLI (azd)
+          url: /azure/developer/azure-developer-cli/overview
+        - itemType: overview
+          text: GitHub Copilot for Azure
+          url: /azure/developer/github-copilot-azure/introduction
+        - itemType: overview
+          text: Azure MCP Server
+          url: /azure/developer/azure-mcp-server/overview
+        - itemType: overview
+          text: Azure Skills
+          url: /azure/developer/azure-skills/overview
     - title: Azure SDK for .NET
       links:
         - itemType: download
@@ -242,9 +268,6 @@ conceptualContent:
         - itemType: sample
           text: SDK example app
           url: /samples/dotnet/samples/azure-identity-resource-management-storage/
-        - itemType: download
-          text: Tools checklist
-          url: dotnet-dev-env-checklist.md
         - itemType: reference
           text: API reference
           url: /dotnet/api/azure

@@ -16,7 +16,7 @@ In object-oriented programming, classes can participate in an inheritance hierar
 - The [`abstract`](../../language-reference/keywords/abstract.md) keyword allows you to define incomplete classes and members that derived classes must implement.
 - The [`sealed`](../../language-reference/keywords/sealed.md) keyword prevents other classes from inheriting from a class, or prevents derived classes from overriding specific virtual members.
 
-The `abstract` and `sealed` modifiers are mutually exclusive for classes: an `abstract` class requires derived classes, whereas a `sealed` class forbids inheritance.
+The `abstract` and `sealed` modifiers are mutually exclusive for classes: an `abstract` class requires derived classes, whereas a `sealed` class forbids classes derived from it.
 
 ## Abstract classes and class members
 
@@ -40,7 +40,7 @@ When an abstract class inherits a virtual member from a base class, it can overr
 
 [!code-csharp[csProgGuideInheritance#15](~/samples/snippets/csharp/VS_Snippets_VBCSharp/csProgGuideInheritance/CS/Inheritance.cs#15)]
 
-Because an `abstract` member remains `virtual`, `DoWork` is still virtual to classes inheriting from `E`. However, redeclaring a `virtual` member as `abstract` hides the original implementation from further derived classes—in the preceding example, `DoWork` on class `F` cannot call `DoWork` on class `D`. In this way, an abstract class can force subsequent derived classes to provide new implementations for inherited virtual members.
+This is called *reabstraction*. Reabstraction indicates further concrete classes derived from `E` must provide a concrete implementation of `DoWork()`. This indicates that the original base class member, `D.DoWork()`, is incorrect for all subclasses of `E`.
 
 ## Sealed classes and class members
 
@@ -52,7 +52,7 @@ A sealed class cannot be used as a base class; other classes cannot derive (inhe
 
 ### Sealed members
 
-You can also seal an individual member on a derived class that is overriding a virtual member of a base class. Sealing an overridden member stops the virtual behavior for any further derived classes. To seal a member, place the `sealed` keyword before the `override` keyword in the member declaration:
+You can also seal an individual member on a derived class that is overriding a virtual member of a base class. Sealing an overridden member prevents further derived classes from declaring an override. To seal a member, place the `sealed` keyword before the `override` keyword in the member declaration:
 
 [!code-csharp[csProgGuideInheritance#17](~/samples/snippets/csharp/VS_Snippets_VBCSharp/csProgGuideInheritance/CS/Inheritance.cs#17)]
 

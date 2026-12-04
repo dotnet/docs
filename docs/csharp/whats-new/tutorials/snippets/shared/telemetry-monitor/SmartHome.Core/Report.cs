@@ -8,14 +8,14 @@ public sealed record class Single<T>(T Value) : Report<T>;
 public sealed record class Group<T>(Report<T> Left, Report<T> Right) : Report<T>;
 // </ClosedReport>
 
+// <ReportFold>
 public static class ReportReporter
 {
-    // <ReportFold>
     public static int Count<T>(Report<T> report) => report switch
     {
         Single<T> => 1,
         Group<T> group => Count(group.Left) + Count(group.Right),
         // Exhaustive: Report<T> is closed and both subtypes are handled.
     };
-    // </ReportFold>
 }
+// </ReportFold>

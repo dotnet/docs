@@ -10,10 +10,12 @@ on:
                 description: "The reason for running the workflow"
                 required: true
                 default: "Manual run"
+                type: string
             support:
                 description: "The support level to target (STS, LTS, or Preview)."
                 required: true
                 default: "STS"
+                type: string
 
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 permissions:
@@ -22,6 +24,7 @@ permissions:
 jobs:
     # This workflow contains a single job called "build"
     version-sweep:
+        if: ${{ github.event_name == 'workflow_dispatch' || !github.event.repository.fork }}
         # The type of runner that the job will run on
         runs-on: ubuntu-latest
         permissions:
@@ -34,7 +37,7 @@ jobs:
             # Start the .NET version updater action
             # A composite of the .NET Version Sweeper and the .NET Upgrade Assistant
             - name: Harden Runner
-              uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+              uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
               with:
                 egress-policy: audit
 

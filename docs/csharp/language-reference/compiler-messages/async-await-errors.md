@@ -12,7 +12,6 @@ f1_keywords:
  - "CS1995"
  - "CS1996"
  - "CS1997"
- - "CS1998"
  - "CS4001"
  - "CS4003"
  - "CS4005"
@@ -57,7 +56,6 @@ helpviewer_keywords:
  - "CS1995"
  - "CS1996"
  - "CS1997"
- - "CS1998"
  - "CS4001"
  - "CS4003"
  - "CS4005"
@@ -108,7 +106,6 @@ This article covers the following compiler errors:
 - [**CS1995**](#await-expression-requirements): *The '`await`' operator may only be used in a query expression within the first collection expression of the initial '`from`' clause or within the collection expression of a '`join`' clause.*
 - [**CS1996**](#await-expression-requirements): *Cannot await in the body of a lock statement.*
 - [**CS1997**](#async-practices): *Since function is an async method that returns a value, a return keyword must not be followed by an object expression.*
-- [**CS1998**](#async-practices): *This async method lacks '`await`' operators and will run synchronously. Consider using the '`await`' operator to await non-blocking API calls, or '`await Task.Run(...)`' to do CPU-bound work on a background thread.*
 - [**CS4001**](#await-expression-requirements): *Cannot await expression.*
 - [**CS4003**](#await-expression-requirements): *'`await`' cannot be used as an identifier within an async method or lambda expression.*
 - [**CS4005**](#async-method-signature-requirements): *Async methods cannot have pointer type parameters.*
@@ -222,7 +219,6 @@ The following items explain how to correct each error. For more information abou
 - **CS1989**: *Async lambda expressions cannot be converted to expression trees.*
 - **CS1991**: *'Type' cannot implement 'event' because it is a Windows Runtime event and 'event' is a regular .NET event.*
 - **CS1997**: *Since function is an async method that returns a value, a return keyword must not be followed by an object expression.*
-- **CS1998**: *This async method lacks '`await`' operators and will run synchronously. Consider using the '`await`' operator to await non-blocking API calls, or '`await Task.Run(...)`' to do CPU-bound work on a background thread.*
 - **CS4014**: *Because this call is not awaited, execution of the current method continues before the call is completed. Consider applying the `await` operator to the result of the call.*
 - **CS8177**: *Async methods cannot have by-reference locals.*
 - **CS9123**: *The '`&`' operator should not be used on parameters or local variables in async methods.*
@@ -234,10 +230,11 @@ The following items explain how to correct each error. For more information, see
 
 - Add the [`await`](../operators/await.md) operator to every call that returns <xref:System.Threading.Tasks.Task> or <xref:System.Threading.Tasks.Task`1>, or explicitly discard the result with `_ =` if fire-and-forget behavior is truly intended (**CS4014**). Without `await`, any exception thrown by the asynchronous operation is silently lost, and the calling method continues executing before the operation finishes, which can cause subtle ordering and correctness bugs.
 - Remove the `return` expression from an async method whose return type is `Task` (non-generic), or change the return type to `Task<T>` when the method needs to return a value (**CS1997**). In an async method that returns `Task`, the compiler generates the task wrapper - returning a value is a type mismatch because the method signature promises no result.
-- Add at least one [`await`](../operators/await.md) expression to the method body, or remove the [`async`](../keywords/async.md) modifier and return the task directly (**CS1998**). An `async` method without any `await` expressions runs entirely synchronously, which adds unnecessary state machine overhead. If the method intentionally wraps a synchronous operation, removing `async` and returning the task explicitly eliminates that overhead.
 - Rewrite the lambda expression so it doesn't use `async` when it's assigned to an [expression tree](../../advanced-topics/expression-trees/expression-trees-explained.md) type like `Expression<Func<...>>` (**CS1989**). Expression trees represent code as data structures that the compiler can analyze or translate, but the complex state machine that `async` produces can't be captured in an expression tree.
 - Change the event implementation so both the interface declaration and the implementing class agree on whether the event uses Windows Runtime semantics or regular .NET semantics (**CS1991**). This error applies to Windows Runtime interop scenarios where a WinRT event can't be implemented as a regular .NET event or vice versa.
 - Remove the [address-of operator](../operators/pointer-related-operators.md#address-of-operator-) (`&`) from expressions that reference parameters or local variables inside async methods (**CS9123**). The async state machine might relocate captured variables to the heap during suspension, which would invalidate any pointer obtained through address-of.
 - Remove by-reference local variables from async methods, or ensure they don't span an `await` boundary (**CS8177**). The async state machine captures local variables in heap-allocated closures, and references to stack locations can't be safely preserved across suspension points. In C# 13 and later, `ref` locals are allowed in async methods as long as they don't span an `await` boundary, and this error isn't produced.
 - Remove the `return` statement that returns the result of a `void`-returning method, or change the called method to return a value (**CS4029**). You can't use `return SomeVoidMethod();` because `void` isn't a type that can be returned as a value. Either remove the `return` keyword and call the method as a standalone statement, or change the called method's signature to return a concrete type.
 - Remove security attributes like `[SecurityCritical]` or `[SecuritySafeCritical]` from async methods (**CS4030**), or remove the [`async`](../keywords/async.md) modifier from methods in types marked with these attributes (**CS4031**). The code access security annotations apply to the declaring method, but the compiler-generated async state machine runs in a separate context where those security annotations can't be enforced.
+
+An `async` method without any `await` expressions runs synchronously. For guidance on such methods, see [Make method synchronous (IDE0390 and IDE0391)](../../../fundamentals/code-analysis/style-rules/ide0390-ide0391.md).

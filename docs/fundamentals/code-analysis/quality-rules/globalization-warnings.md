@@ -9,8 +9,6 @@ helpviewer_keywords:
 - globalization rules
 - globalization [Visual Studio], rules
 - managed code analysis rules, globalization rules
-author: gewarren
-ms.author: gewarren
 ---
 # Globalization rules
 

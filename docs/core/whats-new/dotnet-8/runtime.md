@@ -3,7 +3,6 @@ title: What's new in .NET 8 runtime
 description: Learn about the new .NET features introduced in the .NET 8 runtime.
 titleSuffix: ""
 ms.date: 11/14/2023
-ms.update-cycle: 3650-days
 ---
 # What's new in the .NET 8 runtime
 
@@ -428,6 +427,9 @@ The following code snippet shows some usage examples.
 
 :::code language="csharp" source="../snippets/dotnet-8/csharp/ConsoleApp/TimeProvider.cs" id="GetElapsedTime":::
 :::code language="csharp" source="../snippets/dotnet-8/csharp/ConsoleApp/TimeProvider.cs" id="TimeProvider":::
+
+> [!TIP]
+> To mock time in unit tests, use the <xref:Microsoft.Extensions.Time.Testing.FakeTimeProvider> from the [Microsoft.Extensions.TimeProvider.Testing](https://www.nuget.org/packages/Microsoft.Extensions.TimeProvider.Testing) NuGet package to manually control and advance time in test scenarios.
 
 ### UTF8 improvements
 

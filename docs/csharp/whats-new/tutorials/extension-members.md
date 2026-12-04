@@ -1,8 +1,6 @@
 ---
 title: Explore extension members in C# 14 and C# 15 to enhance existing types
 description: "C# 14 extension members add properties and operators to existing types. C# 15 extension indexers add indexed access. Learn both with runnable Point and Path examples."
-author: billwagner
-ms.author: wiwagn
 ms.service: dotnet-csharp
 ms.topic: tutorial
 ms.date: 10/19/2026
@@ -30,7 +28,7 @@ In this tutorial, you:
 - The [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0).
 - An editor such as Visual Studio 2026 or Visual Studio Code with the C# Dev Kit.
 
-This sample targets `net11.0`, which selects C# 15 by default. Extension indexers don't require `<LangVersion>preview</LangVersion>`.
+This sample targets `net11.0`, which selects C# 15 by default.
 
 ## Create the sample application
 

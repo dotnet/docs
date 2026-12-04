@@ -5,7 +5,6 @@ ms.date: 10/10/2018
 dev_langs:
   - "csharp"
   - "vb"
-ms.update-cycle: 3650-days
 ---
 # What's new in .NET Core 2.1
 

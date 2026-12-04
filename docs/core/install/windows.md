@@ -1,10 +1,8 @@
 ---
 title: "Install .NET on Windows"
 description: "Learn about which versions of .NET SDK and .NET Runtime are supported, and how to install .NET on Windows."
-author: adegeo
-ms.author: adegeo
 ms.topic: install-set-up-deploy #Don't change
-ms.date: 06/01/2026
+ms.date: 11/11/2026
 no-loc: ["Program Files", "dotnet"]
 ai-usage: ai-assisted
 #customer intent: As a developer or user, I want to decide the best way to install .NET on Windows.
@@ -68,6 +66,10 @@ If you're unsure which method you should choose after reviewing the lists in the
 
   Use **WinGet** to install .NET when you want to manage .NET through the command line. This method can install the SDK and Runtime. Installs are performed system-wide.
 
+- [dotnetup](../tools/dotnetup/index.md)
+
+  Use dotnetup to manage user-level .NET SDK and runtime installations across Windows, macOS, and Linux.
+
 - [PowerShell](#install-with-powershell)
 
   A PowerShell script that can automate the install of the SDK or Runtime. You can choose which version of .NET to install.
@@ -81,15 +83,15 @@ The following table is a list of currently supported .NET releases and the versi
 
 Windows 10 support is limited to Long-Term Servicing Channel (LTSC) and Enterprise editions only. Check the [Windows lifecycle fact sheet](https://support.microsoft.com/help/13853/windows-lifecycle-fact-sheet) for specific details.
 
-| Operating System                      | .NET 10 (Architectures) | .NET 9 (Architectures) | .NET 8 (Architectures) |
-|---------------------------------------|-------------------------|------------------------|------------------------|
-| Windows 11 (26H1, 25H2, 24H2, 23H2 Ent/Edu) | ✔️ x64, x86, Arm64 | ✔️ x64, x86, Arm64 | ✔️ x64, x86, Arm64 |
-| Windows 10 (21H2, 1809, 1607 LTSC/Enterprise) | ✔️ x64, x86, Arm64 | ✔️ x64, x86, Arm64 | ✔️ x64, x86, Arm64 |
-| Windows Server (2025, 23H2, 2022, 2019, 2016, 2012 R2, 2012) | ✔️ x64 | ✔️ x64 | ✔️ x64 |
-| Windows Server Core (2025, 2022, 2019, 2016, 2012 R2, 2012) | ✔️ x64 | ✔️ x64, x86 | ✔️ x64 |
-| Nano Server (2025, 2022, 2019)        | ✔️ x64                 | ✔️ x64                | ✔️ x64                |
-| Windows 8.1                           | ❌                     | ❌                    | ❌                    |
-| Windows 7 SP1 [ESU][esu]              | ❌                     | ❌                    | ❌                    |
+| Operating System                      | .NET 11 (Architectures) | .NET 10 (Architectures) |
+|---------------------------------------|-------------------------|-------------------------|
+| Windows 11 (26H1, 25H2, 24H2, 23H2 Ent/Edu) | ✔️ x64, x86, Arm64 | ✔️ x64, x86, Arm64 |
+| Windows 10 (21H2, 1809, 1607 LTSC/Enterprise) | ✔️ x64, x86, Arm64 | ✔️ x64, x86, Arm64 |
+| Windows Server (2025, 23H2, 2022, 2019, 2016, 2012 R2, 2012) | ✔️ x64 | ✔️ x64 |
+| Windows Server Core (2025, 2022, 2019, 2016, 2012 R2, 2012) | ✔️ x64 | ✔️ x64 |
+| Nano Server (2025, 2022, 2019)        | ✔️ x64                 | ✔️ x64                 |
+| Windows 8.1                           | ❌                     | ❌                     |
+| Windows 7 SP1 [ESU][esu]              | ❌                     | ❌                     |
 
 <a name="additional-deps"></a>
 
@@ -148,6 +150,7 @@ If you're using Visual Studio to develop .NET apps, the following table describe
 
 | .NET SDK version      | Visual Studio version                       |
 | --------------------- | ------------------------------------------- |
+| 11                    | Visual Studio 2026 version 18.12 or higher. |
 | 10                    | Visual Studio 2026 version 18.0 or higher.  |
 | 9                     | Visual Studio 2022 version 17.12 or higher. |
 | 8                     | Visual Studio 2022 version 17.8 or higher.  |
@@ -255,6 +258,7 @@ The installer executables always install new content before removing the previou
 | .NET version | Registry key | Name | Type | Value |
 | -------------- | :--------- | :---------- | :---------- | :---------- |
 | All | HKLM\SOFTWARE\Microsoft\\.NET | RemovePreviousVersion | REG_SZ | `always`, `never`, or `nextSession` |
+| .NET 11 | HKLM\SOFTWARE\Microsoft\\.NET\11.0 | RemovePreviousVersion | REG_SZ | `always`, `never`, or `nextSession` |
 | .NET 10 | HKLM\SOFTWARE\Microsoft\\.NET\10.0 | RemovePreviousVersion | REG_SZ | `always`, `never`, or `nextSession` |
 | .NET 9 | HKLM\SOFTWARE\Microsoft\\.NET\9.0 | RemovePreviousVersion | REG_SZ | `always`, `never`, or `nextSession` |
 | .NET 8 | HKLM\SOFTWARE\Microsoft\\.NET\8.0 | RemovePreviousVersion | REG_SZ | `always`, `never`, or `nextSession` |
@@ -278,18 +282,14 @@ You can install and manage .NET through the Windows Package Manager service, usi
 
 The .NET WinGet packages are:
 
+- `Microsoft.DotNet.Runtime.11`&mdash;.NET Runtime 11.0
+- `Microsoft.DotNet.AspNetCore.11`&mdash;ASP.NET Core Runtime 11.0
+- `Microsoft.DotNet.DesktopRuntime.11`&mdash;.NET Desktop Runtime 11.0
+- `Microsoft.DotNet.SDK.11`&mdash;.NET SDK 11.0
 - `Microsoft.DotNet.Runtime.10`&mdash;.NET Runtime 10.0
 - `Microsoft.DotNet.AspNetCore.10`&mdash;ASP.NET Core Runtime 10.0
 - `Microsoft.DotNet.DesktopRuntime.10`&mdash;.NET Desktop Runtime 10.0
 - `Microsoft.DotNet.SDK.10`&mdash;.NET SDK 10.0
-- `Microsoft.DotNet.Runtime.9`&mdash;.NET Runtime 9.0
-- `Microsoft.DotNet.AspNetCore.9`&mdash;ASP.NET Core Runtime 9.0
-- `Microsoft.DotNet.DesktopRuntime.9`&mdash;.NET Desktop Runtime 9.0
-- `Microsoft.DotNet.SDK.9`&mdash;.NET SDK 9.0
-- `Microsoft.DotNet.Runtime.8`&mdash;.NET Runtime 8.0
-- `Microsoft.DotNet.AspNetCore.8`&mdash;ASP.NET Core Runtime 8.0
-- `Microsoft.DotNet.DesktopRuntime.8`&mdash;.NET Desktop Runtime 8.0
-- `Microsoft.DotNet.SDK.8`&mdash;.NET SDK 8.0
 
 ### Install the SDK
 
@@ -337,9 +337,10 @@ Microsoft .NET SDK 3.1          Microsoft.DotNet.SDK.3_1     3.1.426            
 Microsoft .NET SDK 5.0          Microsoft.DotNet.SDK.5       5.0.408                 winget
 Microsoft .NET SDK 6.0          Microsoft.DotNet.SDK.6       6.0.428                 winget
 Microsoft .NET SDK 7.0          Microsoft.DotNet.SDK.7       7.0.410                 winget
-Microsoft .NET SDK 8.0          Microsoft.DotNet.SDK.8       8.0.415                 winget
-Microsoft .NET SDK 9.0          Microsoft.DotNet.SDK.9       9.0.306                 winget
-Microsoft .NET SDK 10.0         Microsoft.DotNet.SDK.10      10.0.100                winget
+Microsoft .NET SDK 8.0          Microsoft.DotNet.SDK.8       8.0.428                 winget
+Microsoft .NET SDK 9.0          Microsoft.DotNet.SDK.9       9.0.321                 winget
+Microsoft .NET SDK 10.0         Microsoft.DotNet.SDK.10      10.0.404                winget
+Microsoft .NET SDK 11.0         Microsoft.DotNet.SDK.11      11.0.100                winget
 ```
 
 ### Install preview versions

@@ -51,4 +51,4 @@ The [abstract](../../language-reference/keywords/abstract.md) keyword enables yo
 - [Inheritance](../../fundamentals/object-oriented/inheritance.md)
 - [Methods](./methods.md)
 - [Fields](./fields.md)
-- [How to define abstract properties](./how-to-define-abstract-properties.md)
+- [Abstract properties](../../language-reference/keywords/abstract.md#abstract-properties)

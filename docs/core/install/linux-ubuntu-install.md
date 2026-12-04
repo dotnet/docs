@@ -4,6 +4,7 @@ description: Demonstrates the various ways to install .NET SDK and .NET Runtime 
 ms.date: 11/11/2026
 ms.custom: updateeachrelease, linux-related-content
 zone_pivot_groups: ubuntu-install-set-one
+ai-usage: ai-assisted
 ---
 
 # Install .NET SDK or .NET Runtime on Ubuntu
@@ -31,6 +32,10 @@ The following versions of .NET are supported or available for Ubuntu 26.04:
 | 11.0, 10.0              | 10.0                                 | 9.0, 8.0                                                                                            |None                                                                                         |
 
 When an [Ubuntu version](https://wiki.ubuntu.com/Releases) falls out of support, .NET is no longer supported with that version.
+
+# [.NET 11](#tab/dotnet11)
+
+[!INCLUDE [linux-install-110-script](includes/linux-install-110-script.md)]
 
 # [.NET 10](#tab/dotnet10)
 
@@ -187,6 +192,10 @@ The following versions of .NET are supported or available for Ubuntu 24.04:
 
 When an [Ubuntu version](https://wiki.ubuntu.com/Releases) falls out of support, .NET is no longer supported with that version.
 
+# [.NET 11](#tab/dotnet11)
+
+[!INCLUDE [linux-install-110-script](includes/linux-install-110-script.md)]
+
 # [.NET 10](#tab/dotnet10)
 
 [!INCLUDE [linux-apt-install-100](includes/linux-install-100-apt.md)]
@@ -240,6 +249,10 @@ The following versions of .NET are supported or available for Ubuntu 22.04:
 [!INCLUDE [linux-ubuntu-feed-sdk-note](includes/linux-ubuntu-feed-sdk-note.md)]
 
 When an [Ubuntu version](https://wiki.ubuntu.com/Releases) falls out of support, .NET is no longer supported with that version.
+
+# [.NET 11](#tab/dotnet11)
+
+[!INCLUDE [linux-install-110-script](includes/linux-install-110-script.md)]
 
 # [.NET 10](#tab/dotnet10)
 

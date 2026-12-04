@@ -3,6 +3,7 @@ title: Install .NET on Fedora
 description: Learn about which versions of .NET SDK and .NET Runtime are supported, and how to install .NET on Fedora.
 ms.date: 11/11/2026
 ms.custom: linux-related-content
+ai-usage: ai-assisted
 ---
 
 # Install the .NET SDK or the .NET Runtime on Fedora
@@ -28,9 +29,13 @@ The following table is a list of currently supported .NET releases and the versi
 
 [!INCLUDE [versions-not-supported](includes/versions-not-supported.md)]
 
-# [.NET 10](#tab/dotnet10)
+# [.NET 11](#tab/dotnet11)
 
-[!INCLUDE [linux-release-wait](includes/linux-release-wait.md)]
+.NET 11 is supported on Fedora 44 and 45.
+
+[!INCLUDE [linux-dnf-install-110](includes/linux-install-110-dnf.md)]
+
+# [.NET 10](#tab/dotnet10)
 
 [!INCLUDE [linux-dnf-install-100](includes/linux-install-100-dnf.md)]
 

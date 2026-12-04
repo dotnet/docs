@@ -1,20 +1,20 @@
 ---
 title: "NETSDK1138: The target framework is out of support"
-description: How to resolve the `framework out of support' error message.
+description: Learn when the .NET SDK warns that a target framework is out of support and how to resolve NETSDK1138.
 ms.topic: error-reference
-ms.date: 07/08/2022
+ms.date: 12/03/2026
 f1_keywords:
 - NETSDK1138
 ---
 # NETSDK1138: The target framework is out of support
 
-NETSDK1138 indicates that your project targets a version of the framework that is out of support. The full error message is similar to the following example:
+NETSDK1138 is a warning that your project targets a version of .NET that is out of support. The warning message is similar to the following example:
 
 > The target framework '\<framework>' is out of support and will not receive security updates in the future. Please refer to <https://aka.ms/dotnet-core-support> for more information about the support policy.
 
-Out-of-support versions include 1.0, 1.1, 2.0, 2.1, 2.2, 3.0, 3.1, 5, 6, and 7.
+The .NET 5 SDK introduced this check. Current SDKs set the MSBuild property `CheckEolTargetFramework` to `true` by default for executable projects. For class libraries, set the property to `true` explicitly to enable the warning. The SDK used to build the project determines which target frameworks trigger the warning.
 
-To resolve this error, change your project to target a supported version of .NET.
+To resolve the warning, change your project to target a [supported version of .NET](../../releases-and-support.md).
 
 > [!TIP]
 > You can use [GitHub Copilot modernization](../../porting/github-copilot-upgrade/overview.md) to assess, plan, and upgrade your project to a supported version of .NET.

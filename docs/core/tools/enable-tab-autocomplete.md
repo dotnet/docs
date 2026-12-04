@@ -1,8 +1,7 @@
 ---
 title: Enable tab completion
 description: This article teaches you how to enable tab completion for the .NET CLI for PowerShell (pwsh), Bash, zsh, fish, and nushell.
-author: adegeo
-ms.author: adegeo
+author: BillWagner
 ms.topic: how-to
 ms.date: 12/01/2026
 ai-usage: ai-assisted

@@ -1,7 +1,6 @@
 ---
 title: MVVM Toolkit Features
 description: Helper components to simplify app development and maintenance
-author: michaelstonis
 no-loc: [MAUI]
 ms.date: 05/30/2024
 ---

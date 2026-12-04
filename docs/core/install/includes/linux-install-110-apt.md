@@ -1,14 +1,12 @@
 ---
-author: adegeo
-ms.author: adegeo
-ms.date: 11/17/2026
+ms.date: 12/04/2026
 ms.topic: include
 ms.custom: linux-related-content
 ---
 
 ### Install the SDK
 
-The .NET SDK allows you to develop apps with .NET. If you install the .NET SDK, you don't need to install the corresponding runtime. To install the .NET SDK, run the following commands:
+The .NET SDK allows you to develop apps with .NET. The .NET SDK includes the corresponding runtime. To install the .NET SDK, run the following commands:
 
 ```bash
 sudo apt-get update && \

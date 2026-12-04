@@ -154,17 +154,14 @@ Update tests and serialized expected values that encoded the previous, incorrect
 
 ### Impact on unit tests (xUnit / NUnit)
 
-A common scenario where this breaking change manifests is in parameter-driven unit tests. Because C# doesn't allow `decimal` literals as attribute arguments, developers commonly—and mistakenly, as it is bad practice—pass `double` literals to test attributes such as xUnit's `[InlineData]` or NUnit's `[TestCase]` and rely on the test framework to implicitly convert the value to a `decimal` parameter. Passing `double` literals for `decimal` test data was already subtly broken and produced inaccurate results for many values in .NET 10 and earlier; it only appeared to work for certain common values (like `0.1`) because the previous conversion rounded to 15 decimal digits (`0.1m`). In .NET 11, the conversion preserves the exact binary representation:
+A common scenario where this breaking change manifests is in parameter-driven unit tests. Because C# doesn't allow `decimal` literals as attribute arguments, developers commonly—and mistakenly, as it is bad practice—pass `double` literals to test attributes such as xUnit's `[InlineData]` or NUnit's `[TestCase]` and rely on the test framework to implicitly convert the value to a `decimal` parameter. Passing `double` literals for `decimal` test data was already subtly broken and produced inaccurate results for many values in .NET 10 and earlier; it only appeared to work for certain common values (like `0.1`) because the previous conversion rounded to 15 decimal digits (`0.1m`). In .NET 11, the conversion rounds the exact source value to the nearest representable `decimal`:
 
 ```csharp
-// Compiles: 0.1 is a double attribute argument
 [Theory]
 [InlineData(0.1)]
 public void CalculateTax(decimal rate)
 {
-    // Under .NET 10 and earlier: rate equals 0.1m
-    // Under .NET 11: rate is 0.1000000000000000055511151231m -> assert fails!
-    Assert.Equal(0.1m, rate);
+    Assert.Equal(0.1m, rate); // Fails in .NET 11: 0.1000000000000000055511151231m
 }
 ```
 

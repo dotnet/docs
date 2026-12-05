@@ -83,7 +83,7 @@ The following table summarizes the key default characteristics and differences b
 | Feature | `class` | `struct` | `record class` (`record`) | `record struct` |
 | --- | --- | --- | --- | --- |
 | **Category** | Reference type (heap allocated) | Value type (inline storage) | Reference type (heap allocated) | Value type (inline storage) |
-| **Default equality** | Reference equality (<xref:System.Object.ReferenceEquals*>) | Value equality (reflection-based field comparison via <xref:System.ValueType.Equals*>) | Synthesized value equality (strongly typed, efficient member comparison) | Synthesized value equality (strongly typed, efficient member comparison) |
+| **Default equality** | Reference equality (<xref:System.Object.ReferenceEquals*>) | Value equality, as implemented by <xref:System.ValueType.Equals*> | Synthesized value equality generated at compile time | Synthesized value equality generated at compile time |
 | **Inheritance** | Single class inheritance; multiple interfaces | No struct inheritance; multiple interfaces | Single record class inheritance; multiple interfaces | No struct inheritance; multiple interfaces |
 | **Nondestructive mutation (`with`)** | Not supported | Supported via `with` expressions | Supported via `with` expressions | Supported via `with` expressions |
 

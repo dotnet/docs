@@ -25,7 +25,7 @@ Adding the `async` keyword to a method doesn't make the method run on a backgrou
 :::code language="csharp" source="./snippets/common-async-bugs/csharp/Program.cs" id="SyncExecution":::
 :::code language="vb" source="./snippets/common-async-bugs/vb/Program.vb" id="SyncExecution":::
 
-Here the method returns a completed task immediately because it never yields. The compiler emits a warning when an async method lacks `await` expressions.
+Here the method returns a completed task immediately because it never yields. For C# methods that lack `await` expressions, see the [IDE0390 and IDE0391 code style rules](../../fundamentals/code-analysis/style-rules/ide0390-ide0391.md).
 
 If your goal is to offload CPU-bound work to a thread pool thread, use <xref:System.Threading.Tasks.Task.Run*> instead of `async`:
 

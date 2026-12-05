@@ -135,7 +135,7 @@ If you specify that a method is an async method by using the [async](../language
 
 - The marked async method can itself be awaited by methods that call it.
 
-An async method typically contains one or more occurrences of an `await` operator, but the absence of `await` expressions doesn't cause a compiler error. If an async method doesn't use an `await` operator to mark a suspension point, the method executes as a synchronous method does, despite the `async` modifier. The compiler issues a warning for such methods.
+An async method typically contains one or more occurrences of an `await` operator, but the absence of `await` expressions doesn't cause a compiler error. If an async method doesn't use an `await` operator to mark a suspension point, the method executes as a synchronous method does, despite the `async` modifier. The [IDE0390 and IDE0391 code style rules](../../fundamentals/code-analysis/style-rules/ide0390-ide0391.md) flag async methods that don't contain `await` expressions.
 
 `async` and `await` are contextual keywords. For more information and examples, see the following articles:
 

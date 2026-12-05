@@ -32,7 +32,7 @@ The compiler looks for candidate members in the following order:
 1. Accessible extension methods targeting the declared type.
 1. Accessible extension methods targeting base types (either classes or interfaces).
 
-Extension methods are considered only when their containing namespace is imported (and both the extension method and its containing static class are accessible). Because overload resolution uses the variable's declared type, if you call a method on an interface-typed variable, the compiler cannot see a specialized instance method added only to an implementing class—it resolves to the extension method instead. In addition, any caller that imports the namespace automatically brings the extension methods into scope; classes can't opt out of them.
+Extension methods are considered only when their containing namespace is imported (and both the extension method and its containing static class are accessible). Because overload resolution uses the variable's declared type, if you call a method on an interface-typed variable, the compiler cannot see a specialized instance method added only to an implementing class—it resolves to the extension method declared for the interface type instead. In addition, any caller that imports the namespace automatically brings the extension methods into scope; classes can't opt out of them.
 
 By contrast, when you declare default implementations as interface members, implementing classes automatically inherit those behaviors and can choose whether to override them. Crucially, **interface members are *virtual* by default**, so calling a member through an interface-typed variable dispatches to the implementing class's override at runtime if one exists, or falls back to the interface's default implementation.
 

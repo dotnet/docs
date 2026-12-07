@@ -94,8 +94,7 @@ void SafeExtractZip(string archivePath, string destinationDir,
 
     using var archive = new ZipArchive(File.OpenRead(archivePath), ZipArchiveMode.Read);
 
-    // Check the entry count up front. ZIP central directory is read eagerly,
-    // so archive.Entries.Count is available immediately without iterating.
+    // Accessing Entries loads the central directory metadata before this limit is checked.
     if (archive.Entries.Count > maxEntryCount)
         throw new InvalidOperationException("Archive contains too many entries.");
 
@@ -103,7 +102,7 @@ void SafeExtractZip(string archivePath, string destinationDir,
     foreach (ZipArchiveEntry entry in archive.Entries)
     {
         // Enforce per-entry and cumulative size limits using the declared uncompressed size.
-        totalSize += entry.Length;
+        totalSize = checked(totalSize + entry.Length);
         if (entry.Length > maxEntrySize)
             throw new InvalidOperationException(
                 $"Entry '{entry.FullName}' exceeds per-entry size limit.");
@@ -168,13 +167,13 @@ void SafeExtractTar(Stream archiveStream, string destinationDir,
     // GetNextEntry() returns null when the archive is exhausted.
     while ((entry = reader.GetNextEntry()) is not null)
     {
-        if (++entryCount > maxEntryCount)
+        if (checked(++entryCount) > maxEntryCount)
             throw new InvalidOperationException("Archive contains too many entries.");
 
         if (entry.Length > maxEntrySize)
             throw new InvalidOperationException(
                 $"Entry '{entry.Name}' exceeds per-entry size limit.");
-        totalSize += entry.Length;
+        totalSize = checked(totalSize + entry.Length);
         if (totalSize > maxTotalSize)
             throw new InvalidOperationException("Archive exceeds total size limit.");
 
@@ -242,35 +241,6 @@ void SafeExtractTar(Stream archiveStream, string destinationDir,
     }
 }
 // </SafeExtractTar>
-
-// <ValidateSymlink>
-bool IsLinkTargetSafe(TarEntry entry, string fullDestDir)
-{
-    // A symlink with an absolute (rooted) target is resolved from the filesystem root, not from the extraction directory.
-    if (Path.IsPathRooted(entry.LinkName))
-        return false;
-
-    if (!fullDestDir.EndsWith(Path.DirectorySeparatorChar))
-        fullDestDir += Path.DirectorySeparatorChar;
-
-    string resolvedTarget;
-
-    if (entry.EntryType is TarEntryType.SymbolicLink)
-    {
-        // Symlink targets are relative to the symlink's own parent directory, or absolute.
-        string entryDir = Path.GetDirectoryName(
-            Path.GetFullPath(Path.Join(fullDestDir, entry.Name)))!;
-        resolvedTarget = Path.GetFullPath(Path.Join(entryDir, entry.LinkName));
-    }
-    else
-    {
-        // Hard link targets are relative to the destination directory root.
-        resolvedTarget = Path.GetFullPath(Path.Join(fullDestDir, entry.LinkName));
-    }
-
-    return resolvedTarget.StartsWith(fullDestDir, StringComparison.Ordinal);
-}
-// </ValidateSymlink>
 
 // <StreamingApproach>
 void StreamingModify()

@@ -1,7 +1,8 @@
 ---
 description: "Learn more about: Types of isolation"
 title: "Types of Isolation"
-ms.date: "03/30/2017"
+ms.date: 12/07/2026
+ai-usage: ai-assisted
 dev_langs:
   - "csharp"
   - "vb"
@@ -19,7 +20,7 @@ helpviewer_keywords:
 ---
 # Types of isolation
 
-Access to isolated storage is always restricted to the user who created it. To implement this type of isolation, the common language runtime uses the same notion of user identity that the operating system recognizes, which is the identity associated with the process in which the code is running when the store is opened. This identity is an authenticated user identity, but impersonation can cause the identity of the current user to change dynamically.
+User-scoped isolated storage is restricted to the user who created it. To implement this type of isolation, the common language runtime uses the same notion of user identity that the operating system recognizes, which is the identity associated with the process in which the code is running when the store is opened. This identity is an authenticated user identity, but impersonation can cause the identity of the current user to change dynamically.
 
  Access to isolated storage is also restricted according to the identity associated with the application's domain and assembly, or with the assembly alone. The runtime obtains these identities in the following ways:
 
@@ -42,6 +43,8 @@ Access to isolated storage is always restricted to the user who created it. To i
  ![Diagram that shows isolation by user and assembly.](./media/types-of-isolation/isolated-storage-types.gif)
 
  Except for roaming stores, isolated storage is always implicitly isolated by computer because it uses the storage facilities that are local to a given computer.
+
+ Stores that include the <xref:System.IO.IsolatedStorage.IsolatedStorageScope.Machine?displayProperty=nameWithType> flag are not user-scoped. They use a machine-wide location that's shared across user accounts, subject to the file-system permissions on that location. Components that read from machine-wide stores should treat the contents as potentially coming from other, less-trusted users. For more information, see [Isolated storage](isolated-storage.md#impact-in-multi-user-environments) and [Best practices to defend against these attacks](isolated-storage.md#best-practices-to-defend-against-these-attacks).
 
 > [!IMPORTANT]
 > Isolated storage is not available for Windows 8.x Store apps. Instead, use the application data classes in the `Windows.Storage` namespaces included in the Windows Runtime API to store local data and files. For more information, see [Application data](/previous-versions/windows/apps/hh464917(v=win.10)) in the Windows Dev Center.

@@ -100,11 +100,9 @@ Array2:
 
 ### Non-nullable value types
 
-In .NET 10, the reflection-based binder sets a non-nullable value-type property (such as `int`, `bool`, or an enum) to its default value when the configuration supplies `null`. For example, an `int` property initialized to `30` becomes `0`.
+In .NET 10, the reflection-based binder sets a non-nullable value-type property (such as `int`, `bool`, or an enum) to its default value when the configuration supplies `null`. For example, an `int` property initialized to `30` becomes `0`. With source-generated binding in .NET 10, the property keeps its initial value (`30` in this example) when the configuration value is `null` or an empty string.
 
 In .NET 9, the JSON provider converted `null` to an empty string, which caused the reflection-based binder to throw `InvalidOperationException`. With the in-memory provider, the reflection-based binder left the property at `30` when the provider supplied `null`.
-
-With source-generated binding in .NET 10, the property keeps its initial value (`30` in this example) when the configuration value is `null` or an empty string.
 
 ## Type of breaking change
 

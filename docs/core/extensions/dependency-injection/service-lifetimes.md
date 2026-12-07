@@ -53,7 +53,7 @@ When working with service lifetimes in multithreaded applications:
 
 - **Resolving services**: Resolving services from the built-in dependency injection container (<xref:System.IServiceProvider>) or an active scope (<xref:Microsoft.Extensions.DependencyInjection.IServiceScope>) is thread-safe. Multiple threads can safely and concurrently call methods such as <xref:Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetService%2A> or <xref:Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService%2A>.
 - **Singleton services**: Because the container returns the same instance across all requests and threads, singleton service implementations must be thread-safe.
-- **Transient and scoped services**: The DI container guarantees thread-safe construction and resolution of instances. However, the resolved service instance itself is not inherently thread-safe. Avoid sharing a single transient or scoped instance across concurrent threads unless the service is explicitly designed for concurrent access.
+- **Transient and scoped services**: The DI container guarantees thread-safe resolution of instances. Transient factories and constructors can run concurrently, so they must be thread-safe. Also, the resolved service instance itself is not inherently thread-safe. Avoid sharing a single transient or scoped instance across concurrent threads unless the service is explicitly designed for concurrent access.
 
 For more information, see [Thread safety in dependency injection](guidelines.md#thread-safety).
 

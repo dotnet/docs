@@ -84,6 +84,6 @@ The following client authentication APIs are affected when the target host is an
 
 - <xref:System.Net.Security.SslStream.AuthenticateAsClient*?displayProperty=fullName> (all overloads).
 - <xref:System.Net.Security.SslStream.AuthenticateAsClientAsync*?displayProperty=fullName> (all overloads).
-- <xref:System.Net.Security.SslStream.BeginAuthenticateAsClient*?displayProperty=fullName> (all overloads; authentication failures are observed through <xref:System.Net.Security.SslStream.EndAuthenticateAsClient?displayProperty=fullName>).
+- <xref:System.Net.Security.SslStream.BeginAuthenticateAsClient*?displayProperty=fullName> (all overloads; authentication failures are observed through <xref:System.Net.Security.SslStream.EndAuthenticateAsClient*?displayProperty=fullName>).
 
 For overloads that accept authentication options, the target comes from <xref:System.Net.Security.SslClientAuthenticationOptions.TargetHost?displayProperty=fullName>.

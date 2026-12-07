@@ -23,9 +23,9 @@ This article covers best practices for working with ZIP and TAR archives in .NET
 
 .NET provides built-in support for two of the most common archive formats:
 
-- **ZIP** (`System.IO.Compression`): A compressed archive format that bundles multiple files and directories into a single file. ZIP supports per-entry compression (Deflate, Deflate64, Stored). The primary types are <xref:System.IO.Compression.ZipArchive?displayProperty=fullName> for reading and writing archives, <xref:System.IO.Compression.ZipFile?displayProperty=fullName> for file-based convenience methods, and <xref:System.IO.Compression.ZipFileExtensions?displayProperty=fullName> for extraction helpers.
+- **ZIP** (`System.IO.Compression`): An archive format that bundles multiple files and directories into a single file, with optional per-entry compression. .NET reads Stored (uncompressed), Deflate, and Deflate64 entries, but writes only Stored and Deflate entries. The primary types are <xref:System.IO.Compression.ZipArchive?displayProperty=fullName> for reading and writing archives, <xref:System.IO.Compression.ZipFile?displayProperty=fullName> for file-based convenience methods, and <xref:System.IO.Compression.ZipFileExtensions?displayProperty=fullName> for extraction helpers.
 
-- **TAR** (`System.Formats.Tar`): A Unix-origin archive format that stores files, directories, and metadata (permissions, ownership, timestamps) without compression. .NET supports the V7, UStar, PAX, and GNU formats. The primary types are <xref:System.Formats.Tar.TarReader?displayProperty=fullName> and <xref:System.Formats.Tar.TarWriter?displayProperty=fullName> for streaming access, and <xref:System.Formats.Tar.TarFile?displayProperty=fullName> for file-based convenience methods. TAR is often combined with a compression layer (for example, <xref:System.IO.Compression.GZipStream?displayProperty=fullName> for `.tar.gz` files).
+- **TAR** (`System.Formats.Tar`): A Unix-origin archive format that stores files, directories, and metadata (permissions, ownership, timestamps) without general-purpose compression. Sparse file representations can omit zero-filled regions, so their expanded size can exceed their stored size. .NET supports the V7, UStar, PAX, and GNU formats. The primary types are <xref:System.Formats.Tar.TarReader?displayProperty=fullName> and <xref:System.Formats.Tar.TarWriter?displayProperty=fullName> for streaming access, and <xref:System.Formats.Tar.TarFile?displayProperty=fullName> for file-based convenience methods. TAR is often combined with a compression layer (for example, <xref:System.IO.Compression.GZipStream?displayProperty=fullName> for `.tar.gz` files).
 
 ## Choose the right API
 
@@ -95,6 +95,10 @@ For untrusted input—user uploads, third-party downloads, or network transfers�
 
 Neither <xref:System.IO.Compression.ZipArchive> nor <xref:System.Formats.Tar.TarReader> limits the total uncompressed size or the number of entries extracted, and neither do the `ExtractToDirectory` convenience methods. You must enforce these limits yourself.
 
+Before you read or extract entry data, check <xref:System.IO.Compression.ZipArchiveEntry.Length?displayProperty=nameWithType> or <xref:System.Formats.Tar.TarEntry.Length?displayProperty=nameWithType> against your per-entry and cumulative-size limits. The entry data stream doesn't produce more than the declared `Length` bytes, so these checks bound the output size. Use `checked` arithmetic for cumulative sizes and counters so overflow can't bypass your limits.
+
+Also enforce an application-defined maximum directory depth. Size and entry count limits alone don't prevent an archive from creating a deeply nested directory tree.
+
 > [!IMPORTANT]
 > A small compressed file can expand to terabytes of data—this is known as a *zip bomb*. Zip bombs come in two forms:
 >
@@ -112,7 +116,7 @@ Neither <xref:System.IO.Compression.ZipArchive> nor <xref:System.Formats.Tar.Tar
   :::code language="csharp" source="./snippets/zip-tar-best-practices/csharp/Program.cs" id="SafeExtractArchive":::
 
 > [!TIP]
-> The same approach applies to TAR archives. Since TAR files are read entry-by-entry via <xref:System.Formats.Tar.TarReader.GetNextEntry*>, track both the cumulative data size and entry count as you iterate.
+> The same approach applies to TAR archives. Since TAR files are read entry-by-entry via <xref:System.Formats.Tar.TarReader.GetNextEntry*>, track both the cumulative data size and entry count as you iterate. In .NET 11, `TarReader` expands supported GNU sparse file entries into their logical contents, including zero-filled regions. A sparse entry's logical size can greatly exceed the archive's size even without an external compression layer. Apply limits to the expanded `Length`, not just the input archive's size.
 
 ### Validate file names
 
@@ -160,9 +164,9 @@ if (entry.EntryType is TarEntryType.SymbolicLink or TarEntryType.HardLink)
     continue; // Skip link entries for untrusted input
 ```
 
-`Path.GetFullPath` normalizes path strings but doesn't resolve symbolic links. Previously extracted links can redirect subsequent entries or link targets outside the destination, even when their normalized paths appear to stay inside it. If you preserve links, account for links in both entry paths and link targets, and prevent other processes from changing the directory tree during extraction.
+Path checks alone don't establish that a chain of links stays within the destination on disk. `Path.GetFullPath` normalizes path strings but doesn't resolve symbolic links. Previously extracted links can redirect subsequent entries or link targets outside the destination, even when their normalized paths appear to stay inside it. If you preserve links, account for links in both entry paths and link targets, and prevent other processes from changing the directory tree during extraction.
 
-If your use case requires extracting archives with hard links but you want to avoid hard links on disk, <xref:System.Formats.Tar.TarHardLinkMode.CopyContents?displayProperty=nameWithType> copies the file content instead of creating a hard link. The extracted copy doesn't share an inode with the original and produces more portable output on Windows. The mode doesn't make an untrusted link target safe to read.
+If your use case requires extracting archives with hard links but you want to avoid hard links on disk, <xref:System.Formats.Tar.TarHardLinkMode.CopyContents?displayProperty=nameWithType> copies the file content instead of creating a hard link. The copy prevents later writes to the extracted file from modifying the original through a shared inode and produces more portable output on Windows. The mode doesn't make an untrusted link target safe to read or replace path and link-target validation or resource limits.
 
 For reference, <xref:System.Formats.Tar.TarFile.ExtractToDirectory*?displayProperty=nameWithType> validates both the entry path and link target path against the destination directory boundary. If either resolves outside, an <xref:System.IO.IOException> is thrown. <xref:System.Formats.Tar.TarEntry.ExtractToFile*?displayProperty=nameWithType> rejects symbolic and hard link entries entirely—it throws <xref:System.InvalidOperationException>.
 
@@ -172,11 +176,11 @@ On Unix-like systems, the convenience APIs apply permission bits from the archiv
 
 ### Complete safe extraction examples
 
-Combine path traversal validation, size limits, entry count limits, and link handling in a single extraction loop.
+Combine path traversal validation, size limits, entry count limits, and link handling in a single extraction loop. These examples assume a fresh, application-controlled destination without pre-existing links. Replace the `ValidateName` placeholder with your application's filename policy, and add your directory-depth limit.
 
 - **ZIP**
 
-  The following method extracts a ZIP archive while enforcing all recommended safety checks:
+  The following method demonstrates ZIP extraction with path, size, entry count, and permission checks:
 
   :::code language="csharp" source="./snippets/zip-tar-best-practices/csharp/Program.cs" id="SafeExtractZip":::
 
@@ -200,6 +204,8 @@ Don't use <xref:System.IO.Compression.ZipArchiveMode.Update?displayProperty=name
 
 Additionally, when you open a <xref:System.IO.Compression.ZipArchive> in <xref:System.IO.Compression.ZipArchiveMode.Read?displayProperty=nameWithType> mode with an **unseekable** stream (for example, a network stream), the runtime buffers the entire archive contents in memory to enable seeking through the central directory.
 
+Entry metadata also consumes memory. The runtime materializes the central directory entries when you first access <xref:System.IO.Compression.ZipArchive.Entries?displayProperty=nameWithType>, or when you open an archive in `Update` mode. A check of `Entries.Count` happens after that allocation, so it doesn't prevent memory exhaustion from a large central directory. Bound the input archive size and use process-level resource limits where your application requires a hard memory limit.
+
 **Recommendation:** Only use `Update` mode for archives you trust and know are small enough to fit in memory. <xref:System.IO.Compression.ZipArchiveMode.Read?displayProperty=nameWithType> and <xref:System.IO.Compression.ZipArchiveMode.Create?displayProperty=nameWithType> modes are safer because they stream entry data rather than buffering it entirely in memory. To modify a large archive, open the original in `Read` mode, create a new archive in `Create` mode, and selectively copy entries:
 
 :::code language="csharp" source="./snippets/zip-tar-best-practices/csharp/Program.cs" id="StreamingApproach":::
@@ -209,7 +215,7 @@ Additionally, when you open a <xref:System.IO.Compression.ZipArchive> in <xref:S
 <xref:System.Formats.Tar.TarReader?displayProperty=fullName> reads entries one at a time and doesn't buffer the entire archive. However, for unseekable streams, each entry's <xref:System.Formats.Tar.TarEntry.DataStream?displayProperty=nameWithType> is only valid until the next <xref:System.Formats.Tar.TarReader.GetNextEntry*?displayProperty=nameWithType> call. If you need to retain entry data, copy it immediately to a separate <xref:System.IO.MemoryStream> that remains valid after advancing.
 
 > [!WARNING]
-> Avoid using <xref:System.Formats.Tar.TarReader.GetNextEntry*?displayProperty=nameWithType> with `copyContents: true` on untrusted archives, as it allocates a potentially large amount of memory for the <xref:System.IO.MemoryStream> to hold the entry contents. Pass `copyContents: false` and validate the entry size before materializing the contents manually.
+> Avoid using <xref:System.Formats.Tar.TarReader.GetNextEntry*?displayProperty=nameWithType> with `copyData: true` on untrusted archives, as it allocates a potentially large amount of memory for the <xref:System.IO.MemoryStream> to hold the entry contents before you can validate `Length`. This risk applies to both seekable and unseekable streams. Pass `copyData: false` and validate the entry size before materializing the contents manually.
 
 :::code language="csharp" source="./snippets/zip-tar-best-practices/csharp/Program.cs" id="TarStreaming":::
 
@@ -273,6 +279,8 @@ while ((entry = reader.GetNextEntry()) is not null)
 
 Block devices, character devices, and FIFOs can only be created on Unix. Extracting these on Windows throws an exception. Elevated privileges are required to create block and character device entries.
 
+For untrusted TAR archives, allow only the entry types your application needs, such as regular files and directories. Skip or reject device and FIFO entries rather than relying on platform restrictions or the current process's privileges.
+
 ### File name sanitization differs by platform
 
 On Windows, when using `ExtractToDirectory`, the runtime replaces control characters and `"*:<>?|` with underscores in entry names. On Unix, only null characters are replaced. Archive entries with names like `file:name.txt` are renamed to `file_name.txt` on Windows but extracted as-is on Unix. The per-entry APIs (`Open()`, `ExtractToFile()`) do not perform any name sanitization, so when using them with entry names from untrusted archives, validate the name and path before extracting (as shown in the [Validate destination paths](#validate-destination-paths) section).
@@ -286,20 +294,29 @@ Starting with .NET 11, the runtime validates ZIP CRC-32 values automatically whe
 > [!NOTE]
 > In versions earlier than .NET 11, the runtime didn't validate ZIP CRC-32 values on read. The runtime computed CRC-32 values when writing ZIP entries for storage in the archive, but didn't verify them during extraction. If you target a runtime earlier than .NET 11, corrupt or tampered ZIP entries might be accepted silently.
 >
-> CRC-32 isn't a cryptographic hash—it detects accidental corruption but doesn't protect against intentional tampering by a sophisticated attacker.
+> Neither ZIP CRC-32 values nor TAR header checksums authenticate archive contents. An attacker can modify an archive and recalculate its checksums. To verify authenticity, validate a cryptographic signature or compare a cryptographic hash obtained through a trusted, out-of-band channel before you process the archive. A hash supplied alongside an untrusted archive through the same untrusted channel doesn't establish authenticity.
 
 ## Untrusted metadata
+
+Treat all archive-supplied metadata as untrusted, including entry sizes, names, types, permissions, ownership, and timestamps. Apply your application's policy before you use metadata to create files, display information, or make trust decisions.
 
 ### ZIP comments and extra fields
 
 - **Archive and entry comments** are arbitrary strings. If your application displays or processes comments, sanitize them appropriately.
 - **Extra fields** are binary key-value pairs attached to each entry. The runtime preserves unknown extra fields and trailing data when reading and writing archives in <xref:System.IO.Compression.ZipArchiveMode.Update?displayProperty=nameWithType> mode and round-trips them as-is. If your application reads or interprets extra fields, validate their contents.
-- **Entry name encoding:** when writing, the runtime uses ASCII for entry names that contain only ASCII printable characters (32-126) and UTF-8 (with the language encoding flag set) for names that contain other characters. When reading without a custom encoding, entries with or without the language encoding flag are decoded as UTF-8 (which also correctly decodes ASCII). Use the `entryNameEncoding` parameter on <xref:System.IO.Compression.ZipArchive> to override encoding when needed, but be aware the override affects all entries uniformly.
+- **Entry name encoding:** By default, when you write an archive, the runtime uses ASCII for entry names that contain only ASCII printable characters (32-126) and UTF-8 (with the language encoding flag set) for names that contain other characters. When you read an archive without a custom encoding, entries with or without the language encoding flag are decoded as UTF-8 (which also correctly decodes ASCII). The `entryNameEncoding` parameter on <xref:System.IO.Compression.ZipArchive> overrides the read encoding only for entries without the UTF-8 language encoding flag. Entries with that flag always use UTF-8. Validate the decoded names rather than assuming a custom encoding applies to every entry.
 
 ### TAR extended attributes and link names
 
 - **PAX extended attributes** (<xref:System.Formats.Tar.PaxTarEntry.ExtendedAttributes?displayProperty=nameWithType>) are an arbitrary, archive-supplied set of key-value strings. A PAX entry can carry many attributes, and individual values can be large. The format also uses these attributes to override standard header fields such as the entry path, link name, and size. Treat them as untrusted input: if your application reads or acts on extended attributes, validate their contents and set limits on how many you process and how large they can be.
 - **Link names** (<xref:System.Formats.Tar.TarEntry.LinkName?displayProperty=nameWithType>) on symbolic-link and hard-link entries are archive-supplied paths. Validate them the same way you validate entry names—see [Handle symbolic and hard links (TAR)](#handle-symbolic-and-hard-links-tar).
+
+## Create archives from trusted sources
+
+Archive creation also crosses a filesystem trust boundary. Control the source directory and its contents, not just the output archive path.
+
+- **ZIP:** `ZipFile.CreateFromDirectory` follows symbolic links in the source tree and archives their targets as regular files or directories. A link can cause the archive to include data outside the intended source directory. ZIP extraction in .NET doesn't recreate symbolic or hard links from ZIP link metadata.
+- **TAR:** `TarFile.CreateFromDirectory` preserves supported symbolic and hard links as link entries. Review those links before you distribute the archive, and apply the link policy described in [Handle symbolic and hard links (TAR)](#handle-symbolic-and-hard-links-tar) when you extract it.
 
 ## Encryption considerations (.NET 11+)
 
@@ -387,17 +404,20 @@ ZipFile.CreateFromDirectory(sourceDir, "encrypted.zip", new ZipFileCreationOptio
 
 ## Best practices checklist
 
-Before deploying code that handles archives from untrusted sources, verify you've addressed each of the following:
+Before you deploy code that handles archives from untrusted sources, review the following nonexhaustive checklist. Your application's requirements and threat model might call for additional safeguards.
 
 - **Manual iteration:** Don't use `ExtractToDirectory` for untrusted input—iterate entries manually to enforce all limits.
 - **Path traversal:** Validate all destination paths with `Path.GetFullPath()` + `StartsWith()`.
 - **Special characters in names:** Validate that entry names conform to the application-defined policy.
 - **Decompression bombs:** Enforce limits on decompressed size (per-entry and total) and entry count.
+- **Directory depth:** Limit the depth of the extracted directory tree.
 - **Symlink/hardlink attacks (TAR):** Skip link entries entirely, or validate entry paths and link targets against the filesystem, including previously extracted links. Path normalization alone isn't sufficient.
+- **Entry types (TAR):** Allow only the types your application needs. Skip or reject devices and FIFOs for untrusted input.
 - **Unix permissions:** Validate each entry's permission bits. Skip entries with too broad permissions or mask/modify the unwanted permission bits before extraction.
 - **Memory limits:** Avoid <xref:System.IO.Compression.ZipArchiveMode.Update?displayProperty=nameWithType> for large untrusted archives. Avoid <xref:System.IO.Compression.ZipArchiveMode.Read?displayProperty=nameWithType> mode with unseekable streams from untrusted sources.
 - **Thread safety:** Don't share <xref:System.IO.Compression.ZipArchive>, <xref:System.Formats.Tar.TarReader?displayProperty=fullName>, or <xref:System.Formats.Tar.TarWriter?displayProperty=fullName> instances across threads.
-- **Untrusted metadata:** Treat entry names, link names, comments, ZIP extra fields, and TAR PAX extended attributes as untrusted input. Validate them and set limits before display or processing.
+- **Untrusted metadata:** Treat all archive-supplied metadata as untrusted input, including names, sizes, types, permissions, ownership, timestamps, comments, ZIP extra fields, and TAR PAX extended attributes. Validate metadata and set limits before display or processing.
+- **Authenticity:** When required, verify a signature or a hash obtained through a trusted, out-of-band channel. Archive checksums don't prevent deliberate tampering.
 - **Overwrite behavior:** Default to `overwrite: false`.
 - **Resource disposal:** Always dispose <xref:System.IO.Compression.ZipArchive?displayProperty=fullName>, <xref:System.Formats.Tar.TarReader>, <xref:System.Formats.Tar.TarWriter>, and their streams.
 

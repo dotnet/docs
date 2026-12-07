@@ -243,35 +243,6 @@ void SafeExtractTar(Stream archiveStream, string destinationDir,
 }
 // </SafeExtractTar>
 
-// <ValidateSymlink>
-bool IsLinkTargetSafe(TarEntry entry, string fullDestDir)
-{
-    // A symlink with an absolute (rooted) target is resolved from the filesystem root, not from the extraction directory.
-    if (Path.IsPathRooted(entry.LinkName))
-        return false;
-
-    if (!fullDestDir.EndsWith(Path.DirectorySeparatorChar))
-        fullDestDir += Path.DirectorySeparatorChar;
-
-    string resolvedTarget;
-
-    if (entry.EntryType is TarEntryType.SymbolicLink)
-    {
-        // Symlink targets are relative to the symlink's own parent directory, or absolute.
-        string entryDir = Path.GetDirectoryName(
-            Path.GetFullPath(Path.Join(fullDestDir, entry.Name)))!;
-        resolvedTarget = Path.GetFullPath(Path.Join(entryDir, entry.LinkName));
-    }
-    else
-    {
-        // Hard link targets are relative to the destination directory root.
-        resolvedTarget = Path.GetFullPath(Path.Join(fullDestDir, entry.LinkName));
-    }
-
-    return resolvedTarget.StartsWith(fullDestDir, StringComparison.Ordinal);
-}
-// </ValidateSymlink>
-
 // <StreamingApproach>
 void StreamingModify()
 {

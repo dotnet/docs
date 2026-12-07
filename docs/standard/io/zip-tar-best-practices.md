@@ -160,11 +160,9 @@ if (entry.EntryType is TarEntryType.SymbolicLink or TarEntryType.HardLink)
     continue; // Skip link entries for untrusted input
 ```
 
-If you need to preserve links, validate that the link target resolves within your destination directory before creating it:
+`Path.GetFullPath` normalizes path strings but doesn't resolve symbolic links. Previously extracted links can redirect subsequent entries or link targets outside the destination, even when their normalized paths appear to stay inside it. If you preserve links, account for links in both entry paths and link targets, and prevent other processes from changing the directory tree during extraction.
 
-:::code language="csharp" source="./snippets/zip-tar-best-practices/csharp/Program.cs" id="ValidateSymlink":::
-
-If your use case requires extracting archives with hard links but you want to avoid hard links on disk, <xref:System.Formats.Tar.TarHardLinkMode.CopyContents?displayProperty=nameWithType> copies the file content instead of creating a hard link. This eliminates hard-link-based attacks and produces more portable output on Windows.
+If your use case requires extracting archives with hard links but you want to avoid hard links on disk, <xref:System.Formats.Tar.TarHardLinkMode.CopyContents?displayProperty=nameWithType> copies the file content instead of creating a hard link. The extracted copy doesn't share an inode with the original and produces more portable output on Windows. The mode doesn't make an untrusted link target safe to read.
 
 For reference, <xref:System.Formats.Tar.TarFile.ExtractToDirectory*?displayProperty=nameWithType> validates both the entry path and link target path against the destination directory boundary. If either resolves outside, an <xref:System.IO.IOException> is thrown. <xref:System.Formats.Tar.TarEntry.ExtractToFile*?displayProperty=nameWithType> rejects symbolic and hard link entries entirely—it throws <xref:System.InvalidOperationException>.
 
@@ -395,7 +393,7 @@ Before deploying code that handles archives from untrusted sources, verify you'v
 - **Path traversal:** Validate all destination paths with `Path.GetFullPath()` + `StartsWith()`.
 - **Special characters in names:** Validate that entry names conform to the application-defined policy.
 - **Decompression bombs:** Enforce limits on decompressed size (per-entry and total) and entry count.
-- **Symlink/hardlink attacks (TAR):** Validate link targets resolve within the destination, or skip link entries entirely.
+- **Symlink/hardlink attacks (TAR):** Skip link entries entirely, or validate entry paths and link targets against the filesystem, including previously extracted links. Path normalization alone isn't sufficient.
 - **Unix permissions:** Validate each entry's permission bits. Skip entries with too broad permissions or mask/modify the unwanted permission bits before extraction.
 - **Memory limits:** Avoid <xref:System.IO.Compression.ZipArchiveMode.Update?displayProperty=nameWithType> for large untrusted archives. Avoid <xref:System.IO.Compression.ZipArchiveMode.Read?displayProperty=nameWithType> mode with unseekable streams from untrusted sources.
 - **Thread safety:** Don't share <xref:System.IO.Compression.ZipArchive>, <xref:System.Formats.Tar.TarReader?displayProperty=fullName>, or <xref:System.Formats.Tar.TarWriter?displayProperty=fullName> instances across threads.

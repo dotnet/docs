@@ -33,7 +33,7 @@ Enumerable.Range(1, 10)
 
 // This would throw since TKey is string but TSource is int
 // and will trigger the obsoletion warning now and would
-// throw an exeception at runtime.
+// throw an exception at runtime.
 Enumerable.Range(1, 10)
     .AsQueryable()
     .MaxBy(key => key.ToString(), Comparer<int>.Default);

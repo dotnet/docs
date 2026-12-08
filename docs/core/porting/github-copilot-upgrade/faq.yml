@@ -4,7 +4,7 @@ metadata:
   description: "Find answers to frequently asked questions about GitHub Copilot upgrade and its supported technology packs."
   titleSuffix: ""
   ms.topic: faq
-  ms.date: 09/21/2026
+  ms.date: 12/08/2026
 
 title: GitHub Copilot upgrade FAQ
 summary: |
@@ -69,11 +69,15 @@ sections:
 
       - question: What data is collected?
         answer: |
-          The agent collects telemetry only about project types, intent to upgrade, and upgrade duration. The data is aggregated through your development environment and doesn't contain user-identifiable information. For more information about Microsoft's privacy policy, see [Visual Studio Customer Experience Improvement Program](/visualstudio/ide/visual-studio-experience-improvement-program?view=visualstudio&preserve-view=true).
+          The agent and the upgrade tools it starts collect usage telemetry: session and persistent device identifiers, product and environment versions, the selected upgrade scenario, aggregate workspace metrics, upgrade progress and timing, and diagnostic identifiers such as error and analysis rule IDs and exception types. Telemetry doesn't include source code or file contents. Diagnostics are reduced to identifiers, counts, and exception types rather than message text. When collected, repository URL and name fields are hashed before they're sent. For more information, see [Telemetry](overview.md#telemetry) and the [Microsoft Privacy Statement](https://go.microsoft.com/fwlink/?LinkId=521839).
 
       - question: Can I disable telemetry?
         answer: |
-          Yes. In Visual Studio, select **Help** > **Privacy** > **Privacy Settings** > **"No, I would not like to participate."** Telemetry settings might vary by development environment. Check your tool's privacy settings for more information.
+          Yes. Use the setting for your development environment:
+
+          - **Visual Studio**: Select **Help** > **Privacy** > **Privacy Settings** > **No, I would not like to participate**. For more information, see [Visual Studio Customer Experience Improvement Program](/visualstudio/ide/visual-studio-experience-improvement-program?view=visualstudio&preserve-view=true).
+          - **Visual Studio Code**: Set `telemetry.telemetryLevel` to `off`. This setting disables telemetry for both the extension and the upgrade tools it starts.
+          - **GitHub Copilot CLI**: Follow the opt-out instructions in the [upgrade-agent plugin README](https://github.com/microsoft/upgrade-agent-plugins/blob/main/plugins/upgrade-agent/README.md#privacy).
 
   - name: Upgrade .NET apps
     questions:

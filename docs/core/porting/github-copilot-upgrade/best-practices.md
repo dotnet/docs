@@ -2,7 +2,7 @@
 title: Best practices for GitHub Copilot upgrade
 description: "Learn how to prepare projects, collaborate with the agent, avoid common upgrade problems, and recover from unsuccessful changes."
 ms.topic: best-practice
-ms.date: 09/21/2026
+ms.date: 12/08/2026
 ai-usage: ai-assisted
 
 #customer intent: As a developer, I want to follow best practices when I use GitHub Copilot upgrade so that I can improve upgrade results and avoid common problems.
@@ -211,10 +211,10 @@ Your original code is untouched. If you're working without source control, resto
 
 ## Security and privacy
 
-- **Code snippets**: GitHub Copilot processes these according to [GitHub's Copilot privacy policy](https://docs.github.com/copilot/responsible-use-of-github-copilot-features/responsible-use-of-github-copilot-chat-in-your-ide) and doesn't retain them beyond the immediate session.
-- **Workflow files** (`scenario-instructions.md`, custom tasks, preferences) stay in your repository under `.github/upgrades/`. GitHub doesn't transmit these files to external services.
+- **Workspace content** might be included in GitHub Copilot requests. For privacy and retention information, see the [GitHub Copilot Trust Center](https://copilot.github.trust.page/).
+- **Workflow files** (`scenario-instructions.md`, custom tasks, and preferences) persist locally in your repository under `.github/upgrades/` across sessions. Their contents might also be included in GitHub Copilot requests when the agent reads them.
 - **The `.github/upgrades/` folder** is part of your repository. Commit the folder because it contains your upgrade progress and state. The agent needs the folder to resume work across sessions. You can remove it after the upgrade is complete.
-- **Telemetry**: Disable through your IDE's telemetry settings.
+- **Telemetry**: Disable through your IDE's telemetry settings. For the GitHub Copilot CLI plugin, follow the opt-out instructions in the [plugin README](https://github.com/microsoft/upgrade-agent-plugins/blob/main/plugins/upgrade-agent/README.md#privacy). For more information, see [Telemetry](overview.md#telemetry).
 
 ## Performance tips
 

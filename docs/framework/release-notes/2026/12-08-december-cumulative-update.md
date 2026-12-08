@@ -41,16 +41,16 @@ The following table outlines the updates in this release.
 | .NET Framework 3.5, 4.8.1 | [5137282](https://support.microsoft.com/kb/5137282) |
 | **Windows Server 2025** | |
 | .NET Framework 3.5, 4.8.1 | [5137282](https://support.microsoft.com/kb/5137282) |
-| **Windows Server 2022** | |
+| **Windows Server 2022** | **[5139776](https://support.microsoft.com/kb/5139776)**|
 | .NET Framework 3.5, 4.8 | [5137287](https://support.microsoft.com/kb/5137287) |
 | .NET Framework 3.5, 4.8.1 | [5137284](https://support.microsoft.com/kb/5137284) |
-| **Windows 10, version 22H2** | |
+| **Windows 10, version 22H2** | **[5139773](https://support.microsoft.com/kb/5139773)**|
 | .NET Framework 3.5, 4.8 | [5137288](https://support.microsoft.com/kb/5137288) |
 | .NET Framework 3.5, 4.8.1 | [5137285](https://support.microsoft.com/kb/5137285) |
-| **Windows 10, version 21H2** | |
+| **Windows 10, version 21H2** | **[5139806](https://support.microsoft.com/kb/5139806)**|
 | .NET Framework 3.5, 4.8 | [5137288](https://support.microsoft.com/kb/5137288) |
 | .NET Framework 3.5, 4.8.1 | [5137285](https://support.microsoft.com/kb/5137285) |
-| **Windows 10 1809 and Windows Server 2019** | |
+| **Windows 10 1809 and Windows Server 2019** | **[5139772](https://support.microsoft.com/kb/5139772)**|
 | .NET Framework 3.5, 4.7.2 | [5137290](https://support.microsoft.com/kb/5137290) |
 | .NET Framework 3.5, 4.8 | [5137289](https://support.microsoft.com/kb/5137289) |
 | **Windows 10 1607 and Windows Server 2016** | |

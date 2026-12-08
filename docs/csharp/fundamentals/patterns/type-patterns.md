@@ -48,27 +48,7 @@ Switch arms are considered from top to bottom. Put a specialized class before it
 
 Starting in C# 15 (.NET 11), when the base class is declared with the [`closed`](../../language-reference/keywords/closed.md) modifier, the compiler knows every possible direct subtype within the declaring assembly. If a `switch` expression covers every direct derived type, the pattern match is *exhaustive* and does not require a fallback discard arm (`_`):
 
-```csharp
-public closed class Shape;
-
-public sealed class Circle(double radius) : Shape
-{
-    public double Radius { get; } = radius;
-}
-
-public sealed class Rectangle(double width, double height) : Shape
-{
-    public double Width { get; } = width;
-    public double Height { get; } = height;
-}
-
-double CalculateArea(Shape shape) => shape switch
-{
-    Circle c => Math.PI * c.Radius * c.Radius,
-    Rectangle r => r.Width * r.Height
-    // Exhaustive: every direct subtype of Shape is handled
-};
-```
+:::code language="csharp" source="snippets/patterns/TypePatterns.cs" ID="ClosedHierarchy":::
 
 The `closed` modifier applies to direct derivation. If all direct subtypes are `sealed`, the hierarchy is closed to all further derivation. If a direct subtype isn't `sealed`, derived leaf types can be declared, but an arm matching the direct subtype also matches any of its derived subtypes.
 

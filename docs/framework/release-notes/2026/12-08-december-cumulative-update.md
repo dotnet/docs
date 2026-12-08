@@ -39,8 +39,6 @@ The following table outlines the updates in this release.
 | .NET Framework 3.5, 4.8.1 | [5137282](https://support.microsoft.com/kb/5137282) |
 | **Windows 11, version 24H2** | |
 | .NET Framework 3.5, 4.8.1 | [5137282](https://support.microsoft.com/kb/5137282) |
-| **Windows 11, version 23H2** | |
-| .NET Framework 3.5, 4.8.1 | [5137286](https://support.microsoft.com/kb/5137286) |
 | **Windows Server 2025** | |
 | .NET Framework 3.5, 4.8.1 | [5137282](https://support.microsoft.com/kb/5137282) |
 | **Windows Server 2022** | |

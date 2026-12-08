@@ -12,15 +12,9 @@ Starting in .NET 11, .NET introduces **Runtime Async** (Runtime Async V2), an ex
 
 ## Overview
 
-In traditional C# asynchronous programming, the compiler rewrites every `async` method into a state-machine `struct` or `class` that implements <xref:System.Runtime.CompilerServices.IAsyncStateMachine>. The method body is transformed into a `MoveNext()` method containing a switch table across await suspension points, orchestrated by an <xref:System.Runtime.CompilerServices.AsyncTaskMethodBuilder>.
+In earlier versions of .NET, the C# compiler generated state-machine code to implement `async` and `await` semantics. While that approach enabled broad adoption, compiler-generated state machines added metadata and assembly size overhead, required debuggers to map execution back to source, and exposed compiler-generated frames in live thread stack traces.
 
-While compiler-generated state machines enabled the widespread adoption of `async`/`await`, they introduce trade-offs:
-
-- **Compiler code expansion:** Every async method generates extra metadata, structs, and helper methods, increasing assembly size.
-- **Mangled live stack traces:** When taking stack traces of running threads or inspecting debuggers, execution frames display state-machine plumbing (such as `AsyncMethodBuilderCore.Start` and `<MethodName>d__1.MoveNext`) rather than clean method call chains.
-- **Stepping overhead:** Debuggers must parse compiler-generated mapping tables to provide smooth stepping over `await` expressions.
-
-**Runtime Async** moves the management of async suspension points, continuation dispatch, and local variable preservation directly into the CLR and the Just-In-Time (JIT) compiler. The compiler emits straightforward method bodies with runtime async markers, allowing the CLR to manage async execution frames efficiently.
+**Runtime Async** moves that work from the compiler into the Common Language Runtime (CLR) and the Just-In-Time (JIT) compiler. The compiler emits simpler method bodies and lets the runtime manage async suspension points, continuations, and local variable preservation more efficiently.
 
 ## Feature status and requirements
 

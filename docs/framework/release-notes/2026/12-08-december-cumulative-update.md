@@ -23,7 +23,7 @@ This security update addresses a remote code execution vulnerability detailed in
 
 #### .NET Runtime
 
-Addresses an issue with Canadian time zone settings where the wrong daylight saving time rule caused the inaccurate UTC offset for the first hour of January 1, 2027. (*Applies to: .NET Framework 4.8.1*)
+Addresses an issue with Canadian time zone settings where the wrong daylight saving time rule caused the inaccurate UTC offset for the first hour of January 1, 2027. (*Applies to: .NET Framework 3.5, 4.6.2, 4.7, 4.7.1, 4.7.2, 4.8, 4.8.1*)
 
 ## Summary tables
 

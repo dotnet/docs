@@ -186,7 +186,7 @@ To disable telemetry, use the setting for your development environment:
 
 - **Visual Studio**: Select **Help** > **Privacy** > **Privacy Settings** > **No, I would not like to participate**. For more information, see [Visual Studio Customer Experience Improvement Program](/visualstudio/ide/visual-studio-experience-improvement-program?view=visualstudio&preserve-view=true).
 - **Visual Studio Code**: Set `telemetry.telemetryLevel` to `off`. This setting disables telemetry for both the extension and the upgrade tools it starts.
-- **GitHub Copilot CLI**: Follow the opt-out instructions in the [upgrade-agent plugin README](https://github.com/microsoft/upgrade-agent-plugins/blob/main/plugins/upgrade-agent/README.md#privacy).
+- **GitHub Copilot CLI**: Set the `APPMOD_DISABLE_TELEMETRY` environment variable to `true` in the environment where you run the plugin. For more information, see the [upgrade-agent plugin README](https://github.com/microsoft/upgrade-agent-plugins/blob/main/plugins/upgrade-agent/README.md#privacy).
 
 For more information, see the [Microsoft Privacy Statement](https://go.microsoft.com/fwlink/?LinkId=521839).
 

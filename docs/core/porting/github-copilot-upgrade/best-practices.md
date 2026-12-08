@@ -214,7 +214,7 @@ Your original code is untouched. If you're working without source control, resto
 - **Workspace content** might be included in GitHub Copilot requests. For privacy and retention information, see the [GitHub Copilot Trust Center](https://copilot.github.trust.page/).
 - **Workflow files** (`scenario-instructions.md`, custom tasks, and preferences) persist locally in your repository under `.github/upgrades/` across sessions. Their contents might also be included in GitHub Copilot requests when the agent reads them.
 - **The `.github/upgrades/` folder** is part of your repository. Commit the folder because it contains your upgrade progress and state. The agent needs the folder to resume work across sessions. You can remove it after the upgrade is complete.
-- **Telemetry**: Disable through your IDE's telemetry settings. For the GitHub Copilot CLI plugin, follow the opt-out instructions in the [plugin README](https://github.com/microsoft/upgrade-agent-plugins/blob/main/plugins/upgrade-agent/README.md#privacy). For more information, see [Telemetry](overview.md#telemetry).
+- **Telemetry**: Disable through your IDE's telemetry settings. For the GitHub Copilot CLI plugin, set the `APPMOD_DISABLE_TELEMETRY` environment variable to `true`, as described in the [plugin README](https://github.com/microsoft/upgrade-agent-plugins/blob/main/plugins/upgrade-agent/README.md#privacy). For more information, see [Telemetry](overview.md#telemetry).
 
 ## Performance tips
 

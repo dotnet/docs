@@ -73,7 +73,7 @@ A closed hierarchy guarantees that the compiler knows every *direct* subtype of 
   public sealed class Cash : PaymentMethod;
   ```
 
-- **Open leaf types**: If a direct subtype isn't `sealed`, other classes can inherit from it—including classes in a different assembly. The closed hierarchy still represents *all* direct subtypes, but not *all possible leaf types*. Pattern-matching a direct subtype matches both that subtype and any classes derived from it:
+- **Open subtypes**: If a direct subtype isn't `sealed`, other classes can inherit from it—including classes in a different assembly. The closed hierarchy still represents *all* direct subtypes, but not *all possible leaf types*. Pattern-matching a direct subtype matches both that subtype and any classes derived from it:
 
   ```csharp
   public closed class PaymentMethod;

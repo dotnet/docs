@@ -36,7 +36,7 @@ HRESULT StartEnumFields(
 ## Parameters
 
 `flags`\
-[in] A set of flags definining which fields to enumerate.  This is one or more of the flags defined in the `CLRDataFieldFlag` enumeration.
+[in] A set of flags defining which fields to enumerate.  This is one or more of the flags defined in the `CLRDataFieldFlag` enumeration.
 
 `fromType`
 [in] If provided, only fields defined in this type are enumerated.

@@ -116,6 +116,30 @@ A record class can inherit from another record class, but not from an ordinary c
 
 For the declaration rules and examples, see [Inheritance in records](../../language-reference/builtin-types/record.md#inheritance). For the underlying class mechanics, see [Inheritance](../object-oriented/inheritance.md).
 
+### Closed record hierarchies
+
+Starting in C# 15 (.NET 11), combining the [`closed`](../../language-reference/keywords/closed.md) modifier with `record class` creates a closed algebraic hierarchy where each variant is represented by a concise record:
+
+```csharp
+public closed record class Result<T>;
+public sealed record class Success<T>(T Value) : Result<T>;
+public sealed record class Failure<T>(string Error) : Result<T>;
+```
+
+Marking each direct subtype `sealed` closes the hierarchy completely against further derivation, ensuring that the hierarchy defines all possible leaf types. If any direct subtype is left unsealed, other record types could extend it, meaning the hierarchy would define all direct subtypes, but not necessarily all leaf types.
+
+Because `Result<T>` is `closed`, consumers can match on all variants without needing a fallback discard pattern:
+
+```csharp
+string FormatResult<T>(Result<T> result) => result switch
+{
+    Success<T> s => $"Success: {s.Value}",
+    Failure<T> f => $"Failure: {f.Error}"
+};
+```
+
+This pattern provides a powerful alternative to [union types](../../language-reference/builtin-types/union.md) when you want compiler-generated value equality, `ToString`, and positional deconstruction across a fixed set of reference types.
+
 ## Next steps
 
 - [Use record types](../tutorials/records.md) applies records to temperature calculations.

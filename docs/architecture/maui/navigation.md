@@ -1,7 +1,6 @@
 ---
 title: Navigation
 description: Managing Navigation in a .NET MAUI Application
-author: michaelstonis
 no-loc: [MAUI]
 ms.date: 05/30/2024
 ---

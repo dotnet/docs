@@ -1,8 +1,6 @@
 ---
 title: Create and consume custom frameworks for iOS-like platforms
 description: How to create and consume custom frameworks with Native AOT for iOS-like platforms
-author: ivanpovazan
-ms.author: ivanpovazan
 ms.date: 11/21/2024
 ---
 

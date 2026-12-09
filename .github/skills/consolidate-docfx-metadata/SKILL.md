@@ -25,7 +25,7 @@ Read `build.content`, `build.globalMetadata`, `build.fileMetadata`, referenced m
 
 Resolve source paths relative to the owning configuration, not published URLs or output destinations. Use the publishing system's glob semantics, including zero-depth matches, exclusions, case behavior, and overlapping rule precedence. PowerShell wildcards and ad hoc regular expressions are not substitutes for a DocFX glob implementation.
 
-For conceptual articles, frontmatter normally overrides file metadata, which overrides global metadata. **Verify the repository's actual builder and merge rules** before you rely on that hierarchy. Overlapping globs aren't necessarily resolved by the longest path. Preserve their order unless verified semantics require a change. YAML pages and TOCs can use different metadata structures and precedence from conceptual Markdown.
+For conceptual articles, frontmatter normally overrides file metadata, which overrides global metadata. **Verify the repository's actual builder and merge rules** before you rely on that hierarchy. Overlapping globs aren't necessarily resolved by the longest path. Before you alphabetize rules, verify that their new order preserves effective metadata. YAML pages and TOCs can use different metadata structures and precedence from conceptual Markdown.
 
 Read the current engine's documentation, use repository tooling, or run a minimal fixture with the actual publishing engine to resolve uncertainty. Don't substitute a different DocFX version for the repository's publisher and claim equivalence. If an affected value or precedence rule remains unknown, leave that candidate untouched and report the blocker.
 
@@ -93,6 +93,7 @@ Otherwise, stop at the highest safe folder. Don't overwrite a different global v
 Present or record the proposed rules, covered article counts, redundant fields or rules to remove, and blocked promotions. If execution was authorized, apply the proposal as one coherent scoped change.
 
 - Add or update entries under `build.fileMetadata[key]`, or reuse an identical existing rule. Preserve JSON value types, indentation, unrelated properties, and meaningful rule order.
+- Place new or changed folder rules in alphabetical order by their glob path within `build.fileMetadata[key]`; don't append them to the end. Use ordinal comparison of the complete path, not the metadata value. Leave unrelated metadata keys and existing out-of-order rules untouched. Before writes, verify the final ordered rules against the before-state inventory, including overlapping globs. If alphabetical placement would change effective metadata or precedence remains unknown, leave that candidate untouched and report the blocker rather than silently retain an unsorted rule or change a value.
 - Remove a child rule only after the remaining rules reproduce its effective value for its complete match set. Narrower rules can affect unchanged files outside the original candidate list.
 - Remove only the complete approved frontmatter field and its value. Handle multiline values, mappings, and indented or indentless sequences as complete YAML nodes. Don't leave orphaned list items or delete neighboring metadata.
 - If the available editor can't safely remove a structured value, leave it and report it. The `article-metadata-update` companion script sets single-line values; it doesn't remove fields or edit DocFX rules. Don't misuse it for this task.
@@ -107,6 +108,7 @@ Use the smallest available repository checks that establish the following invari
 - Every existing build input affected by old or new rules retains the exact presence and typed effective value of each consolidated key.
 - No input outside the intended match sets gains or loses metadata, and unrelated keys, dates, and article bodies remain unchanged.
 - Removed article declarations and child rules are genuinely redundant after all promotions; no safe in-scope promotion remains.
+- New or changed folder rules occupy their alphabetical positions within each affected key, with unchanged effective metadata after the reorder.
 - A second analysis proposes no further changes. Don't create broader rules on each run or repeatedly reorder configuration.
 
 Validate with the actual publishing engine or a resolver whose relevant semantics have been verified against it. Test direct and nested articles, parent articles, missing values, mixed siblings, existing inherited defaults, overlapping rules, typed values, structured frontmatter, and excluded inputs. Verify dates never move. A parse check or equal count of removed lines alone doesn't establish metadata equivalence.

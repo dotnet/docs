@@ -2,7 +2,6 @@
 title: Get started with F# and MSTest
 description: Learn unit test concepts for F# in .NET through an interactive experience building a sample solution step-by-step using dotnet test and MSTest.
 author: billwagner
-ms.author: wiwagn
 ms.date: 11/05/2026
 ai-usage: ai-assisted
 ---

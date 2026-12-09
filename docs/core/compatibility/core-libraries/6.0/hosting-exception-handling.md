@@ -26,7 +26,7 @@ The new behavior is consistent with the way other app models behave when unhandl
 If you prefer to keep the previous behavior of allowing an unhandled exception in a <xref:Microsoft.Extensions.Hosting.BackgroundService> to not stop the Host, you can set <xref:Microsoft.Extensions.Hosting.HostOptions.BackgroundServiceExceptionBehavior?displayProperty=nameWithType> to <xref:Microsoft.Extensions.Hosting.BackgroundServiceExceptionBehavior.Ignore?displayProperty=nameWithType>.
 
 ```csharp
-Host.CreateBuilder(args)
+Host.CreateDefaultBuilder(args)
     .ConfigureServices(services =>
     {
         services.Configure<HostOptions>(hostOptions =>

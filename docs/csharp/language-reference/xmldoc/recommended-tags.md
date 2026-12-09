@@ -1,7 +1,7 @@
 ---
 title: "Recommended XML documentation tags"
 description: This article provides the syntax and definitions for recommended tags on types, and their members for XML documentation.
-ms.date: 09/10/2026
+ms.date: 12/09/2026
 ai-usage: ai-assisted
 f1_keywords:
   - "<summary>"
@@ -306,6 +306,31 @@ When creating a definition list:
 * Specify each item in the list with an `<item>` block. Each `item` must contain both a `term` and `description`.
 
 A list or table can have as many `<item>` blocks as needed.
+
+### `<completionlist>`
+
+```xml
+<completionlist cref="KnownColors"/>
+```
+
+The `<completionlist>` tag is an IntelliSense hint, not documentation that gets rendered. Put it in the documentation comment of a type, and Roslyn-based editors such as Visual Studio offer the static fields and properties of the type named by `cref` wherever a value of the documented type is expected, the same way they offer the members of an enum:
+
+```csharp
+/// <summary>Represents a color value.</summary>
+/// <completionlist cref="KnownColors"/>
+public readonly struct Color
+{
+    // ...
+}
+
+public static class KnownColors
+{
+    public static Color Black => new(0, 0, 0);
+    public static Color White => new(255, 255, 255);
+}
+```
+
+The compiler doesn't act on the tag beyond resolving the `cref`. If the `cref` can't be resolved and the project generates a documentation file, the compiler reports warning CS1574. The tag has no effect on members other than types, on special types such as `string` or `int`, or when the XML documentation file of the assembly that defines the type isn't available to the editor. Only the static fields and properties of the referenced type are offered; methods aren't.
 
 ### `<c>`
 

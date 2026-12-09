@@ -475,8 +475,8 @@ items:
     href: ./compiler-messages/invalid-build-command-line.md
     displayName: >
       command line, msbuild, dotnet build, csc, Roslyn API, parse options, emit options,
-      CS0006, CS0007, CS0016, CS1564, CS1616, CS1668, CS1719, CS1773, CS2007, CS2008,
-      CS2011, CS2019, CS2023, CS2029, CS2032, CS2036, CS2038, CS2039, CS2040, CS2041,
+      CS0006, CS0007, CS0016, CS1564, CS1565, CS1583, CS1616, CS1619, CS1668, CS1719, CS1773, CS2007, CS2008,
+      CS2011, CS2012, CS2019, CS2023, CS2029, CS2032, CS2036, CS2038, CS2039, CS2040, CS2041,
       CS2042, CS2043, CS2044, CS2045, CS2046, CS3012, CS3013, CS7038, CS7064, CS7065,
       CS7089, CS7093, CS8001, CS8035, CS8101, CS8104, CS8111, CS8113, CS8190, CS8191,
       CS8202, CS8308, CS8309, CS8357, CS8751, CS8771, CS8772, CS9400
@@ -1375,20 +1375,14 @@ items:
       href: ../misc/cs1562.md
     - name: CS1563
       href: ../misc/cs1563.md
-    - name: CS1565
-      href: ../misc/cs1565.md
     - name: CS1566
       href: ../misc/cs1566.md
-    - name: CS1567
-      href: ./compiler-messages/cs1567.md
     - name: CS1569
       href: ../misc/cs1569.md
     - name: CS1575
       href: ../misc/cs1575.md
     - name: CS1577
       href: ../misc/cs1577.md
-    - name: CS1583
-      href: ../misc/cs1583.md
     - name: CS1585
       href: ../misc/cs1585.md
     - name: CS1588
@@ -1415,8 +1409,6 @@ items:
       href: ../misc/cs1613.md
     - name: CS1615
       href: ../misc/cs1615.md
-    - name: CS1619
-      href: ../misc/cs1619.md
     - name: CS1620
       href: ../misc/cs1620.md
     - name: CS1630
@@ -1527,8 +1519,6 @@ items:
       href: ../misc/cs2005.md
     - name: CS2006
       href: ../misc/cs2006.md
-    - name: CS2012
-      href: ../misc/cs2012.md
     - name: CS2013
       href: ../misc/cs2013.md
     - name: CS2015
@@ -1819,8 +1809,6 @@ items:
       href: ../misc/cs1573.md
     - name: CS1591
       href: ./compiler-messages/cs1591.md
-    - name: CS1610
-      href: ./compiler-messages/cs1610.md
     - name: CS1712
       href: ../misc/cs1712.md
 - name: Other C# documentation

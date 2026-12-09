@@ -6,13 +6,17 @@ f1_keywords:
   - "CS0007"
   - "CS0016"
   - "CS1564"
+  - "CS1565"
+  - "CS1583"
   - "CS1616"
+  - "CS1619"
   - "CS1668"
   - "CS1719"
   - "CS1773"
   - "CS2007"
   - "CS2008"
   - "CS2011"
+  - "CS2012"
   - "CS2019"
   - "CS2023"
   - "CS2029"
@@ -55,13 +59,17 @@ helpviewer_keywords:
   - "CS0007"
   - "CS0016"
   - "CS1564"
+  - "CS1565"
+  - "CS1583"
   - "CS1616"
+  - "CS1619"
   - "CS1668"
   - "CS1719"
   - "CS1773"
   - "CS2007"
   - "CS2008"
   - "CS2011"
+  - "CS2012"
   - "CS2019"
   - "CS2023"
   - "CS2029"
@@ -113,13 +121,17 @@ That's by design. The text closely matches the text of the compiler error or war
 - [**CS0007**](#compiler-infrastructure-errors): *Unexpected common language runtime initialization error — 'description'*
 - [**CS0016**](#input-and-output-file-errors): *Could not write to output file 'file' -- 'reason'*
 - [**CS1564**](#conflicting-or-missing-options): *Conflicting options specified: Win32 resource file; Win32 manifest*
+- [**CS1565**](#anchor-tbd): *Conflicting options specified: Win32 resource file; Win32 icon*
+- [**CS1583**](#anchor-tbd): *Error reading Win32 resources -- reason*
 - [**CS1616**](#conflicting-or-missing-options): *Option 'option' overrides attribute 'attribute' given in a source file or added module*
+- [**CS1619**](#anchor-tbd): *Cannot create temporary file -- reason*
 - [**CS1668**](#input-and-output-file-errors): *Invalid search path 'path' specified in 'option' -- 'reason'*
 - [**CS1719**](#input-and-output-file-errors): *Error opening Win32 resource file 'file' -- 'reason'*
 - [**CS1773**](#invalid-option-values): *Invalid version value for /subsystemversion. The version must be 6.02 or greater for ARM or AppContainerExe, and 4.00 or greater otherwise*
 - [**CS2007**](#correct-unrecognized-or-ignored-switches): *Unrecognized option: 'option'*
 - [**CS2008**](#input-and-output-file-errors): *No source files specified.*
 - [**CS2011**](#validate-configuration-and-response-files): *Error opening response file 'file'*
+- [**CS2012**](#anchor-tbd): *Cannot open 'file' for writing -- reason*
 - [**CS2019**](#invalid-option-values): *Invalid target type for /target: must specify 'exe', 'winexe', 'library', or 'module'*
 - [**CS2023**](#correct-unrecognized-or-ignored-switches): *Ignoring /noconfig option because it was specified in a response file*
 - [**CS2029**](#invalid-option-values): *Invalid name for a preprocessing symbol; 'identifier' is not a valid identifier*
@@ -320,3 +332,30 @@ To include source files recursively, use `/recurse:*.cs`, or remove `/recur` and
 Move [`/noconfig`](../compiler-options/miscellaneous.md#noconfig) out of the response file and onto the compiler command line (**CS2023**). The option controls whether the compiler uses its default response file, so you must supply it on the command line rather than inside a response file. For example, remove `/noconfig` from `options.rsp` and invoke `csc /noconfig @options.rsp Example.cs` instead. You can't suppress this warning by using the [NoWarn](../compiler-options/errors-warnings.md#nowarn) option.
 
 Remove a recognized but unimplemented switch, such as `/bugreport`, from the command line or response file (**CS8001**). Unlike CS2007, this warning means the compiler recognizes the switch but ignores it; the requested behavior doesn't occur. Removing it doesn't remove an active compiler feature. To report a compiler problem, collect a minimal reproduction and [file an issue in the Roslyn repository](https://github.com/dotnet/roslyn/issues/new/choose) instead.
+
+## CS1565
+
+- **CS1565**: *Conflicting options specified: Win32 resource file; Win32 icon*
+
+Don't specify both the [**Win32Resource**](../compiler-options/resources.md#win32resource) and [**Win32Icon**](../compiler-options/resources.md#win32icon) compiler options in the same compilation.
+
+## CS1583
+
+- **CS1583**: *Error reading Win32 resources -- reason*
+
+Provide a valid, correctly formatted Win32 resource file for the [**Win32Resource**](../compiler-options/resources.md#win32resource) compiler option.
+
+## CS1619
+
+- **CS1619**: *Cannot create temporary file -- reason*
+
+The compiler can't create a temporary file for the reason in the message, for example, because the disk is full. Correct the reported problem so the compiler can create the temporary file.
+
+## CS2012
+
+- **CS2012**: *Cannot open 'file' for writing -- reason*
+
+Verify that the file name is valid and the file isn't read-only. If another process, such as a debugger or an antivirus program, is using the file, release its lock before compiling again.
+
+> [!IMPORTANT]
+> The `bugreport` compiler option is no longer supported. Don't use it to reproduce this error.

@@ -1,7 +1,7 @@
 ---
 title: "Custom date and time format strings"
 description: Learn to use custom date and time format strings to convert DateTime or DateTimeOffset values into text representations, or to parse strings for dates & times.
-ms.date: 05/12/2022
+ms.date: 12/09/2026
 ms.topic: reference
 dev_langs:
 - "csharp"
@@ -364,7 +364,9 @@ The "K" custom format specifier represents the time zone information of a date a
 
 - For a time from an unspecified time zone (a time whose <xref:System.DateTime.Kind?displayProperty=nameWithType> property equals <xref:System.DateTimeKind.Unspecified?displayProperty=nameWithType>), the result is equivalent to <xref:System.String.Empty?displayProperty=nameWithType>.
 
-For <xref:System.DateTimeOffset> values, the "K" format specifier is equivalent to the "zzz" format specifier, and produces a result string containing the <xref:System.DateTimeOffset> value's offset from UTC.
+When formatting a <xref:System.DateTimeOffset> value, both `K` and `zzz` produce its signed offset from UTC, such as `+02:00`.
+
+When parsing with <xref:System.DateTimeOffset.ParseExact*> or <xref:System.DateTimeOffset.TryParseExact*>, `K` accepts a numeric offset such as `+02:00`, `Z` for UTC, or no offset. If the offset is absent and you use <xref:System.Globalization.DateTimeStyles.None?displayProperty=nameWithType>, the parser uses the local time zone's offset for that date and time. The `zzz` specifier requires a signed numeric offset with hours and minutes.
 
 If the "K" format specifier is used without other custom format specifiers, it's interpreted as a standard date and time format specifier and throws a <xref:System.FormatException>. For more information about using a single format specifier, see [Using Single Custom Format Specifiers](#UsingSingleSpecifiers) later in this article.
 

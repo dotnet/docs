@@ -121,17 +121,17 @@ That's by design. The text closely matches the text of the compiler error or war
 - [**CS0007**](#compiler-infrastructure-errors): *Unexpected common language runtime initialization error — 'description'*
 - [**CS0016**](#input-and-output-file-errors): *Could not write to output file 'file' -- 'reason'*
 - [**CS1564**](#conflicting-or-missing-options): *Conflicting options specified: Win32 resource file; Win32 manifest*
-- [**CS1565**](#anchor-tbd): *Conflicting options specified: Win32 resource file; Win32 icon*
-- [**CS1583**](#anchor-tbd): *Error reading Win32 resources -- reason*
+- [**CS1565**](#conflicting-or-missing-options): *Conflicting options specified: Win32 resource file; Win32 icon*
+- [**CS1583**](#input-and-output-file-errors): *Error reading Win32 resources -- reason*
 - [**CS1616**](#conflicting-or-missing-options): *Option 'option' overrides attribute 'attribute' given in a source file or added module*
-- [**CS1619**](#anchor-tbd): *Cannot create temporary file -- reason*
+- [**CS1619**](#input-and-output-file-errors): *Cannot create temporary file -- reason*
 - [**CS1668**](#input-and-output-file-errors): *Invalid search path 'path' specified in 'option' -- 'reason'*
 - [**CS1719**](#input-and-output-file-errors): *Error opening Win32 resource file 'file' -- 'reason'*
 - [**CS1773**](#invalid-option-values): *Invalid version value for /subsystemversion. The version must be 6.02 or greater for ARM or AppContainerExe, and 4.00 or greater otherwise*
 - [**CS2007**](#correct-unrecognized-or-ignored-switches): *Unrecognized option: 'option'*
 - [**CS2008**](#input-and-output-file-errors): *No source files specified.*
 - [**CS2011**](#validate-configuration-and-response-files): *Error opening response file 'file'*
-- [**CS2012**](#anchor-tbd): *Cannot open 'file' for writing -- reason*
+- [**CS2012**](#input-and-output-file-errors): *Cannot open 'file' for writing -- reason*
 - [**CS2019**](#invalid-option-values): *Invalid target type for /target: must specify 'exe', 'winexe', 'library', or 'module'*
 - [**CS2023**](#correct-unrecognized-or-ignored-switches): *Ignoring /noconfig option because it was specified in a response file*
 - [**CS2029**](#invalid-option-values): *Invalid name for a preprocessing symbol; 'identifier' is not a valid identifier*
@@ -149,14 +149,14 @@ That's by design. The text closely matches the text of the compiler error or war
 - [**CS3012**](#module-and-assembly-configuration): *You must specify the CLSCompliant attribute on the assembly, not the module, to enable CLS compliance checking*
 - [**CS3013**](#module-and-assembly-configuration): *Added modules must be marked with the CLSCompliant attribute to match the assembly*
 - [**CS7038**](#compiler-infrastructure-errors): *Failed to emit module 'module': error*
-- [**CS7064**](#anchor-tbd): *Error opening icon file path -- reason*
-- [**CS7065**](#anchor-tbd): *Error building Win32 resources -- reason*
+- [**CS7064**](#input-and-output-file-errors): *Error opening icon file path -- reason*
+- [**CS7065**](#input-and-output-file-errors): *Error building Win32 resources -- reason*
 - [**CS7089**](#validate-configuration-and-response-files): *AppConfigPath must be absolute.*
 - [**CS7093**](#validate-configuration-and-response-files): *Cannot read config file 'file' -- 'reason'*
 - [**CS8001**](#correct-unrecognized-or-ignored-switches): *The command line switch 'switch' is not yet implemented and was ignored.*
 - [**CS8035**](#validate-configuration-and-response-files): *Error reading ruleset file path - reason*
 - [**CS8101**](#invalid-option-values): *The pathmap option was incorrectly formatted.*
-- [**CS8104**](#anchor-tbd): *An error occurred while writing the output file: reason.*
+- [**CS8104**](#input-and-output-file-errors): *An error occurred while writing the output file: reason.*
 - [**CS8111**](#instrumentation-and-pdb-options): *Invalid instrumentation kind: instrumentation kind*
 - [**CS8113**](#instrumentation-and-pdb-options): *Invalid hash algorithm name: 'hash algorithm name'*
 - [**CS8190**](#parse-and-documentation-api-options): *Provided source code kind is unsupported or invalid: 'source code kind'*
@@ -174,17 +174,29 @@ That's by design. The text closely matches the text of the compiler error or war
 
 - **CS0006**: *Metadata file 'file' could not be found*
 - **CS0016**: *Could not write to output file 'file' -- 'reason'*
+- **CS1583**: *Error reading Win32 resources -- reason*
+- **CS1619**: *Cannot create temporary file -- reason*
 - **CS1668**: *Invalid search path 'path' specified in 'option' -- 'reason'*
 - **CS1719**: *Error opening Win32 resource file 'file' -- 'reason'*
 - **CS2008**: *No source files specified.*
+- **CS2012**: *Cannot open 'file' for writing -- reason*
+- **CS7064**: *Error opening icon file path -- reason*
+- **CS7065**: *Error building Win32 resources -- reason*
+- **CS8104**: *An error occurred while writing the output file: reason.*
 
-These errors indicate that the compiler can't find, read, or write files needed for compilation. For the full list of file-related compiler options, see [C# compiler options - Inputs](../compiler-options/inputs.md) and [C# compiler options - Resources](../compiler-options/resources.md).
+These errors indicate that the compiler can't find, read, or write files needed for compilation, or can't construct Win32 resources from the supplied inputs. For the full list of file-related compiler options, see [C# compiler options - Inputs](../compiler-options/inputs.md) and [C# compiler options - Resources](../compiler-options/resources.md).
 
 - Verify the path you pass to [**References**](../compiler-options/inputs.md#references) or related options points to an existing assembly (**CS0006**). This error typically occurs when an assembly reference in the project file or command line specifies a path that doesn't exist. Check for typos, ensure the referenced project is built, and confirm the file isn't moved or deleted.
 - Check the output path to make sure it exists and is writable, and ensure no process currently has a lock on the file (**CS0016**). For example, ensure your executable isn't running when you attempt to build. If a previously built file is already at the location, verify that it isn't read-only.
+- Replace or regenerate an invalid compiled Win32 resource file passed to [**Win32Resource**](../compiler-options/resources.md#win32resource) (**CS1583**). Unlike a file-open failure, this error means the compiler couldn't read valid resource data from the input. Supply a valid `.res` or COFF resource file, not a resource script or a file merely renamed to `.res`.
+- If your compiler reports a temporary-file creation failure (**CS1619**), correct the reason in the message, such as a full disk or insufficient write permissions. Roslyn still defines this diagnostic, but current sources have no known emitting path.
 - Verify that the path you supply to [**AdditionalLibPaths**](../compiler-options/advanced.md#additionallibpaths) or the LIB environment variable exists and is accessible (**CS1668**). The error message in single quotation marks contains the operating system error that explains why the path is invalid.
 - Correct the problem described in the error reason for the Win32 resource file (**CS1719**). The most common causes are "file not found" (verify the path) or "access denied" (check file permissions).
 - Pass at least one source-code file to the compiler (**CS2008**). This error occurs when you specify compiler options but don't provide any `.cs` files as input.
+- Verify that the output file name is valid, its directory is writable, and the file isn't read-only (**CS2012**). The compiler reports this error when opening an output file for writing fails. If another process, such as a debugger or an antivirus program, is using the file, release its lock before compiling again.
+- Correct the icon path and ensure the compiler can read the file supplied through [**Win32Icon**](../compiler-options/resources.md#win32icon) (**CS7064**). For example, the compiler argument `/win32icon:missing.ico` produces this error when the file doesn't exist. Replace it with `/win32icon:app.ico`, where `app.ico` is an existing, readable icon file.
+- Correct the reason reported while constructing Win32 resources (**CS7065**). For example, a text file renamed to `.ico` can open successfully but fail when the compiler builds resources from it. Replace it with a valid icon file; changing the extension doesn't convert its contents. This failure occurs during resource construction, not while opening the icon file.
+- Inspect the nested exception and correct the output-writing failure (**CS8104**). This error occurs during output emission. With the Roslyn API, a custom stream that throws an I/O exception from `Write` can make `Compilation.Emit` report CS8104. Source analysis can still succeed. Fix the stream implementation or output destination, and retry with an open, writable stream. `Emit` rejects a disposed `MemoryStream` as an invalid argument; that case doesn't reproduce CS8104.
 
 ## Invalid option values
 
@@ -244,6 +256,7 @@ Ordinary `csc` command-line option parsing doesn't produce these public Roslyn A
 ## Conflicting or missing options
 
 - **CS1564**: *Conflicting options specified: Win32 resource file; Win32 manifest*
+- **CS1565**: *Conflicting options specified: Win32 resource file; Win32 icon*
 - **CS1616**: *Option 'option' overrides attribute 'attribute' given in a source file or added module*
 - **CS2036**: *The /pdb option requires that the /debug option also be used*
 - **CS2044**: */sourcelink switch is only supported when emitting PDB.*
@@ -253,6 +266,7 @@ Ordinary `csc` command-line option parsing doesn't produce these public Roslyn A
 These errors indicate that compiler options contradict each other, override source-level attributes, or require companion options that you didn't specify. For the full list of compiler options, see [C# Compiler Options](../compiler-options/index.md).
 
 - Include the custom Win32 manifest inside the Win32 resource file and remove the **/win32manifest** compiler option (**CS1564**). You can't specify both [**Win32Resource**](../compiler-options/resources.md#win32resource) and [**Win32Manifest**](../compiler-options/resources.md#win32manifest) simultaneously. If you use **/Win32res**, include the manifest in the resource file.
+- Remove either the [**Win32Resource**](../compiler-options/resources.md#win32resource) or [**Win32Icon**](../compiler-options/resources.md#win32icon) option (**CS1565**). The compiler rejects both options in the same compilation. For example, `/win32res:app.res /win32icon:app.ico` conflicts. Keep only `/win32res:app.res` to use the compiled resource file, or omit `/win32res` to use the separate icon.
 - Remove the conflicting source attribute or the conflicting command-line option so they don't contradict each other (**CS1616**). This warning occurs when assembly attributes like <xref:System.Reflection.AssemblyKeyFileAttribute> or <xref:System.Reflection.AssemblyKeyNameAttribute> in source conflict with the [**KeyFile**](../compiler-options/security.md#keyfile) or [**KeyContainer**](../compiler-options/security.md#keycontainer) command-line option.
 - Enable **/debug** when you want output at the [**PdbFile**](../compiler-options/advanced.md#pdbfile) path, or remove **/pdb** if you don't need a PDB (**CS2036**). The **/pdb** option selects the PDB path; it doesn't enable PDB generation. Current Roslyn accepts **/pdb** without **/debug**, but doesn't generate a PDB or report CS2036 for that combination. For more information, see [**DebugType** (C# Compiler Options)](../compiler-options/code-generation.md#debugtype).
 - Add the **/debug** option (or set `DebugType` in the project) to enable PDB generation when using **/sourcelink** or **/embed** (**CS2044**, **CS2045**). Source links and embedded source both require PDB output because the source information is stored in the PDB file.
@@ -332,30 +346,3 @@ To include source files recursively, use `/recurse:*.cs`, or remove `/recur` and
 Move [`/noconfig`](../compiler-options/miscellaneous.md#noconfig) out of the response file and onto the compiler command line (**CS2023**). The option controls whether the compiler uses its default response file, so you must supply it on the command line rather than inside a response file. For example, remove `/noconfig` from `options.rsp` and invoke `csc /noconfig @options.rsp Example.cs` instead. You can't suppress this warning by using the [NoWarn](../compiler-options/errors-warnings.md#nowarn) option.
 
 Remove a recognized but unimplemented switch, such as `/bugreport`, from the command line or response file (**CS8001**). Unlike CS2007, this warning means the compiler recognizes the switch but ignores it; the requested behavior doesn't occur. Removing it doesn't remove an active compiler feature. To report a compiler problem, collect a minimal reproduction and [file an issue in the Roslyn repository](https://github.com/dotnet/roslyn/issues/new/choose) instead.
-
-## CS1565
-
-- **CS1565**: *Conflicting options specified: Win32 resource file; Win32 icon*
-
-Don't specify both the [**Win32Resource**](../compiler-options/resources.md#win32resource) and [**Win32Icon**](../compiler-options/resources.md#win32icon) compiler options in the same compilation.
-
-## CS1583
-
-- **CS1583**: *Error reading Win32 resources -- reason*
-
-Provide a valid, correctly formatted Win32 resource file for the [**Win32Resource**](../compiler-options/resources.md#win32resource) compiler option.
-
-## CS1619
-
-- **CS1619**: *Cannot create temporary file -- reason*
-
-The compiler can't create a temporary file for the reason in the message, for example, because the disk is full. Correct the reported problem so the compiler can create the temporary file.
-
-## CS2012
-
-- **CS2012**: *Cannot open 'file' for writing -- reason*
-
-Verify that the file name is valid and the file isn't read-only. If another process, such as a debugger or an antivirus program, is using the file, release its lock before compiling again.
-
-> [!IMPORTANT]
-> The `bugreport` compiler option is no longer supported. Don't use it to reproduce this error.

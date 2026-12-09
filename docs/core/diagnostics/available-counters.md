@@ -2,7 +2,7 @@
 title: Well-known EventCounters in .NET
 description: Review EventCounters published by the .NET runtime and libraries.
 ms.topic: reference
-ms.date: 12/17/2020
+ms.date: 12/09/2026
 ---
 
 # Well-known EventCounters in .NET
@@ -40,6 +40,7 @@ The following counters are published as part of .NET runtime (CoreCLR) and are m
 | :::no-loc text="IL Bytes Jitted"::: (`il-bytes-jitted`) | The total size of ILs that are JIT-compiled, in bytes | .NET 5 |
 | :::no-loc text="Methods Jitted Count"::: (`methods-jitted-count`) | The number of methods that are JIT-compiled | .NET 5 |
 | :::no-loc text="GC Committed Bytes"::: (`gc-committed`) | The number of bytes committed by the GC | .NET 6 |
+| :::no-loc text="Time spent in JIT"::: (`time-in-jit`) | The time spent in just-in-time (JIT) compilation during the update interval, in milliseconds | .NET 6 |
 | :::no-loc text="Time paused by GC"::: (`total-pause-time-by-gc`) | The total amount of time program execution was paused by the GC | .NET 8 |
 | :::no-loc text="Gen 0 GC Budget"::: (`gen-0-gc-budget`) | The Gen 0 memory budget | .NET 8 |
 

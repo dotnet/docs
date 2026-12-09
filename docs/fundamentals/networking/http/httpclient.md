@@ -1,7 +1,7 @@
 ---
 title: Make HTTP requests with the HttpClient
 description: Learn how to make HTTP requests and handle responses with the HttpClient in .NET.
-ms.date: 03/05/2026
+ms.date: 12/09/2026
 ai-usage: ai-assisted
 ---
 
@@ -76,16 +76,22 @@ To make an HTTP request, you call any of the following API methods:
 
 ### Understand HTTP content
 
-The <xref:System.Net.Http.HttpContent> type is used to represent an HTTP entity body and corresponding content headers. For HTTP methods (or request methods) that require a body (`POST`, `PUT`, `PATCH`), you use the <xref:System.Net.Http.HttpContent> class to specify the body of the request. Most examples show how to prepare the  <xref:System.Net.Http.StringContent> subclass with a JSON payload, but other subclasses exist for different [content (MIME) types](https://developer.mozilla.org/docs/Web/HTTP/MIME_types).
+The <xref:System.Net.Http.HttpContent> type represents an HTTP message body and its content headers. When you send a body with a request such as `POST`, `PUT`, or `PATCH`, choose a subclass that matches your data. The following table shows the `Content-Type` values set by the content objects when you use their defaults.
 
-- <xref:System.Net.Http.ByteArrayContent>: Provides HTTP content based on a byte array.
-- <xref:System.Net.Http.FormUrlEncodedContent>: Provides HTTP content for name/value tuples encoded by using the `"application/x-www-form-urlencoded"` MIME type.
-- <xref:System.Net.Http.Json.JsonContent>: Provides HTTP content based on JSON.
-- <xref:System.Net.Http.MultipartContent>: Provides a collection of HttpContent objects that get serialized by using the `"multipart/*"` MIME type specification.
-- <xref:System.Net.Http.MultipartFormDataContent>: Provides a container for content encoded by using the `"multipart/form-data"` MIME type.
-- <xref:System.Net.Http.ReadOnlyMemoryContent>: Provides HTTP content based on an <xref:System.ReadOnlyMemory`1> value.
-- <xref:System.Net.Http.StreamContent>: Provides HTTP content based on a stream.
-- <xref:System.Net.Http.StringContent>: Provides HTTP content based on a string.
+| Content type | Represents | Default `Content-Type` header |
+|--|--|--|
+| <xref:System.Net.Http.ByteArrayContent> | A byte array | Unset |
+| <xref:System.Net.Http.FormUrlEncodedContent> | Form-encoded name/value pairs | `application/x-www-form-urlencoded` |
+| <xref:System.Net.Http.Json.JsonContent> | A value serialized as JSON | `application/json; charset=utf-8` |
+| <xref:System.Net.Http.MultipartContent> | A collection of content parts | `multipart/mixed` with a `boundary` parameter |
+| <xref:System.Net.Http.MultipartFormDataContent> | Multipart form data | `multipart/form-data` with a `boundary` parameter |
+| <xref:System.Net.Http.ReadOnlyMemoryContent> | A read-only buffer of bytes | Unset |
+| <xref:System.Net.Http.StreamContent> | A stream | Unset |
+| <xref:System.Net.Http.StringContent> | A string | `text/plain; charset=utf-8` |
+
+If the content object leaves the header unset, specify the [media type](https://developer.mozilla.org/docs/Web/HTTP/MIME_types) for your payload. For example, use `application/octet-stream` for generic binary data. Setting the header explicitly also avoids relying on defaults that an HTTP handler might apply when sending the request.
+
+:::code source="../snippets/httpclient/Program.BinaryContent.cs" id="binarycontent":::
 
 The `HttpContent` class is also used to represent the response body of the <xref:System.Net.Http.HttpResponseMessage> class, which is accessible on the <xref:System.Net.Http.HttpResponseMessage.Content?displayProperty=nameWithType> property.
 

@@ -114,7 +114,7 @@ ai-usage: ai-assisted
 
 This article covers the following compiler errors and warnings:
 
-<!-- The text in this list generates issues for Acrolinx, because they don't use contractions.
+<!-- The text in this list generates issues for Acrolinx, because it doesn't use contractions.
 That's by design. The text closely matches the text of the compiler error or warning for SEO purposes.
  -->
 - [**CS0006**](#input-and-output-file-errors): *Metadata file 'file' could not be found*
@@ -196,7 +196,7 @@ These errors indicate that the compiler can't find, read, or write files needed 
 - Verify that the output file name is valid, its directory is writable, and the file isn't read-only (**CS2012**). The compiler reports this error when opening an output file for writing fails. If another process, such as a debugger or an antivirus program, is using the file, release its lock before compiling again.
 - Correct the icon path and ensure the compiler can read the file supplied through [**Win32Icon**](../compiler-options/resources.md#win32icon) (**CS7064**). For example, the compiler argument `/win32icon:missing.ico` produces this error when the file doesn't exist. Replace it with `/win32icon:app.ico`, where `app.ico` is an existing, readable icon file.
 - Correct the reason reported while constructing Win32 resources (**CS7065**). For example, a text file renamed to `.ico` can open successfully but fail when the compiler builds resources from it. Replace it with a valid icon file; changing the extension doesn't convert its contents. This failure occurs during resource construction, not while opening the icon file.
-- Inspect the nested exception and correct the output-writing failure (**CS8104**). This error occurs during output emission. With the Roslyn API, a custom stream that throws an I/O exception from `Write` can make `Compilation.Emit` report CS8104. Source analysis can still succeed. Fix the stream implementation or output destination, and retry with an open, writable stream. `Emit` rejects a disposed `MemoryStream` as an invalid argument; that case doesn't reproduce CS8104.
+- Inspect the nested exception and correct the output-writing failure (**CS8104**). This error occurs during output emission. By using the Roslyn API, a custom stream that throws an I/O exception from `Write` can make `Compilation.Emit` report CS8104. Source analysis can still succeed. Fix the stream implementation or output destination, and retry with an open, writable stream. `Emit` rejects a disposed `MemoryStream` as an invalid argument; that case doesn't reproduce CS8104.
 
 ## Invalid option values
 
@@ -217,9 +217,9 @@ These errors indicate that the compiler can't find, read, or write files needed 
 
 These errors indicate that a value you passed to a compiler option is malformed or outside the allowed set of values. For the full list of compiler options, see [C# Compiler Options](../compiler-options/index.md).
 
-- Supply a valid version number for the [**SubsystemVersion**](../compiler-options/advanced.md#subsystemversion) option (**CS1773**). ARM and AppContainerExe targets require version 6.02 or greater; other targets require 4.00 or greater.
+- Supply a valid version number for the [**SubsystemVersion**](../compiler-options/advanced.md#subsystemversion) option (**CS1773**). Current Roslyn reports this error for a malformed or out-of-range subsystem version. It doesn't enforce the target-specific minimums stated in the diagnostic message. Compiler acceptance doesn't guarantee deployment compatibility.
 - Use one of the valid [**OutputType**](../compiler-options/output.md#outputtype) values: `exe`, `winexe`, `library`, or `module` (**CS2019**). The compiler rejects any other value for the **/target** option.
-- Ensure preprocessing symbols you pass to [**DefineConstants**](../compiler-options/language.md#defineconstants) are valid C# identifiers (**CS2029**). Identifiers must start with a letter or underscore and contain only letters, digits, or underscores. You can't suppress this warning by using the [**NoWarn**](../compiler-options/errors-warnings.md#nowarn) option.
+- Ensure preprocessing symbols you pass to [**DefineConstants**](../compiler-options/language.md#defineconstants) are valid C# identifiers (**CS2029**). You can't suppress this warning by using the [**NoWarn**](../compiler-options/errors-warnings.md#nowarn) option.
 - Remove ASCII control characters (range 0–31) and the pipe (`|`) character from command-line arguments and [response files](../compiler-options/miscellaneous.md#responsefiles) (**CS2032**). The command-line processor and IDE typically filter these characters, so this error most commonly appears when you use response files that contain invalid characters. Newer versions of the compiler don't generate this error.
 - Supply a valid culture name recognized by the compiler (**CS2038**). Check the spelling against the list of supported culture names.
 - Supply a properly formatted GUID to the legacy `/sqmsessionguid` option, or remove that option (**CS2039**, **CS2040**). For example, `/sqmsessionguid:01234567-89ab-cdef-0123-456789abcdef` supplies a valid GUID. CS2039 indicates an invalid GUID value, and CS2040 indicates a missing value. The compiler retains this option's parsing for backward compatibility. These diagnostics don't describe the [**ChecksumAlgorithm**](../compiler-options/advanced.md#checksumalgorithm) option, which accepts `SHA1` or `SHA256`, not a GUID.
@@ -294,7 +294,7 @@ The `/refout` option produces a reference assembly in addition to the implementa
 
 ## Deterministic assembly versions
 
-- **CS8357**: *The specified version string 'version string' contains wildcards, which are not compatible with determinism. Either remove wildcards from the version string, or disable determinism for this compilation*
+- **CS8357**: *The specified version string 'version string' contains wildcards, which aren't compatible with determinism. Either remove wildcards from the version string, or disable determinism for this compilation.*
 
 Deterministic compilation requires the same inputs to produce the same output. A wildcard in <xref:System.Reflection.AssemblyVersionAttribute> derives part of the version from changing values, so it isn't compatible with [**Deterministic** compilation](../compiler-options/code-generation.md#deterministic). Replace the wildcard with fixed numeric components. Disable deterministic compilation only when a generated wildcard version is required.
 

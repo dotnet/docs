@@ -144,7 +144,7 @@ For more information, see [Target frameworks in SDK-style projects](../../standa
 Use the `TargetFrameworks` property when you want your app to target multiple platforms. For a list of valid target framework monikers, see [Target frameworks in SDK-style projects](../../standard/frameworks.md#supported-target-frameworks).
 
 > [!NOTE]
-> Defining both `TargetFramework` (singular) and `TargetFrameworks` (plural) in your project is not supported. MSBuild's [buildcheck](https://github.com/dotnet/msbuild/blob/main/documentation/specs/BuildCheck/BuildCheck.md) defines diagnostic BC0107 "TargetFramework and TargetFrameworks specified together" to warn against doing this.
+> Defining both `TargetFramework` (singular) and `TargetFrameworks` (plural) in your project is not supported. MSBuild's [buildcheck](https://github.com/dotnet/msbuild/blob/main/documentation/specs/BuildCheck/Codes.md#BC0107) defines diagnostic BC0107 "TargetFramework and TargetFrameworks specified together" to warn against doing this.
 
 ```xml
 <PropertyGroup>

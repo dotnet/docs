@@ -58,7 +58,7 @@ sections:
 
       - question: Does the agent store my source code?
         answer: |
-          The agent never stores your codebase or uses your code to train the model. Once an upgrade completes, the agent deletes session data.
+          The agent doesn't use your code to train models. The agent saves upgrade plans, tasks, progress, and preferences in your repository under `.github/upgrades/`, and these files persist across sessions until you delete them. Workspace content, including these files, might be included in GitHub Copilot requests. For privacy and retention information, see the [GitHub Copilot Trust Center](https://copilot.github.trust.page/).
 
       - question: Can I provide feedback?
         answer: |

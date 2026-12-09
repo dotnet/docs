@@ -1,7 +1,7 @@
 ---
 title: Native interoperability best practices - .NET
 description: Learn the best practices for interfacing with native components in .NET.
-ms.date: 03/26/2026
+ms.date: 12/09/2026
 ai-usage: ai-assisted
 ---
 # Native interoperability best practices
@@ -91,13 +91,13 @@ Booleans are easy to mess up. By default, a .NET `bool` is marshalled to a Windo
 
 ## GUIDs
 
-GUIDs are usable directly in signatures. Many Windows APIs take `GUID&` type aliases like `REFIID`. When the method signature contains a reference parameter, place either a `ref` keyword or a `[MarshalAs(UnmanagedType.LPStruct)]` attribute on the GUID parameter declaration.
+GUIDs are usable directly in signatures. Many Windows APIs take `GUID&` type aliases like `REFIID`. When the method signature contains a reference parameter, place either a `ref` keyword or a `[MarshalAs(UnmanagedType.LPStruct)]` attribute on the GUID parameter declaration. Both forms pass the GUID by reference: `ref` is the managed keyword for a by-reference parameter, and `UnmanagedType.LPStruct` tells the marshaller to pass a pointer to the GUID instead of a copy of its value.
 
 | GUID | By-ref GUID |
 |------|-------------|
 | `KNOWNFOLDERID` | `REFKNOWNFOLDERID` |
 
-❌ DON'T Use `[MarshalAs(UnmanagedType.LPStruct)]` for anything other than `ref` GUID parameters.
+❌ DON'T Use `[MarshalAs(UnmanagedType.LPStruct)]` on a GUID parameter that isn't declared `ref`. On a by-value parameter, it makes the marshaller pass a pointer to the GUID, which doesn't match a native signature that takes the GUID by value.
 
 ## Blittable types
 

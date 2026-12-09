@@ -58,7 +58,7 @@ sections:
 
       - question: Does the agent store my source code?
         answer: |
-          The agent doesn't use your code to train models. The agent saves upgrade plans, tasks, progress, and preferences in your repository under `.github/upgrades/`, and these files persist across sessions until you delete them. Workspace content, including these files, might be included in GitHub Copilot requests. For privacy and retention information, see the [GitHub Copilot Trust Center](https://copilot.github.trust.page/).
+          The agent doesn't use your code to train models. The agent saves upgrade plans, tasks, progress, and preferences in your repository under `.github/upgrades/`, and these files persist across sessions until you delete them. The tools also write diagnostic logs to a `UA\upgrades` folder under your system's temporary directory, and those logs aren't removed automatically. Workspace content, including these files, might be included in GitHub Copilot requests. For privacy and retention information, see the [GitHub Copilot Trust Center](https://copilot.github.trust.page/).
 
       - question: Can I provide feedback?
         answer: |
@@ -69,15 +69,15 @@ sections:
 
       - question: What data is collected?
         answer: |
-          The agent and the upgrade tools it starts collect usage telemetry: session and persistent device identifiers, product and environment versions, the selected upgrade scenario, aggregate workspace metrics, upgrade progress and timing, and diagnostic identifiers such as error and analysis rule IDs and exception types. Telemetry doesn't include source code or file contents. Diagnostics are reduced to identifiers, counts, and exception types rather than message text. When collected, repository URL and name fields are hashed before they're sent. For more information, see [Telemetry](overview.md#telemetry) and the [Microsoft Privacy Statement](https://go.microsoft.com/fwlink/?LinkId=521839).
+          The agent and the upgrade tools it starts collect usage telemetry: session and persistent device identifiers (including a one-way hash of a network hardware address), product and environment versions, whether the user is a Microsoft employee, the selected upgrade scenario, aggregate workspace metrics (including project GUIDs), upgrade progress and timing (including commit identifiers and line-change counts for commits the agent makes), names of the product's own skills and documents, and diagnostic identifiers such as error and analysis rule IDs and exception types. Telemetry doesn't include source code, file contents, or file paths. The upgrade tools reduce diagnostics to identifiers, counts, and exception types rather than message text. Repository URLs and names aren't collected, except for Microsoft-internal repositories, where they're hashed before they're sent. For more information, see [Telemetry](overview.md#telemetry) and the [Microsoft Privacy Statement](https://go.microsoft.com/fwlink/?LinkId=521839).
 
       - question: Can I disable telemetry?
         answer: |
           Yes. Use the setting for your development environment:
 
           - **Visual Studio**: Select **Help** > **Privacy** > **Privacy Settings** > **No, I would not like to participate**. For more information, see [Visual Studio Customer Experience Improvement Program](/visualstudio/ide/visual-studio-experience-improvement-program?view=visualstudio&preserve-view=true).
-          - **Visual Studio Code**: Set `telemetry.telemetryLevel` to `off`. This setting disables telemetry for both the extension and the upgrade tools it starts.
-          - **GitHub Copilot CLI**: Set the `APPMOD_DISABLE_TELEMETRY` environment variable to `true` in the environment where you run the plugin. For more information, see the [upgrade-agent plugin README](https://github.com/microsoft/upgrade-agent-plugins/blob/main/plugins/upgrade-agent/README.md#privacy).
+          - **Visual Studio Code**: Set `telemetry.telemetryLevel` to `off`, and then restart Visual Studio Code. This setting disables telemetry for both the extension and the upgrade tools it starts. Other values, such as `error` or `crash`, don't disable telemetry for the upgrade tools.
+          - **GitHub Copilot CLI**: Before you start the Copilot CLI, set the `APPMOD_DISABLE_TELEMETRY` environment variable to `true`. Other values, such as `1`, aren't supported. For more information, see the [upgrade-agent plugin README](https://github.com/microsoft/upgrade-agent-plugins/blob/main/plugins/upgrade-agent/README.md#privacy).
 
   - name: Upgrade .NET apps
     questions:

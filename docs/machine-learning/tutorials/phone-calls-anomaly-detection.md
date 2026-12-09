@@ -1,6 +1,6 @@
 ---
 title: 'Tutorial: Detect anomalies in phone calls'
-description: Learn how to build an anomaly detection application for time series data. This tutorial creates a .NET console application using C# in Visual Studio 2019.
+description: Learn how to build an anomaly detection application for time series data. This tutorial creates a .NET console application using C# in Visual Studio.
 ms.date: 07/28/2021
 ms.topic: tutorial
 ms.custom: mvc
@@ -8,7 +8,7 @@ ms.custom: mvc
 ---
 # Tutorial: Detect anomalies in time series with ML.NET
 
-Learn how to build an anomaly detection application for time series data. This tutorial creates a .NET console application using C# in Visual Studio 2019.
+Learn how to build an anomaly detection application for time series data. This tutorial creates a .NET console application using C# in Visual Studio.
 
 In this tutorial, you learn how to:
 > [!div class="checklist"]
@@ -21,7 +21,7 @@ To run the [completed sample project](https://github.com/dotnet/docs/tree/main/d
 
 ## Prerequisites
 
-* [Visual Studio 2022 or later](https://visualstudio.microsoft.com/downloads/) with the **.NET Desktop Development** workload installed.
+* [Visual Studio 2026 or later](https://visualstudio.microsoft.com/downloads/) with the **.NET Desktop Development** workload installed.
 
 * [The phone-calls.csv dataset](https://github.com/dotnet/machinelearning-samples/blob/main/samples/csharp/getting-started/AnomalyDetection_PhoneCalls/SrEntireDetection/Data/phone-calls.csv).
 
@@ -29,7 +29,7 @@ To run the [completed sample project](https://github.com/dotnet/docs/tree/main/d
 
 1. Create a C# **Console Application** called "PhoneCallsAnomalyDetection". Select **Next**.
 
-1. Choose .NET 8 as the target framework. Select **Create**.
+1. Choose .NET 10 as the target framework. Select **Create**.
 
 1. Create a directory named *Data* in your project to save your data set files.
 

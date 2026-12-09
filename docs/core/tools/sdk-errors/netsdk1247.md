@@ -2,7 +2,7 @@
 title: "NETSDK1247: A file required for publishing was not found"
 description: Learn how to resolve .NET SDK error NETSDK1247 when single-file publishing with --no-build can't find a required input file.
 ms.topic: error-reference
-ms.date: 12/03/2026
+ms.date: 12/09/2026
 ai-usage: ai-generated
 f1_keywords:
 - NETSDK1247
@@ -48,7 +48,7 @@ dotnet restore
 dotnet publish -c Release --no-restore
 ```
 
-For a framework-dependent app, you can also build and publish in separate steps. Use the same configuration for both commands, and keep the build outputs and intermediate files between the steps:
+You can also build and publish in separate steps. Use the same configuration for both commands, and keep the build outputs and intermediate files between the steps:
 
 ```dotnetcli
 dotnet restore
@@ -56,7 +56,8 @@ dotnet build -c Release --no-restore
 dotnet publish -c Release --no-build --no-restore
 ```
 
-Don't publish a self-contained app with `--no-build`. `PublishSelfContained` applies only when you publish, so a separate `dotnet build` produces framework-dependent outputs, and the published app might not start. Instead, let `dotnet publish` build the app.
+> [!NOTE]
+> Self-contained apps don't currently work with separate build and publish steps. When `PublishSelfContained` is `true`, `dotnet publish --no-build` succeeds, but the published app doesn't start. For more information, see [dotnet/sdk#57491](https://github.com/dotnet/sdk/issues/57491). Until that issue is fixed, publish self-contained apps without `--no-build`.
 
 ## See also
 

@@ -30,11 +30,14 @@ f1_keywords:
   - "CS3012"
   - "CS3013"
   - "CS7038"
+  - "CS7064"
+  - "CS7065"
   - "CS7089"
   - "CS7093"
   - "CS8001"
   - "CS8035"
   - "CS8101"
+  - "CS8104"
   - "CS8111"
   - "CS8113"
   - "CS8190"
@@ -76,11 +79,14 @@ helpviewer_keywords:
   - "CS3012"
   - "CS3013"
   - "CS7038"
+  - "CS7064"
+  - "CS7065"
   - "CS7089"
   - "CS7093"
   - "CS8001"
   - "CS8035"
   - "CS8101"
+  - "CS8104"
   - "CS8111"
   - "CS8113"
   - "CS8190"
@@ -93,7 +99,7 @@ helpviewer_keywords:
   - "CS8771"
   - "CS8772"
   - "CS9400"
-ms.date: 11/05/2026
+ms.date: 12/09/2026
 ai-usage: ai-assisted
 ---
 # Resolve errors and warnings for compiler options and build configuration
@@ -131,11 +137,14 @@ That's by design. The text closely matches the text of the compiler error or war
 - [**CS3012**](#module-and-assembly-configuration): *You must specify the CLSCompliant attribute on the assembly, not the module, to enable CLS compliance checking*
 - [**CS3013**](#module-and-assembly-configuration): *Added modules must be marked with the CLSCompliant attribute to match the assembly*
 - [**CS7038**](#compiler-infrastructure-errors): *Failed to emit module 'module': error*
+- [**CS7064**](#anchor-tbd): *Error opening icon file path -- reason*
+- [**CS7065**](#anchor-tbd): *Error building Win32 resources -- reason*
 - [**CS7089**](#validate-configuration-and-response-files): *AppConfigPath must be absolute.*
 - [**CS7093**](#validate-configuration-and-response-files): *Cannot read config file 'file' -- 'reason'*
 - [**CS8001**](#correct-unrecognized-or-ignored-switches): *The command line switch 'switch' is not yet implemented and was ignored.*
 - [**CS8035**](#validate-configuration-and-response-files): *Error reading ruleset file path - reason*
 - [**CS8101**](#invalid-option-values): *The pathmap option was incorrectly formatted.*
+- [**CS8104**](#anchor-tbd): *An error occurred while writing the output file: reason.*
 - [**CS8111**](#instrumentation-and-pdb-options): *Invalid instrumentation kind: instrumentation kind*
 - [**CS8113**](#instrumentation-and-pdb-options): *Invalid hash algorithm name: 'hash algorithm name'*
 - [**CS8190**](#parse-and-documentation-api-options): *Provided source code kind is unsupported or invalid: 'source code kind'*

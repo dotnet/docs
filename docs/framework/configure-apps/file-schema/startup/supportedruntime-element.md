@@ -49,6 +49,9 @@ If the `<supportedRuntime>` element with the `sku` attribute is present in the c
 
 We recommend that you test applications with all the .NET Framework versions that they can run on.
 
+> [!NOTE]
+> A project that multi-targets several .NET Framework versions shares a single *app.config*, and the build for each target copies it to `<appname>.exe.config` next to that target's executable. In that case, set `sku` to the lowest .NET Framework version the app supports. If the installed version is lower than the `sku` value, the app doesn't run and shows a message asking to install the supported version; otherwise it runs on the installed version.
+
 <a name="version"></a>
 
 ## "runtime version" values

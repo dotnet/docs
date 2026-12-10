@@ -98,7 +98,7 @@ ai-usage: ai-assisted
 
 This article covers the following compiler errors:
 
-- [**CS1983**](#async-method-signature-requirements): *Since this is an async method, the return expression must be of type '`T`' rather than '`Task<T>`'.*
+- [**CS1983**](#async-method-signature-requirements): *The return type of an async method must be void, Task, Task\<T\>, a task-like type, IAsyncEnumerable\<T\>, or IAsyncEnumerator\<T\>.*
 - [**CS1985**](#await-expression-requirements): *Cannot await in a catch clause.*
 - [**CS1986**](#await-expression-requirements): *'`await`' requires that the type have a suitable '`GetAwaiter`' method.*
 - [**CS1989**](#async-practices): *Async lambda expressions cannot be converted to expression trees.*
@@ -182,7 +182,7 @@ The following items explain how to correct each error. For more information abou
 
 ## Async method signature requirements
 
-- **CS1983**: *Since this is an async method, the return expression must be of type 'T' rather than '`Task<T>`'.*
+- **CS1983**: *The return type of an async method must be void, Task, Task\<T\>, a task-like type, IAsyncEnumerable\<T\>, or IAsyncEnumerator\<T\>.*
 - **CS1994**: *The '`async`' modifier can only be used in methods that have a body.*
 - **CS4009**: *A void or int returning entry point cannot be async.*
 - **CS8892**: *Method will not be used as an entry point because a synchronous entry point was found.*
@@ -201,7 +201,8 @@ The following items explain how to correct each error. For more information abou
 
 The following items explain how to correct each error. For more information about async method declarations, see the [`async`](../keywords/async.md) modifier and [Async return types](../../asynchronous-programming/async-return-types.md).
 
-- Change the return expression to match the async method's underlying result type (**CS1983**, **CS4016**). When an async method returns `Task<T>`, the `return` statement must supply a value of type `T`, not `Task<T>`, because the compiler-generated [state machine](../../asynchronous-programming/task-asynchronous-programming-model.md) wraps the value in a task automatically. **CS1983** appears when the method returns `Task<T>` and the expression is `T`; **CS4016** covers the general case where the return expression type doesn't match.
+- Change the async method's declared return type to `void`, <xref:System.Threading.Tasks.Task>, <xref:System.Threading.Tasks.Task`1>, a task-like type, <xref:System.Collections.Generic.IAsyncEnumerable`1>, or <xref:System.Collections.Generic.IAsyncEnumerator`1> (**CS1983**). For example, `async int` isn't valid; declare the method as `async Task<int>` instead.
+- Change the return expression to match the async method's underlying result type (**CS4016**). When an async method returns `Task<T>`, the `return` statement must supply a value of type `T`, not `Task<T>`, because the compiler-generated [state machine](../../asynchronous-programming/task-asynchronous-programming-model.md) wraps the value in a task automatically.
 - Remove the [`async`](../keywords/async.md) modifier from methods that don't have a body, such as abstract methods or interface method declarations (**CS1994**). The `async` modifier requires a method body so the compiler can generate the state machine implementation.
 - Change an async entry point's return type to <xref:System.Threading.Tasks.Task> or <xref:System.Threading.Tasks.Task`1> (**CS4009**). Starting with C# 7.1, the [`Main` method](../../fundamentals/program-structure/main-command-line.md#main-return-values) can be `async`, but it must return `Task` or `Task<int>` - `async void` and `async int` aren't valid entry point signatures.
 - Remove or rename one entry point when the project contains both a synchronous and an asynchronous `Main` method (**CS8892**). The compiler selects the synchronous entry point and issues this warning for the async candidate that it ignores.
@@ -211,7 +212,7 @@ The following items explain how to correct each error. For more information abou
 - Add the [`async`](../keywords/async.md) modifier to methods that contain [iterator blocks](../statements/yield.md) and return <xref:System.Collections.Generic.IAsyncEnumerable`1> or <xref:System.Collections.Generic.IAsyncEnumerator`1> (**CS8403**). Without the `async` modifier, the compiler treats the method as a synchronous iterator and can't generate the async stream state machine.
 - Remove pointer-type parameters from async methods (**CS4005**). Pointers reference fixed memory locations that can't be safely preserved across async suspension points where execution might resume on a different thread.
 - Remove `__arglist` from async method parameter lists (**CS4006**). Variable-length argument lists depend on stack-based calling conventions that are incompatible with the heap-allocated [async state machine](../../asynchronous-programming/task-asynchronous-programming-model.md).
-- Remove `ref`, `in`, or `out` parameters, and parameters of [`ref struct`](../builtin-types/ref-struct.md) types like <xref:System.Span`1> or <xref:System.ReadOnlySpan`1>, from async methods or async lambda expressions (**CS4012**). These parameter types are stack-bound and can't be safely captured in the heap-allocated async state machine closure.
+- Remove parameters of [`ref struct`](../builtin-types/ref-struct.md) types like <xref:System.Span`1> or <xref:System.ReadOnlySpan`1> from async methods or async lambda expressions (**CS4012**). These parameter types are stack-bound and can't be safely captured in the heap-allocated async state machine closure. `ref`, `in`, and `out` parameters in async methods produce [**CS1988**](ref-modifiers-errors.md#reference-variable-restrictions) instead.
 - Change the target delegate type to match the async lambda's return type (**CS4010**). An async lambda can return `void`, <xref:System.Threading.Tasks.Task>, or <xref:System.Threading.Tasks.Task`1>, and the compiler can't convert these to arbitrary delegate types that expect different return types.
 - Remove the `return` expression from an async lambda that's assigned to a non-generic `Task`-returning delegate, or change the delegate type to `Func<Task<T>>` so the lambda can return a value (**CS8031**). A non-generic `Task`-returning delegate represents an async operation with no result, so returning a value is a type mismatch.
 - Remove the `[MethodImpl(MethodImplOptions.Synchronized)]` attribute from async methods (**CS4015**). The `Synchronized` option acquires a lock for the entire method execution, but an async method suspends and resumes potentially on different threads, making the lock semantics undefined.

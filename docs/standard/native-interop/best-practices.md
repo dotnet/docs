@@ -97,7 +97,7 @@ GUIDs are usable directly in signatures. Many Windows APIs take `GUID&` type ali
 |------|-------------|
 | `KNOWNFOLDERID` | `REFKNOWNFOLDERID` |
 
-❌ DON'T Use `[MarshalAs(UnmanagedType.LPStruct)]` on a GUID parameter that isn't declared `ref`. On a by-value parameter, it makes the marshaller pass a pointer to the GUID, which doesn't match a native signature that takes the GUID by value.
+❌ DON'T Use `[MarshalAs(UnmanagedType.LPStruct)]` unless the native parameter is a pointer to a GUID, such as `REFIID` or `GUID*`. For a native parameter that takes the GUID itself, declare the parameter without the attribute.
 
 ## Blittable types
 

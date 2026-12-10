@@ -20,6 +20,8 @@ In this tutorial, you learn how to:
 > * Evaluate the model
 > * Use the model for predictions
 
+To run the [completed sample project](https://github.com/dotnet/docs/tree/main/docs/machine-learning/tutorials/snippets/predict-prices/csharp), use the .NET 11 SDK and save the two data sets from [Prepare and understand the data](#prepare-and-understand-the-data) in a `Data` folder in the project.
+
 ## Prerequisites
 
 * [Visual Studio 2022 or later](https://visualstudio.microsoft.com/downloads/) with the **.NET Desktop Development** workload installed.
@@ -265,7 +267,7 @@ To display the predicted fare of the specified trip, add the following code into
 
 Run the program to see the predicted taxi fare for your test case.
 
-Congratulations! You've now successfully built a machine learning model for predicting taxi trip fares, evaluated its accuracy, and used it to make predictions. You can find the source code for this tutorial at the [dotnet/samples](https://github.com/dotnet/samples/tree/main/machine-learning/tutorials/TaxiFarePrediction) GitHub repository.
+Congratulations! You've now successfully built a machine learning model for predicting taxi trip fares, evaluated its accuracy, and used it to make predictions.
 
 ## Next steps
 

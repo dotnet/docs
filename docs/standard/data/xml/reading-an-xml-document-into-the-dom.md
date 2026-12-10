@@ -1,7 +1,8 @@
 ---
 description: "Learn more about: Reading an XML Document into the DOM"
 title: "Reading an XML Document into the DOM"
-ms.date: "03/30/2017"
+ms.date: "12/10/2026"
+ai-usage: ai-assisted
 dev_langs:
   - "csharp"
   - "vb"
@@ -15,6 +16,25 @@ XML information is read into memory from different formats. It can be read from 
 
 > [!IMPORTANT]
 > When the XML is from an untrusted source, set <xref:System.Xml.XmlDocument.XmlResolver?displayProperty=nameWithType> to `null` before calling the <xref:System.Xml.XmlDocument.Load*> overloads that don't take an <xref:System.Xml.XmlReader>. For <xref:System.Xml.XmlDocument.Load*> overloads that take a reader, configure the reader's <xref:System.Xml.XmlReaderSettings.XmlResolver?displayProperty=nameWithType> to `null`; use the same reader-based pattern instead of <xref:System.Xml.XmlDocument.LoadXml*>. For more information, see [CA3075: Insecure DTD processing](../../../fundamentals/code-analysis/quality-rules/ca3075.md).
+
+If the reader reads from a string or a stream, you can set its resolver to <xref:System.Xml.XmlResolver.ThrowingResolver?displayProperty=nameWithType> instead of `null`. With the default <xref:System.Xml.XmlReaderSettings.DtdProcessing?displayProperty=nameWithType> setting, the reader rejects any DTD either way. If you enable DTD processing, `ThrowingResolver` makes the reader throw an exception when it tries to load an external DTD or entity, while `null` makes it silently leave them out. Don't use `ThrowingResolver` if <xref:System.Xml.XmlReader.Create*> opens the XML from a file path or URL, because the reader also uses that resolver to open the file or URL. The following example loads untrusted XML from a string:
+
+```csharp
+XmlDocument doc = new XmlDocument();
+// On .NET Framework and older versions, set XmlResolver to null instead.
+XmlReaderSettings settings = new XmlReaderSettings { XmlResolver = XmlResolver.ThrowingResolver };
+using XmlReader reader = XmlReader.Create(new StringReader(xml), settings);
+doc.Load(reader);
+```
+
+```vb
+Dim doc As New XmlDocument()
+' On .NET Framework and older versions, set XmlResolver to Nothing instead.
+Dim settings As New XmlReaderSettings() With {.XmlResolver = XmlResolver.ThrowingResolver}
+Using reader As XmlReader = XmlReader.Create(New StringReader(xml), settings)
+    doc.Load(reader)
+End Using
+```
 
  Different <xref:System.Xml.XmlDocument.Load*> methods affect which nodes are created when the XML Document Object Model (DOM) is loaded. The following table lists the differences between some of the <xref:System.Xml.XmlDocument.Load*> methods and topics that address them.
 

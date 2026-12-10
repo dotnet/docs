@@ -19,7 +19,7 @@ In this tutorial, you learn how to:
 > * Create a transform for change point anomaly detection
 > * Detect change point anomalies with the transform
 
-You can find the source code for this tutorial at the [dotnet/samples](https://github.com/dotnet/samples/tree/main/machine-learning/tutorials/ProductSalesAnomalyDetection) repository.
+To run the [completed sample project](https://github.com/dotnet/docs/tree/main/docs/machine-learning/tutorials/snippets/sales-anomaly-detection/csharp) as-is, use the .NET 11 SDK.
 
 ## Prerequisites
 
@@ -373,8 +373,6 @@ Alert   Score   P-Value Martingale value
 ```
 
 Congratulations! You've now successfully built machine learning models for detecting spikes and change point anomalies in sales data.
-
-You can find the source code for this tutorial at the [dotnet/samples](https://github.com/dotnet/samples/tree/main/machine-learning/tutorials/ProductSalesAnomalyDetection) repository.
 
 In this tutorial, you learned how to:
 > [!div class="checklist"]

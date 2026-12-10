@@ -294,7 +294,7 @@ The `/refout` option produces a reference assembly in addition to the implementa
 
 ## Deterministic assembly versions
 
-- **CS8357**: *The specified version string 'version string' contains wildcards, which aren't compatible with determinism. Either remove wildcards from the version string, or disable determinism for this compilation.*
+- **CS8357**: *The specified version string 'version string' contains wildcards, which are not compatible with determinism. Either remove wildcards from the version string, or disable determinism for this compilation.*
 
 Deterministic compilation requires the same inputs to produce the same output. A wildcard in <xref:System.Reflection.AssemblyVersionAttribute> derives part of the version from changing values, so it isn't compatible with [**Deterministic** compilation](../compiler-options/code-generation.md#deterministic). Replace the wildcard with fixed numeric components. Disable deterministic compilation only when a generated wildcard version is required.
 

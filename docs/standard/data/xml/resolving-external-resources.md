@@ -20,7 +20,7 @@ The **XmlResolver** property of the **XmlDocument** is used by the **XmlDocument
 >
 > For more information, see [CA3075: Insecure DTD processing](../../../fundamentals/code-analysis/quality-rules/ca3075.md).
 
-In .NET 7 and later versions, if the reader reads the XML from a string or a stream, you can set <xref:System.Xml.XmlReaderSettings.XmlResolver?displayProperty=nameWithType> to <xref:System.Xml.XmlResolver.ThrowingResolver?displayProperty=nameWithType> instead of `null`. Don't use `ThrowingResolver` if you pass a file path or URL to <xref:System.Xml.XmlReader.Create*?displayProperty=nameWithType>. The reader also uses its resolver to open that file or URL, so it throws an exception instead of reading the XML.
+In .NET 7 and later versions, if the reader reads the XML from a string or a stream, you can set <xref:System.Xml.XmlReaderSettings.XmlResolver?displayProperty=nameWithType> to <xref:System.Xml.XmlResolver.ThrowingResolver?displayProperty=nameWithType> instead of `null`. If you pass a file path or URL to <xref:System.Xml.XmlReader.Create*?displayProperty=nameWithType>, use `null` instead. To open that file or URL, the reader calls the <xref:System.Xml.XmlResolver.GetEntity*> or <xref:System.Xml.XmlResolver.GetEntityAsync*> method of the resolver that you set in `XmlReaderSettings.XmlResolver`. `ThrowingResolver` throws an <xref:System.Xml.XmlException> from both methods, so you get that exception even if the XML is safe. With `null`, the reader still opens the file or URL that you pass, but it doesn't load external resources that the XML refers to.
 
 Here's how `ThrowingResolver` and `null` compare:
 

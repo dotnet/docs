@@ -144,7 +144,7 @@ For more information, see [Target frameworks in SDK-style projects](../../standa
 Use the `TargetFrameworks` property when you want your app to target multiple platforms. For a list of valid target framework monikers, see [Target frameworks in SDK-style projects](../../standard/frameworks.md#supported-target-frameworks).
 
 > [!NOTE]
-> If `TargetFramework` (singular) is specified, `TargetFrameworks` (plural) is ignored, and the project builds as a single-target project.
+> Defining both `TargetFramework` (singular) and `TargetFrameworks` (plural) in your project is not supported. MSBuild's [buildcheck](https://github.com/dotnet/msbuild/blob/main/documentation/specs/BuildCheck/Codes.md#BC0107) defines diagnostic BC0107 "TargetFramework and TargetFrameworks specified together" to warn against doing this.
 
 ```xml
 <PropertyGroup>
@@ -1493,7 +1493,7 @@ The `RunArguments` property defines the arguments that are passed to the app whe
 
 ### RunWorkingDirectory
 
-The `RunWorkingDirectory` property defines the working directory for the application process to be started in. It can be an absolute path or a path that's relative to the project directory. If you don't specify a directory, `OutDir` is used as the working directory.
+The `RunWorkingDirectory` property defines the working directory for the application process to be started in. It can be an absolute path or a path that's relative to the project directory. If you don't specify a directory, the app runs in the current directory of the process that called `dotnet run`. Projects that use the Web SDK (`Microsoft.NET.Sdk.Web`) or the Worker SDK (`Microsoft.NET.Sdk.Worker`) instead default to the project directory, unless you set `EnableDefaultRunWorkingDirectory` to `false`.
 
 ```xml
 <PropertyGroup>

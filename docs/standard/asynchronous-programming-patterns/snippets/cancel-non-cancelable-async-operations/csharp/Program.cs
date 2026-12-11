@@ -1,3 +1,4 @@
+using System.Buffers;
 using System.Net.Sockets;
 
 // <PreferTokenAwareApis>
@@ -61,7 +62,7 @@ public static class CancelBothDemo
         try
         {
             string payload = await FetchDataAsync(cts.Token)
-                .WithCancellation(cts.Token);
+                .WaitAsync(cts.Token);
             Console.WriteLine(payload);
         }
         catch (OperationCanceledException)
@@ -89,21 +90,80 @@ public static class ObserveLateFaultDemo
 
         try
         {
-            await operation.WithCancellation(cts.Token);
+            await operation.WaitAsync(cts.Token);
         }
         catch (OperationCanceledException)
         {
             Console.WriteLine("Stopped waiting; operation still running.");
         }
 
-        _ = operation.ContinueWith(
-            t => Console.WriteLine($"Observed late fault: {t.Exception!.InnerException!.Message}"),
-            TaskContinuationOptions.OnlyOnFaulted);
+        Task observation = operation.ContinueWith(t =>
+        {
+            if (t.Exception is { } error)
+            {
+                Console.WriteLine($"Observed late fault: {error.InnerException!.Message}");
+            }
+        }, TaskScheduler.Default);
 
-        await Task.Delay(300);
+        await observation;
     }
 }
 // </ObserveLateFault>
+
+// <PooledBuffer>
+public static class PooledBufferDemo
+{
+    private static async Task<int> FillAsync(Memory<byte> destination, int delayMilliseconds)
+    {
+        await Task.Delay(delayMilliseconds);
+        destination.Span.Fill(1);
+        return destination.Length;
+    }
+
+    public static async Task<int> ReadWithTimeoutAsync(
+        int length,
+        int delayMilliseconds,
+        TimeSpan timeout,
+        CancellationToken cancellationToken)
+    {
+        // Rent can return a larger array, so pass only the requested length.
+        byte[] buffer = ArrayPool<byte>.Shared.Rent(length);
+        Task<int>? operation = null;
+
+        try
+        {
+            operation = FillAsync(buffer.AsMemory(0, length), delayMilliseconds);
+            int bytesWritten = await operation.WaitAsync(timeout, cancellationToken);
+
+            int sum = 0;
+            for (int i = 0; i < bytesWritten; i++)
+            {
+                sum += buffer[i];
+            }
+            return sum;
+        }
+        finally
+        {
+            if (operation is null)
+            {
+                ArrayPool<byte>.Shared.Return(buffer);
+            }
+            else
+            {
+                // Observe completion even if the operation finished just after the wait was canceled.
+                _ = operation.ContinueWith(completed =>
+                {
+                    ArrayPool<byte>.Shared.Return(buffer);
+                    if (completed.Exception is { } error)
+                    {
+                        Console.Error.WriteLine($"Buffer operation failed: {error}");
+                    }
+                }, CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
+            }
+        }
+    }
+}
+// </PooledBuffer>
 
 public class Program
 {
@@ -115,6 +175,19 @@ public class Program
         Console.WriteLine();
         Console.WriteLine("=== Cancel wait only and observe late fault ===");
         await ObserveLateFaultDemo.RunAsync();
+
+        Console.WriteLine();
+        Console.WriteLine("=== Wait for pooled buffer with timeout ===");
+        Console.WriteLine(await PooledBufferDemo.ReadWithTimeoutAsync(4, 10, TimeSpan.FromSeconds(5), CancellationToken.None));
+        try
+        {
+            await PooledBufferDemo.ReadWithTimeoutAsync(4, 250, TimeSpan.FromMilliseconds(50), CancellationToken.None);
+        }
+        catch (TimeoutException)
+        {
+            Console.WriteLine("Timed out; buffer returned after the operation completes.");
+        }
+        await Task.Delay(300);
 
         Console.WriteLine();
         Console.WriteLine("Done.");

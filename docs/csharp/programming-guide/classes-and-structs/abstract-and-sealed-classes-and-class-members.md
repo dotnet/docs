@@ -64,4 +64,4 @@ In the preceding example, any class derived from `D` inherits `DoWork`, but cann
 - [Inheritance](../../fundamentals/object-oriented/inheritance.md)
 - [Methods](./methods.md)
 - [Fields](./fields.md)
-- [How to define abstract properties](./how-to-define-abstract-properties.md)
+- [Abstract properties](../../language-reference/keywords/abstract.md#abstract-properties)

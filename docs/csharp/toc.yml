@@ -172,6 +172,8 @@ items:
       href: fundamentals/classes/access-modifiers.md
     - name: Fields and constants
       href: fundamentals/classes/fields-constants.md
+    - name: Declare and initialize properties
+      href: fundamentals/classes/properties.md
   - name: Object-oriented programming
     items:
     - name: Classes, structs, and records
@@ -601,24 +603,6 @@ items:
         href: programming-guide/classes-and-structs/fields.md
       - name: Constants
         href: programming-guide/classes-and-structs/constants.md
-      - name: "How to define abstract properties"
-        href: programming-guide/classes-and-structs/how-to-define-abstract-properties.md
-    - name: Properties
-      items:
-      - name: Properties overview
-        href: programming-guide/classes-and-structs/properties.md
-      - name: Using Properties
-        href: programming-guide/classes-and-structs/using-properties.md
-      - name: Interface Properties
-        href: programming-guide/classes-and-structs/interface-properties.md
-      - name: Restricting Accessor Accessibility
-        href: programming-guide/classes-and-structs/restricting-accessor-accessibility.md
-      - name: "How to declare and use read write properties"
-        href: programming-guide/classes-and-structs/how-to-declare-and-use-read-write-properties.md
-      - name: Automatically implemented properties
-        href: programming-guide/classes-and-structs/auto-implemented-properties.md
-      - name: "How to implement a lightweight class with automatically implemented properties"
-        href: programming-guide/classes-and-structs/how-to-implement-a-lightweight-class-with-auto-implemented-properties.md
     - name: Methods
       items:
       - name: Methods overview

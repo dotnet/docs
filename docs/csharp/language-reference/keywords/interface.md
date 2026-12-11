@@ -1,7 +1,7 @@
 ---
 description: "Use the `interface` keyword to define contracts that any implementing type must support. Interfaces provide the means to create common behavior among a set of unrelated types."
 title: "interface keyword"
-ms.date: 10/19/2026
+ms.date: 11/30/2026
 ai-usage: ai-assisted
 f1_keywords:
   - "interface_CSharpKeyword"
@@ -35,7 +35,7 @@ Interface members *without* an implementation (abstract members) are implicitly 
 An interface declaration can contain the following members:
 
 - [Methods](../../programming-guide/classes-and-structs/methods.md).
-- [Properties](../../programming-guide/classes-and-structs/using-properties.md).
+- [Properties](../../fundamentals/classes/properties.md).
 - [Indexers](../../programming-guide/indexers/using-indexers.md).
 - [Events](event.md).
 - [Constants](const.md).
@@ -44,6 +44,24 @@ An interface declaration can contain the following members:
 - [Nested types](../../programming-guide/classes-and-structs/nested-types.md).
 - [Static fields, methods, properties, indexers, and events](static.md).
 - Explicit access modifiers (the default access for abstract methods is [`public`](access-modifiers.md)).
+
+## Interface properties
+
+An interface property with semicolon accessors specifies which operations an implementing type must provide. Unlike an auto-implemented class property, the declaration doesn't create a backing field. The contract can require `get`, `set`, or `init` accessors, or a supported combination.
+
+:::code language="csharp" source="snippets/properties/Program.cs" id="Interface":::
+
+`IName` requires a public getter. `NamedItem` supplies that getter and adds a private setter for its own use.
+
+When two interfaces declare compatible properties with the same name, one public property can implement both contracts. To supply different behavior for each interface, use [explicit interface implementations](../../programming-guide/interfaces/explicit-interface-implementation.md):
+
+:::code language="csharp" source="snippets/properties/Program.cs" id="ExplicitInterface":::
+
+Access each explicit implementation through its interface type:
+
+:::code language="csharp" source="snippets/properties/Program.cs" id="InterfaceUsage":::
+
+An interface can also supply a default property implementation, but it can't store per-instance data in an instance field or auto-implemented property. A default accessor can compute a result from other members.
 
 ## Default interface members
 
@@ -76,7 +94,7 @@ You can try this feature by working with the tutorial on [static abstract member
 
 ## Interface inheritance
 
-Interfaces can't contain instance state. While static fields are now permitted, instance fields aren't permitted in interfaces. [Instance auto-properties](../../programming-guide/classes-and-structs/auto-implemented-properties.md) aren't supported in interfaces, as they would implicitly declare a hidden field. This rule has a subtle effect on property declarations. In an interface declaration, the following code doesn't declare an automatically implemented property as it does in a `class` or `struct`. Instead, it declares a property that doesn't have a default implementation but must be implemented in any type that implements the interface:
+Interfaces can't contain instance state. While static fields are now permitted, instance fields aren't permitted in interfaces. [Instance auto-properties](../../fundamentals/classes/properties.md#declare-an-auto-implemented-property) aren't supported in interfaces, as they would implicitly declare a hidden field. This rule has a subtle effect on property declarations. In an interface declaration, the following code doesn't declare an automatically implemented property as it does in a `class` or `struct`. Instead, it declares a property that doesn't have a default implementation but must be implemented in any type that implements the interface:
 
 ```csharp
 public interface INamed
@@ -112,5 +130,5 @@ For more information, see the [Interfaces](~/_csharpstandard/standard/interfaces
 - [C# Keywords](index.md)
 - [Reference Types](reference-types.md)
 - [Interfaces](../../fundamentals/types/interfaces.md)
-- [Using Properties](../../programming-guide/classes-and-structs/using-properties.md)
+- [Properties](../../fundamentals/classes/properties.md)
 - [Using Indexers](../../programming-guide/indexers/using-indexers.md)

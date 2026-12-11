@@ -131,6 +131,7 @@ The compiler verifies the syntax of the elements followed by a single \* in the 
 - [General Tags](#general-tags) used for multiple elements - These tags are the minimum set for any API.
   - [`<summary>`](#summary): The value of this element is displayed in IntelliSense in Visual Studio.
   - [`<remarks>`](#remarks) \*\*
+  - [`<completionlist>`](#completionlist): Not part of the minimum set. An IntelliSense hint that lists the static fields and properties editors offer for a type.
 - [Tags used for members](#document-members) - These tags are used when documenting methods and properties.
   - [`<returns>`](#returns): The value of this element is displayed in IntelliSense in Visual Studio.
   - [`<param>`](#param) \*: The value of this element is displayed in IntelliSense in Visual Studio.
@@ -190,6 +191,31 @@ description
 ```
 
 Use the `<remarks>` tag to add information about a type or a type member, supplementing the information specified with [`<summary>`](#summary). This information appears in the Object Browser window. This tag can include more lengthy explanations. You might find that using `CDATA` sections for markdown make writing it more convenient. Tools such as [docfx](https://dotnet.github.io/docfx/) process the markdown text in `CDATA` sections.
+
+### `<completionlist>`
+
+```xml
+<completionlist cref="KnownColors"/>
+```
+
+The `<completionlist>` tag is an IntelliSense hint, not documentation that gets rendered, so it isn't part of the minimum set of tags for an API. Put it in the documentation comment of a type, and Roslyn-based editors such as Visual Studio offer the static fields and properties of the type named by `cref` wherever a value of the documented type is expected, the same way they offer the members of an enum:
+
+```csharp
+/// <summary>Represents a color value.</summary>
+/// <completionlist cref="KnownColors"/>
+public readonly struct Color
+{
+    // ...
+}
+
+public static class KnownColors
+{
+    public static Color Black => new(0, 0, 0);
+    public static Color White => new(255, 255, 255);
+}
+```
+
+The compiler doesn't act on the tag beyond resolving the `cref`. If the `cref` can't be resolved and the project generates a documentation file, the compiler reports warning CS1574. The tag has no effect on members other than types, on special types such as `string` or `int`, or when the XML documentation file of the assembly that defines the type isn't available to the editor. Only the static fields and properties of the referenced type are offered; methods aren't.
 
 ## Document members
 
@@ -306,31 +332,6 @@ When creating a definition list:
 * Specify each item in the list with an `<item>` block. Each `item` must contain both a `term` and `description`.
 
 A list or table can have as many `<item>` blocks as needed.
-
-### `<completionlist>`
-
-```xml
-<completionlist cref="KnownColors"/>
-```
-
-The `<completionlist>` tag is an IntelliSense hint, not documentation that gets rendered. Put it in the documentation comment of a type, and Roslyn-based editors such as Visual Studio offer the static fields and properties of the type named by `cref` wherever a value of the documented type is expected, the same way they offer the members of an enum:
-
-```csharp
-/// <summary>Represents a color value.</summary>
-/// <completionlist cref="KnownColors"/>
-public readonly struct Color
-{
-    // ...
-}
-
-public static class KnownColors
-{
-    public static Color Black => new(0, 0, 0);
-    public static Color White => new(255, 255, 255);
-}
-```
-
-The compiler doesn't act on the tag beyond resolving the `cref`. If the `cref` can't be resolved and the project generates a documentation file, the compiler reports warning CS1574. The tag has no effect on members other than types, on special types such as `string` or `int`, or when the XML documentation file of the assembly that defines the type isn't available to the editor. Only the static fields and properties of the referenced type are offered; methods aren't.
 
 ### `<c>`
 

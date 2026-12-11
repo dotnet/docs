@@ -211,7 +211,7 @@ Compile your file-based app by using the `dotnet build` command:
 dotnet build file.cs
 ```
 
-The SDK generates a virtual project and builds your application. By default, the build output goes to a per-user directory under `<base>/dotnet/runfile/<appname>-<appfilesha>/bin/<configuration>/`. On Windows, `<base>` is the system's temporary directory (`Path.GetTempPath()`). On other operating systems, it's the local application data directory (`Environment.SpecialFolder.LocalApplicationData`), for example, `~/Library/Application Support` on macOS.
+The SDK generates a virtual project and builds your application. By default, the build output goes to a per-user directory under `<base>/dotnet/runfile/<appname>-<appfilesha>/bin/<configuration>/`. On Windows, `<base>` is the current user's temporary directory (`Path.GetTempPath()`). On other operating systems, it's the local application data directory (`Environment.SpecialFolder.LocalApplicationData`), for example, `~/Library/Application Support` on macOS.
 
 Use the `--output` option with the `dotnet build` command to specify a different path. To define a new default output path, set the `OutputPath` property at the top of your file by using the directive: `#:property OutputPath=./output`.
 

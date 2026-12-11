@@ -2145,7 +2145,7 @@ type Foo() =
        |> theQuickBrownFoxJumpedOverTheLazyDog
 ```
 
-Here's an example with `do!` using two spaces of indentation (because with `do!` there is coincidentally no difference between the approaches when using four spaces of indentation):
+Here's an example with `do!` using two spaces of indentation. The rule below matters at two spaces; with four spaces the two layouts coincide, because `do!` is four characters long and its pipeline lines then line up under the `let!` pipelines:
 
 ```fsharp
 // ✔️ OK

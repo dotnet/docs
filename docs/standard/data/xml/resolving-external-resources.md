@@ -13,9 +13,21 @@ ms.assetid: ad3fa320-4b8f-4e5c-b549-01157591007a
 The **XmlResolver** property of the **XmlDocument** is used by the **XmlDocument** class to locate resources that are not inline in the XML data, such as external document type definitions (DTDs), entities, and schemas. These items can be located on a network or on a local drive, and are identifiable by a Uniform Resource Identifier (URI). This allows the **XmlDocument** to resolve **EntityReference** nodes that are present in the document and validate the document according to the external DTD or schema.  
   
 > [!IMPORTANT]
-> When the input XML comes from an untrusted source, do not allow the **XmlDocument** to open external resources. Set the **XmlResolver** property to `null`. Don't use <xref:System.Xml.XmlResolver.ThrowingResolver?displayProperty=nameWithType> for this property. The **XmlDocument** also uses this resolver to open the file or URL that you pass to <xref:System.Xml.XmlDocument.Load(System.String)>, so that call throws. If you load the document from an <xref:System.Xml.XmlReader>, this property doesn't affect what the reader resolves. Instead, set <xref:System.Xml.XmlReaderSettings.XmlResolver?displayProperty=nameWithType> to `null` when you create the reader. For more information, see [CA3075: Insecure DTD processing](../../../fundamentals/code-analysis/quality-rules/ca3075.md).
+> When the input XML comes from an untrusted source, don't let the **XmlDocument** open external resources:
+>
+> - Set the **XmlResolver** property to `null`, not to <xref:System.Xml.XmlResolver.ThrowingResolver?displayProperty=nameWithType>. If you set it to `ThrowingResolver`, the **XmlDocument** also uses that resolver to open the file or URL that you pass to <xref:System.Xml.XmlDocument.Load(System.String)>, so that call throws.
+> - If you load the document from an <xref:System.Xml.XmlReader>, the **XmlResolver** property of the **XmlDocument** doesn't affect what the reader resolves. Also set <xref:System.Xml.XmlReaderSettings.XmlResolver?displayProperty=nameWithType> to `null` when you create the reader.
+>
+> For more information, see [CA3075: Insecure DTD processing](../../../fundamentals/code-analysis/quality-rules/ca3075.md).
 
-If the reader reads from a string or a stream, you can set its resolver to <xref:System.Xml.XmlResolver.ThrowingResolver?displayProperty=nameWithType> instead of `null`. With the default <xref:System.Xml.XmlReaderSettings.DtdProcessing?displayProperty=nameWithType> setting, the reader rejects any DTD either way. If you enable DTD processing, `ThrowingResolver` makes the reader throw an exception when it tries to load an external DTD or entity, while `null` makes it silently leave them out. Don't use `ThrowingResolver` if <xref:System.Xml.XmlReader.Create*> opens the XML from a file path or URL, because the reader also uses that resolver to open the file or URL. The following example loads untrusted XML from a string:
+In .NET 7 and later versions, if the reader reads the XML from a string or a stream, you can set <xref:System.Xml.XmlReaderSettings.XmlResolver?displayProperty=nameWithType> to <xref:System.Xml.XmlResolver.ThrowingResolver?displayProperty=nameWithType> instead of `null`. Don't use `ThrowingResolver` if you pass a file path or URL to <xref:System.Xml.XmlReader.Create*?displayProperty=nameWithType>. The reader also uses its resolver to open that file or URL, so it throws an exception instead of reading the XML.
+
+Here's how `ThrowingResolver` and `null` compare:
+
+- With the default <xref:System.Xml.XmlReaderSettings.DtdProcessing?displayProperty=nameWithType> setting, both work the same way. The reader throws an exception if the XML contains a DTD.
+- If you set `DtdProcessing` to `Parse`, they work differently. With `ThrowingResolver`, the reader throws an exception when it tries to load an external DTD or entity. With `null`, the reader skips external DTDs and entities instead.
+
+The following example loads untrusted XML from a string named `xml`:
 
 ```csharp
 XmlDocument doc = new XmlDocument();

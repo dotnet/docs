@@ -2,7 +2,7 @@
 title: Add distributed tracing instrumentation - .NET
 description: A tutorial to instrument distributed traces in .NET applications
 ms.topic: tutorial
-ms.date: 06/05/2024
+ms.date: 12/08/2026
 ms.custom: sfi-image-nochange
 ---
 
@@ -166,7 +166,7 @@ DoSomeWork() with the code shown here:
 ```csharp
 static async Task DoSomeWork(string foo, int bar)
 {
-    using (Activity activity = source.StartActivity("SomeWork"))
+    using (Activity? activity = source.StartActivity("SomeWork"))
     {
         await StepOne();
         await StepTwo();
@@ -174,18 +174,29 @@ static async Task DoSomeWork(string foo, int bar)
 }
 ```
 
-Running the app now shows the new Activity being logged:
+Running the app now shows the new Activity being logged. The IDs, timestamps, durations, and resource values in your output will differ:
 
 ```dotnetcli
 > dotnet run
-Activity.Id:          00-f443e487a4998c41a6fd6fe88bae644e-5b7253de08ed474f-01
-Activity.DisplayName: SomeWork
-Activity.Kind:        Internal
-Activity.StartTime:   2021-03-18T10:36:51.4720202Z
-Activity.Duration:    00:00:01.5025842
+Activity.TraceId:            63a6d42d4f2a6cd10618bfbb22dead8f
+Activity.SpanId:             860bc1fb31f4a2d7
+Activity.TraceFlags:         Recorded, RandomTraceId
+Activity.DisplayName:        SomeWork
+Activity.Kind:               Internal
+Activity.StartTime:          2026-12-07T19:21:22.9554844Z
+Activity.Duration:           00:00:01.5192523
+Instrumentation scope (ActivitySource):
+    Name: Sample.DistributedTracing
+    Version: 1.0.0
 Resource associated with Activity:
     service.name: MySample
-    service.instance.id: 067f4bb5-a5a8-4898-a288-dec569d6dbef
+    service.instance.id: 85a368c1-ee4b-4e2e-988b-1c534fb3d9ff
+    telemetry.sdk.name: opentelemetry
+    telemetry.sdk.language: dotnet
+    telemetry.sdk.version: 1.21.0
+    Schema URL: https://opentelemetry.io/schemas/1.45.0
+
+Example work done
 ```
 
 #### Notes
@@ -205,7 +216,7 @@ Activities support key-value data called Tags, commonly used to store any parame
 ```csharp
 static async Task DoSomeWork(string foo, int bar)
 {
-    using (Activity activity = source.StartActivity("SomeWork"))
+    using (Activity? activity = source.StartActivity("SomeWork"))
     {
         activity?.SetTag("foo", foo);
         activity?.SetTag("bar", bar);
@@ -217,17 +228,26 @@ static async Task DoSomeWork(string foo, int bar)
 
 ```dotnetcli
 > dotnet run
-Activity.Id:          00-2b56072db8cb5a4496a4bfb69f46aa06-7bc4acda3b9cce4d-01
-Activity.DisplayName: SomeWork
-Activity.Kind:        Internal
-Activity.StartTime:   2021-03-18T10:37:31.4949570Z
-Activity.Duration:    00:00:01.5417719
-Activity.TagObjects:
+Activity.TraceId:            ae01a6b70ea4de0f2dc1cce0d0e2296d
+Activity.SpanId:             deb91b79480fb759
+Activity.TraceFlags:         Recorded, RandomTraceId
+Activity.DisplayName:        SomeWork
+Activity.Kind:               Internal
+Activity.StartTime:          2026-12-07T19:21:25.6697810Z
+Activity.Duration:           00:00:01.5283203
+Activity.Tags:
     foo: banana
     bar: 8
+Instrumentation scope (ActivitySource):
+    Name: Sample.DistributedTracing
+    Version: 1.0.0
 Resource associated with Activity:
     service.name: MySample
-    service.instance.id: 25bbc1c3-2de5-48d9-9333-062377fea49c
+    service.instance.id: 71330a87-b706-47d7-9ebc-626a9e0d8c39
+    telemetry.sdk.name: opentelemetry
+    telemetry.sdk.language: dotnet
+    telemetry.sdk.version: 1.21.0
+    Schema URL: https://opentelemetry.io/schemas/1.45.0
 
 Example work done
 ```
@@ -264,7 +284,7 @@ some events to the Activity:
 ```csharp
 static async Task DoSomeWork(string foo, int bar)
 {
-    using (Activity activity = source.StartActivity("SomeWork"))
+    using (Activity? activity = source.StartActivity("SomeWork"))
     {
         activity?.SetTag("foo", foo);
         activity?.SetTag("bar", bar);
@@ -278,20 +298,29 @@ static async Task DoSomeWork(string foo, int bar)
 
 ```dotnetcli
 > dotnet run
-Activity.Id:          00-82cf6ea92661b84d9fd881731741d04e-33fff2835a03c041-01
-Activity.DisplayName: SomeWork
-Activity.Kind:        Internal
-Activity.StartTime:   2021-03-18T10:39:10.6902609Z
-Activity.Duration:    00:00:01.5147582
-Activity.TagObjects:
+Activity.TraceId:            bff904e1258869f516b3a1b65c4047cf
+Activity.SpanId:             e254eb7757ee5cf9
+Activity.TraceFlags:         Recorded, RandomTraceId
+Activity.DisplayName:        SomeWork
+Activity.Kind:               Internal
+Activity.StartTime:          2026-12-07T19:21:28.3803571Z
+Activity.Duration:           00:00:01.5286477
+Activity.Tags:
     foo: banana
     bar: 8
 Activity.Events:
-    Part way there [3/18/2021 10:39:11 AM +00:00]
-    Done now [3/18/2021 10:39:12 AM +00:00]
+    Part way there [12/7/2026 7:21:28 PM +00:00]
+    Done now [12/7/2026 7:21:29 PM +00:00]
+Instrumentation scope (ActivitySource):
+    Name: Sample.DistributedTracing
+    Version: 1.0.0
 Resource associated with Activity:
     service.name: MySample
-    service.instance.id: ea7f0fcb-3673-48e0-b6ce-e4af5a86ce4f
+    service.instance.id: a664f107-76d8-4b32-a2e4-d1796e1265e4
+    telemetry.sdk.name: opentelemetry
+    telemetry.sdk.language: dotnet
+    telemetry.sdk.version: 1.21.0
+    Schema URL: https://opentelemetry.io/schemas/1.45.0
 
 Example work done
 ```
@@ -318,7 +347,7 @@ Update DoSomeWork() to set status:
 ```csharp
 static async Task DoSomeWork(string foo, int bar)
 {
-    using (Activity activity = source.StartActivity("SomeWork"))
+    using (Activity? activity = source.StartActivity("SomeWork"))
     {
         activity?.SetTag("foo", foo);
         activity?.SetTag("bar", bar);
@@ -328,7 +357,7 @@ static async Task DoSomeWork(string foo, int bar)
         activity?.AddEvent(new ActivityEvent("Done now"));
 
         // Pretend something went wrong
-        activity?.SetStatus(ActivityStatusCode.Error, "Use this text give more information about the error");
+        activity?.SetStatus(ActivityStatusCode.Error, "Use this text to give more information about the error");
     }
 }
 ```
@@ -346,7 +375,7 @@ Update StepOne and StepTwo to add more tracing around these separate steps:
 ```csharp
 static async Task StepOne()
 {
-    using (Activity activity = source.StartActivity("StepOne"))
+    using (Activity? activity = source.StartActivity("StepOne"))
     {
         await Task.Delay(500);
     }
@@ -354,7 +383,7 @@ static async Task StepOne()
 
 static async Task StepTwo()
 {
-    using (Activity activity = source.StartActivity("StepTwo"))
+    using (Activity? activity = source.StartActivity("StepTwo"))
     {
         await Task.Delay(1000);
     }
@@ -363,47 +392,74 @@ static async Task StepTwo()
 
 ```dotnetcli
 > dotnet run
-Activity.Id:          00-9d5aa439e0df7e49b4abff8d2d5329a9-39cac574e8fda44b-01
-Activity.ParentId:    00-9d5aa439e0df7e49b4abff8d2d5329a9-f16529d0b7c49e44-01
-Activity.DisplayName: StepOne
-Activity.Kind:        Internal
-Activity.StartTime:   2021-03-18T10:40:51.4278822Z
-Activity.Duration:    00:00:00.5051364
+Activity.TraceId:            abc25c4dc0c716a9c3f1fc124158a963
+Activity.SpanId:             9d8fbdd5c1f1748f
+Activity.TraceFlags:         Recorded, RandomTraceId
+Activity.ParentSpanId:       d3fa034e99c13ec5
+Activity.DisplayName:        StepOne
+Activity.Kind:               Internal
+Activity.StartTime:          2026-12-07T19:21:31.0944145Z
+Activity.Duration:           00:00:00.5131209
+Instrumentation scope (ActivitySource):
+    Name: Sample.DistributedTracing
+    Version: 1.0.0
 Resource associated with Activity:
     service.name: MySample
-    service.instance.id: e0a8c12c-249d-4bdd-8180-8931b9b6e8d0
+    service.instance.id: 3da7547a-5af3-408a-a2d8-e99e6a40b09a
+    telemetry.sdk.name: opentelemetry
+    telemetry.sdk.language: dotnet
+    telemetry.sdk.version: 1.21.0
+    Schema URL: https://opentelemetry.io/schemas/1.45.0
 
-Activity.Id:          00-9d5aa439e0df7e49b4abff8d2d5329a9-4ccccb6efdc59546-01
-Activity.ParentId:    00-9d5aa439e0df7e49b4abff8d2d5329a9-f16529d0b7c49e44-01
-Activity.DisplayName: StepTwo
-Activity.Kind:        Internal
-Activity.StartTime:   2021-03-18T10:40:51.9441095Z
-Activity.Duration:    00:00:01.0052729
+Activity.TraceId:            abc25c4dc0c716a9c3f1fc124158a963
+Activity.SpanId:             996f8be091947165
+Activity.TraceFlags:         Recorded, RandomTraceId
+Activity.ParentSpanId:       d3fa034e99c13ec5
+Activity.DisplayName:        StepTwo
+Activity.Kind:               Internal
+Activity.StartTime:          2026-12-07T19:21:31.6280059Z
+Activity.Duration:           00:00:01.0126755
+Instrumentation scope (ActivitySource):
+    Name: Sample.DistributedTracing
+    Version: 1.0.0
 Resource associated with Activity:
     service.name: MySample
-    service.instance.id: e0a8c12c-249d-4bdd-8180-8931b9b6e8d0
+    service.instance.id: 3da7547a-5af3-408a-a2d8-e99e6a40b09a
+    telemetry.sdk.name: opentelemetry
+    telemetry.sdk.language: dotnet
+    telemetry.sdk.version: 1.21.0
+    Schema URL: https://opentelemetry.io/schemas/1.45.0
 
-Activity.Id:          00-9d5aa439e0df7e49b4abff8d2d5329a9-f16529d0b7c49e44-01
-Activity.DisplayName: SomeWork
-Activity.Kind:        Internal
-Activity.StartTime:   2021-03-18T10:40:51.4256627Z
-Activity.Duration:    00:00:01.5286408
-Activity.TagObjects:
+Activity.TraceId:            abc25c4dc0c716a9c3f1fc124158a963
+Activity.SpanId:             d3fa034e99c13ec5
+Activity.TraceFlags:         Recorded, RandomTraceId
+Activity.DisplayName:        SomeWork
+Activity.Kind:               Internal
+Activity.StartTime:          2026-12-07T19:21:31.0931557Z
+Activity.Duration:           00:00:01.5486689
+Activity.Tags:
     foo: banana
     bar: 8
-    otel.status_code: ERROR
-    otel.status_description: Use this text give more information about the error
+StatusCode: Error
+Activity.StatusDescription:  Use this text to give more information about the error
 Activity.Events:
-    Part way there [3/18/2021 10:40:51 AM +00:00]
-    Done now [3/18/2021 10:40:52 AM +00:00]
+    Part way there [12/7/2026 7:21:31 PM +00:00]
+    Done now [12/7/2026 7:21:32 PM +00:00]
+Instrumentation scope (ActivitySource):
+    Name: Sample.DistributedTracing
+    Version: 1.0.0
 Resource associated with Activity:
     service.name: MySample
-    service.instance.id: e0a8c12c-249d-4bdd-8180-8931b9b6e8d0
+    service.instance.id: 3da7547a-5af3-408a-a2d8-e99e6a40b09a
+    telemetry.sdk.name: opentelemetry
+    telemetry.sdk.language: dotnet
+    telemetry.sdk.version: 1.21.0
+    Schema URL: https://opentelemetry.io/schemas/1.45.0
 
 Example work done
 ```
 
-Notice that both StepOne and StepTwo include a ParentId that refers to SomeWork. The console is
+Notice that both StepOne and StepTwo include a `ParentSpanId` that matches the `SpanId` of SomeWork. The console is
 not a great visualization of nested trees of work, but many GUI viewers such as
 [Zipkin](https://github.com/open-telemetry/opentelemetry-dotnet/blob/main/src/OpenTelemetry.Exporter.Zipkin/README.md)
 can show this as a Gantt chart:
@@ -436,10 +492,10 @@ it can be parsed from serialized ID information using
 void DoBatchWork(ActivityContext[] requestContexts)
 {
     // Assume each context in requestContexts encodes the trace-id that was sent with a request
-    using(Activity activity = s_source.StartActivity(name: "BigBatchOfWork",
-                                                     kind: ActivityKind.Internal,
-                                                     parentContext: default,
-                                                     links: requestContexts.Select(ctx => new ActivityLink(ctx))))
+    using (Activity? activity = s_source.StartActivity(name: "BigBatchOfWork",
+                                                       kind: ActivityKind.Internal,
+                                                       parentContext: default,
+                                                       links: requestContexts.Select(ctx => new ActivityLink(ctx))))
     {
         // do the batch of work here
     }

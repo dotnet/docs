@@ -1,7 +1,7 @@
 ---
 title: "Floating-point numeric types"
 description: "Learn about the built-in C# floating-point types: float, double, and decimal"
-ms.date: 01/14/2026
+ms.date: 12/10/2026
 f1_keywords:
   - "float"
   - "float_CSharpKeyword"

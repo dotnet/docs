@@ -292,7 +292,9 @@ Choose tolerances based on the documented accuracy of the operation and the magn
 
 ## Format and parse values
 
-In .NET Core 3.0 and later, `ToString()`, `ToString("G")`, and `ToString("R")` on a finite `float` or `double` produce the shortest decimal representation that parses back to the same value in the same type, including negative zero. The shortest string for a `float` can differ from the string for the same value widened to `double`:
+In .NET Core 3.0 and later, `ToString()`, `ToString("G")`, and `ToString("R")` on a finite `float` or `double` use the fewest significant digits needed to round-trip to the same value in the same type, including the sign of zero. The choice between fixed-point and scientific notation follows the [general format rules](base-types/standard-numeric-format-strings.md#GFormatString), so the result doesn't necessarily have the fewest characters. For example, `10000000d.ToString("R", CultureInfo.InvariantCulture)` returns `10000000`, although `1E+7` parses to the same value.
+
+The formatted result for a `float` can differ from the result for the same value widened to `double`:
 
 :::code language="csharp" source="snippets/floating-point/csharp/Examples.cs" id="Formatting":::
 :::code language="vb" source="snippets/floating-point/vb/Examples.vb" id="Formatting":::
@@ -326,9 +328,9 @@ Subnormal binary and IEEE decimal values have reduced precision. `System.Decimal
 
 The `G` precision specifier sets a maximum number of significant digits, not digits after the decimal point. For example, `G17` formats the `double` value `0.3` as `0.29999999999999999`, which already round-trips. `G99` exposes its full 54-digit exact value shown [earlier](#round-to-a-representable-value). Extra output digits describe the stored binary approximation; they don't recover the original decimal input or add computational precision.
 
-`G99` isn't enough for every `float` or `double`. On current .NET, `G112` for `float` and `G767` for `double` suffice to expose every significant digit of any finite value. The exact-digit counts aren't output-length limits: signs, decimal points, exponents, and fixed-point leading zeros add characters. For example, `double.Epsilon` has the one-digit shortest representation `5E-324`, but its exact decimal significand has 751 digits.
+`G99` isn't enough for every `float` or `double`. On current .NET, `G112` for `float` and `G767` for `double` suffice to expose every significant digit of any finite value. The exact-digit counts aren't output-length limits: signs, decimal points, exponents, and fixed-point leading zeros add characters. For example, `double.Epsilon` formats as `5E-324` with one significant digit, but its exact decimal significand has 751 digits.
 
-For ordinary serialization, prefer the shortest round-trippable output rather than the much longer exact expansion.
+For ordinary serialization, prefer a round-trippable representation with only the required significant digits rather than the much longer exact expansion.
 
 ### Understand format precision limits
 

@@ -50,7 +50,6 @@ The following definitions and examples assume a base class named `Base` and a de
  The following declarations illustrate those positions for both a generic interface and a generic delegate, using `in` (`In` in Visual Basic) for contravariant input and `out` (`Out` in Visual Basic) for covariant output:
 
 ```csharp
-// Contravariant input (in) and covariant output (out)
 public interface ITransformer<in TInput, out TOutput>
 {
     TOutput Transform(TInput input);
@@ -60,7 +59,6 @@ public delegate TOutput Transformer<in TInput, out TOutput>(TInput input);
 ```
 
 ```vb
-' Contravariant input (In) and covariant output (Out)
 Public Interface ITransformer(Of In TInput, Out TOutput)
     Function Transform(input As TInput) As TOutput
 End Interface

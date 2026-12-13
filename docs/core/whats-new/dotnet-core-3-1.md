@@ -2,11 +2,10 @@
 title: What's new in .NET Core 3.1
 description: Learn about the new features found in .NET Core 3.1.
 ms.date: 07/07/2022
-author: adegeo
-ms.author: adegeo
+author: BillWagner
+ms.author: wiwagn
 dev_langs:
   - "csharp"
-ms.update-cycle: 3650-days
 ---
 
 # What's new in .NET Core 3.1
@@ -40,7 +39,7 @@ Starting with the notarized .NET Core SDK 3.1 for macOS, the appHost setting is 
 
 When the appHost setting is enabled, .NET Core generates a native Mach-O executable when you build or publish. Your app runs in the context of the appHost when it is run from source code with the `dotnet run` command, or by starting the Mach-O executable directly.
 
-Without the appHost, the only way a user can start a [framework-dependent](../deploying/index.md#framework-dependent-deployment) app is with the `dotnet <filename.dll>` command. An appHost is always created when you publish your app [self-contained](../deploying/index.md#self-contained-deployment).
+Without the appHost, the only way a user can start a [framework-dependent](../deploying/index.md#publish-as-framework-dependent) app is with the `dotnet <filename.dll>` command. An appHost is always created when you publish your app [self-contained](../deploying/index.md#publish-as-self-contained).
 
 You can either configure the appHost at the project level, or toggle the appHost for a specific `dotnet` command with the `-p:UseAppHost` parameter:
 

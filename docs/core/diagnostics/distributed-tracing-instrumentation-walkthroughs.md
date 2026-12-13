@@ -235,7 +235,7 @@ Example work done
 ### Best practices
 
 - As mentioned above, `activity` returned by <xref:System.Diagnostics.ActivitySource.StartActivity*?displayProperty=nameWithType>
-may be null. The null-coalescing operator `?.` in C# is a convenient short-hand to only invoke
+may be null. The null-conditional operator `?.` in C# is a convenient short-hand to only invoke
 <xref:System.Diagnostics.Activity.SetTag*?displayProperty=nameWithType> if `activity` is not null. The behavior is identical to
 writing:
 
@@ -439,7 +439,7 @@ void DoBatchWork(ActivityContext[] requestContexts)
     using(Activity activity = s_source.StartActivity(name: "BigBatchOfWork",
                                                      kind: ActivityKind.Internal,
                                                      parentContext: default,
-                                                     links: requestContexts.Select(ctx => new ActivityLink(ctx))
+                                                     links: requestContexts.Select(ctx => new ActivityLink(ctx))))
     {
         // do the batch of work here
     }

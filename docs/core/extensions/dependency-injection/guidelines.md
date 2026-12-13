@@ -148,7 +148,7 @@ Additionally, the process of resolving services from the built-in .NET dependenc
 Once an `IServiceProvider` or `IServiceScope` has been built, it's safe to resolve services concurrently from multiple threads.
 
 > [!NOTE]
-> Thread safety of the DI container itself only guarantees that constructing and resolving services is safe. It doesn't make the resolved service instances themselves thread-safe.
+> Thread safety of the DI container itself only guarantees that resolving services is safe. Transient factories and constructors can run concurrently, so they must be thread-safe. It also doesn't make the resolved service instances themselves thread-safe.
 > Any service (especially singletons) that holds shared mutable state must implement its own synchronization logic if accessed concurrently.
 
 ## Recommendations

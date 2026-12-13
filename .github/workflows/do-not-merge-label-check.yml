@@ -12,6 +12,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   labels-preventing-merge-check:
     runs-on: ubuntu-latest
@@ -22,13 +26,13 @@ jobs:
         - 'DO NOT MERGE'
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@9af89fc71515a100421586dfdb3dc9c984fbf411 # v2.19.4
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
 
       - name: 'Check "${{ matrix.label }}" label'
         run: |
-          echo "::notice::Merging permission is diabled for PRs when the '${{ matrix.label }}' label is applied."
+          echo "::notice::Merging permission is disabled for PRs when the '${{ matrix.label }}' label is applied."
 
           if [ "${{ contains(github.event.pull_request.labels.*.name, matrix.label) }}" = "true" ]; then
             echo "::error::Pull request is labeled as '${{ matrix.label }}'. Please remove the label before merging."

@@ -98,7 +98,7 @@ The install scripts do not update the registry on Windows. They just download th
 
 - **`-Architecture|--architecture <ARCHITECTURE>`**
 
-  Architecture of the .NET binaries to install. Possible values are `<auto>`, `amd64`, `x64`, `x86`, `arm64`, `arm`, `s390x`, `ppc64le`, and `riscv64`. The default value is `<auto>`, which represents the currently running OS architecture.
+  Architecture of the .NET binaries to install. The default value is `<auto>`, which represents the currently running OS architecture. `dotnet-install.sh` accepts `<auto>`, `amd64`, `x64`, `arm`, `arm64`, `s390x`, `ppc64le`, and `loongarch64`. `dotnet-install.ps1` accepts `<auto>`, `amd64`, `x64`, `x86`, `arm`, and `arm64`.
 
 - **`-AzureFeed|--azure-feed`**
 
@@ -159,7 +159,7 @@ The install scripts do not update the registry on Windows. They just download th
 
   The different quality values signal different stages of the release process of the SDK or Runtime installed.
 
-  * `daily`: The latest builds of the SDK or Runtime. They're built every day and aren't tested. They aren't recommended for production use but can often be used to test specific features or fixes immediately after they are merged into the product. These builds are from the `dotnet/installer` repo, and so if you're looking for fixes from `dotnet/sdk` you must wait for code to flow and be merged from SDK to Installer before it appears in a daily build.
+  * `daily`: The latest builds of the SDK or Runtime. They're built every day and aren't tested. Don't use them in production. These builds come from the [dotnet/dotnet](https://github.com/dotnet/dotnet) VMR (Virtual Monolithic Repository), so you might need to wait for changes from repositories like `dotnet/sdk` or `dotnet/runtime` to flow into `dotnet/dotnet` before they appear in a daily build.
   * `preview`: The monthly public releases of the next version of .NET, intended for public use. Not recommended for production use. Intended to allow users to experiment and test the new major version before release.
   * `GA`: The final stable releases of the .NET SDK and Runtime. Intended for public use as well as production support.
 

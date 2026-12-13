@@ -3,7 +3,7 @@ title: Microsoft.Testing.Platform vs VSTest - .NET test platform comparison
 description: Compare Microsoft.Testing.Platform (MTP) and VSTest to choose the right .NET test platform for your projects, CI pipelines, and IDE integration.
 author: Evangelink
 ms.author: amauryleve
-ms.date: 02/24/2026
+ms.date: 11/05/2026
 ai-usage: ai-assisted
 ---
 
@@ -29,7 +29,9 @@ Use the following scenarios to choose quickly.
 | Use case | Choose | Why |
 |---|---|---|
 | You need Native AOT or trimming test execution scenarios. | MTP | MTP supports these modern deployment scenarios, while VSTest doesn't. |
-| You're building packaged WinUI or UWP test projects. | VSTest | These project types aren't currently supported by MTP. |
+| You're testing classic UWP, modern .NET UWP with `UseUwp`, or a WinUI 3 AppContainer project. | MTP with MSTest 4.5 or later | MTP 2.5 supports package activation, exact package-SID pipe authorization, and result artifact recovery through the MSTest.Sdk app-model sidecar. |
+| You're testing an unpackaged WinUI 3 app. | MTP | MTP can run inside the WinUI app and start its executable directly. |
+| You're testing a packaged full-trust WinUI 3 app. | MTP with MSTest 4.5 or later | MSTest.Sdk registers the package and activates the test host by AUMID. |
 | You need to mix .NET tests and non-.NET test adapters (for example JavaScript or C++ adapters). | VSTest | VSTest supports mixed-language adapter scenarios, while MTP is .NET-specific. |
 | You want test projects to behave like regular executables (`dotnet run`, direct executable run, `dotnet watch`, and startup-project F5 flows). | MTP | MTP is executable-first, so test apps run like standard .NET apps in local and CI workflows. |
 | You rely on long-established integrations across existing tooling. | VSTest | VSTest has the longest compatibility track record across existing products, tasks, and pipelines. MTP support is growing in the ecosystem, but some integrations may lag behind VSTest. |
@@ -39,6 +41,8 @@ Use the following scenarios to choose quickly.
 
 If your specific use case isn't listed, both platforms are valid choices.
 
+The complete Windows application matrix across classic UWP, modern UWP, packaged and unpackaged WinUI 3, and WinUI 3 AppContainer hosts requires MSTest 4.5 and MTP 2.5 or later. For older versions, keep your existing VSTest configuration for UWP projects.
+
 ## Integration and tooling support
 
 | Integration area | VSTest | MTP |
@@ -46,6 +50,7 @@ If your specific use case isn't listed, both platforms are valid choices.
 | IDE integration | Mature integration across Visual Studio and other tools that depend on VSTest protocol and adapters. | Supported in Visual Studio and Visual Studio Code scenarios, with ongoing integration work in parts of the ecosystem. |
 | CI and external tools | Broad support across long-established Microsoft and non-Microsoft tools and tasks. In Azure DevOps, you can use either the VSTest task (`VSTest@3`, `vstest.console`) or the .NET task (`DotNetCoreCLI@2`, `dotnet test`). | Works in CI and modern .NET workflows, but some third-party integrations might still lag behind VSTest. In Azure DevOps, use the .NET task (`DotNetCoreCLI@2`, `dotnet test`). |
 | `dotnet test` behavior | Default VSTest mode. VSTest arguments and behavior apply. | Native MTP mode is available in .NET 10 SDK and later. |
+| Programmatic discovery and execution | `Microsoft.TestPlatform.TranslationLayer` provides `VsTestConsoleWrapper` for VSTest discovery and execution. | A [source-only .NET client](./microsoft-testing-platform-server-mode.md#discover-and-run-tests-from-net) drives JSON-RPC discovery and execution starting with MTP 2.4. For one-shot structured discovery, use [`--list-tests json`](./microsoft-testing-platform-cli-options.md#discover-tests-as-json) starting with MTP 2.3. |
 
 For complete details about `dotnet test` modes and arguments, see [Testing with `dotnet test`](./unit-testing-with-dotnet-test.md).
 
@@ -71,3 +76,4 @@ For complete details about `dotnet test` modes and arguments, see [Testing with 
 - Understand VSTest options: [VSTest options](/visualstudio/test/vstest-console-options)
 - Migrate from VSTest: [Migrate from VSTest to MTP](./migrating-vstest-microsoft-testing-platform.md)
 - Add capabilities: [MTP features](./microsoft-testing-platform-features.md)
+- Test Windows apps: [Test UWP and WinUI 3 apps with MSTest and MTP](./unit-testing-mstest-winui.md)

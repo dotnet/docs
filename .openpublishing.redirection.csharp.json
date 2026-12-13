@@ -1,576 +1,8 @@
 {
   "redirections": [
     {
-      "source_path_from_root": "/docs/csharp/fundamentals/null-safety/migration-strategies.md",
-      "redirect_url": "/dotnet/csharp/advanced-topics/update-applications/nullable-migration-strategies"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/fundamentals/types/anonymous-types.md",
-      "redirect_url": "/dotnet/csharp/fundamentals/types/tuples"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/fundamentals/types/namespaces.md",
-      "redirect_url": "/dotnet/csharp/fundamentals/program-structure/namespaces"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs0006.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs0007.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs0016.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs1564.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs1616.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs1763.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs2032.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0017.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/entry-point-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0028.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/entry-point-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0031.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/overloaded-operator-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0059.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/delegate-function-pointer-diagnostics"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0123.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/delegate-function-pointer-diagnostics"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0144.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/new-object-creation-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0148.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/delegate-function-pointer-diagnostics"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0220.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/overloaded-operator-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0221.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/overloaded-operator-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0273.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/property-declaration-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0274.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/property-declaration-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0275.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/property-declaration-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0276.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/property-declaration-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0406.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0409.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0410.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/delegate-function-pointer-diagnostics"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0411.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0442.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/property-declaration-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0452.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0453.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0456.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0463.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/overloaded-operator-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0543.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/overloaded-operator-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0544.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/property-declaration-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0546.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/property-declaration-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0547.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/property-declaration-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0548.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/property-declaration-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0594.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/overloaded-operator-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0610.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/property-declaration-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0644.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/delegate-function-pointer-diagnostics"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0652.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/overloaded-operator-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0659.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/overloaded-operator-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0693.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0699.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0701.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0704.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0712.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/new-object-creation-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0718.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs1021.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/overloaded-operator-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0080.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0081.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0305.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0306.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0307.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0308.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0312.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0313.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0314.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0315.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0401.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0402.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/entry-point-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0403.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0405.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0407.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/lambda-expression-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0412.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0449.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0450.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0451.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0454.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0455.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0694.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0695.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0698.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0706.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0717.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0104.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/using-directive-errors#cs0104"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0434.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/using-directive-errors#cs0434"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0435.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/using-directive-errors#cs0435"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0436.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/using-directive-errors#cs0436"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0437.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/using-directive-errors#cs0437"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs0438.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/using-directive-errors#cs0438"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs1022.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/using-directive-errors#cs1022"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs1526.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/new-object-creation-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs1555.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/entry-point-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs1556.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/entry-point-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs1557.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/entry-point-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs1558.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/entry-point-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs1559.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/entry-point-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs1599.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/delegate-function-pointer-diagnostics"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs1617.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/feature-version-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs1638.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/feature-version-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs1668.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs1715.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/property-declaration-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs1719.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs1720.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs1948.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs1958.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/delegate-function-pointer-diagnostics"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs2008.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs2017.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/entry-point-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs2019.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs2029.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs2036.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs3012.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs3013.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs3024.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/misc/cs5001.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/entry-point-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs0304.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs0310.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs0311.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs0413.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs0417.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs0467.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/lambda-expression-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs0702.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs0703.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
-    },
-    {
-      "source_path_from_root": "/redirections/proposals/csharp-7.0/binary-literals.md",
-      "redirect_url": "/dotnet/csharp/language-reference/language-specification/lexical-structure#6453-integer-literals"
-    },
-    {
-      "source_path_from_root": "/redirections/proposals/csharp-7.0/digit-separators.md",
-      "redirect_url": "/dotnet/csharp/language-reference/language-specification/lexical-structure#6453-integer-literals"
-    },
-    {
-      "source_path_from_root": "/redirections/proposals/csharp-7.0/local-functions.md",
-      "redirect_url": "/dotnet/csharp/language-reference/language-specification/statements#1364-local-function-declarations"
-    },
-    {
-      "source_path_from_root": "/redirections/proposals/csharp-7.0/throw-expression.md",
-      "redirect_url": "/dotnet/csharp/language-reference/language-specification/expressions#1215-the-throw-expression-operator"
-    },
-    {
-      "source_path_from_root": "/redirections/proposals/csharp-7.0/out-var.md",
-      "redirect_url": "/dotnet/csharp/language-reference/language-specification/expressions#1217-declaration-expressions"
-    },
-    {
-      "source_path_from_root": "/redirections/proposals/csharp-7.0/pattern-matching.md",
-      "redirect_url": "/dotnet/csharp/language-reference/language-specification/patterns"
-    },
-    {
-      "source_path_from_root": "/redirections/proposals/csharp-7.0/task-types.md",
-      "redirect_url": "/dotnet/csharp/language-reference/language-specification/classes#15152-task-type-builder-pattern"
-    },
-    {
-      "source_path_from_root": "/redirections/proposals/csharp-7.1/async-main.md",
-      "redirect_url": "/dotnet/csharp/language-reference/language-specification/basic-concepts#71-application-startup"
-    },
-    {
-      "source_path_from_root": "/redirections/proposals/csharp-7.1/target-typed-default.md",
-      "redirect_url": "/dotnet/csharp/language-reference/language-specification/expressions#12719-default-value-expressions"
-    },
-    {
-      "source_path_from_root": "/redirections/proposals/csharp-7.1/infer-tuple-names.md",
-      "redirect_url": "/dotnet/csharp/language-reference/language-specification/types#8311-tuple-types"
-    },
-    {
-      "source_path_from_root": "/redirections/proposals/csharp-7.1/generics-pattern-match.md",
-      "redirect_url": "/dotnet/csharp/language-reference/language-specification/patterns"
-    },
-    {
-      "source_path_from_root": "/redirections/proposals/csharp-7.2/conditional-ref.md",
-      "redirect_url": "/dotnet/csharp/language-reference/language-specification/expressions#1219-conditional-operator"
-    },
-    {
-      "source_path_from_root": "/redirections/proposals/csharp-7.2/non-trailing-named-arguments.md",
-      "redirect_url": "/dotnet/csharp/language-reference/language-specification/expressions#12621-general"
-    },
-    {
-      "source_path_from_root": "/redirections/proposals/csharp-7.2/private-protected.md",
-      "redirect_url": "/dotnet/csharp/language-reference/language-specification/classes#1536-access-modifiers"
-    },
-    {
-      "source_path_from_root": "/redirections/proposals/csharp-7.2/readonly-ref.md",
-      "redirect_url": "/dotnet/csharp/language-reference/language-specification/variables#97-reference-variables-and-returns"
-    },
-    {
-      "source_path_from_root": "/redirections/proposals/csharp-7.2/readonly-struct.md",
-      "redirect_url": "/dotnet/csharp/language-reference/language-specification/structs#1624-struct-interfaces"
-    },
-    {
-      "source_path_from_root": "/redirections/proposals/csharp-7.2/span-safety.md",
-      "redirect_url": "/dotnet/csharp/language-reference/language-specification/variables#97-reference-variables-and-returns"
-    },
-    {
-      "source_path_from_root": "/redirections/proposals/csharp-7.3/auto-prop-field-attrs.md",
-      "redirect_url": "/dotnet/csharp/language-reference/language-specification/attributes#223-attribute-specification"
-    },
-    {
-      "source_path_from_root": "/redirections/proposals/csharp-7.3/blittable.md",
-      "redirect_url": "/dotnet/csharp/language-reference/language-specification/classes#1525-type-parameter-constraints"
-    },
-    {
-      "source_path_from_root": "/redirections/proposals/csharp-7.3/expression-variables-in-initializers.md",
-      "redirect_url": "/dotnet/csharp/language-reference/language-specification/expressions#1217-declaration-expressions"
-    },
-    {
-      "source_path_from_root": "/redirections/proposals/csharp-7.3/improved-overload-candidates.md",
-      "redirect_url": "/dotnet/csharp/language-reference/language-specification/expressions#12642-applicable-function-member"
-    },
-    {
-      "source_path_from_root": "/redirections/proposals/csharp-7.3/indexing-movable-fixed-fields.md",
-      "redirect_url": "/dotnet/csharp/language-reference/language-specification/unsafe-code#2383-fixed-size-buffers-in-expressions"
-    },
-    {
-      "source_path_from_root": "/redirections/proposals/csharp-7.3/leading-digit-separator.md",
-      "redirect_url": "/dotnet/csharp/language-reference/language-specification/lexical-structure#6453-integer-literals"
-    },
-    {
-      "source_path_from_root": "/redirections/proposals/csharp-7.3/pattern-based-fixed.md",
-      "redirect_url": "/dotnet/csharp/language-reference/language-specification/unsafe-code#247-the-fixed-statement"
-    },
-    {
-      "source_path_from_root": "/redirections/proposals/csharp-7.3/ref-local-reassignment.md",
-      "redirect_url": "/dotnet/csharp/language-reference/language-specification/variables#97-reference-variables-and-returns"
-    },
-    {
-      "source_path_from_root": "/redirections/proposals/csharp-7.3/stackalloc-array-initializers.md",
-      "redirect_url": "/dotnet/csharp/language-reference/language-specification/expressions#12821-stack-allocation"
-    },
-    {
-      "source_path_from_root": "/redirections/proposals/csharp-7.3/tuple-equality.md",
-      "redirect_url": "/dotnet/csharp/language-reference/language-specification/expressions#121211-tuple-equality-operators"
-    },
-    {
-      "source_path_from_root": "/redirections/proposals/csharp-9.0/nullable-reference-types-specification.md",
-      "redirect_url": "/dotnet/csharp/language-reference/language-specification/types#893-nullable-reference-types"
-    },
-    {
-      "source_path_from_root": "/redirections/proposals/csharp-10.0/generic-attributes.md",
-      "redirect_url": "/dotnet/csharp/language-reference/language-specification/attributes#232-attribute-classes"
+      "source_path_from_root": "/docs/csharp/advanced-topics/interop/walkthrough-office-programming.md",
+      "redirect_url": "/previous-versions/dotnet/csharp/interop/walkthrough-office-programming"
     },
     {
       "source_path_from_root": "/docs/csharp/async.md",
@@ -602,7 +34,7 @@
     },
     {
       "source_path_from_root": "/docs/csharp/deconstruct.md",
-      "redirect_url": "/dotnet/csharp/fundamentals/functional/deconstruct"
+      "redirect_url": "/dotnet/csharp/fundamentals/patterns/deconstruct"
     },
     {
       "source_path_from_root": "/docs/csharp/delegates-events.md",
@@ -610,7 +42,7 @@
     },
     {
       "source_path_from_root": "/docs/csharp/discards.md",
-      "redirect_url": "/dotnet/csharp/fundamentals/functional/discards"
+      "redirect_url": "/dotnet/csharp/fundamentals/patterns/discards"
     },
     {
       "source_path_from_root": "/docs/csharp/expression-classes.md",
@@ -649,8 +81,52 @@
       "redirect_url": "/dotnet/csharp/programming-guide/concepts"
     },
     {
+      "source_path_from_root": "/docs/csharp/fundamentals/functional/deconstruct.md",
+      "redirect_url": "/dotnet/csharp/fundamentals/patterns/deconstruct"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/fundamentals/functional/discards.md",
+      "redirect_url": "/dotnet/csharp/fundamentals/patterns/discards"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/fundamentals/functional/index.md",
+      "redirect_url": "/dotnet/csharp/fundamentals/building-software/index"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/fundamentals/functional/iterators.md",
+      "redirect_url": "/dotnet/csharp/fundamentals/building-software/iterators"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/fundamentals/functional/lambdas.md",
+      "redirect_url": "/dotnet/csharp/fundamentals/building-software/lambdas"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/fundamentals/functional/local-functions.md",
+      "redirect_url": "/dotnet/csharp/fundamentals/building-software/local-functions"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/fundamentals/functional/pattern-matching.md",
+      "redirect_url": "/dotnet/csharp/fundamentals/patterns/pattern-matching"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/fundamentals/null-safety/migration-strategies.md",
+      "redirect_url": "/dotnet/csharp/advanced-topics/update-applications/nullable-migration-strategies"
+    },
+    {
       "source_path_from_root": "/docs/csharp/fundamentals/null-safety/resolve-warnings.md",
       "redirect_url": "/dotnet/csharp/fundamentals/null-safety/common-tasks/resolve-warnings"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/fundamentals/tutorials/pattern-matching.md",
+      "redirect_url": "/dotnet/csharp/fundamentals/tutorials/pattern-matching-basics"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/fundamentals/types/anonymous-types.md",
+      "redirect_url": "/dotnet/csharp/fundamentals/types/tuples"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/fundamentals/types/namespaces.md",
+      "redirect_url": "/dotnet/csharp/fundamentals/namespaces/overview"
     },
     {
       "source_path_from_root": "/docs/csharp/generics.md",
@@ -724,8 +200,23 @@
       "redirect_url": "/dotnet/core/tutorials/with-visual-studio"
     },
     {
+      "source_path_from_root": "/docs/csharp/how-to/compare-strings.md",
+      "redirect_url": "/dotnet/csharp/fundamentals/strings/common-tasks/compare",
+      "redirect_document_id": true
+    },
+    {
+      "source_path_from_root": "/docs/csharp/how-to/concatenate-multiple-strings.md",
+      "redirect_url": "/dotnet/csharp/fundamentals/strings/common-tasks/concatenate",
+      "redirect_document_id": true
+    },
+    {
+      "source_path_from_root": "/docs/csharp/how-to/modify-string-contents.md",
+      "redirect_url": "/dotnet/csharp/fundamentals/strings/common-tasks/modify",
+      "redirect_document_id": true
+    },
+    {
       "source_path_from_root": "/docs/csharp/how-to/parse-strings-using-split.md",
-      "redirect_url": "/dotnet/csharp/fundamentals/strings/split"
+      "redirect_url": "/dotnet/csharp/fundamentals/strings/common-tasks/split"
     },
     {
       "source_path_from_root": "/docs/csharp/how-to/safely-cast-using-pattern-matching-is-and-as-operators.md",
@@ -733,7 +224,7 @@
     },
     {
       "source_path_from_root": "/docs/csharp/how-to/search-strings.md",
-      "redirect_url": "/dotnet/csharp/fundamentals/strings/search"
+      "redirect_url": "/dotnet/csharp/fundamentals/strings/common-tasks/search"
     },
     {
       "source_path_from_root": "/docs/csharp/implicitly-typed-lambda-expressions.md",
@@ -768,12 +259,28 @@
       "redirect_url": "/dotnet/csharp/advanced-topics/interop/index"
     },
     {
+      "source_path_from_root": "/docs/csharp/iterators.md",
+      "redirect_url": "/dotnet/csharp/fundamentals/building-software/iterators"
+    },
+    {
       "source_path_from_root": "/docs/csharp/lambda-expressions.md",
       "redirect_url": "/dotnet/csharp/language-reference/operators/lambda-expressions"
     },
     {
       "source_path_from_root": "/docs/csharp/language-reference/builtin-types/nint-nuint.md",
       "redirect_url": "/dotnet/csharp/language-reference/builtin-types/integral-numeric-types#native-sized-integers"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs0006.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs0007.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs0016.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
     },
     {
       "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs0034.md",
@@ -790,6 +297,10 @@
     {
       "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs0116.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/using-directive-errors#cs0116"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs0163.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/jump-statement-errors"
     },
     {
       "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs0178.md",
@@ -822,6 +333,34 @@
     {
       "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs0270.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/array-declaration-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs0304.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs0310.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs0311.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs0413.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs0417.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs0446.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/foreach-diagnostics"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs0467.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/lambda-expression-errors"
     },
     {
       "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs0518.md",
@@ -862,6 +401,18 @@
     {
       "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs0686.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/interface-implementation-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs0702.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs0703.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs0731.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/assembly-references"
     },
     {
       "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs0767.md",
@@ -921,7 +472,7 @@
     },
     {
       "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs1067.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/partial-types"
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/partial-declarations"
     },
     {
       "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs1112.md",
@@ -936,8 +487,36 @@
       "redirect_url": "/dotnet/csharp/misc/cs1503"
     },
     {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs1546.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/indexer-access-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs1564.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs1567.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs1579.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/foreach-diagnostics"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs1610.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
+    },
+    {
       "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs1614.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/attribute-usage-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs1616.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs1640.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/foreach-diagnostics"
     },
     {
       "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs1656.md",
@@ -956,6 +535,10 @@
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/preprocessor-errors"
     },
     {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs1700.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/friend-assembly-errors"
+    },
+    {
       "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs1704.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/assembly-references"
     },
@@ -966,6 +549,10 @@
     {
       "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs1716.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/unsafe-code-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs1726.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/friend-assembly-errors"
     },
     {
       "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs1739.md",
@@ -986,6 +573,10 @@
     {
       "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs1751.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/params-arrays"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs1763.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
     },
     {
       "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs1919.md",
@@ -1024,6 +615,10 @@
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/async-await-errors"
     },
     {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs2032.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
+    },
+    {
       "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs3007.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/array-declaration-errors"
     },
@@ -1054,6 +649,50 @@
     {
       "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs7000.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/using-directive-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs8070.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/jump-statement-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs8124.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/tuple-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs8125.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/tuple-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs8127.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/tuple-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs8129.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/deconstruction-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs8130.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/deconstruction-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs8131.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/deconstruction-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs8132.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/deconstruction-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs8139.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/tuple-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs8140.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/tuple-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs8141.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/tuple-errors"
     },
     {
       "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs8145.md",
@@ -1104,6 +743,18 @@
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/async-await-errors"
     },
     {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs8210.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/tuple-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs8346.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/array-declaration-errors#stack-allocation-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs8355.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/attribute-usage-errors"
+    },
+    {
       "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs8373.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/ref-modifiers-errors"
     },
@@ -1140,6 +791,10 @@
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/using-statement-declaration-errors#implementing-idisposable-and-iasyncdisposable"
     },
     {
+      "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs8422.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/local-function-errors"
+    },
+    {
       "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs8515.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/pattern-matching-warnings"
     },
@@ -1157,7 +812,7 @@
     },
     {
       "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs8795.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/partial-types"
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/partial-declarations"
     },
     {
       "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs8802.md",
@@ -1173,7 +828,7 @@
     },
     {
       "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs8817.md",
-      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/partial-types"
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/partial-declarations"
     },
     {
       "source_path_from_root": "/docs/csharp/language-reference/compiler-messages/cs8892.md",
@@ -2091,7 +1746,55 @@
     },
     {
       "source_path_from_root": "/docs/csharp/language-reference/proposals/csharp-11.0/index.md",
-      "redirect_url": "/dotnet/csharp/language-reference/proposals/csharp-11.0/static-abstracts-in-interfaces"
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/interfaces#198-interface-members"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/proposals/csharp-14.0/async-main-update.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/basic-concepts#716-entry-point-invocation"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/proposals/csharp-14.0/extension-operators.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/classes#15144-extension-operators"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/proposals/csharp-14.0/extensions.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/classes#1514-extension-members"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/proposals/csharp-14.0/field-keyword.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/classes#1575-field-backed-property"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/proposals/csharp-14.0/first-class-span-types.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/conversions#10224-implicit-span-conversions"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/proposals/csharp-14.0/ignored-directives.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/lexical-structure#6511-ignored-directives"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/proposals/csharp-14.0/null-conditional-assignment.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/expressions#12247-null-conditional-assignment"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/proposals/csharp-14.0/optional-and-named-parameters-in-expression-trees.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/conversions#1073-evaluation-of-lambda-expression-conversions-to-expression-tree-types"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/proposals/csharp-14.0/partial-events-and-constructors.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/classes#1527-partial-type-declarations"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/proposals/csharp-14.0/simple-lambda-parameters-with-modifiers.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/expressions#12222-anonymous-function-signatures"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/proposals/csharp-14.0/unbound-generic-types-in-nameof.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/expressions#12823-the-nameof-operator"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/language-reference/proposals/csharp-14.0/user-defined-compound-assignment.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/classes#15106-compound-assignment-operators"
     },
     {
       "source_path_from_root": "/docs/csharp/language-reference/proposals/csharp-7.0/index.md",
@@ -2107,7 +1810,7 @@
     },
     {
       "source_path_from_root": "/docs/csharp/language-reference/proposals/csharp-7.3/index.md",
-      "redirect_url": "/dotnet/csharp/language-reference/proposals/csharp-7.3/ref-local-reassignment"
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/variables#97-reference-variables-and-returns"
     },
     {
       "source_path_from_root": "/docs/csharp/language-reference/proposals/csharp-9.0/index.md",
@@ -2127,7 +1830,7 @@
     },
     {
       "source_path_from_root": "/docs/csharp/language-reference/specifications.md",
-      "redirect_url": "/dotnet/csharp/specifications"
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/readme"
     },
     {
       "source_path_from_root": "/docs/csharp/linq/create-a-nested-group.md",
@@ -2163,7 +1866,7 @@
     },
     {
       "source_path_from_root": "/docs/csharp/linq/linq-to-objects.md",
-      "redirect_url": "/dotnet/csharp/linq/introduction-to-linq-queries"
+      "redirect_url": "/dotnet/csharp/linq/get-started/introduction-to-linq-queries"
     },
     {
       "source_path_from_root": "/docs/csharp/linq/order-the-results-of-a-join-clause.md",
@@ -2215,7 +1918,7 @@
     },
     {
       "source_path_from_root": "/docs/csharp/local-functions-vs-lambdas.md",
-      "redirect_url": "/dotnet/csharp/programming-guide/classes-and-structs/local-functions"
+      "redirect_url": "/dotnet/csharp/fundamentals/building-software/local-functions"
     },
     {
       "source_path_from_root": "/docs/csharp/methods-lambda-expressions.md",
@@ -2226,12 +1929,28 @@
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/assembly-references"
     },
     {
+      "source_path_from_root": "/docs/csharp/misc/cs0017.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/entry-point-errors"
+    },
+    {
       "source_path_from_root": "/docs/csharp/misc/cs0022.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/array-declaration-errors"
     },
     {
+      "source_path_from_root": "/docs/csharp/misc/cs0028.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/entry-point-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0031.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/overloaded-operator-errors"
+    },
+    {
       "source_path_from_root": "/docs/csharp/misc/cs0035.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/array-declaration-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0036.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/attribute-usage-errors"
     },
     {
       "source_path_from_root": "/docs/csharp/misc/cs0056.md",
@@ -2240,6 +1959,26 @@
     {
       "source_path_from_root": "/docs/csharp/misc/cs0057.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/overloaded-operator-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0059.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/delegate-function-pointer-diagnostics"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0080.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0081.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0101.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/using-directive-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0104.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/using-directive-errors#cs0104"
     },
     {
       "source_path_from_root": "/docs/csharp/misc/cs0105.md",
@@ -2254,6 +1993,18 @@
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/overload-resolution"
     },
     {
+      "source_path_from_root": "/docs/csharp/misc/cs0123.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/delegate-function-pointer-diagnostics"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0126.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/jump-statement-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0127.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/jump-statement-errors"
+    },
+    {
       "source_path_from_root": "/docs/csharp/misc/cs0132.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/constructor-errors#static-constructors"
     },
@@ -2262,8 +2013,57 @@
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/using-directive-errors"
     },
     {
+      "source_path_from_root": "/docs/csharp/misc/cs0139.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/jump-statement-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0140.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/jump-statement-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0144.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/new-object-creation-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0148.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/delegate-function-pointer-diagnostics"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0153.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/jump-statement-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0157.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/jump-statement-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0158.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/jump-statement-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0159.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/jump-statement-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0161.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/jump-statement-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0162.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/jump-statement-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0164.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/jump-statement-errors"
+    },
+    {
       "source_path_from_root": "/docs/csharp/misc/cs0171.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/feature-version-errors"
+    },
+    {
+      "source_path": "docs/csharp/misc/cs0175.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/expression-form-restrictions#invalid-expression-contexts",
+      "redirect_document_id": false
     },
     {
       "source_path_from_root": "/docs/csharp/misc/cs0182.md",
@@ -2272,6 +2072,11 @@
     {
       "source_path_from_root": "/docs/csharp/misc/cs0185.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/lock-semantics"
+    },
+    {
+      "source_path": "docs/csharp/misc/cs0186.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/expression-form-restrictions#invalid-expression-contexts",
+      "redirect_document_id": false
     },
     {
       "source_path_from_root": "/docs/csharp/misc/cs0192.md",
@@ -2292,6 +2097,10 @@
     {
       "source_path_from_root": "/docs/csharp/misc/cs0200.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/property-declaration-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0202.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/foreach-diagnostics"
     },
     {
       "source_path_from_root": "/docs/csharp/misc/cs0206.md",
@@ -2342,12 +2151,24 @@
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/overloaded-operator-errors"
     },
     {
+      "source_path_from_root": "/docs/csharp/misc/cs0220.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/overloaded-operator-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0221.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/overloaded-operator-errors"
+    },
+    {
       "source_path_from_root": "/docs/csharp/misc/cs0225.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/params-arrays"
     },
     {
       "source_path_from_root": "/docs/csharp/misc/cs0227.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/unsafe-code-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0230.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/foreach-diagnostics"
     },
     {
       "source_path_from_root": "/docs/csharp/misc/cs0231.md",
@@ -2406,20 +2227,124 @@
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/partial-declarations"
     },
     {
+      "source_path_from_root": "/docs/csharp/misc/cs0273.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/property-declaration-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0274.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/property-declaration-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0275.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/property-declaration-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0276.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/property-declaration-errors"
+    },
+    {
       "source_path_from_root": "/docs/csharp/misc/cs0277.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/interface-implementation-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0278.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/foreach-diagnostics"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0279.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/foreach-diagnostics"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0280.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/foreach-diagnostics"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0281.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/friend-assembly-errors"
     },
     {
       "source_path_from_root": "/docs/csharp/misc/cs0282.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/partial-declarations"
     },
     {
+      "source_path_from_root": "/docs/csharp/misc/cs0305.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0306.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0307.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0308.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0312.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0313.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0314.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0315.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
       "source_path_from_root": "/docs/csharp/misc/cs0400.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/assembly-references"
     },
     {
+      "source_path_from_root": "/docs/csharp/misc/cs0401.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0402.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/entry-point-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0403.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
       "source_path_from_root": "/docs/csharp/misc/cs0404.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/attribute-usage-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0405.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0406.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0407.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/lambda-expression-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0409.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0410.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/delegate-function-pointer-diagnostics"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0411.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0412.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
     },
     {
       "source_path_from_root": "/docs/csharp/misc/cs0415.md",
@@ -2427,6 +2352,14 @@
     },
     {
       "source_path_from_root": "/docs/csharp/misc/cs0416.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/attribute-usage-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0423.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/attribute-usage-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0424.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/attribute-usage-errors"
     },
     {
@@ -2450,6 +2383,26 @@
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/using-directive-errors"
     },
     {
+      "source_path_from_root": "/docs/csharp/misc/cs0434.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/using-directive-errors#cs0434"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0435.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/using-directive-errors#cs0435"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0436.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/using-directive-errors#cs0436"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0437.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/using-directive-errors#cs0437"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0438.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/using-directive-errors#cs0438"
+    },
+    {
       "source_path_from_root": "/docs/csharp/misc/cs0439.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/using-directive-errors"
     },
@@ -2458,12 +2411,48 @@
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/using-directive-errors"
     },
     {
+      "source_path_from_root": "/docs/csharp/misc/cs0442.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/property-declaration-errors"
+    },
+    {
       "source_path_from_root": "/docs/csharp/misc/cs0447.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/attribute-usage-errors"
     },
     {
       "source_path_from_root": "/docs/csharp/misc/cs0448.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/overloaded-operator-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0449.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0450.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0451.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0452.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0453.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0454.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0455.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0456.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
     },
     {
       "source_path_from_root": "/docs/csharp/misc/cs0457.md",
@@ -2478,8 +2467,20 @@
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/interface-implementation-errors"
     },
     {
+      "source_path_from_root": "/docs/csharp/misc/cs0463.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/overloaded-operator-errors"
+    },
+    {
       "source_path_from_root": "/docs/csharp/misc/cs0466.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/params-arrays"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0468.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/assembly-references"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0469.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/jump-statement-errors"
     },
     {
       "source_path_from_root": "/docs/csharp/misc/cs0470.md",
@@ -2540,6 +2541,26 @@
     {
       "source_path_from_root": "/docs/csharp/misc/cs0541.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/interface-implementation-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0543.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/overloaded-operator-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0544.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/property-declaration-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0546.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/property-declaration-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0547.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/property-declaration-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0548.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/property-declaration-errors"
     },
     {
       "source_path_from_root": "/docs/csharp/misc/cs0550.md",
@@ -2626,12 +2647,28 @@
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/parameter-argument-mismatch"
     },
     {
+      "source_path_from_root": "/docs/csharp/misc/cs0594.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/overloaded-operator-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0596.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/attribute-usage-errors"
+    },
+    {
       "source_path_from_root": "/docs/csharp/misc/cs0599.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/parameter-argument-mismatch"
     },
     {
+      "source_path_from_root": "/docs/csharp/misc/cs0601.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/attribute-usage-errors"
+    },
+    {
       "source_path_from_root": "/docs/csharp/misc/cs0609.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/attribute-usage-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0610.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/property-declaration-errors"
     },
     {
       "source_path_from_root": "/docs/csharp/misc/cs0611.md",
@@ -2650,6 +2687,10 @@
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/attribute-usage-errors"
     },
     {
+      "source_path_from_root": "/docs/csharp/misc/cs0626.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/attribute-usage-errors"
+    },
+    {
       "source_path_from_root": "/docs/csharp/misc/cs0629.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/attribute-usage-errors"
     },
@@ -2660,6 +2701,10 @@
     {
       "source_path_from_root": "/docs/csharp/misc/cs0633.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/parameter-argument-mismatch"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0635.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/attribute-usage-errors"
     },
     {
       "source_path_from_root": "/docs/csharp/misc/cs0636.md",
@@ -2678,12 +2723,20 @@
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/parameter-argument-mismatch"
     },
     {
+      "source_path_from_root": "/docs/csharp/misc/cs0644.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/delegate-function-pointer-diagnostics"
+    },
+    {
       "source_path_from_root": "/docs/csharp/misc/cs0646.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/attribute-usage-errors"
     },
     {
       "source_path_from_root": "/docs/csharp/misc/cs0647.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/attribute-usage-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0652.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/overloaded-operator-errors"
     },
     {
       "source_path_from_root": "/docs/csharp/misc/cs0653.md",
@@ -2702,12 +2755,20 @@
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/attribute-usage-errors"
     },
     {
+      "source_path_from_root": "/docs/csharp/misc/cs0659.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/overloaded-operator-errors"
+    },
+    {
       "source_path_from_root": "/docs/csharp/misc/cs0660.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/overloaded-operator-errors"
     },
     {
       "source_path_from_root": "/docs/csharp/misc/cs0661.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/overloaded-operator-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0662.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/attribute-usage-errors"
     },
     {
       "source_path_from_root": "/docs/csharp/misc/cs0663.md",
@@ -2718,8 +2779,16 @@
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/attribute-usage-errors"
     },
     {
+      "source_path_from_root": "/docs/csharp/misc/cs0669.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/attribute-usage-errors"
+    },
+    {
       "source_path_from_root": "/docs/csharp/misc/cs0674.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/params-arrays"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0684.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/attribute-usage-errors"
     },
     {
       "source_path_from_root": "/docs/csharp/misc/cs0685.md",
@@ -2730,12 +2799,56 @@
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/using-directive-errors"
     },
     {
+      "source_path_from_root": "/docs/csharp/misc/cs0693.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0694.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0695.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0698.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0699.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0701.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0704.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0706.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
       "source_path_from_root": "/docs/csharp/misc/cs0710.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/constructor-errors#constructor-declarations"
     },
     {
+      "source_path_from_root": "/docs/csharp/misc/cs0712.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/new-object-creation-errors"
+    },
+    {
       "source_path_from_root": "/docs/csharp/misc/cs0715.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/overloaded-operator-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0717.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs0718.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
     },
     {
       "source_path_from_root": "/docs/csharp/misc/cs0719.md",
@@ -2894,6 +3007,14 @@
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/overload-resolution"
     },
     {
+      "source_path_from_root": "/docs/csharp/misc/cs1021.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/overloaded-operator-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs1022.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/using-directive-errors#cs1022"
+    },
+    {
       "source_path_from_root": "/docs/csharp/misc/cs1024.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/preprocessor-errors"
     },
@@ -2978,12 +3099,24 @@
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/extension-declarations"
     },
     {
+      "source_path_from_root": "/docs/csharp/misc/cs1509.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/assembly-references"
+    },
+    {
       "source_path_from_root": "/docs/csharp/misc/cs1510.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/ref-modifiers-errors"
     },
     {
       "source_path_from_root": "/docs/csharp/misc/cs1517.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/preprocessor-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs1526.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/new-object-creation-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs1527.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/using-directive-errors"
     },
     {
       "source_path_from_root": "/docs/csharp/misc/cs1529.md",
@@ -3002,6 +3135,15 @@
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/using-directive-errors"
     },
     {
+      "source_path_from_root": "/docs/csharp/misc/cs1542.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/assembly-references"
+    },
+    {
+      "source_path": "docs/csharp/misc/cs1547.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/expression-form-restrictions#invalid-expression-contexts",
+      "redirect_document_id": false
+    },
+    {
       "source_path_from_root": "/docs/csharp/misc/cs1552.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/array-declaration-errors"
     },
@@ -3014,8 +3156,32 @@
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/overloaded-operator-errors"
     },
     {
+      "source_path_from_root": "/docs/csharp/misc/cs1555.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/entry-point-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs1556.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/entry-point-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs1557.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/entry-point-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs1558.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/entry-point-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs1559.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/entry-point-errors"
+    },
+    {
       "source_path_from_root": "/docs/csharp/misc/cs1560.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/preprocessor-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs1565.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
     },
     {
       "source_path_from_root": "/docs/csharp/misc/cs1576.md",
@@ -3026,8 +3192,16 @@
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/preprocessor-errors"
     },
     {
+      "source_path_from_root": "/docs/csharp/misc/cs1583.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
+    },
+    {
       "source_path_from_root": "/docs/csharp/misc/cs1586.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/array-declaration-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs1599.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/delegate-function-pointer-diagnostics"
     },
     {
       "source_path_from_root": "/docs/csharp/misc/cs1605.md",
@@ -3042,8 +3216,16 @@
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/params-arrays"
     },
     {
+      "source_path_from_root": "/docs/csharp/misc/cs1617.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/feature-version-errors"
+    },
+    {
       "source_path_from_root": "/docs/csharp/misc/cs1618.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/attribute-usage-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs1619.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
     },
     {
       "source_path_from_root": "/docs/csharp/misc/cs1621.md",
@@ -3106,6 +3288,10 @@
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/iterator-yield"
     },
     {
+      "source_path_from_root": "/docs/csharp/misc/cs1638.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/feature-version-errors"
+    },
+    {
       "source_path_from_root": "/docs/csharp/misc/cs1641.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/unsafe-code-errors"
     },
@@ -3150,6 +3336,10 @@
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/unsafe-code-errors"
     },
     {
+      "source_path_from_root": "/docs/csharp/misc/cs1664.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/unsafe-code-errors"
+    },
+    {
       "source_path_from_root": "/docs/csharp/misc/cs1665.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/unsafe-code-errors"
     },
@@ -3160,6 +3350,10 @@
     {
       "source_path_from_root": "/docs/csharp/misc/cs1667.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/attribute-usage-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs1668.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
     },
     {
       "source_path_from_root": "/docs/csharp/misc/cs1670.md",
@@ -3238,6 +3432,26 @@
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/assembly-references"
     },
     {
+      "source_path_from_root": "/docs/csharp/misc/cs1715.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/property-declaration-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs1719.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs1720.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs1724.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/attribute-usage-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs1725.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/friend-assembly-errors"
+    },
+    {
       "source_path_from_root": "/docs/csharp/misc/cs1730.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/using-directive-errors"
     },
@@ -3256,6 +3470,10 @@
     {
       "source_path_from_root": "/docs/csharp/misc/cs1920.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/array-declaration-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs1922.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/array-declaration-errors#invalid-collection-initializer"
     },
     {
       "source_path_from_root": "/docs/csharp/misc/cs1925.md",
@@ -3282,6 +3500,10 @@
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/expression-tree-restrictions"
     },
     {
+      "source_path_from_root": "/docs/csharp/misc/cs1948.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
       "source_path_from_root": "/docs/csharp/misc/cs1950.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/array-declaration-errors"
     },
@@ -3302,20 +3524,84 @@
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/array-declaration-errors"
     },
     {
+      "source_path_from_root": "/docs/csharp/misc/cs1958.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/delegate-function-pointer-diagnostics"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs2003.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs2007.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs2008.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs2011.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs2012.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs2017.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/entry-point-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs2019.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs2023.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs2029.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
+    },
+    {
       "source_path_from_root": "/docs/csharp/misc/cs2034.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/using-directive-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs2036.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
     },
     {
       "source_path_from_root": "/docs/csharp/misc/cs3006.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/overload-resolution"
     },
     {
+      "source_path_from_root": "/docs/csharp/misc/cs3012.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs3013.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/invalid-build-command-line"
+    },
+    {
       "source_path_from_root": "/docs/csharp/misc/cs3016.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/array-declaration-errors"
     },
     {
+      "source_path_from_root": "/docs/csharp/misc/cs3024.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/generic-type-parameters-errors"
+    },
+    {
       "source_path_from_root": "/docs/csharp/misc/CS4009.md",
       "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/async-await-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs5001.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/entry-point-errors"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/misc/cs8500.md",
+      "redirect_url": "/dotnet/csharp/language-reference/compiler-messages/unsafe-code-errors"
     },
     {
       "source_path_from_root": "/docs/csharp/misc/cs8506.md",
@@ -3323,7 +3609,7 @@
     },
     {
       "source_path_from_root": "/docs/csharp/namespaces-and-assemblies.md",
-      "redirect_url": "/dotnet/csharp/fundamentals/program-structure/namespaces"
+      "redirect_url": "/dotnet/csharp/fundamentals/namespaces/overview"
     },
     {
       "source_path_from_root": "/docs/csharp/nullable-attributes.md",
@@ -3347,7 +3633,7 @@
     },
     {
       "source_path_from_root": "/docs/csharp/pattern-matching.md",
-      "redirect_url": "/dotnet/csharp/fundamentals/functional/pattern-matching"
+      "redirect_url": "/dotnet/csharp/fundamentals/patterns/pattern-matching"
     },
     {
       "source_path_from_root": "/docs/csharp/programming-guide/arrays/arrays-as-objects.md",
@@ -3398,6 +3684,10 @@
       "redirect_url": "/dotnet/csharp/language-reference/statements/iteration-statements"
     },
     {
+      "source_path_from_root": "/docs/csharp/programming-guide/classes-and-structs/how-to-define-constants.md",
+      "redirect_url": "/dotnet/csharp/fundamentals/classes/fields-constants"
+    },
+    {
       "source_path_from_root": "/docs/csharp/programming-guide/classes-and-structs/how-to-know-the-difference-passing-a-struct-and-passing-a-class-to-a-method.md",
       "redirect_url": "/dotnet/csharp/language-reference/keywords/method-parameters"
     },
@@ -3412,6 +3702,14 @@
     {
       "source_path_from_root": "/docs/csharp/programming-guide/classes-and-structs/inheritance.md",
       "redirect_url": "/dotnet/csharp/fundamentals/object-oriented/inheritance"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/programming-guide/classes-and-structs/local-functions.md",
+      "redirect_url": "/dotnet/csharp/fundamentals/building-software/local-functions"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/programming-guide/classes-and-structs/members.md",
+      "redirect_url": "/dotnet/csharp/fundamentals/classes"
     },
     {
       "source_path_from_root": "/docs/csharp/programming-guide/classes-and-structs/objects.md",
@@ -3607,6 +3905,10 @@
     {
       "source_path_from_root": "/docs/csharp/programming-guide/concepts/expression-trees/index.md",
       "redirect_url": "/dotnet/csharp/advanced-topics/expression-trees/index"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/programming-guide/concepts/iterators.md",
+      "redirect_url": "/dotnet/csharp/fundamentals/building-software/iterators"
     },
     {
       "source_path_from_root": "/docs/csharp/programming-guide/concepts/linq/adding-elements-attributes-and-nodes-to-an-xml-tree.md",
@@ -4887,7 +5189,7 @@
     },
     {
       "source_path_from_root": "/docs/csharp/programming-guide/interop/walkthrough-office-programming.md",
-      "redirect_url": "/dotnet/csharp/advanced-topics/interop/walkthrough-office-programming"
+      "redirect_url": "/previous-versions/dotnet/csharp/interop/walkthrough-office-programming"
     },
     {
       "source_path_from_root": "/docs/csharp/programming-guide/linq-query-expressions/how-to-create-a-nested-group.md",
@@ -4999,15 +5301,15 @@
     },
     {
       "source_path_from_root": "/docs/csharp/programming-guide/namespaces/how-to-use-the-my-namespace.md",
-      "redirect_url": "/dotnet/csharp/fundamentals/program-structure/namespaces"
+      "redirect_url": "/dotnet/csharp/fundamentals/namespaces/overview"
     },
     {
       "source_path_from_root": "/docs/csharp/programming-guide/namespaces/index.md",
-      "redirect_url": "/dotnet/csharp/fundamentals/program-structure/namespaces"
+      "redirect_url": "/dotnet/csharp/fundamentals/namespaces/overview"
     },
     {
       "source_path_from_root": "/docs/csharp/programming-guide/namespaces/using-namespaces.md",
-      "redirect_url": "/dotnet/csharp/fundamentals/program-structure/namespaces"
+      "redirect_url": "/dotnet/csharp/fundamentals/namespaces/overview"
     },
     {
       "source_path_from_root": "/docs/csharp/programming-guide/nullable-types/boxing-nullable-types.md",
@@ -5046,12 +5348,28 @@
       "redirect_url": "/dotnet/csharp/language-reference/operators/default"
     },
     {
+      "source_path_from_root": "/docs/csharp/programming-guide/statements-expressions-operators/equality-comparisons.md",
+      "redirect_url": "/dotnet/csharp/fundamentals/expressions/equality"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/programming-guide/statements-expressions-operators/expression-bodied-members.md",
+      "redirect_url": "/dotnet/csharp/language-reference/operators/lambda-operator#expression-body-definition"
+    },
+    {
       "source_path_from_root": "/docs/csharp/programming-guide/statements-expressions-operators/expressions.md",
       "redirect_url": "/dotnet/csharp/language-reference/operators/index"
     },
     {
+      "source_path_from_root": "/docs/csharp/programming-guide/statements-expressions-operators/how-to-define-value-equality-for-a-type.md",
+      "redirect_url": "/dotnet/csharp/fundamentals/expressions/equality#implement-equality-yourself-when-a-type-cant-be-a-record"
+    },
+    {
       "source_path_from_root": "/docs/csharp/programming-guide/statements-expressions-operators/how-to-implement-user-defined-conversions-between-structs.md",
       "redirect_url": "/dotnet/csharp/language-reference/operators/user-defined-conversion-operators"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/programming-guide/statements-expressions-operators/how-to-test-for-reference-equality-identity.md",
+      "redirect_url": "/dotnet/csharp/fundamentals/expressions/equality#use-objectreferenceequals-to-test-identity-directly"
     },
     {
       "source_path_from_root": "/docs/csharp/programming-guide/statements-expressions-operators/how-to-use-lambda-expressions-in-a-query.md",
@@ -5067,7 +5385,7 @@
     },
     {
       "source_path_from_root": "/docs/csharp/programming-guide/statements-expressions-operators/index.md",
-      "redirect_url": "/dotnet/csharp/programming-guide/statements-expressions-operators/statements"
+      "redirect_url": "/dotnet/csharp/fundamentals/statements"
     },
     {
       "source_path_from_root": "/docs/csharp/programming-guide/statements-expressions-operators/lambda-expressions.md",
@@ -5082,16 +5400,20 @@
       "redirect_url": "/dotnet/csharp/language-reference/operators/operator-overloading#overloadable-operators"
     },
     {
+      "source_path_from_root": "/docs/csharp/programming-guide/statements-expressions-operators/statements.md",
+      "redirect_url": "/dotnet/csharp/fundamentals/statements"
+    },
+    {
       "source_path_from_root": "/docs/csharp/programming-guide/statements-expressions-operators/using-conversion-operators.md",
       "redirect_url": "/dotnet/csharp/language-reference/operators/user-defined-conversion-operators"
     },
     {
       "source_path_from_root": "/docs/csharp/programming-guide/strings/how-to-compare-strings.md",
-      "redirect_url": "/dotnet/csharp/how-to/compare-strings"
+      "redirect_url": "/dotnet/csharp/fundamentals/strings/common-tasks/compare"
     },
     {
       "source_path_from_root": "/docs/csharp/programming-guide/strings/how-to-concatenate-multiple-strings.md",
-      "redirect_url": "/dotnet/csharp/how-to/concatenate-multiple-strings"
+      "redirect_url": "/dotnet/csharp/fundamentals/strings/common-tasks/concatenate"
     },
     {
       "source_path_from_root": "/docs/csharp/programming-guide/strings/how-to-convert-a-string-to-a-datetime.md",
@@ -5107,7 +5429,7 @@
     },
     {
       "source_path_from_root": "/docs/csharp/programming-guide/strings/how-to-modify-string-contents.md",
-      "redirect_url": "/dotnet/csharp/how-to/modify-string-contents"
+      "redirect_url": "/dotnet/csharp/fundamentals/strings/common-tasks/modify"
     },
     {
       "source_path_from_root": "/docs/csharp/programming-guide/strings/how-to-parse-strings-using-string-split.md",
@@ -5330,12 +5652,11 @@
     },
     {
       "source_path_from_root": "/docs/csharp/quick-starts/interpolated-strings-local.md",
-      "redirect_url": "/dotnet/csharp/tutorials/string-interpolation"
+      "redirect_url": "/dotnet/csharp/fundamentals/tutorials/string-interpolation"
     },
     {
       "source_path_from_root": "/docs/csharp/quick-starts/interpolated-strings.yml",
-      "redirect_url": "/dotnet/csharp/tutorials/string-interpolation",
-      "redirect_document_id": true
+      "redirect_url": "/dotnet/csharp/fundamentals/tutorials/string-interpolation"
     },
     {
       "source_path_from_root": "/docs/csharp/quick-starts/introduction-to-classes.md",
@@ -5474,15 +5795,15 @@
     },
     {
       "source_path_from_root": "/docs/csharp/tutorials/exploration/interpolated-strings-local.md",
-      "redirect_url": "/dotnet/csharp/tutorials/string-interpolation"
+      "redirect_url": "/dotnet/csharp/fundamentals/tutorials/string-interpolation"
     },
     {
       "source_path_from_root": "/docs/csharp/tutorials/exploration/interpolated-strings.yml",
-      "redirect_url": "/dotnet/csharp/tutorials/string-interpolation"
+      "redirect_url": "/dotnet/csharp/fundamentals/tutorials/string-interpolation"
     },
     {
       "source_path_from_root": "/docs/csharp/tutorials/exploration/patterns-objects.md",
-      "redirect_url": "/dotnet/csharp/tutorials/patterns-objects"
+      "redirect_url": "/dotnet/csharp/fundamentals/tutorials/pattern-matching-basics"
     },
     {
       "source_path_from_root": "/docs/csharp/tutorials/exploration/records.md",
@@ -5526,11 +5847,11 @@
     },
     {
       "source_path_from_root": "/docs/csharp/tutorials/intro-to-csharp/interpolated-strings-local.md",
-      "redirect_url": "/dotnet/csharp/tutorials/interpolated-strings"
+      "redirect_url": "/dotnet/csharp/fundamentals/tutorials/string-interpolation"
     },
     {
       "source_path_from_root": "/docs/csharp/tutorials/intro-to-csharp/interpolated-strings.yml",
-      "redirect_url": "/dotnet/csharp/tutorials/interpolated-strings"
+      "redirect_url": "/dotnet/csharp/fundamentals/tutorials/string-interpolation"
     },
     {
       "source_path_from_root": "/docs/csharp/tutorials/intro-to-csharp/introduction-to-classes.md",
@@ -5570,11 +5891,20 @@
     },
     {
       "source_path_from_root": "/docs/csharp/tutorials/pattern-matching.md",
-      "redirect_url": "/dotnet/csharp/fundamentals/tutorials/pattern-matching"
+      "redirect_url": "/dotnet/csharp/fundamentals/tutorials/build-algorithms-using-pattern-matching"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/tutorials/patterns-objects.md",
+      "redirect_url": "/dotnet/csharp/fundamentals/tutorials/pattern-matching-basics"
     },
     {
       "source_path_from_root": "/docs/csharp/tutorials/records.md",
       "redirect_url": "/dotnet/csharp/fundamentals/tutorials/records"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/tutorials/string-interpolation.md",
+      "redirect_url": "/dotnet/csharp/fundamentals/tutorials/string-interpolation",
+      "redirect_document_id": true
     },
     {
       "source_path_from_root": "/docs/csharp/tutorials/upgrade-to-nullable-references.md",
@@ -5600,6 +5930,10 @@
     {
       "source_path_from_root": "/docs/csharp/whats-new/csharp-11.md",
       "redirect_url": "/dotnet/csharp/whats-new/csharp-version-history#c-version-11"
+    },
+    {
+      "source_path_from_root": "/docs/csharp/whats-new/csharp-12.md",
+      "redirect_url": "/dotnet/csharp/whats-new/csharp-version-history#c-version-12"
     },
     {
       "source_path_from_root": "/docs/csharp/whats-new/csharp-6.md",
@@ -5656,7 +5990,7 @@
     },
     {
       "source_path_from_root": "/docs/csharp/whats-new/tutorials/patterns-objects.md",
-      "redirect_url": "/dotnet/csharp/tutorials/patterns-objects"
+      "redirect_url": "/dotnet/csharp/fundamentals/tutorials/pattern-matching-basics"
     },
     {
       "source_path_from_root": "/docs/csharp/whats-new/tutorials/ranges-indexes.md",
@@ -5668,11 +6002,11 @@
     },
     {
       "source_path_from_root": "/docs/csharp/whats-new/tutorials/static-abstract-interface-methods.md",
-      "redirect_url": "/dotnet/advanced-topics/interface-implementation/static-virtual-interface-members"
+      "redirect_url": "/dotnet/csharp/advanced-topics/interface-implementation/static-virtual-interface-members"
     },
     {
       "source_path_from_root": "/docs/csharp/whats-new/tutorials/static-virtual-interface-members.md",
-      "redirect_url": "/dotnet/advanced-topics/interface-implementation/static-virtual-interface-members"
+      "redirect_url": "/dotnet/csharp/advanced-topics/interface-implementation/static-virtual-interface-members"
     },
     {
       "source_path_from_root": "/docs/csharp/whats-new/tutorials/top-level-statements.md",
@@ -5685,6 +6019,122 @@
     {
       "source_path_from_root": "/docs/csharp/write-safe-efficient-code.md",
       "redirect_url": "/dotnet/csharp/advanced-topics/performance"
+    },
+    {
+      "source_path_from_root": "/redirections/proposals/csharp-10.0/generic-attributes.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/attributes#232-attribute-classes"
+    },
+    {
+      "source_path_from_root": "/redirections/proposals/csharp-7.0/binary-literals.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/lexical-structure#6453-integer-literals"
+    },
+    {
+      "source_path_from_root": "/redirections/proposals/csharp-7.0/digit-separators.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/lexical-structure#6453-integer-literals"
+    },
+    {
+      "source_path_from_root": "/redirections/proposals/csharp-7.0/local-functions.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/statements#1364-local-function-declarations"
+    },
+    {
+      "source_path_from_root": "/redirections/proposals/csharp-7.0/out-var.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/expressions#1217-declaration-expressions"
+    },
+    {
+      "source_path_from_root": "/redirections/proposals/csharp-7.0/pattern-matching.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/patterns"
+    },
+    {
+      "source_path_from_root": "/redirections/proposals/csharp-7.0/task-types.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/classes#15152-task-type-builder-pattern"
+    },
+    {
+      "source_path_from_root": "/redirections/proposals/csharp-7.0/throw-expression.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/expressions#1215-the-throw-expression-operator"
+    },
+    {
+      "source_path_from_root": "/redirections/proposals/csharp-7.1/async-main.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/basic-concepts#71-application-startup"
+    },
+    {
+      "source_path_from_root": "/redirections/proposals/csharp-7.1/generics-pattern-match.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/patterns"
+    },
+    {
+      "source_path_from_root": "/redirections/proposals/csharp-7.1/infer-tuple-names.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/types#8311-tuple-types"
+    },
+    {
+      "source_path_from_root": "/redirections/proposals/csharp-7.1/target-typed-default.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/expressions#12719-default-value-expressions"
+    },
+    {
+      "source_path_from_root": "/redirections/proposals/csharp-7.2/conditional-ref.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/expressions#1219-conditional-operator"
+    },
+    {
+      "source_path_from_root": "/redirections/proposals/csharp-7.2/non-trailing-named-arguments.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/expressions#12621-general"
+    },
+    {
+      "source_path_from_root": "/redirections/proposals/csharp-7.2/private-protected.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/classes#1536-access-modifiers"
+    },
+    {
+      "source_path_from_root": "/redirections/proposals/csharp-7.2/readonly-ref.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/variables#97-reference-variables-and-returns"
+    },
+    {
+      "source_path_from_root": "/redirections/proposals/csharp-7.2/readonly-struct.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/structs#1624-struct-interfaces"
+    },
+    {
+      "source_path_from_root": "/redirections/proposals/csharp-7.2/span-safety.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/variables#97-reference-variables-and-returns"
+    },
+    {
+      "source_path_from_root": "/redirections/proposals/csharp-7.3/auto-prop-field-attrs.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/attributes#223-attribute-specification"
+    },
+    {
+      "source_path_from_root": "/redirections/proposals/csharp-7.3/blittable.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/classes#1525-type-parameter-constraints"
+    },
+    {
+      "source_path_from_root": "/redirections/proposals/csharp-7.3/expression-variables-in-initializers.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/expressions#1217-declaration-expressions"
+    },
+    {
+      "source_path_from_root": "/redirections/proposals/csharp-7.3/improved-overload-candidates.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/expressions#12642-applicable-function-member"
+    },
+    {
+      "source_path_from_root": "/redirections/proposals/csharp-7.3/indexing-movable-fixed-fields.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/unsafe-code#2383-fixed-size-buffers-in-expressions"
+    },
+    {
+      "source_path_from_root": "/redirections/proposals/csharp-7.3/leading-digit-separator.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/lexical-structure#6453-integer-literals"
+    },
+    {
+      "source_path_from_root": "/redirections/proposals/csharp-7.3/pattern-based-fixed.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/unsafe-code#247-the-fixed-statement"
+    },
+    {
+      "source_path_from_root": "/redirections/proposals/csharp-7.3/ref-local-reassignment.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/variables#97-reference-variables-and-returns"
+    },
+    {
+      "source_path_from_root": "/redirections/proposals/csharp-7.3/stackalloc-array-initializers.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/expressions#12821-stack-allocation"
+    },
+    {
+      "source_path_from_root": "/redirections/proposals/csharp-7.3/tuple-equality.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/expressions#121211-tuple-equality-operators"
+    },
+    {
+      "source_path_from_root": "/redirections/proposals/csharp-9.0/nullable-reference-types-specification.md",
+      "redirect_url": "/dotnet/csharp/language-reference/language-specification/types#893-nullable-reference-types"
     }
   ]
 }

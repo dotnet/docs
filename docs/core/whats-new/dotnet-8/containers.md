@@ -4,7 +4,6 @@ description: Learn about the new containers features introduced in .NET 8.
 titleSuffix: ""
 ms.date: 11/14/2023
 ms.custom: linux-related-content
-ms.update-cycle: 3650-days
 ---
 # What's new in containers for .NET 8
 
@@ -46,7 +45,7 @@ For more information, see [Debian container images upgraded to Debian 12](../../
 
 Chiseled images do not support globalization, by default. [`extra`](https://github.com/dotnet/dotnet-docker/issues/5021) images are provided, which include `icu` and `tzdata` packages.
 
-For more information on globalization and containers, see [Globalization Test App](https://github.com/dotnet/dotnet-docker/blob/main/samples/globalapp/README.md).
+For more information on globalization and containers, see [Globalization Test App](https://github.com/dotnet/dotnet-docker/blob/main/samples/ConsoleAppWithGlobalization/README.md).
 
 ### Build multi-platform container images
 

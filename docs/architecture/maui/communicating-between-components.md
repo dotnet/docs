@@ -1,7 +1,6 @@
 ---
 title: Communicating Between Components
 description: Providing loosely-coupled messaging for a .NET MAUI application
-author: michaelstonis
 no-loc: [MAUI]
 ms.date: 05/30/2024
 ---

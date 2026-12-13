@@ -9,8 +9,6 @@ metadata:
   ms.topic: landing-page
   ms.service: dotnet
   ms.date: 12/10/2025
-  author: alexwolfmsft
-  ms.author: alexwolf
 
 # linkListType: architecture | concept | deploy | download | get-started | how-to-guide | tutorial | overview | quickstart | reference | sample | training | tutorial | video | whats-new
 
@@ -87,8 +85,6 @@ landingContent:
     linkLists:
       - linkListType: tutorial
         links:
-          - text: Scale Azure OpenAI with Azure Container Apps
-            url: get-started-app-chat-scaling-with-azure-container-apps.md
           - text: .NET enterprise chat sample using RAG
             url: get-started-app-chat-template.md
           - text: Implement RAG using vector search
@@ -101,8 +97,6 @@ landingContent:
     linkLists:
       - linkListType: sample
         links:
-          - text: Get started resources
-            url: resources/get-started.md
           - text: Azure AI resources
             url: resources/azure-ai.md
           - text: MCP server resources

@@ -1,7 +1,6 @@
 ---
 title: Debug .NET apps on ARM single-board computers
 description: Learn how to debug .NET apps on ARM single-board computers (SBCs) such as Raspberry Pi.
-author: camsoper
 ms.date: 03/07/2026
 ms.topic: how-to
 zone_pivot_groups: ide-set-one

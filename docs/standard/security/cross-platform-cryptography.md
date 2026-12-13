@@ -1,8 +1,9 @@
 ---
 title: "Cross-platform cryptography"
 description: Learn about cryptographic capabilities on platforms supported by .NET.
-ms.date: "11/04/2025"
+ms.date: 11/08/2026
 ms.subservice: standard-library
+ms.topic: reference
 helpviewer_keywords:
   - "cryptography, cross-platform"
   - "encryption, cross-platform"
@@ -18,6 +19,9 @@ Cryptographic operations in .NET are done by operating system (OS) libraries. Th
 The dependency on OS libraries also means that .NET apps can only use cryptographic features that the OS supports. While all platforms support certain core features, some features that .NET supports can't be used on some platforms. This article identifies the features that are supported on each platform.
 
 This article assumes you have a working familiarity with cryptography in .NET. For more information, see [.NET Cryptography Model](cryptography-model.md) and [.NET Cryptographic Services](cryptographic-services.md).
+
+> [!IMPORTANT]
+> The following tables show platform support, not recommendations for new development. Some algorithms and modes remain available for standards conformance and backward compatibility even though current guidance deprecates them for new systems.
 
 ## Hash and Message Authentication Algorithms
 
@@ -365,24 +369,24 @@ SLH-DSA has a pure and prehash variant (HashSLH-DSA). The following table reflec
 
 | Algorithm                              | Windows                       | Linux          | Apple | Android | Browser |
 |----------------------------------------|-------------------------------|----------------|-------|---------|---------|
-| MLDSA44-RSA2048-PSS-SHA256             | Windows 11 Insiders (Latest)  | OpenSSL 3.5.0+ | ❌    | ❌      | ❌      |
-| MLDSA44-RSA2048-PKCS15-SHA256          | Windows 11 Insiders (Latest)  | OpenSSL 3.5.0+ | ❌    | ❌      | ❌      |
+| MLDSA44-RSA2048-PSS-SHA256             | ❌                            | OpenSSL 3.5.0+ | ❌    | ❌      | ❌      |
+| MLDSA44-RSA2048-PKCS15-SHA256          | ❌                            | OpenSSL 3.5.0+ | ❌    | ❌      | ❌      |
 | MLDSA44-Ed25519-SHA512                 | ❌                            | ❌             | ❌    | ❌      | ❌      |
 | MLDSA44-ECDSA-P256-SHA256              | Windows 11 Insiders (Latest)  | OpenSSL 3.5.0+ | ❌    | ❌      | ❌      |
-| MLDSA65-RSA3072-PSS-SHA512             | Windows 11 Insiders (Latest)  | OpenSSL 3.5.0+ | ❌    | ❌      | ❌      |
-| MLDSA65-RSA3072-PKCS15-SHA512          | Windows 11 Insiders (Latest)  | OpenSSL 3.5.0+ | ❌    | ❌      | ❌      |
-| MLDSA65-RSA4096-PSS-SHA512             | Windows 11 Insiders (Latest)  | OpenSSL 3.5.0+ | ❌    | ❌      | ❌      |
-| MLDSA65-RSA4096-PKCS15-SHA512          | Windows 11 Insiders (Latest)  | OpenSSL 3.5.0+ | ❌    | ❌      | ❌      |
+| MLDSA65-RSA3072-PSS-SHA512             | ❌                            | OpenSSL 3.5.0+ | ❌    | ❌      | ❌      |
+| MLDSA65-RSA3072-PKCS15-SHA512          | ❌                            | OpenSSL 3.5.0+ | ❌    | ❌      | ❌      |
+| MLDSA65-RSA4096-PSS-SHA512             | ❌                            | OpenSSL 3.5.0+ | ❌    | ❌      | ❌      |
+| MLDSA65-RSA4096-PKCS15-SHA512          | ❌                            | OpenSSL 3.5.0+ | ❌    | ❌      | ❌      |
 | MLDSA65-ECDSA-P256-SHA512              | Windows 11 Insiders (Latest)  | OpenSSL 3.5.0+ | ❌    | ❌      | ❌      |
 | MLDSA65-ECDSA-P384-SHA512              | Windows 11 Insiders (Latest)  | OpenSSL 3.5.0+ | ❌    | ❌      | ❌      |
-| MLDSA65-ECDSA-brainpoolP256r1-SHA512   | Windows 11 Insiders (Latest)  | OpenSSL 3.5.0+ | ❌    | ❌      | ❌      |
+| MLDSA65-ECDSA-brainpoolP256r1-SHA512   | ❌                            | OpenSSL 3.5.0+ | ❌    | ❌      | ❌      |
 | MLDSA65-Ed25519-SHA512                 | ❌                            | ❌             | ❌    | ❌      | ❌      |
 | MLDSA87-ECDSA-P384-SHA512              | Windows 11 Insiders (Latest)  | OpenSSL 3.5.0+ | ❌    | ❌      | ❌      |
-| MLDSA87-ECDSA-brainpoolP384r1-SHA512   | Windows 11 Insiders (Latest)  | OpenSSL 3.5.0+ | ❌    | ❌      | ❌      |
+| MLDSA87-ECDSA-brainpoolP384r1-SHA512   | ❌                            | OpenSSL 3.5.0+ | ❌    | ❌      | ❌      |
 | MLDSA87-Ed448-SHAKE256                 | ❌                            | ❌             | ❌    | ❌      | ❌      |
-| MLDSA87-RSA3072-PSS-SHA512             | Windows 11 Insiders (Latest)  | OpenSSL 3.5.0+ | ❌    | ❌      | ❌      |
-| MLDSA87-RSA4096-PSS-SHA512             | Windows 11 Insiders (Latest)  | OpenSSL 3.5.0+ | ❌    | ❌      | ❌      |
-| MLDSA87-ECDSA-P521-SHA512              | Windows 11 Insiders (Latest)  | OpenSSL 3.5.0+ | ❌    | ❌      | ❌      |
+| MLDSA87-RSA3072-PSS-SHA512             | ❌                            | OpenSSL 3.5.0+ | ❌    | ❌      | ❌      |
+| MLDSA87-RSA4096-PSS-SHA512             | ❌                            | OpenSSL 3.5.0+ | ❌    | ❌      | ❌      |
+| MLDSA87-ECDSA-P521-SHA512              | ❌                            | OpenSSL 3.5.0+ | ❌    | ❌      | ❌      |
 
 #### Native interop composite ML-DSA
 
@@ -517,6 +521,35 @@ On macOS, custom store creation with the X509Store API is supported only for `Cu
 macOS doesn't support Offline CRL utilization, so `X509RevocationMode.Offline` is treated as `X509RevocationMode.Online`.
 
 macOS doesn't support a user-initiated timeout on CRL (Certificate Revocation List) / OCSP (Online Certificate Status Protocol) / AIA (Authority Information Access) downloading, so `X509ChainPolicy.UrlRetrievalTimeout` is ignored.
+
+### TLS certificate names for IP address targets
+
+When you use an IP address as <xref:System.Net.Security.SslClientAuthenticationOptions.TargetHost> or the `targetHost` argument to a client authentication method on <xref:System.Net.Security.SslStream>, the certificate name check depends on the platform. Starting in .NET 12, Linux follows the Windows rules described in this section. The change doesn't modify Windows or other platforms.
+
+On Windows and on Linux starting in .NET 12, the name check uses these rules:
+
+* An `iPAddress` entry in the Subject Alternative Name (SAN) extension matches the target by address bytes. A matching IP SAN succeeds even if the certificate also contains an unrelated DNS SAN or subject Common Name (CN).
+* If no IP SAN matches, a `dNSName` entry in the SAN extension can match the target IP as text, without wildcard expansion. The comparison is case-insensitive, but doesn't normalize different spellings of the same IP address. For example, DNS SAN `2001:0db8:0:0:0:0:0:1` doesn't match target `2001:db8::1`, even though both represent the same IPv6 address.
+* If no DNS SAN entries exist, the check can fall back to the subject CN and compare the target IP as text, without wildcard expansion. A SAN extension that contains only nonmatching IP addresses doesn't prevent this legacy CN fallback.
+* If DNS SAN entries exist but none match, and no IP SAN matches, the name check fails even if the CN matches.
+
+For a target of `192.0.2.1`, the following examples show the name-check results. `DNS:` denotes a `dNSName` SAN entry, and `IP:` denotes an `iPAddress` SAN entry.
+
+| Subject CN | SAN entries | Windows and Linux starting in .NET 12 |
+|------------|-------------|--------------------------------------|
+| `192.0.2.1` | None | Match |
+| `192.0.2.1` | `IP:192.0.2.2` | Match |
+| `192.0.2.1` | `DNS:example.test` | Mismatch |
+| `other.test` | `DNS:192.0.2.1` | Match |
+| `192.0.2.1` | `DNS:*.0.2.1` | Mismatch |
+| `other.test` | `DNS:example.test`, `IP:192.0.2.1` | Match |
+
+These results describe only the certificate name check. A name mismatch produces <xref:System.Net.Security.SslPolicyErrors.RemoteCertificateNameMismatch>. A name match doesn't establish certificate trust or guarantee a successful TLS handshake; certificate-chain validation still applies.
+
+> [!IMPORTANT]
+> For certificates that identify IP address endpoints, use an `iPAddress` SAN for each required address. Don't rely on CN fallback or IP text in a DNS SAN for portable certificate validation. The Windows-compatible fallback rules aren't the strict IP-ID rules in [RFC 9525](https://www.rfc-editor.org/rfc/rfc9525.html#section-6.4), which require an `iPAddress` SAN match and don't permit CN fallback.
+
+For the previous Linux behavior and migration guidance, see [Linux TLS certificate name checks for IP addresses follow Windows rules](../../core/compatibility/networking/12/sslstream-ip-certificate-name-matching.md).
 
 ### Post-quantum cryptography certificates and PKCS12/PFX
 

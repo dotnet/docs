@@ -94,10 +94,12 @@ The `EventLog` provider sends log output to the Windows Event Log. Unlike the ot
 To log events lower than <xref:Microsoft.Extensions.Logging.LogLevel.Warning?displayProperty=nameWithType>, explicitly set the log level. The following example sets the Event Log default log level to <xref:Microsoft.Extensions.Logging.LogLevel.Information?displayProperty=nameWithType>:
 
 ```json
-"Logging": {
-  "EventLog": {
-    "LogLevel": {
-      "Default": "Information"
+{
+  "Logging": {
+    "EventLog": {
+      "LogLevel": {
+        "Default": "Information"
+      }
     }
   }
 }
@@ -215,6 +217,7 @@ Here are some third-party logging frameworks that work with various .NET workloa
 - [NReco.Logging](https://github.com/nreco/logging/blob/master/README.md) ([GitHub repo](https://github.com/nreco/logging))
 - [Sentry](https://sentry.io/welcome) ([GitHub repo](https://github.com/getsentry/sentry-dotnet))
 - [Serilog](https://serilog.net) ([GitHub repo](https://github.com/serilog/serilog-sinks-console))
+- [SinkSharp](https://www.sinksharp.com) ([GitHub repo](https://github.com/SinkSharp/sinksharp))
 - [Stackdriver](https://cloud.google.com/dotnet/docs/stackdriver#logging) ([GitHub repo](https://github.com/googleapis/google-cloud-dotnet))
 
 Some third-party frameworks can perform [semantic logging, also known as structured logging](https://softwareengineering.stackexchange.com/questions/312197/benefits-of-structured-logging-vs-basic-logging).

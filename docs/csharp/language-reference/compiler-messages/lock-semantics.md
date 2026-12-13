@@ -3,12 +3,10 @@ title: Lock statement errors and warnings
 description: This article helps you diagnose and correct compiler errors and warnings when you use the `lock` statement.
 f1_keywords:
   - "CS0185"
-  - "CS1996"
   - "CS9216"
   - "CS9217"
 helpviewer_keywords:
   - "CS0185"
-  - "CS1996"
   - "CS9216"
   - "CS9217"
 ms.date: 05/02/2024
@@ -21,8 +19,7 @@ There are a few *errors* related to the `lock` statement and thread synchronizat
 That's by design. The text closely matches the text of the compiler error / warning for SEO purposes.
  -->
 - [**CS0185**](#lock-statement-errors): *'type' is not a reference type as required by the lock statement.*
-- [**CS1996**](#lock-statement-errors): *Cannot await in the body of a lock statement*
-- [**CS9217**](#lock-statement-errors): *A lock statement on a value of type 'System.Threading.Lock' cannot be used in async methods or async lambda expressions.*
+- [**CS9217**](#lock-statement-errors): *A 'ref' local cannot be preserved across 'await' or 'yield' boundary.*
 
 In addition, the compiler might produce the following *warning* related to `lock` statements and thread synchronization:
 
@@ -31,16 +28,14 @@ In addition, the compiler might produce the following *warning* related to `lock
 ## lock statement errors
 
 - **CS0185**: *'type' is not a reference type as required by the lock statement.*
-- **CS1996**: *Cannot await in the body of a lock statement*
-- **CS9217**: *A lock statement on a value of type 'System.Threading.Lock' cannot be used in async methods or async lambda expressions.*
+- **CS9217**: *A 'ref' local cannot be preserved across 'await' or 'yield' boundary.*
 
-These errors indicate that your code violates rules regarding the `lock` the statement:
+To fix these errors, apply the following changes:
 
-- The object being `lock`ed must be a reference types. Value types aren't allowed.
-- An `await` expression can't be used in the scope of a `lock` statement.
-- The `lock` statement can't be used with `async` methods or lambda expressions. For this error, you can replace the type of object locked with a different type. The `lock` statement uses the <xref:System.Threading.Monitor> API.
+- The object being `lock`ed must be a reference type. Value types aren't allowed (**CS0185**).
+- A `ref` local can't be used across an `await` expression or a `yield return` statement (**CS9217**). Use the `ref` local only in a section of code that doesn't contain an `await` or `yield return`, or copy the value to a non-`ref` local.
 
-You must update your code to follow the rules of the `lock` statement.
+You can use a `lock` statement, including one on a <xref:System.Threading.Lock> object, in `async` methods and async lambda expressions. However, the body of the `lock` statement can't contain an `await` expression ([**CS1996**](async-await-errors.md#await-expression-requirements)), and the body of a `lock` statement on a `System.Threading.Lock` object can't contain a `yield return` statement ([**CS4007**](async-await-errors.md#await-expression-requirements)).
 
 ## lock warning
 

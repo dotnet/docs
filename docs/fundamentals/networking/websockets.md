@@ -14,10 +14,17 @@ The WebSocket protocol enables two-way communication between a client and a remo
 WebSockets over HTTP/1.1 uses a single TCP connection, therefore it is managed by connection-wide headers, for more information, see [RFC 6455](https://www.rfc-editor.org/rfc/rfc6455). Consider the following example of how to establish WebSocket over HTTP/1.1:
 
 ```c#
+using System.Net.WebSockets;
+using System.Text;
+
 Uri uri = new("ws://corefx-net-http11.azurewebsites.net/WebSocket/EchoWebSocket.ashx");
 
 using ClientWebSocket ws = new();
 await ws.ConnectAsync(uri, default);
+
+string message = "Hello, WebSocket!";
+var messageBytes = Encoding.UTF8.GetBytes(message);
+await ws.SendAsync(messageBytes, WebSocketMessageType.Text, true, default);
 
 var bytes = new byte[1024];
 var result = await ws.ReceiveAsync(bytes, default);
@@ -138,7 +145,7 @@ var options = new WebSocketCreationOptions()
 var ws = WebSocket.CreateFromStream(stream, options);
 ```
 
-If the Unsolicited PONG strategy is used, PONG frames are used as a unidirectional heartbeat. They sent regularly with `KeepAliveInterval` intervals, regardless whether the remote endpoint is communicating or not.
+If the Unsolicited PONG strategy is used, PONG frames are used as a unidirectional heartbeat. They are sent regularly with `KeepAliveInterval` intervals, regardless whether the remote endpoint is communicating or not.
 
 In case the PING/PONG strategy is active, a PING frame is sent after `KeepAliveInterval` time passed since the _last communication_ from the remote endpoint. Each PING frame contains an integer token to pair with the expected PONG response. If no PONG response arrived after `KeepAliveTimeout` elapsed, the remote endpoint is deemed unresponsive, and the WebSocket connection is automatically aborted.
 

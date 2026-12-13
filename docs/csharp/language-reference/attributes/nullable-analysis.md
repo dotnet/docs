@@ -66,6 +66,9 @@ The preceding example demonstrates what to look for when adding the `AllowNull` 
 
 Most often you need this attribute for properties, or `in`, `out`, and `ref` arguments. The `AllowNull` attribute is the best choice when a variable is typically non-null, but you need to allow `null` as a precondition.
 
+> [!NOTE]
+> The `AllowNull` attribute does not allow null values to be passed to non-nullable value types.
+
 Contrast that condition with scenarios for using `DisallowNull`: Use this attribute to specify that an argument of a nullable reference type shouldn't be `null`. Consider a property where `null` is the default value, but clients can only set it to a non-null value. Consider the following code:
 
 :::code language="csharp" source="snippets/NullableAttributes.cs" ID="MessagingExample" :::

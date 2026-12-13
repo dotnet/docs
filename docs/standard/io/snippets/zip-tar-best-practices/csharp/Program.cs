@@ -71,6 +71,13 @@ void DangerousExtract(string extractDir)
 }
 // </VulnerablePattern>
 
+bool ValidateName(string name)
+{
+    // Placeholder for a policy that checks for allowed characters, reserved names, etc.
+    // For example, you might disallow names with invalid characters or reserved device names.
+    return !string.IsNullOrWhiteSpace(name) && !name.Contains("..");
+}
+
 // <SafeExtractZip>
 void SafeExtractZip(string archivePath, string destinationDir,
     long maxTotalSize, long maxEntrySize, int maxEntryCount)
@@ -87,8 +94,7 @@ void SafeExtractZip(string archivePath, string destinationDir,
 
     using var archive = new ZipArchive(File.OpenRead(archivePath), ZipArchiveMode.Read);
 
-    // Check the entry count up front. ZIP central directory is read eagerly,
-    // so archive.Entries.Count is available immediately without iterating.
+    // Accessing Entries loads the central directory metadata before this limit is checked.
     if (archive.Entries.Count > maxEntryCount)
         throw new InvalidOperationException("Archive contains too many entries.");
 
@@ -96,12 +102,25 @@ void SafeExtractZip(string archivePath, string destinationDir,
     foreach (ZipArchiveEntry entry in archive.Entries)
     {
         // Enforce per-entry and cumulative size limits using the declared uncompressed size.
-        totalSize += entry.Length;
+        totalSize = checked(totalSize + entry.Length);
         if (entry.Length > maxEntrySize)
             throw new InvalidOperationException(
                 $"Entry '{entry.FullName}' exceeds per-entry size limit.");
         if (totalSize > maxTotalSize)
             throw new InvalidOperationException("Archive exceeds total size limit.");
+
+        // The entry Name can contain arbitrary characters. Some characters might not be
+        // allowed on certain filesystems or have a special meaning. Applications should
+        // apply their own policies regarding allowed filenames. ValidateName is a placeholder
+        // for such a policy.
+        if (!ValidateName(entry.FullName))
+        {
+            throw new IOException($"Entry name '{entry.FullName}' is not allowed.");
+        }
+
+        // ExternalAttributes carry permission bits for Unix platforms. Clearing the
+        // attributes enforces extraction with default file permissions.
+        entry.ExternalAttributes = 0;
 
         // Resolve the full destination path using Path.GetFullPath, which
         // normalizes away any "../" segments. Then verify the result still
@@ -148,13 +167,13 @@ void SafeExtractTar(Stream archiveStream, string destinationDir,
     // GetNextEntry() returns null when the archive is exhausted.
     while ((entry = reader.GetNextEntry()) is not null)
     {
-        if (++entryCount > maxEntryCount)
+        if (checked(++entryCount) > maxEntryCount)
             throw new InvalidOperationException("Archive contains too many entries.");
 
         if (entry.Length > maxEntrySize)
             throw new InvalidOperationException(
                 $"Entry '{entry.Name}' exceeds per-entry size limit.");
-        totalSize += entry.Length;
+        totalSize = checked(totalSize + entry.Length);
         if (totalSize > maxTotalSize)
             throw new InvalidOperationException("Archive exceeds total size limit.");
 
@@ -173,6 +192,35 @@ void SafeExtractTar(Stream archiveStream, string destinationDir,
 
         if (!allowedTypes.Contains(entry.EntryType))
             continue;
+
+        // The entry Name can contain arbitrary characters. Some characters might not be
+        // allowed on certain filesystems or have a special meaning. Applications should
+        // apply their own policies regarding allowed filenames. ValidateName is a placeholder
+        // for such a policy.
+        if (!ValidateName(entry.Name))
+        {
+            throw new IOException($"Entry name '{entry.Name}' is not allowed.");
+        }
+
+        // Mask the entry's permission bits to a safe subset.
+        // This subset depends on your application's needs.
+        const UnixFileMode PermittedFileModes =
+            UnixFileMode.UserRead | UnixFileMode.UserWrite |
+            UnixFileMode.GroupRead |
+            UnixFileMode.OtherRead;
+
+        const UnixFileMode PermittedDirectoryModes =
+            PermittedFileModes |
+            UnixFileMode.UserExecute | UnixFileMode.GroupExecute | UnixFileMode.OtherExecute;
+
+        if (entry.EntryType == TarEntryType.Directory)
+        {
+            entry.Mode &= PermittedDirectoryModes;
+        }
+        else
+        {
+            entry.Mode &= PermittedFileModes;
+        }
 
         // Normalize and validate the path, same as the ZIP example.
         string destPath = Path.GetFullPath(Path.Join(fullDestDir, entry.Name));
@@ -193,35 +241,6 @@ void SafeExtractTar(Stream archiveStream, string destinationDir,
     }
 }
 // </SafeExtractTar>
-
-// <ValidateSymlink>
-bool IsLinkTargetSafe(TarEntry entry, string fullDestDir)
-{
-    // A symlink with an absolute (rooted) target is resolved from the filesystem root, not from the extraction directory.
-    if (Path.IsPathRooted(entry.LinkName))
-        return false;
-
-    if (!fullDestDir.EndsWith(Path.DirectorySeparatorChar))
-        fullDestDir += Path.DirectorySeparatorChar;
-
-    string resolvedTarget;
-
-    if (entry.EntryType is TarEntryType.SymbolicLink)
-    {
-        // Symlink targets are relative to the symlink's own parent directory, or absolute.
-        string entryDir = Path.GetDirectoryName(
-            Path.GetFullPath(Path.Join(fullDestDir, entry.Name)))!;
-        resolvedTarget = Path.GetFullPath(Path.Join(entryDir, entry.LinkName));
-    }
-    else
-    {
-        // Hard link targets are relative to the destination directory root.
-        resolvedTarget = Path.GetFullPath(Path.Join(fullDestDir, entry.LinkName));
-    }
-
-    return resolvedTarget.StartsWith(fullDestDir, StringComparison.Ordinal);
-}
-// </ValidateSymlink>
 
 // <StreamingApproach>
 void StreamingModify()
@@ -252,18 +271,23 @@ void TarStreamingRead(Stream archiveStream, string destDir)
     TarEntry? entry;
     while ((entry = reader.GetNextEntry()) is not null)
     {
-        // DataStream is only valid until the next GetNextEntry() call,
-        // so consume or copy the data before advancing.
         if (entry.DataStream is not null)
         {
+            // DataStream is only valid until the next GetNextEntry() call,
+            // so consume
             string destPath = Path.Join(destDir, entry.Name);
             using var fileStream = File.Create(destPath);
             entry.DataStream.CopyTo(fileStream);
+
+            // Alternatively, you can copy the entry contents into
+            // in a separate MemoryStream that remains valid after advancing:
+            if (entry.Length < 1_000_000) // Example limit
+            {
+                MemoryStream memoryStream = new MemoryStream();
+                entry.DataStream.CopyTo(memoryStream);
+                // memoryStream can be used after GetNextEntry() is called again
+            }
         }
     }
-
-    // Alternatively, pass copyContents: true to retain entry data
-    // in a separate MemoryStream that remains valid after advancing:
-    // entry = reader.GetNextEntry(copyContents: true);
 }
 // </TarStreaming>

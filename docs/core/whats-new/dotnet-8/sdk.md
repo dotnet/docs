@@ -4,11 +4,10 @@ description: Learn about the new .NET SDK and tooling features introduced in .NE
 titleSuffix: ""
 ms.date: 11/14/2023
 ms.custom: linux-related-content
-ms.update-cycle: 3650-days
 ---
 # What's new in the SDK and tooling for .NET 8
 
-This article describes new features in the .NET SDK and tooling for .NET 8.
+This article describes new features in the .NET SDK and tooling for .NET 8. You can [download .NET 8 here](https://dotnet.microsoft.com/download/dotnet/8.0).
 
 ## SDK
 

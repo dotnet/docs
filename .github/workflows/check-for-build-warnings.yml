@@ -1,27 +1,28 @@
 name: 'OPS status checker'
 
-on: 
-  pull_request_target:
+on:
+  pull_request:
     types: [opened, synchronize, reopened]
 
 permissions:
   contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
   status_checker_job:
     name: Look for build warnings
     runs-on: ubuntu-latest
     permissions:
-        statuses: read
-        pull-requests: write
+      statuses: read
     steps:
-    - name: Harden Runner
-      uses: step-security/harden-runner@9af89fc71515a100421586dfdb3dc9c984fbf411 # v2.19.4
-      with:
-        egress-policy: audit
+      - name: Harden Runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
 
-    - uses: dotnet/docs-tools/actions/status-checker@main
-      with:
-        repo_token: ${{ secrets.GITHUB_TOKEN }}
-        docs_path: "docs"
-        url_base_path: "dotnet"
+      - uses: dotnet/docs-actions/status-checker@e92e67a4b93ea5976eea3d65af4b2082818c7045 # main
+        with:
+          repo_token: ${{ secrets.GITHUB_TOKEN }}

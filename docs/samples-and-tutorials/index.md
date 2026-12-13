@@ -1,8 +1,6 @@
 ---
 title: .NET samples and tutorials
 description: Information on samples and tutorials for .NET Core, ASP.NET Core, and the C# language that help you learn about .NET.
-author: BillWagner
-ms.author: wiwagn
 ms.date: 02/01/2021
 ---
 
@@ -38,7 +36,7 @@ See the [ASP.NET Core tutorials](/aspnet/core/tutorials/). Many articles in the 
 
 ### Samples
 
-**[Iterators](../csharp/iterators.md)**
+**[Iterators](../csharp/fundamentals/building-software/iterators.md)**
 
 This sample demonstrates the syntax and features for creating and consuming C# iterators. The [completed sample](https://github.com/dotnet/samples/tree/main/csharp/iterators) is available in the dotnet/samples repository on GitHub.
 

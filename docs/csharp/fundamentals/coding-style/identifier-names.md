@@ -22,7 +22,9 @@ You can declare identifiers that match C# keywords by using the `@` prefix on th
 For a complete definition of valid identifiers, see the [Identifiers article in the C# Language Specification](~/_csharpstandard/standard/lexical-structure.md#643-identifiers).
 
 > [!IMPORTANT]
-> [The C# language specification](~/_csharpstandard/standard/lexical-structure.md#643-identifiers) only allows letter (Lu, Ll, Lt, Lm, or Nl), digit (Nd), connecting (Pc), combining (Mn or Mc), and formatting (Cf) categories. Anything outside that is automatically replaced using `_`. This might impact certain Unicode characters.
+> [The C# language specification](~/_csharpstandard/standard/lexical-structure.md#643-identifiers) incorrectly allows letter (Lu, Ll, Lt, Lm, Lo, or Nl), digit (Nd), connecting (Pc), combining (Mn or Mc), and formatting (Cf) categories in identifiers. The compiler correctly reports an error for invalid characters in identifiers.
+>
+> C# doesn't currently support characters outside the Basic Multilingual Plane (code points above U+FFFF) in identifiers. This limitation applies regardless of Unicode category. For example, `价` (U+4EF7, Lo) is a valid identifier, but `𠀀` (U+20000, Lo) and `𐐀` (U+10400, Lu) aren't supported. For more information, see [dotnet/csharplang#1742](https://github.com/dotnet/csharplang/issues/1742).
 
 ## Naming conventions
 
@@ -37,9 +39,9 @@ By convention, C# programs use `PascalCase` for type names, namespaces, and all 
 - Use meaningful and descriptive names for variables, methods, and classes.
 - Prefer clarity over brevity.
 - Use PascalCase for class names and method names.
-- Use camelCase for method arguments, local variables, and private fields.
-- Use PascalCase for constant names, both fields and local constants.
-- Private instance fields start with an underscore (`_`).
+- Use camelCase for method arguments, local variables, and private and internal non-constant fields.
+- Private and internal non-constant instance fields start with an underscore (`_`).
+- To maintain consistency across all access modifiers, use PascalCase for constant names, both fields and local constants, including `private` and `internal` constants.
 - Static fields start with `s_`. This convention isn't the default Visual Studio behavior, nor part of the [Framework design guidelines](../../../standard/design-guidelines/names-of-type-members.md#names-of-fields), but is [configurable in editorconfig](../../../fundamentals/code-analysis/style-rules/naming-rules.md).
 - Avoid using abbreviations or acronyms in names, except for widely known and accepted abbreviations.
 - Use meaningful and descriptive namespaces that follow the reverse domain name notation.
@@ -130,7 +132,7 @@ For more information on positional records, see [Positional syntax for property 
 
 ### Camel case
 
-Use camel casing ("camelCasing") when naming `private` or `internal` fields and prefix them with `_`. Use camel casing when naming local variables, including instances of a delegate type.
+Use camel casing ("camelCasing") when naming `private` or `internal` non-constant fields, and prefix them with `_`. Use camel casing when naming local variables, including instances of a delegate type.
 
 ```csharp
 public class DataService

@@ -20,12 +20,17 @@ A .NET library has many ways to specify a version. These versions are the most i
 - [Assembly file version](#assembly-file-version)
 - [Assembly informational version](#assembly-informational-version)
 
+For SDK-style libraries, specify these version properties inside a `<PropertyGroup>` element in your project file (`.csproj` or `.vbproj`). To share version settings across multiple projects, you can place them in a [Directory.Build.props](/visualstudio/msbuild/customize-by-directory) file instead.
+
 ### NuGet package version
 
 The [NuGet package version](/nuget/reference/package-versioning) is displayed on NuGet.org and the Visual Studio NuGet package manager, and is added to source code when the package is used. The NuGet package version is the version number users will commonly see, and they'll refer to it when they talk about the version of a library they're using. The NuGet package version is used by NuGet and has no effect on runtime behavior.
 
 ```xml
-<PackageVersion>1.0.0-alpha1</PackageVersion>
+<!-- In your .csproj or .vbproj file -->
+<PropertyGroup>
+  <PackageVersion>1.0.0-alpha1</PackageVersion>
+</PropertyGroup>
 ```
 
 The NuGet package identifier combined with the NuGet package version is used to identify a package in NuGet. For example, `Newtonsoft.Json` + `11.0.2`. A package with a suffix is a prerelease package and has special behavior that makes it ideal for testing. For more information, see [prerelease packages](./nuget.md#prerelease-packages).
@@ -45,7 +50,10 @@ Because the NuGet package version is the most visible version to developers, it'
 The assembly version is what the CLR uses at runtime to select which version of an assembly to load. Selecting an assembly using versioning only applies to assemblies with a strong name.
 
 ```xml
-<AssemblyVersion>1.0.0.0</AssemblyVersion>
+<!-- In your .csproj or .vbproj file -->
+<PropertyGroup>
+  <AssemblyVersion>1.0.0.0</AssemblyVersion>
+</PropertyGroup>
 ```
 
 The .NET Framework CLR demands an exact match to load a strong-named assembly. For example, `Library1, Version=1.0.0.0` was compiled with a reference to `Newtonsoft.Json, Version=11.0.0.0`. .NET Framework will only load that exact version `11.0.0.0`. To load a different version at runtime, a binding redirect must be added to the .NET application's config file.
@@ -69,7 +77,10 @@ Strong naming combined with assembly version enables [strict assembly version lo
 The assembly file version is used to display a file version in Windows and has no effect on runtime behavior. Setting this version is optional. It's visible in the File Properties dialog in Windows Explorer:
 
 ```xml
-<FileVersion>11.0.2.21924</FileVersion>
+<!-- In your .csproj or .vbproj file -->
+<PropertyGroup>
+  <FileVersion>11.0.2.21924</FileVersion>
+</PropertyGroup>
 ```
 
 ![Windows Explorer](./media/versioning/win-properties.png "Windows Explorer")
@@ -87,7 +98,10 @@ The assembly file version is used to display a file version in Windows and has n
 The assembly informational version is used to record additional version information and has no effect on runtime behavior. Setting this version is optional. If you're using Source Link, this version will be set on build with the NuGet package version plus a source control version. For example, `1.0.0-beta1+204ff0a` includes the commit hash of the source code the assembly was built from. For more information, see [Source Link](./sourcelink.md).
 
 ```xml
-<InformationalVersion>The quick brown fox jumped over the lazy dog.</InformationalVersion>
+<!-- In your .csproj or .vbproj file -->
+<PropertyGroup>
+  <InformationalVersion>The quick brown fox jumped over the lazy dog.</InformationalVersion>
+</PropertyGroup>
 ```
 
 > [!NOTE]

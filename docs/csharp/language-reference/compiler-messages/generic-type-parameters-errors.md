@@ -391,13 +391,19 @@ For more information, see [Generic Methods](../../programming-guide/generics/gen
 ## Type parameter variance
 
 - **CS1960**: *Invalid variance modifier. Only interface and delegate type parameters can be specified as variant.*
-- **CS1961**: *Invalid variance: The type parameter must be covariantly valid on 'type'. 'type parameter' is contravariant.*
+- **CS1961**: *Invalid variance: The type parameter 'T' must be covariantly / contravariantly / invariantly valid on 'Type1'. 'T' is Type2.*
 - **CS8427**: *Enums, classes, and structures cannot be declared in an interface that has an 'in' or 'out' type parameter.*
 
 Variance modifiers (`in` for contravariance, `out` for covariance) control how you can use type parameters in interface and delegate declarations. Only interfaces and delegates support variance. A covariant (`out`) type parameter can only appear in output positions (return types), while a contravariant (`in`) type parameter can only appear in input positions (parameter types).
 
 - Use variance modifiers only on interface and delegate type parameters (**CS1960**). Classes, structs, and other type declarations don't support variance modifiers. Only `interface` and `delegate` declarations can use `in` or `out` on their type parameters.
-- Use `out` (covariant) for type parameters that only appear in return types, and `in` (contravariant) for type parameters that only appear in parameter types (**CS1961**). If the type parameter must appear in both input and output positions, remove the variance modifier.
+- Ensure type parameters match variance positions (**CS1961**):
+  - A covariant (`out`) type parameter can only appear in *output* positions (such as method return types or read-only property getters). Using `out T` in an input position (a method parameter) triggers CS1961.
+  - A contravariant (`in`) type parameter can only appear in *input* positions (such as method parameters). Using `in T` in an output position (a method return type) triggers CS1961.
+  - An invariant position requires invariant validity. When a variant type parameter is used as a type argument to an invariant generic type (such as <xref:System.Collections.Generic.ICollection%601>, <xref:System.Collections.Generic.IList%601>, or <xref:System.Collections.Generic.List%601>), the compiler reports that the type parameter must be *invariantly* valid. To resolve the error:
+    - Remove the `in` or `out` modifier if the type parameter must appear in invariant positions or in both input and output positions.
+    - Replace invariant interfaces with covariant read-only interfaces in compatible positions, such as return types in an `out` interface or parameter types in an `in` interface (for example, use <xref:System.Collections.Generic.IEnumerable%601> or <xref:System.Collections.Generic.IReadOnlyCollection%601> instead of <xref:System.Collections.Generic.ICollection%601>).
+    - Split the interface into separate covariant (read-only) and contravariant (write-only) interfaces.
 - Don't declare enums, classes, or structures inside a variant interface (**CS8427**). Nested type declarations inside an interface that has `in` or `out` type parameters aren't allowed because they could violate the variance safety rules. Move the nested type outside the interface declaration.
 
 For more information, see [Covariance and Contravariance in Generics](../../../standard/generics/covariance-and-contravariance.md).
@@ -440,7 +446,7 @@ For more information, see [Constraints on type parameters](../../programming-gui
 The <xref:System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute> attribute marks methods that unmanaged code can call. These methods have strict requirements because the runtime must handle the transition between managed and unmanaged calling conventions.
 
 - Use only valid calling convention types in the `UnmanagedCallersOnly` attribute (**CS8893**). The `CallConvs` property of the attribute accepts only recognized calling convention types from the `System.Runtime.CompilerServices` namespace.
-- Use only [blittable types](/dotnet/framework/interop/blittable-and-non-blittable-types) as parameter and return types (**CS8894**). Methods marked with `UnmanagedCallersOnly` can't use managed types (such as `string` or `object`) as parameter or return types because unmanaged callers can't manage the garbage-collected references.
+- Use only [blittable types](../../../standard/native-interop/blittable-and-non-blittable-types.md) as parameter and return types (**CS8894**). Methods marked with `UnmanagedCallersOnly` can't use managed types (such as `string` or `object`) as parameter or return types because unmanaged callers can't manage the garbage-collected references.
 - Remove generic type parameters from `UnmanagedCallersOnly` methods and don't declare them in generic types (**CS8895**). Unmanaged calling conventions don't support generics because the runtime can't determine the correct calling convention for generic type substitutions.
 - Apply `UnmanagedCallersOnly` only to ordinary static, non-abstract, non-virtual methods or static local functions (**CS8896**). Instance methods, abstract methods, and virtual methods can't be marked with `UnmanagedCallersOnly` because unmanaged callers can't perform the dispatch mechanisms these methods require.
 

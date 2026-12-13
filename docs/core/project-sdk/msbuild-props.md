@@ -1,7 +1,7 @@
 ---
 title: MSBuild properties for Microsoft.NET.Sdk
 description: Reference for the MSBuild properties and items that are understood by the .NET SDK.
-ms.date: 03/27/2026
+ms.date: 11/12/2026
 ms.topic: reference
 ms.custom: updateeachrelease
 ai-usage: ai-assisted
@@ -130,7 +130,7 @@ The `TargetFramework` property specifies the target framework version for the ap
 
 ```xml
 <PropertyGroup>
-  <TargetFramework>net8.0</TargetFramework>
+  <TargetFramework>net11.0</TargetFramework>
 </PropertyGroup>
 ```
 
@@ -144,7 +144,7 @@ For more information, see [Target frameworks in SDK-style projects](../../standa
 Use the `TargetFrameworks` property when you want your app to target multiple platforms. For a list of valid target framework monikers, see [Target frameworks in SDK-style projects](../../standard/frameworks.md#supported-target-frameworks).
 
 > [!NOTE]
-> If `TargetFrameworks` (plural) is specified, `TargetFramework` (singular) is ignored.
+> Defining both `TargetFramework` (singular) and `TargetFrameworks` (plural) in your project is not supported. MSBuild's [buildcheck](https://github.com/dotnet/msbuild/blob/main/documentation/specs/BuildCheck/Codes.md#BC0107) defines diagnostic BC0107 "TargetFramework and TargetFrameworks specified together" to warn against doing this.
 
 ```xml
 <PropertyGroup>
@@ -594,7 +594,7 @@ Specify a single [runtime identifier (RID)](../rid-catalog.md) for publish opera
 
 ### PublishSelfContained
 
-The `PublishSelfContained` property informs `dotnet publish` to publish an app as a [self-contained app](../deploying/index.md#self-contained-deployment). This property is useful when you can't use the `--self-contained` argument for the [dotnet publish](../tools/dotnet-publish.md) command&mdash;for example, when you're publishing at the solution level. In that case, you can add the `PublishSelfContained` MSBuild property to a project or *Directory.Build.Props* file.
+The `PublishSelfContained` property informs `dotnet publish` to publish an app as a [self-contained app](../deploying/index.md#publish-as-self-contained). This property is useful when you can't use the `--self-contained` argument for the [dotnet publish](../tools/dotnet-publish.md) command&mdash;for example, when you're publishing at the solution level. In that case, you can add the `PublishSelfContained` MSBuild property to a project or *Directory.Build.Props* file.
 
 This property was introduced in .NET 7. It's similar to the [SelfContained](#selfcontained) property, except that it's specific to the `publish` verb. It's recommended to use `PublishSelfContained` instead of `SelfContained`.
 
@@ -674,7 +674,7 @@ The `SatelliteResourceLanguages` property lets you specify which languages you w
 
 ### SelfContained
 
-The `SelfContained` property informs `dotnet build` and `dotnet publish` to build or publish an app as a [self-contained app](../deploying/index.md#self-contained-deployment). This property is useful when you can't use the `--self-contained` argument with the [dotnet](../tools/dotnet.md) command&mdash;for example, when you're publishing at the solution level. In that case, you can add the `SelfContained` MSBuild property to a project or *Directory.Build.Props* file.
+The `SelfContained` property informs `dotnet build` and `dotnet publish` to build or publish an app as a [self-contained app](../deploying/index.md#publish-as-self-contained). This property is useful when you can't use the `--self-contained` argument with the [dotnet](../tools/dotnet.md) command&mdash;for example, when you're publishing at the solution level. In that case, you can add the `SelfContained` MSBuild property to a project or *Directory.Build.Props* file.
 
 This property is similar to the [PublishSelfContained](#publishselfcontained) property. It's recommended to use `PublishSelfContained` instead of `SelfContained` when possible.
 
@@ -1010,11 +1010,11 @@ The following MSBuild properties are documented in this section:
 
 ### AnalysisLevel
 
-The `AnalysisLevel` property lets you specify a set of code analyzers to run according to a .NET release. Each .NET release has a set of code analysis rules. Of that set, the rules that are enabled by default for that release analyze your code. For example, if you upgrade from .NET 8 to .NET 9 but don't want the default set of code analysis rules to change, set `AnalysisLevel` to `8`.
+The `AnalysisLevel` property lets you specify a set of code analyzers to run according to a .NET release. Each .NET release has a set of code analysis rules. Of that set, the rules that are enabled by default for that release analyze your code. For example, if you upgrade from .NET 10 to .NET 11 but don't want the default set of code analysis rules to change, set `AnalysisLevel` to `10`.
 
 ```xml
 <PropertyGroup>
-  <AnalysisLevel>8</AnalysisLevel>
+  <AnalysisLevel>10</AnalysisLevel>
 </PropertyGroup>
 ```
 
@@ -1028,7 +1028,7 @@ Optionally, you can specify a compound value for this property that also specifi
 
 Default value:
 
-- If your project targets .NET 5 or later, or if you've added the [AnalysisMode](#analysismode) property, the default value is `latest`.
+- If your project targets .NET 5 or later, the default value matches the target framework version, except when the target framework is the latest released .NET version supported by the SDK. In that case, the default value is `latest`.
 - Otherwise, this property is omitted unless you explicitly add it to the project file.
 
 The following table shows the values you can specify.
@@ -1039,6 +1039,10 @@ The following table shows the values you can specify.
 | `latest-<mode>` | The latest code analyzers that have been released are used. The `<mode>` value determines which rules are enabled. |
 | `preview` | The latest code analyzers are used, even if they are in preview. |
 | `preview-<mode>` | The latest code analyzers are used, even if they are in preview. The `<mode>` value determines which rules are enabled. |
+| `11.0` | The set of rules that was available for the .NET 11 release is used, even if newer rules are available. |
+| `11.0-<mode>` | The set of rules that was available for the .NET 11 release is used, even if newer rules are available. The `<mode>` value determines which rules are enabled. |
+| `11` | The set of rules that was available for the .NET 11 release is used, even if newer rules are available. |
+| `11-<mode>` | The set of rules that was available for the .NET 11 release is used, even if newer rules are available. The `<mode>` value determines which rules are enabled. |
 | `10.0` | The set of rules that was available for the .NET 10 release is used, even if newer rules are available. |
 | `10.0-<mode>` | The set of rules that was available for the .NET 10 release is used, even if newer rules are available. The `<mode>` value determines which rules are enabled. |
 | `10` | The set of rules that was available for the .NET 10 release is used, even if newer rules are available. |
@@ -1108,7 +1112,7 @@ The following table shows the available option values. They're listed in increas
 > [!NOTE]
 >
 > - If you set [EnforceCodeStyleInBuild](#enforcecodestyleinbuild) to `true`, this property affects [code-style (IDEXXXX) rules](../../fundamentals/code-analysis/style-rules/index.md) (in addition to code-quality rules).
-> - If you use a compound value for [AnalysisLevel](#analysislevel), for example, `<AnalysisLevel>9-recommended</AnalysisLevel>`, you can omit this property entirely. However, if you specify both properties, `AnalysisLevel` takes precedence over `AnalysisMode`.
+> - If you use a compound value for [AnalysisLevel](#analysislevel), for example, `<AnalysisLevel>11-recommended</AnalysisLevel>`, you can omit this property entirely. However, if you specify both properties, `AnalysisLevel` takes precedence over `AnalysisMode`.
 
 ### AnalysisMode\<Category>
 
@@ -1163,7 +1167,7 @@ The `CodeAnalysisTreatWarningsAsErrors` property lets you configure whether code
 ### EnforceCodeStyleInBuild
 
 [.NET code style analysis](../../fundamentals/code-analysis/overview.md#code-style-analysis) is disabled, by default, on build for all .NET projects. You can enable code style analysis for .NET projects by setting the `EnforceCodeStyleInBuild` property to `true`.
-(But for performance reasons, a handful of code-style rules that apply only in the Visual Studio IDE won't be run.)
+(But for performance reasons, a [handful of code-style rules](https://github.com/dotnet/roslyn/blob/7c69ea6a9a16bd8ded79ce0d7c0256d59736d486/src/Analyzers/Core/Analyzers/EnforceOnBuildValues.cs#L140) that apply only in the Visual Studio IDE won't be run.)
 
 ```xml
 <PropertyGroup>
@@ -1489,7 +1493,7 @@ The `RunArguments` property defines the arguments that are passed to the app whe
 
 ### RunWorkingDirectory
 
-The `RunWorkingDirectory` property defines the working directory for the application process to be started in. It can be an absolute path or a path that's relative to the project directory. If you don't specify a directory, `OutDir` is used as the working directory.
+The `RunWorkingDirectory` property defines the working directory for the application process to be started in. It can be an absolute path or a path that's relative to the project directory. If you don't specify a directory, the app runs in the current directory of the process that called `dotnet run`. Projects that use the Web SDK (`Microsoft.NET.Sdk.Web`) or the Worker SDK (`Microsoft.NET.Sdk.Worker`) instead default to the project directory, unless you set `EnableDefaultRunWorkingDirectory` to `false`.
 
 ```xml
 <PropertyGroup>
@@ -1554,11 +1558,23 @@ The following MSBuild properties are documented in this section:
 
 ### IsTestingPlatformApplication
 
-When your project references the [Microsoft.Testing.Platform.MSBuild](https://www.nuget.org/packages/Microsoft.Testing.Platform.MSBuild) package, setting `IsTestingPlatformApplication` to `true` (which is also the default value if not specified) does the following:
+The `IsTestingPlatformApplication` property identifies a project as an MTP test application. When .NET 10 or a later SDK runs `dotnet test` in MTP mode against a solution or project, it evaluates this property to classify each project. Test framework and platform NuGet packages normally set the property through restored MSBuild imports.
+
+When your project imports the [Microsoft.Testing.Platform.MSBuild](https://www.nuget.org/packages/Microsoft.Testing.Platform.MSBuild) package, the package defaults `IsTestingPlatformApplication` to `true` if you haven't set it. A `true` value does the following:
 
 - Generates the entry point to the test project.
 - Generates the configuration file.
 - Detects the extensions.
+
+When `dotnet test` classifies evaluated projects in MTP mode, the property values produce the following results:
+
+| `IsTestingPlatformApplication` | [`IsTestProject`](#istestproject) | Classification |
+| --- | --- | --- |
+| `true` | Any value | MTP test application |
+| `false` or empty | `true` | VSTest test project |
+| `false` or empty | `false` or empty | Not a test project |
+
+If you skip restore and the restored package imports aren't available, `IsTestingPlatformApplication` can remain empty and project discovery can fail. For more information, see [`No test projects were found`](../testing/microsoft-testing-platform-troubleshooting.md#dotnet-test-reports-no-test-projects-were-found).
 
 Setting the property to `false` disables the transitive dependency to the package. A *transitive dependency* is when a project that references another project that references a given package behaves as if *it* references the package. You'd typically set this property to `false` in a non-test project that references a test project. For more information, see [error CS8892](../testing/microsoft-testing-platform-troubleshooting.md#error-cs8892-method-testingplatformentrypointmainstring-will-not-be-used-as-an-entry-point-because-a-synchronous-entry-point-programmainstring-was-found).
 

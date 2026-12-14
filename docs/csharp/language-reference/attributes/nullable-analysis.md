@@ -111,7 +111,7 @@ The method returns `null` when the sought item isn't found. You can clarify that
 
 :::code language="csharp" source="snippets/NullableAttributes.cs" ID="FindMethodMaybeNull" :::
 
-The preceding code informs callers that the return value *can* actually be `null`. It also informs the compiler that the method can return a `null` expression even though the type is non-nullable when T is a reference type. This is useful when you want to allow `null` for reference types while preserving the default value for non-nullable value types, rather than making the return type nullable. When you have a generic method that returns an instance of its type parameter, `T`, you can express that it never returns `null` by using the `NotNull` attribute.
+The preceding code informs callers that the return value *can* actually be `null`. It also informs the compiler that the method can return a `null` expression even though the type is non-nullable when `T` is a reference type. This is useful when you want to allow `null` for reference types while preserving the default value for non-nullable value types, rather than making the return type nullable. When you have a generic method that returns an instance of its type parameter, `T`, you can express that it never returns `null` by using the `NotNull` attribute.
 
 You can also specify that a return value or an argument isn't null even though the type is a nullable reference type. The following method is a helper method that throws if its first argument is `null`:
 

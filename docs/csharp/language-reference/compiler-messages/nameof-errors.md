@@ -50,4 +50,4 @@ For extension method declaration and invocation forms, see [Extension members](.
 
 ## C# language specification
 
-For more information, see [The nameof operator](~/_csharpstandard/standard/expressions.md#12823-the-nameof-operator) in the C# language specification.
+For more information, see [The nameof operator](~/_csharpstandard/standard/expressions.md#12824-the-nameof-operator) in the C# language specification.

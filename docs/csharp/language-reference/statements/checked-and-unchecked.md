@@ -67,7 +67,7 @@ Constant expressions are evaluated by default in a checked context and overflow 
 For more information, see the following sections of the [C# language specification](~/_csharpstandard/standard/README.md):
 
 - [The checked and unchecked statements](~/_csharpstandard/standard/statements.md#1312-the-checked-and-unchecked-statements)
-- [The checked and unchecked operators](~/_csharpstandard/standard/expressions.md#12820-the-checked-and-unchecked-operators)
+- [The checked and unchecked operators](~/_csharpstandard/standard/expressions.md#12821-the-checked-and-unchecked-operators)
 - [Operators](~/_csharpstandard/standard/classes.md#1510-operators)
 
 ## See also

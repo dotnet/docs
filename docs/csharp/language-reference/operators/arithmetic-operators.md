@@ -40,7 +40,7 @@ The following operators perform arithmetic operations with operands of numeric t
 
 All [integral](../builtin-types/integral-numeric-types.md) and [floating-point](../builtin-types/floating-point-numeric-types.md) numeric types support these operators.
 
-The `int`, `uint`, `long`, and `ulong` types define all these operators. The other integral types (`sbyte`, `byte`, `short`, `ushort`, and `char`) define only the `++` and `--` operators. For the other operators, if you use the integral types `sbyte`, `byte`, `short`, `ushort`, or `char` as operands, the values are converted to the `int` type and the result type is `int`. If the operands are different integral or floating-point types, their values are converted to the closest containing type, if such a type exists. For more information, see the [Numeric promotions](~/_csharpstandard/standard/expressions.md#1247-numeric-promotions) section of the [C# language specification](~/_csharpstandard/standard/README.md). The `++` and `--` operators are defined for all integral and floating-point numeric types and the [char](../builtin-types/char.md) type. The result type of a [compound assignment expression](#compound-assignment) is the type of the left-hand operand.
+The `int`, `uint`, `long`, and `ulong` types define all these operators. The other integral types (`sbyte`, `byte`, `short`, `ushort`, and `char`) define only the `++` and `--` operators. For the other operators, if you use the integral types `sbyte`, `byte`, `short`, `ushort`, or `char` as operands, the values are converted to the `int` type and the result type is `int`. If the operands are different integral or floating-point types, their values are converted to the closest containing type, if such a type exists. For more information, see the [Numeric promotions](~/_csharpstandard/standard/expressions.md#1248-numeric-promotions) section of the [C# language specification](~/_csharpstandard/standard/README.md). The `++` and `--` operators are defined for all integral and floating-point numeric types and the [char](../builtin-types/char.md) type. The result type of a [compound assignment expression](#compound-assignment) is the type of the left-hand operand.
 
 [!INCLUDE[csharp-version-note](../includes/initial-version.md)]
 
@@ -184,7 +184,7 @@ The following example demonstrates the usage of compound assignment with arithme
 
 :::code language="csharp" source="snippets/shared/ArithmeticOperators.cs" id="CompoundAssignment":::
 
-Because of [numeric promotions](~/_csharpstandard/standard/expressions.md#1247-numeric-promotions), the result of the `op` operation might not be implicitly convertible to the type `T` of `x`. In such a case, if `op` is a predefined operator and the result of the operation is explicitly convertible to the type `T` of `x`, a compound assignment expression of the form `x op= y` is equivalent to `x = (T)(x op y)`, except that `x` is only evaluated once. The following example demonstrates that behavior:
+Because of [numeric promotions](~/_csharpstandard/standard/expressions.md#1248-numeric-promotions), the result of the `op` operation might not be implicitly convertible to the type `T` of `x`. In such a case, if `op` is a predefined operator and the result of the operation is explicitly convertible to the type `T` of `x`, a compound assignment expression of the form `x op= y` is equivalent to `x = (T)(x op y)`, except that `x` is only evaluated once. The following example demonstrates that behavior:
 
 :::code language="csharp" source="snippets/shared/ArithmeticOperators.cs" id="CompoundAssignmentWithCast":::
 
@@ -285,7 +285,7 @@ You can use the `checked` modifier only when you overload any of the following o
 
 For more information, see the following sections of the [C# language specification](~/_csharpstandard/standard/README.md):
 
-- [Postfix increment and decrement operators](~/_csharpstandard/standard/expressions.md#12816-postfix-increment-and-decrement-operators)
+- [Postfix increment and decrement operators](~/_csharpstandard/standard/expressions.md#12817-postfix-increment-and-decrement-operators)
 - [Prefix increment and decrement operators](~/_csharpstandard/standard/expressions.md#1297-prefix-increment-and-decrement-operators)
 - [Unary plus operator](~/_csharpstandard/standard/expressions.md#1292-unary-plus-operator)
 - [Unary minus operator](~/_csharpstandard/standard/expressions.md#1293-unary-minus-operator)
@@ -295,8 +295,8 @@ For more information, see the following sections of the [C# language specificati
 - [Addition operator](~/_csharpstandard/standard/expressions.md#12135-addition-operator)
 - [Subtraction operator](~/_csharpstandard/standard/expressions.md#12136-subtraction-operator)
 - [Compound assignment](~/_csharpstandard/standard/expressions.md#12245-compound-assignment)
-- [The checked and unchecked operators](~/_csharpstandard/standard/expressions.md#12820-the-checked-and-unchecked-operators)
-- [Numeric promotions](~/_csharpstandard/standard/expressions.md#1247-numeric-promotions)
+- [The checked and unchecked operators](~/_csharpstandard/standard/expressions.md#12821-the-checked-and-unchecked-operators)
+- [Numeric promotions](~/_csharpstandard/standard/expressions.md#1248-numeric-promotions)
 - [Compound assignment operators](~/_csharpstandard/standard/classes.md#15106-compound-assignment-operators)
 
 ## See also

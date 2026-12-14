@@ -17,6 +17,8 @@ To facilitate simpler cross platform P/Invoke code, the runtime adds the canonic
 > [!NOTE]
 > Absolute paths in library names (for example, `/usr/lib/libc.so`) are treated as-is and no variations will be searched.
 
+On macOS, use absolute paths for system frameworks rather than relying on the default framework fallback search path. For more information, see [Relative paths to macOS system frameworks](../../core/compatibility/interop/10.0/macos-relative-framework-paths.md).
+
 Consider the following example of using P/Invoke:
 
 ```csharp

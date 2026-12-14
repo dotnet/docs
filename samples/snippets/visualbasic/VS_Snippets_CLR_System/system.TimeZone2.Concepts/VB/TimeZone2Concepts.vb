@@ -254,8 +254,8 @@ End Module
 
 Public Class TZListForm : Inherits System.Windows.Forms.Form
 
-    Friend WithEvents timeZoneList As System.Windows.Forms.ListBox
-    Friend WithEvents OkButton As System.Windows.Forms.Button
+    Private WithEvents timeZoneList As System.Windows.Forms.ListBox
+    Private WithEvents OkButton As System.Windows.Forms.Button
 
     Public Sub New()
         Me.timeZoneList = New System.Windows.Forms.ListBox

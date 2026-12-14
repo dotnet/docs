@@ -308,14 +308,14 @@ public class TZListForm : Form
     }
 
     // <Snippet2>
-    private void Form1_Load(object sender, EventArgs e)
+    private void Form1_Load(object? sender, EventArgs e)
     {
         ReadOnlyCollection<TimeZoneInfo> tzCollection;
         tzCollection = TimeZoneInfo.GetSystemTimeZones();
         _timeZoneList.DataSource = tzCollection;
     }
 
-    private void OkButton_Click(object sender, EventArgs e)
+    private void OkButton_Click(object? sender, EventArgs e)
     {
         TimeZoneInfo? selectedTimeZone = (TimeZoneInfo?)_timeZoneList.SelectedItem;
         MessageBox.Show($"You selected the {selectedTimeZone?.ToString()} time zone.");

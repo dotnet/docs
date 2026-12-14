@@ -64,7 +64,7 @@ The preceding example demonstrates what to look for when adding the `AllowNull` 
 1. The general contract for that variable is that it shouldn't be `null`, so you want a non-nullable reference type.
 1. There are scenarios for a caller to pass `null` as the argument, though they aren't the most common usage.
 
-Most often you need this attribute for properties, or `in`, `out`, and `ref` arguments. The `AllowNull` attribute is the best choice when a variable is typically non-null, but you need to allow `null` as a precondition.
+Most often you need this attribute for properties and `ref` arguments. The `AllowNull` attribute is the best choice when a variable is typically non-null, but you need to allow `null` as a precondition.
 
 > [!NOTE]
 > The `AllowNull` attribute does not allow null values to be passed to non-nullable value types.

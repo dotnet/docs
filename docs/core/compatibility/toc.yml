@@ -8,6 +8,10 @@ items:
         items:
           - name: Overview
             href: 12.md
+          - name: Networking
+            items:
+              - name: SslStream skips certificate validation on resumed TLS sessions
+                href: networking/12/sslstream-certificate-validation-tls-resumption.md
           - name: SDK and MSBuild
             items:
               - name: Full build skipped for Native AOT publish

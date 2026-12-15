@@ -1,7 +1,8 @@
 ---
 title: "Memory<T> and Span<T> usage guidelines"
 description: This article describes Memory<T> and Span<T>, which are buffers of structured data in .NET that can be used in pipelines.
-ms.date: 04/09/2025
+ms.date: 11/12/2026
+ai-usage: ai-assisted
 helpviewer_keywords:
   - "Memory&lt;T&gt; and Span&lt;T&gt; best practices"
   - "using Memory&lt;T&gt; and Span&lt;T&gt;"
@@ -117,7 +118,7 @@ The following are our recommendations for successfully using <xref:System.Memory
 
 <xref:System.Span`1> is more versatile than <xref:System.Memory`1> and can represent a wider variety of contiguous memory buffers. <xref:System.Span`1> also offers better performance than <xref:System.Memory`1>. Finally, you can use the <xref:System.Memory`1.Span?displayProperty=nameWithType> property to convert a <xref:System.Memory`1> instance to a <xref:System.Span`1>, although Span\<T>-to-Memory\<T> conversion isn't possible. So if your callers happen to have a <xref:System.Memory`1> instance, they'll be able to call your methods with <xref:System.Span`1> parameters anyway.
 
-Using a parameter of type <xref:System.Span`1> instead of type <xref:System.Memory`1> also helps you write a correct consuming method implementation. You'll automatically get compile-time checks to ensure that you're not attempting to access the buffer beyond your method's lease (more on this later).
+Use a parameter of type <xref:System.Span`1> instead of <xref:System.Memory`1> to get compile-time restrictions on where you can store or retain the view. Those restrictions don't enforce ownership of the backing storage. For example, a span over a managed array keeps that array reachable, but doesn't prevent code from returning it to <xref:System.Buffers.ArrayPool`1> while the span still exists. After `Return`, don't access the array through any retained reference, span, or memory view.
 
 Sometimes, you'll have to use a <xref:System.Memory`1> parameter instead of a <xref:System.Span`1> parameter, even if you're fully synchronous. Perhaps an API that you depend on accepts only <xref:System.Memory`1> arguments. This is fine, but be aware of the tradeoffs involved when using <xref:System.Memory`1> synchronously.
 
@@ -182,6 +183,8 @@ This is just the async variant of Rule #3. The `Log` method from the earlier exa
 Here, "terminal state" means that the task transitions to a completed, faulted, or canceled state. In other words, "terminal state" means "anything that would cause await to throw or to continue execution."
 
 This guidance applies to methods that return <xref:System.Threading.Tasks.Task>, <xref:System.Threading.Tasks.Task`1>, <xref:System.Threading.Tasks.ValueTask`1>, or any similar type.
+
+The rule applies to the operation's task, not to a wrapper that stops waiting for it. If you use <xref:System.Threading.Tasks.Task.WaitAsync*> or a similar timeout, the operation can keep using the buffer after the wait completes. The caller must not release or reuse the buffer until the operation's task reaches a terminal state. For an example with a pooled buffer, see [Keep buffers alive until abandoned operations finish](../asynchronous-programming-patterns/cancel-non-cancelable-async-operations.md#keep-buffers-alive-until-abandoned-operations-finish).
 
 ### Rule #5: If your constructor accepts Memory\<T> as a parameter, instance methods on the constructed object are assumed to be consumers of the Memory\<T> instance
 

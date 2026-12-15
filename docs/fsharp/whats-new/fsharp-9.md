@@ -441,7 +441,7 @@ type MyStructDU =
 sizeof<MyStructDU> // 16 bytes
 ```
 
-Comparing to previous verion (where you had to use unique field names):
+Comparing to previous version (where you had to use unique field names):
 
 ```fsharp
 [<Struct>]

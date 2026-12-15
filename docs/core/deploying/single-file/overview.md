@@ -1,7 +1,6 @@
 ---
 title: Create a single file for application deployment
 description: Learn what single file application is and why you should consider using this application deployment model.
-author: lakshanf
 ms.date: 11/01/2026
 ms.custom: kr2b-contr-experiment
 ai-usage: ai-assisted

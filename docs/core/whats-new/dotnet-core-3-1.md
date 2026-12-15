@@ -2,8 +2,8 @@
 title: What's new in .NET Core 3.1
 description: Learn about the new features found in .NET Core 3.1.
 ms.date: 07/07/2022
-author: adegeo
-ms.author: adegeo
+author: BillWagner
+ms.author: wiwagn
 dev_langs:
   - "csharp"
 ---

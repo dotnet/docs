@@ -152,6 +152,28 @@ The span-based implementation doesn't allocate. Values outside the range of `dec
 
 Update tests and serialized expected values that encoded the previous, incorrectly rounded result. This includes code that depended on `BigInteger` conversion truncation toward zero. If an application requires a specific legacy `float`, `double`, `Half`, or `BFloat16` bit pattern for a protocol or file format, encode that bit pattern explicitly rather than reproduce it through a numeric conversion.
 
+### Impact on unit tests (xUnit / NUnit)
+
+A common scenario where this breaking change manifests is in parameter-driven unit tests. Because C# doesn't allow `decimal` literals as attribute arguments, developers commonly—and mistakenly, as it is bad practice—pass `double` literals to test attributes such as xUnit's `[InlineData]` or NUnit's `[TestCase]` and rely on the test framework to implicitly convert the value to a `decimal` parameter. Passing `double` literals for `decimal` test data was already subtly broken and produced inaccurate results for many values in .NET 10 and earlier; it only appeared to work for certain common values (like `0.1`) because the previous conversion rounded to 15 decimal digits (`0.1m`). In .NET 11, the conversion rounds the exact source value to the nearest representable `decimal`:
+
+```csharp
+[Theory]
+[InlineData(0.1)]
+public void CalculateTax(decimal rate)
+{
+    Assert.Equal(0.1m, rate); // Fails in .NET 11: 0.1000000000000000055511151231m
+}
+```
+
+Even if your production code uses `decimal` end-to-end, your test suite may fail due to the attribute parameter conversion. To supply exact `decimal` values to parameterized tests:
+
+- **xUnit**:
+  - Supply genuine decimal literals via `[MemberData]` or `[ClassData]` using `TheoryData<decimal>` (for example, `Add(0.1m)`).
+  - Pass string arguments (for example, `[InlineData("0.1")]`) and parse them inside the test method with `decimal.Parse(rate, CultureInfo.InvariantCulture)`.
+- **NUnit**:
+  - Pass string literals in `[TestCase("0.1")]` with a `decimal` parameter type; NUnit automatically converts string arguments using culture-invariant parsing.
+  - Supply genuine decimal values using `[TestCaseSource]`.
+
 There's no compatibility switch to restore the previous conversion algorithms.
 
 ## Affected APIs

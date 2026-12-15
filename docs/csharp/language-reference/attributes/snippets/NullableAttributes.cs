@@ -117,8 +117,8 @@ public class NullableAttributes
     {
         _ = value ?? throw new ArgumentNullException(nameof(value), valueExpression);
         // other logic elided
-    // </NotNullThrowHelper>
     }
+    // </NotNullThrowHelper>
 
     // <TestThrowHelper>
     public static void LogMessage(string? message)

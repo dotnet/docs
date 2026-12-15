@@ -2,7 +2,6 @@
 title: Get started with C# and MSTest
 description: Learn unit test concepts in C# and .NET through an interactive experience building a sample solution step-by-step using dotnet test and MSTest.
 author: ncarandini
-ms.author: wiwagn
 ms.date: 11/05/2026
 ai-usage: ai-assisted
 ---

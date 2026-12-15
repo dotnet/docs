@@ -120,7 +120,7 @@ eval "$(dotnetup env script)"
 For PowerShell:
 
 ```powershell
-dotnetup env script --shell pwsh | Invoke-Expression
+dotnetup env script --shell pwsh | Out-String | Invoke-Expression
 ```
 
 `env script` follows the stored configuration when you do not pass selection

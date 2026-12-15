@@ -4,7 +4,7 @@ description: Reference for the MSBuild properties and items that are understood 
 ms.date: 08/13/2024
 ms.topic: reference
 author: adegeo
-ms.author: adegeo
+ms.author: wiwagn
 ms.custom: updateeachrelease
 no-loc: ["App.xaml", "Application.xaml", "ApplicationDefinition", "Page", "EmbeddedResource", "Compile", "None"]
 ---
@@ -31,7 +31,7 @@ To use WinForms or WPF, specify the following settings in the project file of yo
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net11.0-windows</TargetFramework>
 
     <UseWPF>true</UseWPF>
     <!-- and/or -->

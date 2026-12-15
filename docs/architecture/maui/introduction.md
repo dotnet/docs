@@ -1,7 +1,6 @@
 ---
 title: Introduction to .NET MAUI
 description: Introduction to enterprise architecture for .NET MAUI
-author: michaelstonis
 no-loc: [MAUI]
 ms.date: 05/30/2024
 ---

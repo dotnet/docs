@@ -4,7 +4,6 @@ description: Learn about the new .NET SDK features introduced in .NET 11.
 titleSuffix: ""
 ms.date: 11/10/2026
 ai-usage: ai-assisted
-ms.update-cycle: 3650-days
 ---
 
 # What's new in the SDK and tooling for .NET 11
@@ -295,7 +294,7 @@ Optimized Native AOT publishing is opt-in. The `UseOptimizedPublish` property de
 </PropertyGroup>
 ```
 
-For details about the build hooks affected by optimized publishing and how to migrate custom targets, see [Full build skipped for Native AOT publish](../../compatibility/sdk/11/aot-publish-skips-full-build.md).
+For details about the build hooks affected by optimized publishing and how to migrate custom targets, see [Full build skipped for Native AOT publish](../../compatibility/sdk/12/aot-publish-skips-full-build.md). Starting in .NET 12 Preview 1, optimized publishing is enabled by default.
 
 ## Test improvements
 

@@ -22,8 +22,7 @@ public class TZExamples
         Console.WriteLine("\nConvertHawaiianToLocal:");
         ConvertHawaiianToLocal();
         Console.WriteLine("Resolving ambiguous times:");
-        Console.WriteLine(TZExamples.ResolveAmbiguousTime(new DateTime(2006, 10, 29, 02, 03, 15)));
-        Console.WriteLine(TZExamples.ResolveAmbiguousTime(DateTime.Now));
+        ResolveAmbiguousTime();
         Console.WriteLine();
 
         TZExamples tze = new();
@@ -203,81 +202,65 @@ public class TZExamples
 
     // Map an ambiguous time to the time zone's standard time
     //  <Snippet10>
-    private static DateTime ResolveAmbiguousTime(DateTime ambiguousTime)
+    private static void ResolveAmbiguousTime()
     {
-        // Time is not ambiguous
-        if (!TimeZoneInfo.Local.IsAmbiguousTime(ambiguousTime))
+        TimeZoneInfo zone = TimeZoneInfo.FindSystemTimeZoneById("Pacific Standard Time");
+        DateTime time = new(2024, 11, 3, 1, 30, 0, DateTimeKind.Unspecified);
+
+        if (zone.IsAmbiguousTime(time))
         {
-            return ambiguousTime;
-        }
-        // Time is ambiguous
-        else
-        {
-            DateTime utcTime = DateTime.SpecifyKind(ambiguousTime - TimeZoneInfo.Local.BaseUtcOffset,
-                                                    DateTimeKind.Utc);
-            Console.WriteLine("{0} local time corresponds to {1} {2}.",
-                              ambiguousTime, utcTime, utcTime.Kind.ToString());
-            return utcTime;
+            DateTime utcTime = TimeZoneInfo.ConvertTimeToUtc(time, zone);
+            Console.WriteLine($"{utcTime:u}");
         }
     }
+    // Output: 2024-11-03 09:30:00Z
     // </Snippet10>
 
     // Allow the user to resolve an ambiguous time
     // <Snippet11>
     private void GetUserDateInput()
     {
-        // Get date and time from user
-        DateTime inputDate = GetUserDateTime();
+        Console.Write("Enter a local date and time without an offset: ");
+        if (!DateTime.TryParse(Console.ReadLine(), out DateTime inputDate) ||
+            inputDate.Kind != DateTimeKind.Unspecified)
+        {
+            Console.WriteLine("Enter a date and time without a time zone or offset.");
+            return;
+        }
+
+        if (TimeZoneInfo.Local.IsInvalidTime(inputDate))
+        {
+            Console.WriteLine("This time doesn't exist in the local time zone.");
+            return;
+        }
+
         DateTime utcDate;
-
-        // Exit if date has no significant value
-        if (inputDate == DateTime.MinValue) return;
-
         if (TimeZoneInfo.Local.IsAmbiguousTime(inputDate))
         {
-            Console.WriteLine("The date you've entered is ambiguous.");
-            Console.WriteLine("Please select the correct offset from Universal Coordinated Time:");
             TimeSpan[] offsets = TimeZoneInfo.Local.GetAmbiguousTimeOffsets(inputDate);
-            for (int ctr = 0; ctr < offsets.Length; ctr++)
+            Console.WriteLine("Which occurrence did you mean?");
+            for (int i = 0; i < offsets.Length; i++)
             {
-                Console.WriteLine($"{ctr}.) {offsets[ctr].Hours} hours, {offsets[ctr].Minutes} minutes");
+                DateTimeOffset candidate = new(inputDate, offsets[i]);
+                Console.WriteLine($"{i}. {candidate:zzz} ({candidate.UtcDateTime:u})");
             }
+
             Console.Write("> ");
-            int selection = Convert.ToInt32(Console.ReadLine());
+            if (!int.TryParse(Console.ReadLine(), out int selection) ||
+                selection < 0 || selection >= offsets.Length)
+            {
+                Console.WriteLine("Invalid selection.");
+                return;
+            }
 
-            // Convert local time to UTC, and set Kind property to DateTimeKind.Utc
-            utcDate = DateTime.SpecifyKind(inputDate - offsets[selection], DateTimeKind.Utc);
-
-            Console.WriteLine($"{inputDate} local time corresponds to {utcDate} {utcDate.Kind.ToString()}.");
+            utcDate = new DateTimeOffset(inputDate, offsets[selection]).UtcDateTime;
         }
         else
         {
-            utcDate = inputDate.ToUniversalTime();
-            Console.WriteLine($"{inputDate} local time corresponds to {utcDate} {utcDate.Kind.ToString()}.");
-        }
-    }
-
-    private static DateTime GetUserDateTime()
-    {
-        // Flag to exit loop if date is valid.
-        bool exitFlag = false;
-        string? dateString;
-        DateTime inputDate = DateTime.MinValue;
-
-        Console.Write("Enter a local date and time: ");
-        while (!exitFlag)
-        {
-            dateString = Console.ReadLine();
-            if (dateString?.ToUpper() == "E")
-                exitFlag = true;
-
-            if (DateTime.TryParse(dateString, out inputDate))
-                exitFlag = true;
-            else
-                Console.Write("Enter a valid date and time, or enter 'e' to exit: ");
+            utcDate = TimeZoneInfo.ConvertTimeToUtc(inputDate);
         }
 
-        return inputDate;
+        Console.WriteLine($"UTC time: {utcDate:u}");
     }
     // </Snippet11>
 }
@@ -325,14 +308,14 @@ public class TZListForm : Form
     }
 
     // <Snippet2>
-    private void Form1_Load(object sender, EventArgs e)
+    private void Form1_Load(object? sender, EventArgs e)
     {
         ReadOnlyCollection<TimeZoneInfo> tzCollection;
         tzCollection = TimeZoneInfo.GetSystemTimeZones();
         _timeZoneList.DataSource = tzCollection;
     }
 
-    private void OkButton_Click(object sender, EventArgs e)
+    private void OkButton_Click(object? sender, EventArgs e)
     {
         TimeZoneInfo? selectedTimeZone = (TimeZoneInfo?)_timeZoneList.SelectedItem;
         MessageBox.Show($"You selected the {selectedTimeZone?.ToString()} time zone.");

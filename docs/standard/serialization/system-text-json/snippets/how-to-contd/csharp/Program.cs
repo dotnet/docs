@@ -91,6 +91,10 @@
             Console.WriteLine("======== GuidReferenceResolver =========");
             GuidReferenceResolverExample.Program.Run();
             Console.WriteLine();
+
+            Console.WriteLine("======== ByteArrayAsNumberArrayConverter =========");
+            ByteArrayAsNumberArrayConverterExample.Program.Run();
+            Console.WriteLine();
         }
     }
 }

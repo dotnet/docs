@@ -67,7 +67,7 @@ C# 13 includes the following new features:
 The following features were added in C# 12:
 
 - [Primary constructors](../programming-guide/classes-and-structs/instance-constructors.md#primary-constructors) - Declare constructor parameters on any `class` or `struct` type. Only record types synthesize public properties for those parameters. See the [primary constructors tutorial](./tutorials/primary-constructors.md) for examples.
-- [Collection expressions](../language-reference/operators/collection-expressions.md) - Create collections with square brackets and use the spread element, `..e`, to include elements from other collections. See also [§12.8.25 Collection expressions](~/_csharpstandard/standard/expressions.md#12825-collection-expressions).
+- [Collection expressions](../language-reference/operators/collection-expressions.md) - Create collections with square brackets and use the spread element, `..e`, to include elements from other collections. See also [§12.8.26 Collection expressions](~/_csharpstandard/standard/expressions.md#12826-collection-expressions).
 - [Inline arrays](../language-reference/builtin-types/struct.md#inline-arrays) - Declare an array of fixed size in a `struct` type.
 - [Optional parameters in lambda expressions](../language-reference/operators/lambda-expressions.md#input-parameters-of-a-lambda-expression) - Define default values for lambda parameters with the same syntax and rules as methods and local functions.
 - [`ref readonly` parameters](../language-reference/keywords/method-parameters.md#ref-readonly-modifier) - Express that an API expects a variable passed by readonly reference. See the [`ref readonly` parameters feature specification](https://github.com/dotnet/csharplang/blob/main/proposals/csharp-12.0/ref-readonly-parameters.md) for migration and compatibility details.
@@ -159,7 +159,7 @@ C# 9 was released with .NET 5. It's the default language version for any assembl
   - [Module initializers](~/_csharpstandard/standard/attributes.md#23511-the-moduleinitializer-attribute)
   - [New features for partial methods](~/_csharpstandard/standard/classes.md#1569-partial-methods)
 - [Fit and finish features](#fit-and-finish-features)
-  - [Target-typed `new` expressions](~/_csharpstandard/standard/expressions.md#128172-object-creation-expressions)
+  - [Target-typed `new` expressions](~/_csharpstandard/standard/expressions.md#128182-object-creation-expressions)
   - [`static` anonymous functions](~/_csharpstandard/standard/expressions.md#1222-anonymous-function-expressions)
   - [Target-typed conditional expressions](~/_csharpstandard/standard/expressions.md#1221-conditional-operator)
   - [Covariant return types](~/_csharpstandard/standard/classes.md#1565-override-methods)

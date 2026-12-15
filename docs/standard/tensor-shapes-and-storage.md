@@ -1,8 +1,11 @@
 ---
 title: Tensor shapes, storage, and NumPy differences
 description: Understand the shape, stride, resizing, and overlapping-storage behavior of System.Numerics.Tensors and how it differs from NumPy.
-ms.date: 09/30/2026
+ms.date: 11/12/2026
 ai-usage: ai-generated
+dev_langs:
+  - "csharp"
+  - "vb"
 ---
 
 # Tensor shapes, storage, and NumPy differences
@@ -11,7 +14,57 @@ The [System.Numerics.Tensors](https://www.nuget.org/packages/System.Numerics.Ten
 
 The behavior described here ships in the package across its supported target frameworks. Updating the package can affect apps that target earlier .NET versions.
 
-These types share many conventions with NumPy, but they aren't interchangeable. Account for the following differences when you port an algorithm.
+These types share many conventions with NumPy, but they aren't interchangeable. The sections after [Views and copies](#views-and-copies) describe the differences to account for when you port an algorithm.
+
+## Choose an API
+
+The package provides three levels of API:
+
+| API | Storage | Use it for |
+| --- | --- | --- |
+| <xref:System.Numerics.Tensors.TensorPrimitives> | Spans that you supply | Vectorized operations over one-dimensional data, such as adding arrays, computing a dot product, or applying a function to every element. |
+| <xref:System.Numerics.Tensors.TensorSpan`1> and <xref:System.Numerics.Tensors.ReadOnlyTensorSpan`1> | A view over existing memory | Multidimensional shapes, strides, slicing, and broadcasting without allocating, including over stack or native memory. |
+| <xref:System.Numerics.Tensors.Tensor`1> | A managed array, either allocated or shared with its caller | Multidimensional data that you store, pass between methods, or return from allocating operations. |
+
+Use `TensorPrimitives` when the data is already a flat buffer and your operation doesn't need shapes or broadcasting:
+
+:::code language="csharp" source="snippets/tensor-shapes-and-storage/csharp/Examples.cs" id="Primitives":::
+:::code language="vb" source="snippets/tensor-shapes-and-storage/vb/Program.vb" id="Primitives":::
+
+In C#, use a tensor-span view when your operation needs a shape over existing storage. The following example changes a shaped view over stack memory, then calls an allocating overload to produce a `Tensor<float>` result with independent storage:
+
+:::code language="csharp" source="snippets/tensor-shapes-and-storage/csharp/Examples.cs" id="ShapedSpan":::
+
+Visual Basic doesn't support declarations of ref-like types such as `TensorSpan<T>`. Use `Tensor<T>` for shaped examples in Visual Basic.
+
+For vectorization guidance and the floating-point behavior of reductions such as `Sum`, see [Use SIMD and hardware intrinsics in .NET](simd.md) and [Work with IEEE 754 floating-point in .NET](floating-point.md).
+
+## Broadcasting
+
+Elementwise operations broadcast inputs with different shapes. Shapes align from the last dimension. Two dimensions are compatible when they're equal or one of them is 1, and a missing leading dimension behaves as 1. Equal dimensions keep their length; otherwise, the result uses the length of the dimension that isn't 1:
+
+:::code language="csharp" source="snippets/tensor-shapes-and-storage/csharp/Examples.cs" id="Broadcasting":::
+:::code language="vb" source="snippets/tensor-shapes-and-storage/vb/Program.vb" id="Broadcasting":::
+
+A `[3]` row is added to each row of the `[2, 3]` matrix, and a `[2, 1]` column is added to each column. Incompatible shapes, such as `[2, 3]` and `[2]`, throw an <xref:System.ArgumentException>.
+
+A zero-length dimension paired with a singleton dimension stays zero, not one. For example, `[0, 3]` and `[1, 3]` broadcast to `[0, 3]`, with no elements:
+
+:::code language="csharp" source="snippets/tensor-shapes-and-storage/csharp/Examples.cs" id="EmptyBroadcasting":::
+:::code language="vb" source="snippets/tensor-shapes-and-storage/vb/Program.vb" id="EmptyBroadcasting":::
+
+For how empty and rank-zero shapes align, see [Tensor operations align equivalent shapes and empty tensors](../core/compatibility/core-libraries/11/tensor-shape-alignment.md).
+
+## Views and copies
+
+Like NumPy, many operations return a view that shares storage instead of a copy. `Tensor.Create` over an existing array, `Slice`, `Reshape`, and `AsTensorSpan` don't copy elements, so a write through one view is visible through the others and in the original array:
+
+:::code language="csharp" source="snippets/tensor-shapes-and-storage/csharp/Examples.cs" id="Views":::
+:::code language="vb" source="snippets/tensor-shapes-and-storage/vb/Program.vb" id="Views":::
+
+To get independent storage, copy the data first, as the last lines of the example do. Shared storage also means that a destination can overlap a source; for the supported cases, see [Overlapping sources and destinations](#overlapping-sources-and-destinations).
+
+Keep the backing storage valid for every view that uses it. A view over a managed array keeps the array reachable by the garbage collector, but doesn't extend an `ArrayPool<T>` rental or another owner's lease. Likewise, a view over native memory doesn't prevent its owner from freeing that memory. For pooled and asynchronous buffer use, see [Memory\<T> and Span\<T> usage guidelines](memory-and-spans/memory-t-usage-guidelines.md).
 
 ## Empty shapes and scalar-like results
 

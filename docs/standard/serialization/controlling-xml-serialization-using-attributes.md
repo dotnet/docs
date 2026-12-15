@@ -1,7 +1,7 @@
 ---
 title: "Controlling XML Serialization Using Attributes"
 description: Attributes can be used to control the XML serialization of an object or to create an alternate XML stream from the same set of classes.
-ms.date: "08/05/2022"
+ms.date: 11/01/2026
 ms.custom: devdivchpfy22
 dev_langs:
   - "csharp"
@@ -312,7 +312,51 @@ In contrast, if you were to serialize an instance of the class, only `NewGroupNa
 
 ## Preventing Serialization with the XmlIgnoreAttribute
 
-You might come across a situation where a public property or field doesn't need to be serialized. For example, a field or property could be used to contain metadata. In such cases, apply the <xref:System.Xml.Serialization.XmlIgnoreAttribute> to the field or property and the <xref:System.Xml.Serialization.XmlSerializer> will skip over it.
+You have three options for controlling whether a public property or field is serialized by <xref:System.Xml.Serialization.XmlSerializer>:
+
+1. **Always serialized (default):** Public read/write properties and fields are serialized automatically.
+2. **Never serialized (<xref:System.Xml.Serialization.XmlIgnoreAttribute>):** Apply `XmlIgnoreAttribute` when a public member holds metadata or runtime state that shouldn't appear in XML.
+3. **Conditionally serialized:** Use the `ShouldSerialize` or `Specified` convention (covered in the [next section](#conditionally-serializing-members)) to include or omit a member depending on its runtime value.
+
+To prevent a public property or field from ever being serialized, apply <xref:System.Xml.Serialization.XmlIgnoreAttribute>:
+
+:::code language="csharp" source="./snippets/controlling-xml-serialization-using-attributes/csharp/Program.cs" id="XmlIgnore":::
+
+:::code language="vb" source="./snippets/controlling-xml-serialization-using-attributes/vb/Program.vb" id="XmlIgnore":::
+
+In this example, `OrderId` is serialized by default, while `InternalNotes` is always skipped by `XmlSerializer`.
+
+## Conditionally serializing members
+
+Instead of unconditionally ignoring a member with <xref:System.Xml.Serialization.XmlIgnoreAttribute>, you can conditionally control whether any serializable public property or field is serialized. These conventions work independently of `XmlIgnoreAttribute`—you don't put `XmlIgnoreAttribute` on the conditionally serialized member itself.
+
+Define either of the following conventions on your class:
+
+- A `ShouldSerialize{PropertyName}()` method
+- A companion `{PropertyName}Specified` property or field
+
+### The ShouldSerialize pattern
+
+Extending the `Order` class from the previous section, you can conditionally serialize a `Tags` array based on runtime state (such as whether the array contains any items) by defining a `public` parameterless method named `ShouldSerializeTags()` that returns a `bool`:
+
+:::code language="csharp" source="./snippets/controlling-xml-serialization-using-attributes/csharp/Program.cs" id="ShouldSerialize":::
+
+:::code language="vb" source="./snippets/controlling-xml-serialization-using-attributes/vb/Program.vb" id="ShouldSerialize":::
+
+When <xref:System.Xml.Serialization.XmlSerializer> serializes an instance of `Order`, it invokes `ShouldSerializeTags()`. If the method returns `false`, the `Tags` element is omitted from the serialized XML.
+
+> [!IMPORTANT]
+> The `ShouldSerialize{PropertyName}` method must be declared with `public` visibility. If the method is private or protected, `XmlSerializer` ignores it.
+
+### The Specified pattern
+
+For value types (such as `int`, <xref:System.DateTime>, or enum fields) where the property cannot be `null`, you can define a companion `public` boolean property or field named `{PropertyName}Specified`. In the following extension of `Order`, `DeliveryDateSpecified` is computed from whether `DeliveryDate` has a non-default value:
+
+:::code language="csharp" source="./snippets/controlling-xml-serialization-using-attributes/csharp/Program.cs" id="Specified":::
+
+:::code language="vb" source="./snippets/controlling-xml-serialization-using-attributes/vb/Program.vb" id="Specified":::
+
+When `DeliveryDate` is left at its default value (`DateTime.MinValue`), `DeliveryDateSpecified` evaluates to `false` and the `DeliveryDate` element is omitted from the serialized XML. Once calling code assigns a delivery date, `DeliveryDateSpecified` returns `true` and the element is serialized. Apply <xref:System.Xml.Serialization.XmlIgnoreAttribute> to the companion `DeliveryDateSpecified` member so `XmlSerializer` doesn't serialize the boolean flag itself as an XML element. When deserializing XML that lacks the `DeliveryDate` element, `XmlSerializer` sets `DeliveryDateSpecified` to `false`. The [XML Schema Definition Tool (Xsd.exe)](xml-schema-definition-tool-xsd-exe.md) also generates `{PropertyName}Specified` members automatically for optional schema elements (`minOccurs="0"`).
 
 ## See also
 

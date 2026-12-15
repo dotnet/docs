@@ -2,8 +2,6 @@
 title: Microsoft.Diagnostics.NETCore.Client API
 description: In this article, you'll learn about the Microsoft.Diagnostics.NETCore.Client APIs.
 ms.date: 08/24/2026
-author: tommcdon
-ms.author: tommcdon
 ms.topic: reference
 ai-usage: ai-assisted
 ---

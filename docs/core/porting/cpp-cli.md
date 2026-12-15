@@ -86,9 +86,41 @@ It's also possible to build C++/CLI projects without using MSBuild. Follow these
     ```
 
 > [!NOTE]
-> C++/CLI assemblies that target .NET 7 or a later version are always loaded into the default <xref:System.Runtime.Loader.AssemblyLoadContext>. However, in .NET 6 and earlier versions, C++/CLI assemblies might be loaded multiple times, each time into a new `AssemblyLoadContext`. If the first time that managed code in a C++/CLI assembly is executed:
+> C++/CLI assemblies that target .NET 7 or a later version are loaded into the default <xref:System.Runtime.Loader.AssemblyLoadContext> by default. However, in .NET 6 and earlier versions, C++/CLI assemblies might be loaded multiple times, each time into a new `AssemblyLoadContext`. If the first time that managed code in a C++/CLI assembly is executed:
 >
 > - Is from a native caller, the assembly is loaded into a separate `AssemblyLoadContext`.
 > - Is from a managed caller, the assembly is loaded into the same `AssemblyLoadContext` as the caller, usually the default.
 >
 > To always load your C++/CLI assembly into the default `AssemblyLoadContext`, you can add an "initialize" style call from your entry-point assembly to your C++/CLI assembly. For more information, see this [dotnet/runtime issue](https://github.com/dotnet/runtime/issues/61105).
+>
+> To load a C++/CLI assembly into a different `AssemblyLoadContext` when it's first called from a native caller, see [Choose the AssemblyLoadContext](#choose-the-assemblyloadcontext).
+
+## Choose the `AssemblyLoadContext`
+
+When managed code in a C++/CLI assembly is first called from native code, the assembly is loaded into the default <xref:System.Runtime.Loader.AssemblyLoadContext> by default.
+
+You can change this behavior by adding a [RuntimeHostConfigurationOption](../runtime-config/index.md#msbuild-properties) item to the C++/CLI project. The setting applies only to that component.
+
+### Load in an isolated context
+
+In .NET 9 and later versions, you can load the C++/CLI assembly into its own, isolated `AssemblyLoadContext`:
+
+```xml
+<ItemGroup>
+  <RuntimeHostConfigurationOption Include="System.Runtime.InteropServices.CppCLI.LoadComponentInIsolatedContext" Value="true" />
+</ItemGroup>
+```
+
+### Share a load context between components
+
+In .NET 12 and later versions, you can group C++/CLI components into a shared, non-default `AssemblyLoadContext` by specifying a load context identifier. Components that specify the same identifier are loaded into the same `AssemblyLoadContext`, so they can share types and static state.
+
+To specify a load context identifier, add the following item to the project of each component that should share the context:
+
+```xml
+<ItemGroup>
+  <RuntimeHostConfigurationOption Include="System.Runtime.InteropServices.CppCLI.LoadContextIdentifier" Value="Contoso.MyApp.Plugins" />
+</ItemGroup>
+```
+
+Identifiers are case-sensitive and apply process-wide. It is invalid to set both `LoadContextIdentifier` and `LoadComponentInIsolatedContext` for the same component. For more information, see the [load context design](https://github.com/dotnet/runtime/blob/main/docs/design/features/native-hosting-load-context.md).

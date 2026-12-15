@@ -1,8 +1,8 @@
 ---
 ms.topic: include
 ms.date: 05/22/2026
-author: alexwolfmsft
-ms.author: alexwolf
+author: rfrazier
+ms.author: ryanfraz
 ms.reviewer: alexwolf
 title: GitHub Copilot modernization in Copilot CLI
 description: Learn how to assess .NET app readiness and migrate to Azure with GitHub Copilot modernization plugin in Copilot CLI. Follow step-by-step guidance for seamless modernization.

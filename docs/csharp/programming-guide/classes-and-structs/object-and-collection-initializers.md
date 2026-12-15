@@ -100,7 +100,7 @@ It's a typical practice to guarantee that your object is properly initialized, e
 
 ## Object initializers with the `init` accessor
 
-By using an `init` accessor, you can make sure the object doesn't change after initializtion. It helps to restrict the setting of the property value.
+By using an `init` accessor, you can make sure the object doesn't change after initialization. It helps to restrict the setting of the property value.
 
 ```csharp
 public class Person

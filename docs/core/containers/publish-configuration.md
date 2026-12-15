@@ -243,7 +243,7 @@ The container repository is the name of the image itself, for example, `dotnet/r
 </PropertyGroup>
 ```
 
-Image names consist of one or more slash-delimited segments, each of which can only contain lowercase alphanumeric characters, periods, underscores, and dashes, and must start with a letter or number. Any other characters result in an error being thrown.
+Image names consist of one or more slash-delimited segments, each of which can only contain lowercase alphanumeric characters, periods, underscores, and dashes, and must start with a letter or number. If a name contains other characters, the SDK normalizes it: uppercase letters are converted to lowercase and any other invalid character is replaced with a dash (`-`), and a message is logged. An error is thrown only when the name doesn't start with a letter or number, or when every character is invalid.
 
 ## Flags that control execution metadata
 

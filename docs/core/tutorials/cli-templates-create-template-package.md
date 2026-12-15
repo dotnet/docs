@@ -1,11 +1,10 @@
 ---
 title: Create a template package for dotnet new
 description: Learn how to create a csproj file that builds a template package for the dotnet new command.
-author: adegeo
+author: BillWagner
 ms.date: 10/23/2025
 ai-usage: ai-assisted
 ms.topic: tutorial
-ms.author: adegeo
 ---
 
 # Tutorial: Create a template package
@@ -80,7 +79,7 @@ The [Microsoft.TemplateEngine.Authoring.Templates](https://www.nuget.org/package
         <PackageProjectUrl>https://your-url</PackageProjectUrl>
 
         <PackageType>Template</PackageType>
-        <TargetFramework>net8.0</TargetFramework>
+        <TargetFramework>net11.0</TargetFramework>
         <IncludeContentInPack>true</IncludeContentInPack>
         <IncludeBuildOutput>false</IncludeBuildOutput>
         <ContentTargetFolders>content</ContentTargetFolders>

@@ -154,7 +154,7 @@ The following code demonstrates how to handle unmanaged resources by implementin
 > The behavior of the `DisposableBaseWithSafeHandle` class is equivalent to the behavior of the [`DisposableBaseWithFinalizer` class in a previous example](#base-class-with-unmanaged-resources), however the approach demonstrated here is safer:
 >
 > - There is no need to implement a finalizer, because <xref:System.Runtime.InteropServices.SafeHandle> will take care of finalization.
-> - There is no need for synchronization to guarantee thread safety. Even though there is a race condition in the `Dispose` implementation of `DisposableBaseWithSafeHandle`, <xref:System.Runtime.InteropServices.SafeHandle> guarantees that <xref:System.Runtime.InteropServices.SafeHandle.ReleaseHandle*?displayProperty=nameWithType> is called only once.
+> - There is no need for synchronization to guarantee that the safe handle is released only once. Even though there is a race condition in the `Dispose` implementation of `DisposableBaseWithSafeHandle`, <xref:System.Runtime.InteropServices.SafeHandle> guarantees that <xref:System.Runtime.InteropServices.SafeHandle.ReleaseHandle*?displayProperty=nameWithType> is called only once. The example still synchronizes its `Dispose` method because the class also owns a <xref:System.IO.Stream>, which isn't thread-safe. If the class owned only the safe handle, no synchronization would be needed.
 
 ### Built-in safe handles in .NET
 

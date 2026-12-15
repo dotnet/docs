@@ -21,7 +21,7 @@ In this tutorial, you learn how to:
 > * Evaluate a model
 > * Deploy and consume a model
 
-You can find the source code for this tutorial at the [dotnet/samples](https://github.com/dotnet/samples/tree/main/machine-learning/tutorials/MovieRecommendation) repository.
+To run the [completed sample project](https://github.com/dotnet/docs/tree/main/docs/machine-learning/tutorials/snippets/movie-recommendation/csharp), use the .NET 11 SDK and save the two datasets from [Download your data](#download-your-data) in a `Data` folder in the project.
 
 ## Machine learning workflow
 
@@ -398,7 +398,7 @@ Movie 10 is recommended for user 6
 =============== Saving the model to a file ===============
 ```
 
-Congratulations! You've now successfully built a machine learning model for recommending movies. You can find the source code for this tutorial at the [dotnet/samples](https://github.com/dotnet/samples/tree/main/machine-learning/tutorials/MovieRecommendation) repository.
+Congratulations! You've now successfully built a machine learning model for recommending movies.
 
 ## Improve your model
 

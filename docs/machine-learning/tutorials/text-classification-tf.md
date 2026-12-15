@@ -19,7 +19,7 @@ In this tutorial, you learn how to:
 > * Transform website comment text into features suitable for the model
 > * Use the model to make a prediction
 
-You can find the source code for this tutorial at the [dotnet/samples](https://github.com/dotnet/samples/tree/main/machine-learning/tutorials/TextClassificationTF) repository.
+To run the [completed sample project](https://github.com/dotnet/docs/tree/main/docs/machine-learning/tutorials/snippets/text-classification-tf/csharp) as-is, use the .NET 11 SDK.
 
 ## Prerequisites
 
@@ -253,8 +253,6 @@ Is sentiment/review positive ? Yes
 ```
 
 Congratulations! You've now successfully built a machine learning model for classifying and predicting messages sentiment by reusing a pretrained `TensorFlow` model in ML.NET.
-
-You can find the source code for this tutorial at the [dotnet/samples](https://github.com/dotnet/samples/tree/main/machine-learning/tutorials/TextClassificationTF) repository.
 
 In this tutorial, you learned how to:
 > [!div class="checklist"]

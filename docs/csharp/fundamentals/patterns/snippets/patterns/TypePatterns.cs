@@ -9,6 +9,7 @@ static class TypePatterns
         Console.WriteLine(RouteRequest(new PasswordResetRequest()));
 
         ShowConfidentialBatchHandling();
+        Console.WriteLine(CalculateArea(new Circle(2)));
     }
 
     // <TypePattern>
@@ -86,4 +87,26 @@ static class TypePatterns
     sealed record PasswordResetRequest : SupportRequest;
     sealed record BillingQuestion : SupportRequest;
     sealed record ConfidentialRequest : SupportRequest;
+
+    // <ClosedHierarchy>
+    public closed class Shape;
+
+    public sealed class Circle(double radius) : Shape
+    {
+        public double Radius { get; } = radius;
+    }
+
+    public sealed class Rectangle(double width, double height) : Shape
+    {
+        public double Width { get; } = width;
+        public double Height { get; } = height;
+    }
+
+    static double CalculateArea(Shape shape) => shape switch
+    {
+        Circle c => Math.PI * c.Radius * c.Radius,
+        Rectangle r => r.Width * r.Height
+        // Exhaustive: every direct subtype of Shape is handled
+    };
+    // </ClosedHierarchy>
 }

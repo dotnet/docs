@@ -1,8 +1,6 @@
 ---
 title: Explore user-defined instance compound assignment operators
 description: "C# 14 enables user-defined instance compound assignment operators. These operators can provide better performance by minimizing allocations or copy operations. Learn how to create these operators."
-author: billwagner
-ms.author: wiwagn
 ms.service: dotnet-csharp
 ms.topic: tutorial
 ms.date: 11/14/2025
@@ -12,7 +10,7 @@ ms.custom: peer-review-program
 ---
 # Tutorial: Create compound assignment operators
 
-C#14 adds [*user-defined compound assignment operators*](~/_csharplang/proposals/csharp-14.0/user-defined-compound-assignment.md) that enable mutating a data structure in place, rather than creating a new instance. In previous versions of C#, the expression:
+C#14 adds [*user-defined compound assignment operators*](~/_csharpstandard/standard/classes.md#15106-compound-assignment-operators) that enable mutating a data structure in place, rather than creating a new instance. In previous versions of C#, the expression:
 
 ```csharp
 a += b;

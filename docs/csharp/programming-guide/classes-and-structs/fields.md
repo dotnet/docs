@@ -2,10 +2,14 @@
 title: Fields 
 description: A field in C# is a variable of any type that is declared directly in a class or struct. Fields are members of their containing type.
 ms.date: 05/25/2023
+ai-usage: ai-assisted
 helpviewer_keywords:
   - "fields [C#]"
 ---
 # Fields (C# Programming Guide)
+
+> [!TIP]
+> For an introduction to instance fields, static fields, initialization, and `readonly`, start with [Fields and constants](../../fundamentals/classes/fields-constants.md). This guide also covers additional field forms and state-exposure guidance.
 
 A *field* is a variable of any type that is declared directly in a [class](../../language-reference/keywords/class.md) or [struct](../../language-reference/builtin-types/struct.md). Fields are *members* of their containing type.
 
@@ -42,7 +46,7 @@ A field can be declared [`required`](../../language-reference/keywords/required.
 
 The `required` modifier can't be combined with the `readonly` modifier on the same field. However, [property](./properties.md) can be `required` and `init` only.
 
-Beginning with C# 12, [Primary constructor](./instance-constructors.md#primary-constructors) parameters are an alternative to declaring fields. When your type has dependencies that must be provided at initialization, you can create a primary constructor that provides those dependencies. These parameters may be captured and used in place of declared fields in your types. In the case of [`record`](../../language-reference/builtin-types/record.md) types, primary constructor parameters are surfaced as public properties.
+[Primary constructor](./instance-constructors.md#primary-constructors) parameters are an alternative to declaring fields. When your type has dependencies that must be provided at initialization, you can create a primary constructor that provides those dependencies. These parameters may be captured and used in place of declared fields in your types. In the case of [`record`](../../language-reference/builtin-types/record.md) types, primary constructor parameters are surfaced as public properties.
 
 ## C# language specification
 

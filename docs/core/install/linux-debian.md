@@ -77,6 +77,10 @@ sudo dpkg -i packages-microsoft-prod.deb
 rm packages-microsoft-prod.deb
 ```
 
+# [.NET 11](#tab/dotnet11)
+
+.NET 11 isn't supported on Debian 12. To install .NET 11, upgrade to Debian 13.
+
 # [.NET 10](#tab/dotnet10)
 
 [!INCLUDE [linux-install-package-manager-x64-arm64](includes/linux-install-package-manager-x64-arm64.md)]

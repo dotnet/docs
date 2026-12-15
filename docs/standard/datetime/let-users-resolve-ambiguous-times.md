@@ -19,17 +19,15 @@ This topic shows how to let a user resolve an ambiguous time.
 
 ### To let a user resolve an ambiguous time
 
-1. Get the date and time input by the user.
+1. Ask the user for a local date and time without a UTC offset. Check that the parsed <xref:System.DateTime> has a <xref:System.DateTime.Kind> of <xref:System.DateTimeKind.Unspecified?displayProperty=nameWithType>.
 
-2. Call the <xref:System.TimeZoneInfo.IsAmbiguousTime*> method to determine whether the time is ambiguous.
+2. Use <xref:System.TimeZoneInfo.IsInvalidTime*> to reject times that the clock skipped when it moved forward. Then call <xref:System.TimeZoneInfo.IsAmbiguousTime*> to check whether the time occurs twice.
 
 3. If the time is ambiguous, call the <xref:System.TimeZoneInfo.GetAmbiguousTimeOffsets*> method to retrieve an array of <xref:System.TimeSpan> objects. Each element in the array contains a UTC offset that the ambiguous time can map to.
 
-4. Let the user select the desired offset.
+4. Create a <xref:System.DateTimeOffset> for each offset and show the user the corresponding UTC time. Ask the user to select an occurrence.
 
-5. Get the UTC date and time by subtracting the offset selected by the user from the local time.
-
-6. Call the `static` (`Shared` in Visual Basic .NET) <xref:System.DateTime.SpecifyKind*> method to set the UTC date and time value's <xref:System.DateTime.Kind> property to <xref:System.DateTimeKind.Utc?displayProperty=nameWithType>.
+5. Use the selected offset and the original clock time to create a <xref:System.DateTimeOffset>. Its <xref:System.DateTimeOffset.UtcDateTime> property gives you the UTC time.
 
 ## Example
 
@@ -38,7 +36,7 @@ The following example prompts the user to enter a date and time and, if it is am
 [!code-csharp[System.TimeZone2.Concepts#11](./snippets/timezone-concepts/TimeZone2Concepts.cs#11)]
 [!code-vb[System.TimeZone2.Concepts#11](../../../samples/snippets/visualbasic/VS_Snippets_CLR_System/system.TimeZone2.Concepts/VB/TimeZone2Concepts.vb#11)]
 
-The core of the example code uses an array of <xref:System.TimeSpan> objects to indicate possible offsets of the ambiguous time from UTC. However, these offsets are unlikely to be meaningful to the user. To clarify the meaning of the offsets, the code also notes whether an offset represents the local time zone's standard time or its daylight saving time. The code determines which time is standard and which time is daylight by comparing the offset with the value of the <xref:System.TimeZoneInfo.BaseUtcOffset> property. This property indicates the difference between the UTC and the time zone's standard time.
+For example, if the local time zone is U.S. Pacific time and the user enters November 3, 2024, at 1:30 AM, the two choices are `-07:00` (08:30 UTC) and `-08:00` (09:30 UTC). Displaying both UTC times avoids guessing which offset represents standard time based on <xref:System.TimeZoneInfo.BaseUtcOffset>, which can differ from the standard offset on the date the user entered.
 
 In this example, all references to the local time zone are made through the <xref:System.TimeZoneInfo.Local?displayProperty=nameWithType> property; the local time zone is never assigned to an object variable. This is a recommended practice because a call to the <xref:System.TimeZoneInfo.ClearCachedData*?displayProperty=nameWithType> method invalidates any objects that the local time zone is assigned to.
 

@@ -235,7 +235,7 @@ Example work done
 ### Best practices
 
 - As mentioned above, `activity` returned by <xref:System.Diagnostics.ActivitySource.StartActivity*?displayProperty=nameWithType>
-may be null. The null-coalescing operator `?.` in C# is a convenient short-hand to only invoke
+may be null. The null-conditional operator `?.` in C# is a convenient short-hand to only invoke
 <xref:System.Diagnostics.Activity.SetTag*?displayProperty=nameWithType> if `activity` is not null. The behavior is identical to
 writing:
 

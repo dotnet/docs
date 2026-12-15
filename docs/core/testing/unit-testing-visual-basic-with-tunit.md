@@ -2,7 +2,6 @@
 title: Unit testing Visual Basic in .NET with dotnet test and TUnit
 description: Learn unit test concepts in .NET through an interactive experience building a sample Visual Basic solution step-by-step using dotnet test and TUnit.
 author: thomhurst
-ms.author: wiwagn
 ms.date: 11/03/2026
 ai-usage: ai-assisted
 ---

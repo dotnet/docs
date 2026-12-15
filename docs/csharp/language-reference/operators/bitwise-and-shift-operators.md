@@ -44,7 +44,7 @@ The bitwise and shift operators include unary bitwise complement, binary left an
 - Binary [`<<` (left shift)](#left-shift-operator-), [`>>` (right shift)](#right-shift-operator-), and [`>>>` (unsigned right shift)](#unsigned-right-shift-operator-) operators
 - Binary [`&` (logical AND)](#logical-and-operator-), [`|` (logical OR)](#logical-or-operator-), and [`^` (logical exclusive OR)](#logical-exclusive-or-operator-) operators
 
-You can use these operators with the `int`, `uint`, `long`, `ulong`, `nint`, and `nuint` types. When both operands are of other integral types (`sbyte`, `byte`, `short`, `ushort`, or `char`), their values are converted to the `int` type, which is also the result type of an operation. When operands are of different integral types, their values are converted to the closest containing integral type. For more information, see the [Numeric promotions](~/_csharpstandard/standard/expressions.md#1247-numeric-promotions) section of the [C# language specification](~/_csharpstandard/standard/README.md). The compound operators (such as `>>=`) don't convert their arguments to `int` or have the result type as `int`.
+You can use these operators with the `int`, `uint`, `long`, `ulong`, `nint`, and `nuint` types. When both operands are of other integral types (`sbyte`, `byte`, `short`, `ushort`, or `char`), their values are converted to the `int` type, which is also the result type of an operation. When operands are of different integral types, their values are converted to the closest containing integral type. For more information, see the [Numeric promotions](~/_csharpstandard/standard/expressions.md#1248-numeric-promotions) section of the [C# language specification](~/_csharpstandard/standard/README.md). The compound operators (such as `>>=`) don't convert their arguments to `int` or have the result type as `int`.
 
 The `&`, `|`, and `^` operators also work with operands of the `bool` type. For more information, see [Boolean logical operators](boolean-logical-operators.md).
 
@@ -145,7 +145,7 @@ The following example demonstrates the usage of compound assignment with bitwise
 
 :::code language="csharp" source="snippets/shared/BitwiseAndShiftOperators.cs" id="CompoundAssignment":::
 
-Because of [numeric promotions](~/_csharpstandard/standard/expressions.md#1247-numeric-promotions), the result of the `op` operation might not be implicitly convertible to the type `T` of `x`. In such a case, if `op` is a predefined operator and the result of the operation is explicitly convertible to the type `T` of `x`, a compound assignment expression of the form `x op= y` is equivalent to `x = (T)(x op y)`, except that the  `x` is evaluated only once. The following example demonstrates that behavior:
+Because of [numeric promotions](~/_csharpstandard/standard/expressions.md#1248-numeric-promotions), the result of the `op` operation might not be implicitly convertible to the type `T` of `x`. In such a case, if `op` is a predefined operator and the result of the operation is explicitly convertible to the type `T` of `x`, a compound assignment expression of the form `x op= y` is equivalent to `x = (T)(x op y)`, except that the  `x` is evaluated only once. The following example demonstrates that behavior:
 
 :::code language="csharp" source="snippets/shared/BitwiseAndShiftOperators.cs" id="CompoundAssignmentWithCast":::
 
@@ -200,8 +200,8 @@ For more information, see the following sections of the [C# language specificati
 - [Shift operators](~/_csharpstandard/standard/expressions.md#1214-shift-operators)
 - [Logical operators](~/_csharpstandard/standard/expressions.md#1216-logical-operators)
 - [Compound assignment](~/_csharpstandard/standard/expressions.md#12245-compound-assignment)
-- [Numeric promotions](~/_csharpstandard/standard/expressions.md#1247-numeric-promotions)
-- [User defined compound assignment](~/_csharplang/proposals/csharp-14.0/user-defined-compound-assignment.md)
+- [Numeric promotions](~/_csharpstandard/standard/expressions.md#1248-numeric-promotions)
+- [Compound assignment operators](~/_csharpstandard/standard/classes.md#15106-compound-assignment-operators)
 
 ## See also
 

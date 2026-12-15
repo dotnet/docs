@@ -2,7 +2,8 @@
 description: "Learn more about interfaces for generic math in .NET."
 title: Generic math
 titleSuffix: .NET
-ms.date: 08/12/2022
+ms.date: 11/12/2026
+ai-usage: ai-assisted
 ---
 # Generic math
 
@@ -18,7 +19,9 @@ static T Add<T>(T left, T right)
 }
 ```
 
-In this method, the type parameter `T` is constrained to be a type that implements the new <xref:System.Numerics.INumber`1> interface. <xref:System.Numerics.INumber`1> implements the <xref:System.Numerics.IAdditionOperators`3> interface, which contains the [+ operator](xref:System.Numerics.IAdditionOperators`3.op_Addition(`0,`1)). That allows the method to generically add the two numbers. The method can be used with any of .NET's built-in numeric types, because they've all been updated to implement <xref:System.Numerics.INumber`1> in .NET 7.
+In this method, the type parameter `T` implements <xref:System.Numerics.INumber`1>, which inherits <xref:System.Numerics.IAdditionOperators`3> and its [+ operator](xref:System.Numerics.IAdditionOperators`3.op_Addition(`0,`1)). The method accepts real numeric types such as `int`, `float`, and `decimal`. To also accept unordered types such as <xref:System.Numerics.Complex>, use <xref:System.Numerics.INumberBase`1> instead. For addition alone, <xref:System.Numerics.IAdditionOperators`3> is sufficient.
+
+The generic examples in this article require C# 11 or later. Visual Basic doesn't support calls to static abstract interface members through a type parameter.
 
 Library authors will benefit most from the generic math interfaces, because they can simplify their code base by removing "redundant" overloads. Other developers will benefit indirectly, because the APIs they consume may start supporting more types.
 
@@ -37,11 +40,12 @@ This section describes the interfaces in <xref:System.Numerics?displayProperty=f
 
 | Interface name                                         | Description                                                                                            |
 |--------------------------------------------------------|--------------------------------------------------------------------------------------------------------|
-| <xref:System.Numerics.IBinaryFloatingPointIeee754`1> | Exposes APIs common to *binary* floating-point types<sup>1</sup> that implement the IEEE 754 standard. |
+| <xref:System.Numerics.IBinaryFloatingPointIeee754`1> | Exposes APIs common to *binary* floating-point types<sup>1</sup> with IEEE 754-style semantics. |
 | <xref:System.Numerics.IBinaryInteger`1>              | Exposes APIs common to binary integers<sup>2</sup>.                                                    |
 | <xref:System.Numerics.IBinaryNumber`1>               | Exposes APIs common to binary numbers.                                                                 |
+| <xref:System.Numerics.IDecimalFloatingPointIeee754`1> | Exposes IEEE decimal operations such as `Quantize` and `GetQuantum`. Available in .NET 11 and later. |
 | <xref:System.Numerics.IFloatingPoint`1>              | Exposes APIs common to floating-point types.                                                           |
-| <xref:System.Numerics.IFloatingPointIeee754`1>       | Exposes APIs common to floating-point types that implement the IEEE 754 standard.                      |
+| <xref:System.Numerics.IFloatingPointIeee754`1>       | Exposes IEEE 754-style special values and operations, without restricting the radix to 2.             |
 | <xref:System.Numerics.INumber`1>                     | Exposes APIs common to comparable number types (effectively the "real" number domain).                 |
 | <xref:System.Numerics.INumberBase`1>                 | Exposes APIs common to all number types (effectively the "complex" number domain).                     |
 | <xref:System.Numerics.ISignedNumber`1>               | Exposes APIs common to all signed number types (such as the concept of `NegativeOne`).                 |
@@ -50,11 +54,11 @@ This section describes the interfaces in <xref:System.Numerics?displayProperty=f
 | <xref:System.Numerics.IMinMaxValue`1>                | Exposes the concept of `T.MinValue` and `T.MaxValue`.                                                  |
 | <xref:System.Numerics.IMultiplicativeIdentity`2>     | Exposes the concept of `(x * T.MultiplicativeIdentity) == x`.                                          |
 
-<sup>1</sup>The binary [floating-point types](../../csharp/language-reference/builtin-types/floating-point-numeric-types.md) are <xref:System.Double> (`double`), <xref:System.Half>, and <xref:System.Single> (`float`).
+<sup>1</sup>The binary floating-point types include <xref:System.Double> (`double`), <xref:System.Half>, <xref:System.Single> (`float`), <xref:System.Runtime.InteropServices.NFloat>, and, in .NET 11 and later, <xref:System.Numerics.BFloat16>. `BFloat16` isn't an IEEE-defined format. For format and API guarantees, see [Work with IEEE 754 floating-point in .NET](../floating-point.md).
 
 <sup>2</sup>The binary [integer types](../../csharp/language-reference/builtin-types/integral-numeric-types.md) are <xref:System.Byte> (`byte`), <xref:System.Int16> (`short`), <xref:System.Int32> (`int`), <xref:System.Int64> (`long`), <xref:System.Int128>, <xref:System.IntPtr> (`nint`), <xref:System.SByte> (`sbyte`), <xref:System.UInt16> (`ushort`), <xref:System.UInt32> (`uint`), <xref:System.UInt64> (`ulong`), <xref:System.UInt128>, and <xref:System.UIntPtr> (`nuint`).
 
-The interface you're most likely to use directly is <xref:System.Numerics.INumber`1>, which roughly corresponds to a *real* number. If a type implements this interface, it means that a value has a sign (this includes `unsigned` types, which are considered positive) and can be compared to other values of the same type. <xref:System.Numerics.INumberBase`1> confers more advanced concepts, such as *complex* and *imaginary* numbers, for example, the square root of a negative number. Other interfaces, such as <xref:System.Numerics.IFloatingPointIeee754`1>, were created because not all operations make sense for all number types&mdash;for example, calculating the floor of a number only makes sense for floating-point types. In the .NET base class library, the floating-point type <xref:System.Double> implements <xref:System.Numerics.IFloatingPointIeee754`1> but <xref:System.Int32> doesn't.
+Use <xref:System.Numerics.INumber`1> for real-number comparisons, or <xref:System.Numerics.INumberBase`1> for arithmetic and classification that can also accept complex values. Neither interface supplies square root. Require <xref:System.Numerics.IRootFunctions`1> when your algorithm needs root functions, or <xref:System.Numerics.IFloatingPointIeee754`1> when it also needs IEEE-style special values and operations. A constraint doesn't guarantee that every operation is correctly rounded; follow the selected type's API contracts.
 
 Several of the interfaces are also implemented by various other types, including <xref:System.Char>, <xref:System.DateOnly>, <xref:System.DateTime>, <xref:System.DateTimeOffset>, <xref:System.Decimal>, <xref:System.Guid>, <xref:System.TimeOnly>, and <xref:System.TimeSpan>.
 
@@ -91,9 +95,9 @@ The following table shows some of the core APIs exposed by each interface.
 | <xref:System.Numerics.INumberBase`1>           | `One`                | Gets the value 1 for the type.                                                                           |
 |                                                  | `Radix`              | Gets the radix, or base, for the type. <xref:System.Int32> returns 2. <xref:System.Decimal> returns 10.  |
 |                                                  | `Zero`               | Gets the value 0 for the type.                                                                           |
-|                                                  | `CreateChecked`      | Creates a value, throwing an <xref:System.OverflowException> if the input can't fit.<sup>1</sup>        |
-|                                                  | `CreateSaturating`   | Creates a value, clamping to `T.MinValue` or `T.MaxValue` if the input can't fit.<sup>1</sup>           |
-|                                                  | `CreateTruncating`   | Creates a value from another value, wrapping around if the input can't fit.<sup>1</sup>                 |
+|                                                  | `CreateChecked`      | Converts with the destination type's checked range policy. Doesn't require an exact representation.<sup>1</sup> |
+|                                                  | `CreateSaturating`   | Converts with the destination type's saturation policy.<sup>1</sup>                                   |
+|                                                  | `CreateTruncating`   | Discards excess precision. For integer inputs and bounded integer destinations, retains the low-order bits.<sup>1</sup> |
 |                                                  | `IsComplexNumber`    | Returns true if the value has a non-zero real part and a non-zero imaginary part.                        |
 |                                                  | `IsEvenInteger`      | Returns true if the value is an even integer. 2.0 returns `true`, and 2.2 returns `false`.               |
 |                                                  | `IsFinite`           | Returns true if the value is not infinite and not `NaN`.                                                 |
@@ -123,9 +127,16 @@ Example when given a value that's too small:
 
 - `byte.CreateChecked(-384)` will throw an <xref:System.OverflowException>.
 - `byte.CreateSaturating(-384)` returns 0 because -384 is smaller than <xref:System.Byte.MinValue?displayProperty=nameWithType> (which is 0).
-- `byte.CreateTruncating(-384)` returns 128 because it takes the lowest 8 bits (384 has a hex representation of `0xFE80`, and the lowest 8 bits is `0x80`, which is 128).
+- `byte.CreateTruncating(-384)` returns 128 because it takes the lowest 8 bits (the 32-bit two's-complement representation of -384 is `0xFFFFFE80`, whose lowest 8 bits are `0x80`).
 
-The `Create*` methods also have some special considerations for IEEE 754 floating-point types, like `float` and `double`, as they have the special values `PositiveInfinity`, `NegativeInfinity`, and `NaN`. All three `Create*` APIs behave as `CreateSaturating`. Also, while `MinValue` and `MaxValue` represent the largest negative/positive "normal" number, the actual minimum and maximum values are `NegativeInfinity` and `PositiveInfinity`, so they clamp to these values instead.
+The `Create*` methods also have some special considerations for IEEE 754 floating-point types, like `float` and `double`, as they have the special values `PositiveInfinity`, `NegativeInfinity`, and `NaN`:
+
+- For a binary IEEE 754 destination such as `float` or `double`, all three `Create*` APIs round to the destination format and can produce infinity rather than throw. Overflow depends on the rounded result: a source just above `float.MaxValue` can still round to `float.MaxValue`. Infinity starts at the [rounding overflow threshold](../floating-point.md#between-floating-point-types), not immediately beyond the largest finite value. For example, `float.CreateChecked(1e300)` returns `float.PositiveInfinity`, while `float.CreateChecked(3.4028235e38)` returns `float.MaxValue` even though the input exceeds `float.MaxValue`.
+- When the source is a floating-point type and the destination is a bounded integer type, the fractional part is discarded. `CreateChecked` throws an <xref:System.OverflowException> for `NaN` and out-of-range values. `CreateSaturating` and `CreateTruncating` both clamp to `MinValue` or `MaxValue` and return 0 for `NaN`; they don't wrap around. For example, `byte.CreateTruncating(384.0)` returns 255.
+
+<xref:System.Numerics.BigInteger> has no finite minimum or maximum. Its conversions from finite floating-point values discard the fractional part without clamping to a fixed-width range. `BigInteger.CreateSaturating` and `BigInteger.CreateTruncating` map NaN to zero but throw `OverflowException` for either infinity.
+
+For more information about floating-point conversions, see [Work with IEEE 754 floating-point in .NET](../floating-point.md#conversions).
 
 ### Operator interfaces
 
@@ -182,40 +193,13 @@ Parsing and formatting are core concepts in programming. They're commonly used w
 
 <sup>1</sup>This interface isn't new, nor is it generic. However, it's implemented by all number types and represents the inverse operation of `IParsable`.
 
-For example, the following program takes two numbers as input, reading them from the console using a generic method where the type parameter is constrained to be <xref:System.IParsable`1>. It calculates the average using a generic method where the type parameters for the input and result values are constrained to be <xref:System.Numerics.INumber`1>, and then displays the result to the console.
+The following C# program parses two integers through <xref:System.IParsable`1> and calculates their average as a `double`. The input type implements <xref:System.Numerics.INumberBase`1>, and the result type implements <xref:System.Numerics.IFloatingPoint`1> so the result can retain a fractional part.
 
-```csharp
-using System.Globalization;
-using System.Numerics;
+To avoid integer truncation and overflow in the input type, convert each operand to the result type **before** arithmetic. The calculation still follows the result type's precision and range, including possible intermediate overflow. `CreateChecked` checks range, not exactness.
 
-static TResult Average<T, TResult>(T first, T second)
-    where T : INumber<T>
-    where TResult : INumber<TResult>
-{
-    return TResult.CreateChecked( (first + second) / T.CreateChecked(2) );
-}
+:::code language="csharp" source="./snippets/math/csharp/Program.cs" id="GenericAverage":::
 
-static T ParseInvariant<T>(string s)
-    where T : IParsable<T>
-{
-    return T.Parse(s, CultureInfo.InvariantCulture);
-}
-
-Console.Write("First number: ");
-var left = ParseInvariant<float>(Console.ReadLine());
-
-Console.Write("Second number: ");
-var right = ParseInvariant<float>(Console.ReadLine());
-
-Console.WriteLine($"Result: {Average<float, float>(left, right)}");
-
-/* This code displays output similar to:
-
-First number: 5.0
-Second number: 6
-Result: 5.5
-*/
-```
+For inputs `5` and `6`, the program displays `Result: 5.5`.
 
 ## See also
 

@@ -22,6 +22,8 @@ In this tutorial, you learn how to:
 > - Train the model
 > - Use the model for predictions
 
+To run the [completed sample project](https://github.com/dotnet/docs/tree/main/docs/machine-learning/tutorials/snippets/iris-clustering/csharp), use the .NET 11 SDK and save the `iris.data` file from [Prepare the data](#prepare-the-data) in a `Data` folder in the project.
+
 ## Prerequisites
 
 - [Visual Studio 2022 or later](https://visualstudio.microsoft.com/downloads/).
@@ -180,7 +182,7 @@ Cluster: 2
 Distances: 11.69127 0.02159119 25.59896
 ```
 
-Congratulations! You've now successfully built a machine learning model for iris clustering and used it to make predictions. You can find the source code for this tutorial at the [dotnet/samples](https://github.com/dotnet/samples/tree/main/machine-learning/tutorials/IrisFlowerClustering) GitHub repository.
+Congratulations! You've now successfully built a machine learning model for iris clustering and used it to make predictions.
 
 ## Next steps
 

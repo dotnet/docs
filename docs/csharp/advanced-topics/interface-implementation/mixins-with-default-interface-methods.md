@@ -23,9 +23,18 @@ You need to set up your machine to run .NET, including the C# compiler. The C# c
 
 One way you can implement behavior that appears as part of an interface is to define [extension members](../../programming-guide/classes-and-structs/extension-methods.md) that provide the default behavior. Interfaces declare a minimum set of members while providing a greater surface area for any class that implements that interface. For example, the extension members in <xref:System.Linq.Enumerable> provide the implementation for any sequence to be the source of a LINQ query.
 
-Extension members are resolved at compile time, using the declared type of the variable. Classes that implement the interface can provide a better implementation for any extension member. Variable declarations must match the implementing type to enable the compiler to choose that implementation. When the compile-time type matches the interface, method calls resolve to the extension member. Another concern with extension members is that those members are accessible wherever the class containing the extension member is accessible. Classes can't declare if they should or shouldn't provide features declared in extension members.
+The compiler selects matching members based on [overload resolution rules](~/_csharpstandard/standard/expressions.md#1264-overload-resolution) and the compile-time (declared) type of the expression. Overload resolution is a compile-time operation: the runtime type matters only for `virtual` method dispatch, where overload resolution selects the method declared on the compile-time type and virtual dispatch invokes the most derived override at runtime.
 
-You can declare the default implementations as interface methods. Then, every class automatically uses the default implementation. Any class that can provide a better implementation can override the interface method definition with a better algorithm. In one sense, this technique sounds similar to how you could use [extension members](../../programming-guide/classes-and-structs/extension-methods.md).
+The compiler looks for candidate members in the following order:
+
+1. Instance members declared directly on the expression's declared type.
+1. Instance members declared in base types of that declared type (base classes or base interfaces).
+1. Accessible extension methods targeting the declared type.
+1. Accessible extension methods targeting base types (either classes or interfaces).
+
+Extension methods are considered only when their containing namespace is imported (and both the extension method and its containing static class are accessible). Because overload resolution uses the variable's declared type, if you call a method on an interface-typed variable, the compiler cannot see a specialized instance method added only to an implementing class—it resolves to the extension method declared for the interface type instead. In addition, any caller that imports the namespace automatically brings the extension methods into scope; classes can't opt out of them.
+
+By contrast, when you declare default implementations as interface members, implementing classes automatically inherit those behaviors and can choose whether to override them. Crucially, **interface members are *virtual* by default**, so calling a member through an interface-typed variable dispatches to the implementing class's override at runtime if one exists, or falls back to the interface's default implementation.
 
 In this article, you learn how default interface implementations enable new scenarios.
 

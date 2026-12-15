@@ -20,7 +20,7 @@ In this tutorial, you learn how to:
 > * Predict with the trained model
 > * Deploy and Predict with a loaded model
 
-You can find the source code for this tutorial at the [dotnet/samples](https://github.com/dotnet/samples/tree/main/machine-learning/tutorials/GitHubIssueClassification) repository.
+To run the [completed sample project](https://github.com/dotnet/docs/tree/main/docs/machine-learning/tutorials/snippets/github-issue-classification/csharp), use the .NET 11 SDK and create a `Models` folder in the project.
 
 ## Prerequisites
 
@@ -367,7 +367,7 @@ Your results should be similar to the following. As the pipeline processes, it d
 =============== Single Prediction - Result: area-System.Data ===============
 ```
 
-Congratulations! You've now successfully built a machine-learning model for classifying and predicting an Area label for a GitHub issue. You can find the source code for this tutorial at the [dotnet/samples](https://github.com/dotnet/samples/tree/main/machine-learning/tutorials/GitHubIssueClassification) repository.
+Congratulations! You've now successfully built a machine-learning model for classifying and predicting an Area label for a GitHub issue.
 
 ## Next steps
 

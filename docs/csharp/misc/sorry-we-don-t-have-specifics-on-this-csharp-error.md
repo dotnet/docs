@@ -65,8 +65,6 @@ f1_keywords:
   - "CS7057"
   - "CS7058"
   - "CS7059"
-  - "CS7064"
-  - "CS7065"
   - "CS7070"
   - "CS7094"
   - "CS7095"
@@ -76,9 +74,6 @@ f1_keywords:
   - "CS7101" # build only diagnostic
   - "CS7103"
   - "CS8009"
-  - "CS8010" # build only diagnostic
-  - "CS8011" # build only diagnostic
-  - "CS8012"
   - "CS8013" # build only diagnostic
   - "CS8016"
   - "CS8017"
@@ -93,8 +88,6 @@ f1_keywords:
   - "CS8095"
   - "CS8096"
   - "CS8099"
-  - "CS8103"
-  - "CS8104"
 helpviewer_keywords:
   - "errors [C#], additional information"
 ---

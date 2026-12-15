@@ -54,7 +54,7 @@ The following rules are enabled, by default, as errors or warnings in .NET 11. A
 | [CA2256](quality-rules/ca2256.md) | Usage | Warning | .NET 6 | All members declared in parent interfaces must have an implementation in a `DynamicInterfaceCastableImplementation`-attributed interface |
 | [CA2257](quality-rules/ca2257.md) | Usage | Warning | .NET 6 | Members defined on an interface with the `DynamicInterfaceCastableImplementationAttribute` should be `static` |
 | [CA2258](quality-rules/ca2258.md) | Usage | Warning | .NET 6 | Providing a `DynamicInterfaceCastableImplementation` interface in Visual Basic is unsupported |
-| [CA2259](quality-rules/ca2259.md) | Usage | Warning | .NET 7 | `ThreadStatic` only affects static fields |
+| [CA2259](quality-rules/ca2259.md) | Usage | Warning | .NET 7 | Attribute has no effect |
 | [CA2260](quality-rules/ca2260.md) | Usage | Warning | .NET 7 | Use correct type parameter |
 | [CA2261](quality-rules/ca2261.md) | Usage | Warning | .NET 8 | Do not use `ConfigureAwaitOptions.SuppressThrowing` with `Task<TResult>` |
 | [CA2264](quality-rules/ca2264.md) | Usage | Warning | .NET 9 | Do not pass a non-nullable value to `ArgumentNullException.ThrowIfNull` |
@@ -91,7 +91,7 @@ The following rules are enabled, by default, as errors or warnings in .NET 10. A
 | [CA2256](quality-rules/ca2256.md) | Usage | Warning | .NET 6 | All members declared in parent interfaces must have an implementation in a `DynamicInterfaceCastableImplementation`-attributed interface |
 | [CA2257](quality-rules/ca2257.md) | Usage | Warning | .NET 6 | Members defined on an interface with the `DynamicInterfaceCastableImplementationAttribute` should be `static` |
 | [CA2258](quality-rules/ca2258.md) | Usage | Warning | .NET 6 | Providing a `DynamicInterfaceCastableImplementation` interface in Visual Basic is unsupported |
-| [CA2259](quality-rules/ca2259.md) | Usage | Warning | .NET 7 | `ThreadStatic` only affects static fields |
+| [CA2259](quality-rules/ca2259.md) | Usage | Warning | .NET 7 | Attribute has no effect |
 | [CA2260](quality-rules/ca2260.md) | Usage | Warning | .NET 7 | Use correct type parameter |
 | [CA2261](quality-rules/ca2261.md) | Usage | Warning | .NET 8 | Do not use `ConfigureAwaitOptions.SuppressThrowing` with `Task<TResult>` |
 | [CA2264](quality-rules/ca2264.md) | Usage | Warning | .NET 9 | Do not pass a non-nullable value to `ArgumentNullException.ThrowIfNull` |
@@ -126,7 +126,7 @@ The following rules are enabled, by default, as errors or warnings in .NET 9. Ad
 | [CA2256](quality-rules/ca2256.md) | Usage | Warning | .NET 6 | All members declared in parent interfaces must have an implementation in a `DynamicInterfaceCastableImplementation`-attributed interface |
 | [CA2257](quality-rules/ca2257.md) | Usage | Warning | .NET 6 | Members defined on an interface with the `DynamicInterfaceCastableImplementationAttribute` should be `static` |
 | [CA2258](quality-rules/ca2258.md) | Usage | Warning | .NET 6 | Providing a `DynamicInterfaceCastableImplementation` interface in Visual Basic is unsupported |
-| [CA2259](quality-rules/ca2259.md) | Usage | Warning | .NET 7 | `ThreadStatic` only affects static fields |
+| [CA2259](quality-rules/ca2259.md) | Usage | Warning | .NET 7 | Attribute has no effect |
 | [CA2260](quality-rules/ca2260.md) | Usage | Warning | .NET 7 | Use correct type parameter |
 | [CA2261](quality-rules/ca2261.md) | Usage | Warning | .NET 8 | Do not use `ConfigureAwaitOptions.SuppressThrowing` with `Task<TResult>` |
 | [CA2264](quality-rules/ca2264.md) | Usage | Warning | .NET 9 | Do not pass a non-nullable value to `ArgumentNullException.ThrowIfNull` |
@@ -159,7 +159,7 @@ The following rules are enabled, by default, as errors or warnings in .NET 8. Ad
 | [CA2256](quality-rules/ca2256.md) | Usage | Warning | .NET 6 | All members declared in parent interfaces must have an implementation in a `DynamicInterfaceCastableImplementation`-attributed interface |
 | [CA2257](quality-rules/ca2257.md) | Usage | Warning | .NET 6 | Members defined on an interface with the `DynamicInterfaceCastableImplementationAttribute` should be `static` |
 | [CA2258](quality-rules/ca2258.md) | Usage | Warning | .NET 6 | Providing a `DynamicInterfaceCastableImplementation` interface in Visual Basic is unsupported |
-| [CA2259](quality-rules/ca2259.md) | Usage | Warning | .NET 7 | `ThreadStatic` only affects static fields |
+| [CA2259](quality-rules/ca2259.md) | Usage | Warning | .NET 7 | Attribute has no effect |
 | [CA2260](quality-rules/ca2260.md) | Usage | Warning | .NET 7 | Use correct type parameter |
 | [CA2261](quality-rules/ca2261.md) | Usage | Warning | .NET 8 | Do not use `ConfigureAwaitOptions.SuppressThrowing` with `Task<TResult>` |
 
@@ -284,6 +284,49 @@ If your project uses the legacy project file format, that is, it doesn't referen
   <EffectiveAnalysisLevel>9</EffectiveAnalysisLevel>
   <AnalysisMode>Recommended</AnalysisMode>
 ```
+
+## Curated analyzer packages
+
+For applications and libraries requiring a standardized static analysis baseline across multiple projects, you can use curated analyzer packages rather than configuring individual analyzer packages manually.
+
+### Microsoft.Extensions.StaticAnalysis
+
+[Microsoft.Extensions.StaticAnalysis](https://www.nuget.org/packages/Microsoft.Extensions.StaticAnalysis) is a Microsoft package that bundles and configures a curated suite of code quality, performance, and security analyzers. It provides preconfigured diagnostic sets tailored to different project types and workloads.
+
+To add `Microsoft.Extensions.StaticAnalysis` to your project:
+
+```xml
+<ItemGroup>
+  <PackageReference Include="Microsoft.Extensions.StaticAnalysis" Version="11.0.1">
+    <PrivateAssets>all</PrivateAssets>
+    <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+  </PackageReference>
+</ItemGroup>
+```
+
+#### Configure project profile
+
+You configure the analyzer profile by setting the `StaticAnalysisCodeType` MSBuild property in your project file or in a *Directory.Build.props* file:
+
+```xml
+<PropertyGroup>
+  <StaticAnalysisCodeType>ProdLib</StaticAnalysisCodeType>
+</PropertyGroup>
+```
+
+Supported project profiles include:
+
+| Profile | Description |
+| --- | --- |
+| `ProdLib` | Production libraries (`.dll`) intended for public or shared distribution. |
+| `ProdExe` | Production executable applications (such as web applications and console utilities). |
+| `Test` | Unit and integration test projects. |
+| `Benchmark` | Performance benchmark projects (such as BenchmarkDotNet suites). |
+| `NonProdLib` | Non-production internal or developer-facing helper libraries. |
+| `NonProdExe` | Non-production executable tools and test harnesses. |
+| `General` | Default fallback profile used when no specific code type is specified. |
+
+You can also append `-Tier1` (enabling only the most critical rules) or `-Tier2` (enabling critical and secondary rules) to any of these profiles, for example, `<StaticAnalysisCodeType>ProdLib-Tier1</StaticAnalysisCodeType>`. When no tier suffix is appended, all applicable diagnostics for the selected profile are enforced.
 
 ## Third-party analyzers
 

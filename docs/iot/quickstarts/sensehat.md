@@ -1,7 +1,6 @@
 ---
 title: Quickstart - Use .NET to drive a Raspberry Pi Sense HAT
 description: Get started with .NET IoT Libraries in 5 minutes using a Sense HAT, an add-on board for Raspberry Pi.
-author: camsoper
 ms.date: 03/07/2026
 ms.topic: quickstart
 ---

@@ -3,7 +3,7 @@ title: GitHub Copilot upgrade overview
 description: "Learn how GitHub Copilot upgrade assesses, plans, executes, and validates upgrades for supported project technologies."
 titleSuffix: ""
 ms.topic: overview
-ms.date: 11/19/2026
+ms.date: 12/08/2026
 ai-usage: ai-assisted
 
 #customer intent: As a developer, I want to understand GitHub Copilot upgrade so that I can determine whether it supports my project and upgrade goal.
@@ -171,7 +171,27 @@ When the upgrade finishes, Copilot displays next steps in the chat response.
 
 ## Telemetry
 
-The tool collects data about project types, intent to upgrade, and upgrade duration. The development environment collects and aggregates the data and doesn't contain any user-identifiable information. For more information about Microsoft's privacy policy, see [Visual Studio Customer Experience Improvement Program](/visualstudio/ide/visual-studio-experience-improvement-program?view=visualstudio&preserve-view=true).
+The tool and the upgrade tools it starts collect usage telemetry, including:
+
+- Session identifiers, including the IDE session ID.
+- Persistent device identifiers, including a one-way hash of a network hardware address.
+- Product, operating system, and runtime versions, and whether the tools run in a container.
+- Whether the user is a Microsoft employee.
+- The selected upgrade scenario.
+- Aggregate workspace metrics, such as file, line, and reference counts, target frameworks, and project GUIDs.
+- Upgrade progress and timing, including commit identifiers and line-change counts for commits the agent makes.
+- Names of the product's own skills and documents that the agent uses.
+- Diagnostic identifiers, such as error and analysis rule IDs and exception types.
+
+Telemetry doesn't include source code, file contents, or file paths. The upgrade tools reduce diagnostics to identifiers, counts, and exception types rather than message text. Repository URLs and names aren't collected, except for Microsoft-internal repositories, where they're hashed before they're sent.
+
+To disable telemetry, use the setting for your development environment:
+
+- **Visual Studio**: Select **Help** > **Privacy** > **Privacy Settings** > **No, I would not like to participate**. For more information, see [Visual Studio Customer Experience Improvement Program](/visualstudio/ide/visual-studio-experience-improvement-program?view=visualstudio&preserve-view=true).
+- **Visual Studio Code**: Set `telemetry.telemetryLevel` to `off`, and then restart Visual Studio Code. This setting disables telemetry for both the extension and the upgrade tools it starts. Other values, such as `error` or `crash`, don't disable telemetry for the upgrade tools.
+- **GitHub Copilot CLI**: Before you start the Copilot CLI, set the `APPMOD_DISABLE_TELEMETRY` environment variable to `true`. Other values, such as `1`, aren't supported. For more information, see the [upgrade-agent plugin README](https://github.com/microsoft/upgrade-agent-plugins/blob/main/plugins/upgrade-agent/README.md#privacy).
+
+For more information, see the [Microsoft Privacy Statement](https://go.microsoft.com/fwlink/?LinkId=521839).
 
 ## Related content
 

@@ -341,3 +341,4 @@ A few things to keep in mind:
 
 - <xref:System.Runtime.Intrinsics>
 - <xref:System.Numerics.Tensors.TensorPrimitives>
+- [Work with IEEE 754 floating-point in .NET](floating-point.md)

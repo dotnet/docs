@@ -1,7 +1,7 @@
 ---
 title: "Floating-point numeric types"
 description: "Learn about the built-in C# floating-point types: float, double, and decimal"
-ms.date: 01/14/2026
+ms.date: 12/10/2026
 f1_keywords:
   - "float"
   - "float_CSharpKeyword"
@@ -44,9 +44,11 @@ System.Double b = 12.3;
 
 The default value of each floating-point type is zero, `0`. Each of the floating-point types has the `MinValue` and `MaxValue` constants that provide the minimum and maximum finite value of that type. The `float` and `double` types also provide constants that represent not-a-number and infinity values. For example, the `double` type provides the following constants: <xref:System.Double.NaN?displayProperty=nameWithType>, <xref:System.Double.NegativeInfinity?displayProperty=nameWithType>, and <xref:System.Double.PositiveInfinity?displayProperty=nameWithType>.
 
-The `float` and `double` types conform to the IEEE 754 specification for binary floating-point arithmetic (`binary32` and `binary64`, respectively). The `decimal` type is not an IEEE 754 floating-point format (such as `decimal128`); it does not support NaN or infinity values, and represents numbers using a 96-bit integer mantissa scaled by a power of 10.
+The `float` and `double` types use the IEEE 754 `binary32` and `binary64` formats, respectively. A type's format doesn't guarantee that every math API is IEEE 754-compliant or correctly rounded; follow each API's contract. The `decimal` type is based on Win32 `DECIMAL`, not an IEEE 754 format such as `decimal128`. It has no NaN or infinity values and uses a 96-bit integer coefficient scaled by a power of 10.
 
-The `decimal` type is appropriate when the required degree of precision is determined by the number of digits to the right of the decimal point. Such numbers are commonly used in financial applications, for currency amounts (for example, $1.00), interest rates (for example, 2.625%), and so forth. Even numbers that are precise to only one decimal digit are handled more accurately by the `decimal` type: 0.1, for example, can be exactly represented by a `decimal` instance, while there's no `double` or `float` instance that exactly represents 0.1. Because of this difference in numeric types, unexpected rounding errors can occur in arithmetic calculations when you use `double` or `float` for decimal data. You can use `double` instead of `decimal` when optimizing performance is more important than ensuring accuracy. However, any difference in performance goes unnoticed by all but the most calculation-intensive applications. Another possible reason to avoid `decimal` is to minimize storage requirements. For example, [ML.NET](../../../machine-learning/mldotnet-api.md) uses `float` because the difference between 4 bytes and 16 bytes adds up for very large data sets. For more information, see <xref:System.Decimal?displayProperty=nameWithType>.
+Choose a type based on the representation, range, precision, and workload you need. Use `decimal` for base-10 quantities that must be represented exactly within its range and scale, such as currency amounts and interest rates. For example, `0.1m` represents one tenth exactly, while `0.1` and `0.1f` don't. Decimal arithmetic still rounds results such as `1m / 3m`; it doesn't make every calculation exact.
+
+Use `double` for general-purpose scientific and engineering calculations that need its wider range and binary precision. Use `float` when its precision and range are sufficient and smaller storage matters, such as large graphics or machine-learning arrays. For example, [ML.NET](../../../machine-learning/mldotnet-api.md) uses `float` because four bytes per value instead of 16 bytes for `decimal` matters for large data sets. Measure performance for your workload rather than treating accuracy and speed as mutually exclusive.
 
 You can mix [integral](integral-numeric-types.md) types and the `float` and `double` types in an expression. In this case, integral types are implicitly converted to one of the floating-point types and, if necessary, the `float` type is implicitly converted to `double`. The expression is evaluated as follows:
 
@@ -121,4 +123,5 @@ For more information, see the following sections of the [C# language specificati
 - [Integral types](integral-numeric-types.md)
 - [Standard numeric format strings](../../../standard/base-types/standard-numeric-format-strings.md)
 - [Numerics in .NET](../../../standard/numerics.md)
+- [Work with IEEE 754 floating-point in .NET](../../../standard/floating-point.md)
 - <xref:System.Numerics.Complex?displayProperty=nameWithType>

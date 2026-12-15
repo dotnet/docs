@@ -37,7 +37,7 @@ These properties have the following functions:
 
 - `PublishSingleFile`. Enables single file publishing. Also enables single file warnings during `dotnet build`.
 - `SelfContained`. Determines whether the app is self-contained or framework-dependent.
-- `RuntimeIdentifier`. Specifies the [OS and CPU type](../../rid-catalog.md) you're targeting. For apps targeting .NET 7 or earlier, it also implies `SelfContained` unless you explicitly set that property.
+- `RuntimeIdentifier`. Specifies the [OS and CPU type](../../rid-catalog.md) you're targeting.
 
 Single file apps are always OS and architecture specific. You need to publish for each configuration, such as Linux x64, Linux Arm64, Windows x64, and so forth.
 
@@ -75,7 +75,7 @@ Publish a single file application using the [dotnet publish](../../tools/dotnet-
 dotnet publish -r linux-x64 -p:PublishSingleFile=true -p:SelfContained=false
 ```
 
-For apps targeting .NET 8 or later, `PublishSingleFile` implies a self-contained publish unless you specify otherwise. To publish a framework-dependent app, set `SelfContained` to `false` as shown, or use `--no-self-contained`. A compatible .NET runtime must be installed on the target machine.
+`PublishSingleFile` implies a self-contained publish unless you specify otherwise. To publish a framework-dependent app, set `SelfContained` to `false` as shown, or use `--no-self-contained`. A compatible .NET runtime must be installed on the target machine.
 
 For more information, see [.NET application publishing overview](../../deploying/index.md).
 

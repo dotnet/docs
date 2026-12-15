@@ -241,8 +241,6 @@ For more information, see the following resources:
   dotnet publish --runtime osx-x64 --no-self-contained
   ```
 
-  This example applies to .NET Core 3.0 SDK and later versions.
-
 - Publish the project in the current directory, for a specific runtime and target framework:
 
   ```dotnetcli

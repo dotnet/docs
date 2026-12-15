@@ -3,7 +3,6 @@ title: What's new in .NET libraries for .NET 9
 description: Learn about the new .NET libraries features introduced in .NET 9.
 titleSuffix: ""
 ms.date: 11/11/2024
-ms.update-cycle: 3650-days
 ---
 
 # What's new in .NET libraries for .NET 9
@@ -237,7 +236,7 @@ Previously, you could only link a tracing <xref:System.Diagnostics.Activity> to 
 
 <xref:System.Diagnostics.Metrics> now provides the <xref:System.Diagnostics.Metrics.Gauge`1> instrument according to the OpenTelemetry specification. The `Gauge` instrument is designed to record non-additive values when changes occur. For example, it can measure the background noise level, where summing the values from multiple rooms would be nonsensical. The `Gauge` instrument is a generic type that can record any value type, such as `int`, `double`, or `decimal`.
 
-The following example demonstrates using the the `Gauge` instrument.
+The following example demonstrates using the `Gauge` instrument.
 
 :::code language="csharp" source="../snippets/dotnet-9/csharp/Diagnostics.cs" id="Gauge":::
 

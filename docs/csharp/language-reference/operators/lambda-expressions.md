@@ -1,7 +1,7 @@
 ---
 title: "Lambda expressions - Lambda expressions and anonymous functions"
 description: C# lambda expressions that are used to create anonymous functions and expression bodied members.
-ms.date: 01/20/2026
+ms.date: 11/01/2026
 helpviewer_keywords:
   - "lambda expressions [C#]"
   - "outer variables [C#]"
@@ -98,7 +98,7 @@ Lambda discard parameters can be useful when you use a lambda expression to [pro
 > [!NOTE]
 > For backwards compatibility, if only a single input parameter is named `_`, the compiler treats `_` as the name of that parameter  within that lambda expression.
 
-Starting with C# 12, you can provide *default values* for explicitly typed parameter lists. The syntax and the restrictions on default parameter values are the same as for methods and local functions. The following example declares a lambda expression with a default parameter, then calls it once by using the default and once with two explicit parameters:
+You can provide *default values* for explicitly typed parameter lists. The syntax and the restrictions on default parameter values are the same as for methods and local functions. The following example declares a lambda expression with a default parameter, then calls it once by using the default and once with two explicit parameters:
 
 :::code language="csharp" source="snippets/lambda-expressions/GeneralExamples.cs" id="SnippetDefaultParameters":::
 
@@ -319,11 +319,26 @@ The following rules apply to variable scope in lambda expressions:
 - A [return](../statements/jump-statements.md#the-return-statement) statement in a lambda expression doesn't cause the enclosing method to return.
 - A lambda expression can't contain a [goto](../statements/jump-statements.md#the-goto-statement), [break](../statements/jump-statements.md#the-break-statement), or [continue](../statements/jump-statements.md#the-continue-statement) statement if the target of that jump statement is outside the lambda expression block. It's also an error to have a jump statement outside the lambda expression block if the target is inside the block.
 
-To prevent unintentional capture of local variables or instance state by the lambda, apply the `static` modifier to a lambda expression:
+### Static anonymous functions
+
+Starting in C# 9, you can apply the `static` modifier to a lambda expression or [anonymous method](delegate-operator.md) to prevent the unintentional capture of local variables or instance state (`this`, or fields of `this` instance):
 
 :::code language="csharp" source="snippets/lambda-expressions/GeneralExamples.cs" id="SnippetStatic":::
 
-A static lambda can't capture local variables or instance state from enclosing scopes, but it can reference static members and constant definitions.
+You can also apply the `static` modifier to anonymous methods defined with the `delegate` operator:
+
+:::code language="csharp" source="snippets/lambda-expressions/GeneralExamples.cs" id="SnippetStaticAnonymousMethod":::
+
+A static anonymous function:
+
+- Cannot capture local variables, parameters, or `this` from enclosing scopes. If a static lambda attempts to reference an outer variable, the compiler reports error [CS8820](../compiler-messages/lambda-expression-errors.md#syntax-limitations-in-lambda-expressions) (*A static anonymous function cannot contain a reference to '`variable`'*) or [CS8821](../compiler-messages/lambda-expression-errors.md#syntax-limitations-in-lambda-expressions) (*A static anonymous function cannot contain a reference to 'this' or 'base'*).
+- Can reference `static` members from the enclosing class, constant definitions (`const`), and `nameof` expressions.
+
+The following example demonstrates a static lambda that accesses constants and static members without creating a closure allocation:
+
+:::code language="csharp" source="snippets/lambda-expressions/GeneralExamples.cs" id="SnippetStaticWithConstantsAndMembers":::
+
+Using static anonymous functions helps eliminate unintended heap allocations in performance-critical code paths, because the runtime avoids allocating a closure object.
 
 ## C# language specification
 
@@ -335,6 +350,6 @@ For more information, see the [Anonymous function expressions](~/_csharpstandard
 - [C# operators and expressions](index.md)
 - [LINQ (Language-Integrated Query)](../../linq/index.md)
 - [Expression trees](../../advanced-topics/expression-trees/index.md)
-- [Local functions vs. lambda expressions](../../programming-guide/classes-and-structs/local-functions.md#local-functions-vs-lambda-expressions)
+- [Choose a local function or lambda expression](../../fundamentals/building-software/local-functions.md#choose-a-local-function-or-lambda-expression)
 - [LINQ sample queries](https://github.com/microsoftarchive/msdn-code-gallery-microsoft/tree/master/Visual%20Studio%20Product%20Team/Official%20Visual%20Studio%202008%20C%23%20Samples/%5BC%23%5D-Official%20Visual%20Studio%202008%20C%23%20Samples/LINQ%20-%20Sample%20Queries/C%23)
 - [XQuery sample](https://github.com/microsoftarchive/msdn-code-gallery-microsoft/tree/master/Visual%20Studio%20Product%20Team/Official%20Visual%20Studio%202008%20C%23%20Samples/%5BC%23%5D-Official%20Visual%20Studio%202008%20C%23%20Samples/XQuery/C%23)

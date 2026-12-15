@@ -2,7 +2,6 @@
 title: What's new in .NET 7
 description: Learn about the new features introduced in .NET 7.
 ms.date: 11/08/2022
-ms.update-cycle: 3650-days
 ---
 # What's new in .NET 7
 

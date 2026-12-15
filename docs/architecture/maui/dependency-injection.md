@@ -1,7 +1,6 @@
 ---
 title: Dependency Injection
 description: Patterns for building flexible, decoupled, and testable applications
-author: michaelstonis
 no-loc: [MAUI]
 ms.date: 05/30/2024
 ---

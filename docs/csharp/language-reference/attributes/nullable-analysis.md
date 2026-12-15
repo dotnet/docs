@@ -64,7 +64,10 @@ The preceding example demonstrates what to look for when adding the `AllowNull` 
 1. The general contract for that variable is that it shouldn't be `null`, so you want a non-nullable reference type.
 1. There are scenarios for a caller to pass `null` as the argument, though they aren't the most common usage.
 
-Most often you need this attribute for properties, or `in`, `out`, and `ref` arguments. The `AllowNull` attribute is the best choice when a variable is typically non-null, but you need to allow `null` as a precondition.
+Most often you need this attribute for properties and `ref` arguments. The `AllowNull` attribute is the best choice when a variable is typically non-null, but you need to allow `null` as a precondition.
+
+> [!NOTE]
+> The `AllowNull` attribute does not allow null values to be passed to non-nullable value types.
 
 Contrast that condition with scenarios for using `DisallowNull`: Use this attribute to specify that an argument of a nullable reference type shouldn't be `null`. Consider a property where `null` is the default value, but clients can only set it to a non-null value. Consider the following code:
 
@@ -108,7 +111,7 @@ The method returns `null` when the sought item isn't found. You can clarify that
 
 :::code language="csharp" source="snippets/NullableAttributes.cs" ID="FindMethodMaybeNull" :::
 
-The preceding code informs callers that the return value *can* actually be null. It also informs the compiler that the method can return a `null` expression even though the type is non-nullable. When you have a generic method that returns an instance of its type parameter, `T`, you can express that it never returns `null` by using the `NotNull` attribute.
+The preceding code informs callers that the return value *can* actually be `null`. It also informs the compiler that the method can return a `null` expression even though the type is non-nullable when `T` is a reference type. This is useful when you want to allow `null` for reference types while preserving the default value for non-nullable value types, rather than making the return type nullable. When you have a generic method that returns an instance of its type parameter, `T`, you can express that it never returns `null` by using the `NotNull` attribute.
 
 You can also specify that a return value or an argument isn't null even though the type is a nullable reference type. The following method is a helper method that throws if its first argument is `null`:
 

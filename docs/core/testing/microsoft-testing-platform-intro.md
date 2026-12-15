@@ -60,14 +60,20 @@ The main driving factors for the evolution of the new testing platform are detai
 
 * MSTest. In MSTest, the support of MTP is done via [MSTest runner](unit-testing-mstest-running-tests.md).
 * NUnit. In NUnit, the support of MTP is done via [NUnit runner](unit-testing-nunit-runner-intro.md).
+* TUnit. TUnit is built entirely on top of MTP and doesn't support VSTest. For more information, see [TUnit documentation](https://tunit.dev/) and [Unit testing C# with TUnit](unit-testing-csharp-with-tunit.md).
 * xUnit.net. For more information, see [Microsoft Testing Platform (xUnit.net v3)](https://xunit.net/docs/getting-started/v3/microsoft-testing-platform) and [Microsoft Testing Platform (xUnit.net v2)](https://xunit.net/docs/getting-started/v2/microsoft-testing-platform) from the xUnit.net documentation.
-* TUnit: entirely constructed on top of MTP, for more information, see [TUnit documentation](https://tunit.dev/).
 
 ## Supported target frameworks
 
 MTP supports .NET (.NET 8 and later), .NET Framework (versions 4.6.2 and later), and targets NETStandard 2.0 for maximum compatibility with other runtimes.
 
 Starting with MTP 2.5 and MSTest 4.5, MTP also supports classic UWP, modern .NET UWP, and WinUI 3 AppContainer test hosts through the MSTest.Sdk app-model sidecar. Packaged full-trust and unpackaged WinUI 3 test hosts are also supported. For details, see [Test UWP and WinUI 3 apps with MSTest and MTP](unit-testing-mstest-winui.md).
+
+## MTP support policy
+
+MTP strictly follows [semantic versioning](../../csharp/versioning.md#semantic-versioning).
+
+In alignment with the [.NET package support policy](https://github.com/dotnet/core/blob/main/Documentation/policies/package-servicing.md#support), the .NET testing team only supports the latest released version. To benefit from improvements and security patches, update to the latest version. Preview releases aren't supported by Microsoft but are offered for public testing ahead of final release.
 
 ## Run and debug tests
 

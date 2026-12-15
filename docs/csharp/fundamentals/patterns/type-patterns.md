@@ -1,7 +1,7 @@
 ---
 title: "Type patterns"
 description: Learn when to use a C# type pattern for a yes-or-no run-time type test without declaring a variable.
-ms.date: 09/15/2026
+ms.date: 10/27/2026
 ms.topic: concept-article
 ai-usage: ai-assisted
 ---
@@ -43,6 +43,19 @@ In a support system, `SupportRequest` is the base class for specialized request 
 Each arm answers a type question and returns the queue that handles that request. If an arm needs to read request members, use a declaration pattern to capture the matching value in a variable.
 
 Switch arms are considered from top to bottom. Put a specialized class before its base class. Otherwise, the base-class arm can match every instance of the specialized class, which makes the later arm unreachable.
+
+## Exhaustive matching with closed hierarchies
+
+Starting in C# 15 (.NET 11), when the base class is declared with the [`closed`](../../language-reference/keywords/closed.md) modifier, the compiler knows every possible direct subtype within the declaring assembly. If a `switch` expression covers every direct derived type, the pattern match is *exhaustive* and does not require a fallback discard arm (`_`):
+
+:::code language="csharp" source="snippets/patterns/TypePatterns.cs" ID="ClosedHierarchy":::
+
+The `closed` modifier applies to direct derivation. If all direct subtypes are `sealed`, the hierarchy is closed to all further derivation. If a direct subtype isn't `sealed`, derived leaf types can be declared, but an arm matching the direct subtype also matches any of its derived subtypes.
+
+Adding a new direct subtype to a closed hierarchy is both a source and binary breaking change for consuming code:
+
+- **Compile time**: When dependent code is recompiled against the updated hierarchy, the compiler issues a warning for any `switch` expression that no longer covers all direct subtypes.
+- **Runtime**: If dependent code is run without being recompiled, any unhandled direct subtype that reaches an impacted `switch` expression throws a <xref:System.Runtime.CompilerServices.SwitchExpressionException> at run time.
 
 ## Optional: use a type parameter as the tested type
 

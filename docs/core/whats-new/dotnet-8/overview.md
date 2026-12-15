@@ -3,7 +3,6 @@ title: What's new in .NET 8
 description: Learn about the new .NET features introduced in .NET 8.
 titleSuffix: ""
 ms.date: 11/14/2023
-ms.update-cycle: 3650-days
 ---
 # What's new in .NET 8
 
@@ -19,7 +18,7 @@ For information about what's new in the .NET SDK, code analysis, and diagnostics
 
 ## C# 12
 
-C# 12 shipped with the .NET 8 SDK. For more information, see [What's new in C# 12](../../../csharp/whats-new/csharp-12.md).
+C# 12 shipped with the .NET 8 SDK. For more information, see [C# 12 in the C# version history](../../../csharp/whats-new/csharp-version-history.md#c-version-12).
 
 ## Aspire
 

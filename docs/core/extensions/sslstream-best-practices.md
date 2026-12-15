@@ -21,7 +21,7 @@ Deferring the decision to the OS automatically uses the most recent version of T
 
 ## Select cipher suites
 
-`SslStream` allows users to specify which cipher suites can be negotiated by the TLS handshake via the <xref:System.Net.Security.CipherSuitesPolicy> class. As with TLS versions, it's recommended to let the OS decide which are the best cipher suites to negotiate with, and, therefore, it's recommended to avoid using <xref:System.Net.Security.CipherSuitesPolicy>.
+`SslStream` allows users to specify which cipher suites can be negotiated by the TLS handshake via the <xref:System.Net.Security.CipherSuitesPolicy> class. As with TLS versions, it's recommended to let the OS decide which are the best cipher suites to negotiate with, and avoid using <xref:System.Net.Security.CipherSuitesPolicy> unless you have a specific interoperability requirement.
 
 > [!NOTE]
 > <xref:System.Net.Security.CipherSuitesPolicy> is not supported on Windows and attempts to instantiate it will cause <xref:System.NotSupportedException> to be thrown.
@@ -76,6 +76,11 @@ The context works the same way for both roles. On the client side, the certifica
 ## Custom `X509Certificate` validation
 
 There are certain scenarios in which the default certificate validation procedure isn't adequate and some custom validation logic is required. Parts of the validation logic can be customized by specifying <xref:System.Net.Security.SslClientAuthenticationOptions.CertificateChainPolicy?displayProperty=nameWithType> or <xref:System.Net.Security.SslServerAuthenticationOptions.CertificateChainPolicy?displayProperty=nameWithType>. Alternatively, completely custom logic can be provided via the <System.Net.Security.SslClientAuthenticationOptions.RemoteCertificateValidationCallback> property. For more information, see [Custom certificate trust](#custom-certificate-trust).
+
+> [!NOTE]
+> When you set `CertificateChainPolicy` to a non-`null` value on either authentication options class, its <xref:System.Security.Cryptography.X509Certificates.X509ChainPolicy.RevocationMode> overrides `CertificateRevocationCheckMode`. Its <xref:System.Security.Cryptography.X509Certificates.X509ChainPolicy.TrustMode> and <xref:System.Security.Cryptography.X509Certificates.X509ChainPolicy.CustomTrustStore> also override the trust settings from any <xref:System.Net.Security.SslCertificateTrust> you pass to <xref:System.Net.Security.SslStreamCertificateContext.Create*?displayProperty=nameWithType> for <xref:System.Net.Security.SslClientAuthenticationOptions.ClientCertificateContext?displayProperty=nameWithType> or <xref:System.Net.Security.SslServerAuthenticationOptions.ServerCertificateContext?displayProperty=nameWithType>.
+>
+> The override applies to remote certificate validation. On the server, the trust list from `SslCertificateTrust` is still sent during the TLS handshake when `sendTrustInHandshake` is `true`.
 
 ### Custom certificate trust
 

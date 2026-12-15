@@ -20,7 +20,7 @@ In this tutorial, you learn how to:
 > * Train and evaluate the ML.NET model
 > * Classify a test image
 
-You can find the source code for this tutorial at the [dotnet/samples](https://github.com/dotnet/samples/tree/main/machine-learning/tutorials/TransferLearningTF) repository. By default, the .NET project configuration for this tutorial targets .NET core 2.2.
+To run the [completed sample project](https://github.com/dotnet/docs/tree/main/docs/machine-learning/tutorials/snippets/image-classification/csharp) as-is, use the .NET 11 SDK.
 
 ## Prerequisites
 
@@ -349,8 +349,6 @@ An ML.NET model pipeline is a chain of estimators. No execution happens during p
     ```
 
 Congratulations! You've now successfully built a classification model in ML.NET to categorize images by using a pretrained TensorFlow for image processing.
-
-You can find the source code for this tutorial at the [dotnet/samples](https://github.com/dotnet/samples/tree/main/machine-learning/tutorials/TransferLearningTF) repository.
 
 In this tutorial, you learned how to:
 > [!div class="checklist"]

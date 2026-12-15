@@ -1,3 +1,4 @@
+Imports System.Buffers
 Imports System.Net.Sockets
 Imports System.Runtime.CompilerServices
 Imports System.Threading
@@ -60,7 +61,7 @@ Public Module CancelBothDemo
             cts.CancelAfter(100)
 
             Try
-                Dim payload = Await FetchDataAsync(cts.Token).WithCancellation(cts.Token)
+                Dim payload = Await FetchDataAsync(cts.Token).WaitAsync(cts.Token)
                 Console.WriteLine(payload)
             Catch ex As OperationCanceledException
                 Console.WriteLine("Canceled operation and wait.")
@@ -82,7 +83,7 @@ Public Module ObserveLateFaultDemo
 
         Using cts = New CancellationTokenSource(50)
             Try
-                Await operation.WithCancellation(cts.Token)
+                Await operation.WaitAsync(cts.Token)
             Catch ex As OperationCanceledException
                 Console.WriteLine("Stopped waiting; operation still running.")
             End Try
@@ -90,14 +91,66 @@ Public Module ObserveLateFaultDemo
 
         Dim observed = operation.ContinueWith(
             Sub(t)
-                Console.WriteLine($"Observed late fault: {t.Exception.InnerException.Message}")
+                Dim [error] = t.Exception
+                If [error] IsNot Nothing Then
+                    Console.WriteLine($"Observed late fault: {[error].InnerException.Message}")
+                End If
             End Sub,
-            TaskContinuationOptions.OnlyOnFaulted)
+            TaskScheduler.Default)
 
         Await observed
     End Function
 End Module
 ' </ObserveLateFault>
+
+' <PooledBuffer>
+Public Module PooledBufferDemo
+    Private Async Function FillAsync(destination As Memory(Of Byte), delayMilliseconds As Integer) As Task(Of Integer)
+        Await Task.Delay(delayMilliseconds)
+        destination.Span.Fill(1)
+        Return destination.Length
+    End Function
+
+    Public Async Function ReadWithTimeoutAsync(
+        length As Integer,
+        delayMilliseconds As Integer,
+        timeout As TimeSpan,
+        cancellationToken As CancellationToken) As Task(Of Integer)
+
+        ' Rent can return a larger array, so pass only the requested length.
+        Dim buffer As Byte() = ArrayPool(Of Byte).Shared.Rent(length)
+        Dim operation As Task(Of Integer) = Nothing
+
+        Try
+            operation = FillAsync(buffer.AsMemory(0, length), delayMilliseconds)
+            Dim bytesWritten = Await operation.WaitAsync(timeout, cancellationToken)
+
+            Dim sum = 0
+            For i = 0 To bytesWritten - 1
+                sum += buffer(i)
+            Next
+            Return sum
+        Finally
+            If operation Is Nothing Then
+                ArrayPool(Of Byte).Shared.Return(buffer)
+            Else
+                ' Observe completion even if the operation finished just after the wait was canceled.
+                Dim cleanup = operation.ContinueWith(
+                    Sub(completed)
+                        ArrayPool(Of Byte).Shared.Return(buffer)
+                        Dim [error] = completed.Exception
+                        If [error] IsNot Nothing Then
+                            Console.Error.WriteLine($"Buffer operation failed: {[error]}")
+                        End If
+                    End Sub,
+                    CancellationToken.None,
+                    TaskContinuationOptions.ExecuteSynchronously,
+                    TaskScheduler.Default)
+            End If
+        End Try
+    End Function
+End Module
+' </PooledBuffer>
 
 Module Program
     Sub Main()
@@ -107,6 +160,16 @@ Module Program
         Console.WriteLine()
         Console.WriteLine("=== Cancel wait only and observe late fault ===")
         ObserveLateFaultDemo.RunAsync().Wait()
+
+        Console.WriteLine()
+        Console.WriteLine("=== Wait for pooled buffer with timeout ===")
+        Console.WriteLine(PooledBufferDemo.ReadWithTimeoutAsync(4, 10, TimeSpan.FromSeconds(5), CancellationToken.None).Result)
+        Try
+            PooledBufferDemo.ReadWithTimeoutAsync(4, 250, TimeSpan.FromMilliseconds(50), CancellationToken.None).Wait()
+        Catch ex As AggregateException When TypeOf ex.InnerException Is TimeoutException
+            Console.WriteLine("Timed out; buffer returned after the operation completes.")
+        End Try
+        Thread.Sleep(300)
 
         Console.WriteLine()
         Console.WriteLine("Done.")

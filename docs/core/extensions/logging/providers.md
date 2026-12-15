@@ -217,6 +217,7 @@ Here are some third-party logging frameworks that work with various .NET workloa
 - [NReco.Logging](https://github.com/nreco/logging/blob/master/README.md) ([GitHub repo](https://github.com/nreco/logging))
 - [Sentry](https://sentry.io/welcome) ([GitHub repo](https://github.com/getsentry/sentry-dotnet))
 - [Serilog](https://serilog.net) ([GitHub repo](https://github.com/serilog/serilog-sinks-console))
+- [SinkSharp](https://www.sinksharp.com) ([GitHub repo](https://github.com/SinkSharp/sinksharp))
 - [Stackdriver](https://cloud.google.com/dotnet/docs/stackdriver#logging) ([GitHub repo](https://github.com/googleapis/google-cloud-dotnet))
 
 Some third-party frameworks can perform [semantic logging, also known as structured logging](https://softwareengineering.stackexchange.com/questions/312197/benefits-of-structured-logging-vs-basic-logging).

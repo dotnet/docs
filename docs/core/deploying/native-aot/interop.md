@@ -12,6 +12,10 @@ Native code interop is a technology that allows you to access unmanaged librarie
 
 While native code interop works similarly in Native AOT and non-AOT deployments, there are some specifics that differ when publishing as Native AOT.
 
+## COM VARIANT conversion
+
+Starting in .NET 12, the <xref:System.Runtime.InteropServices.Marshal.GetNativeVariantForObject(System.Object,System.IntPtr)?displayProperty=nameWithType> overloads and <xref:System.Runtime.InteropServices.Marshal.GetObjectForNativeVariant(System.IntPtr)?displayProperty=nameWithType> throw <xref:System.NotSupportedException> on Native AOT. Use <xref:System.Runtime.InteropServices.Marshalling.ComVariant> or source-generated COM instead. For details, see [Marshal VARIANT APIs throw on Native AOT](../../compatibility/interop/12/marshal-variant-native-aot.md).
+
 ## Direct P/Invoke calls
 
 The P/Invoke calls in AOT-compiled binaries are bound lazily at runtime by default, for better compatibility. You can configure the AOT compiler to generate direct calls for selected P/Invoke methods that are bound during startup by the dynamic loader that comes with the operating system. The unmanaged libraries and entry points referenced via direct calls must always be available at runtime, otherwise the native binary fails to start.

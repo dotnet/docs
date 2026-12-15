@@ -41,7 +41,7 @@ Additional links:
 
 * [Rust FFI guide](https://doc.rust-lang.org/nomicon/ffi.html)
 * [Interoptopus](https://github.com/ralfbiedert/interoptopus) generates C# bindings from Rust code.
-* [cbindgen](https://github.com/mozilla/cbindgen) generates C headers from Rust code, which you can pass to [ClangSharp](https://github.com/dotnet/ClangSharp).
+* [csbindgen](https://github.com/Cysharp/csbindgen) generates C# bindings from Rust code.
 
 ## COM and `IUnknown`
 

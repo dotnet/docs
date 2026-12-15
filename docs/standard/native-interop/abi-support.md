@@ -88,6 +88,7 @@ Additional links:
 * [CSnakes](https://tonybaloney.github.io/CSnakes/) - consuming Python from .NET.
 
 <a name="golang"></a>
+
 ## Go (golang)
 
 The [Go programming language](https://go.dev/) isn't supported for in-process interoperability. The Go runtime [imposes requirements](https://pkg.go.dev/os/signal#hdr-Non_Go_programs_that_call_Go_code) on being hosted in a process with another runtime. Specifically, all signal handlers must be registered with the `SA_ONSTACK` flag. .NET doesn't currently meet these requirements.

@@ -158,7 +158,7 @@ In a nullable enabled context, you can communicate that idiom using the `NotNull
 
 In the preceding example, the value of `message` is known to be not null when `TryGetMessage` returns `true`. You should annotate similar methods in your codebase in the same way: the arguments could be `null`, and are known to be not null when the method returns `true`.
 
-`MaybeNullWhen` attribute is similar to `NotNullWhen` attribute, but applies to non-nullable types. Like `MaybeNull` attribute, it allows a non-nullable type to be null when the method returns the specified bool value. This is particularly useful for generic types, but is not limited to them.
+The `MaybeNullWhen` attribute is similar to the `NotNullWhen` attribute, but applies to non-nullable types. Like the `MaybeNull` attribute, it allows a non-nullable type to be null when the method returns the specified `bool` value. The attribute is particularly useful for generic types, but isn't limited to them.
 
 :::code language="csharp" source="snippets/NullableAttributes.cs" ID="MaybeNullWhenTryGetValue" :::
 

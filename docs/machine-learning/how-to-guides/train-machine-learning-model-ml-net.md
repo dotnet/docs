@@ -1,7 +1,7 @@
 ---
 title: Train and evaluate a model
 description: Learn how to build machine learning models, collect metrics, and measure performance with ML.NET. A machine learning model identifies patterns within training data to make predictions using new data.
-ms.date: 10/05/2021
+ms.date: 12/14/2026
 author: luisquintanilla
 ms.author: luquinta
 ms.custom: mvc, how-to, title-hack-0625
@@ -144,7 +144,7 @@ Using the following [`EstimatorChain`](xref:Microsoft.ML.Data.EstimatorChain`1),
 IEstimator<ITransformer> dataPrepEstimator =
     mlContext.Transforms.Concatenate("Features", "Size", "HistoricalPrices")
         .Append(mlContext.Transforms.NormalizeMinMax("Features"))
-        .AppendCacheCheckpoint(mlContext);
+        .AppendCacheCheckpoint(mlContext)
         .Append(mlContext.Regression.Trainers.Sdca());
 ```
 

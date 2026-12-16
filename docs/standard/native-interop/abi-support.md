@@ -1,7 +1,8 @@
 ---
 title: Native interoperability ABI support - .NET
 description: Defines the current support for interoperability with various ABIs.
-ms.date: 10/28/2024
+ms.date: 12/15/2026
+ai-usage: ai-assisted
 ---
 # Native interoperability ABI support
 
@@ -16,17 +17,31 @@ In .NET 7+, <xref:System.Runtime.InteropServices.LibraryImportAttribute> provide
 Additional links:
 
 * [`LibraryImportAttribute` walkthrough](pinvoke-source-generation.md)
-* [CsWin32](https://github.com/microsoft/CsWin32) is a source generator for accessing the Windows Win32 API surface
+* [CsWin32](https://github.com/microsoft/CsWin32) is a source generator for accessing the Windows Win32 API surface.
 
 ## C++
 
 The [C++ language](https://isocpp.org/) has no defined ABI across all .NET supported platforms and the most popular C++ compiler implementations (that is, MSVC, clang, and GCC). This lack of a consistent ABI makes it difficult to target directly.
 
-The recommended way to interoperate with C++ is to export functions marked with [`extern "C"`](/cpp/cpp/extern-cpp) and call them as C functions.
+The recommended way to interoperate with C++ is to export functions marked with [`extern "C"`](/cpp/cpp/extern-cpp) and call them as C functions. Don't let C++ exceptions propagate into .NET; for more information, see [Exceptions and interoperability](exceptions-interoperability.md).
 
 Additional links:
 
 * [ClangSharp](https://github.com/dotnet/ClangSharp) binding generator
+
+## Rust
+
+The [Rust language](https://www.rust-lang.org/) doesn't define a stable ABI, so you can't target Rust functions or types directly.
+
+The recommended way to interoperate with Rust is to export functions that use the C ABI and call them as C functions. Declare the functions `extern "C"`, mark them with `#[unsafe(no_mangle)]`, use C-compatible types for values that cross the boundary, and apply `#[repr(C)]` to structs whose layout must match C.
+
+Don't let Rust panics unwind into .NET. A panic that unwinds out of an `extern "C"` function aborts the process. To report failures to .NET, catch unwinding panics with [`std::panic::catch_unwind`](https://doc.rust-lang.org/std/panic/fn.catch_unwind.html) and return an error value instead. This function doesn't catch panics that abort the process. For more information, see [Exceptions and interoperability](exceptions-interoperability.md).
+
+Additional links:
+
+* [Rust FFI guide](https://doc.rust-lang.org/nomicon/ffi.html)
+* [Interoptopus](https://github.com/ralfbiedert/interoptopus) generates C# bindings from Rust code.
+* [csbindgen](https://github.com/Cysharp/csbindgen) generates C# bindings from Rust code.
 
 ## COM and `IUnknown`
 
@@ -64,7 +79,7 @@ Additional links:
 
 ## Python
 
-The reference implementation of the Python run-time, [CPython](https://github.com/python/cpython), defines a foreign function interface (FFI) in C to interoperate with other platforms. Interoperability between .NET and Python can be achieved via this interface.
+The reference implementation of the Python runtime, [CPython](https://github.com/python/cpython), defines a foreign function interface (FFI) in C to interoperate with other platforms. Interoperability between .NET and Python can be achieved via this interface.
 
 Additional links:
 
@@ -72,12 +87,14 @@ Additional links:
 * [Python for .NET](https://github.com/pythonnet/pythonnet)
 * [CSnakes](https://tonybaloney.github.io/CSnakes/) - consuming Python from .NET.
 
-## golang
+<a name="golang"></a>
 
-The Go programming language is not supported for in-process interoperability. The Go runtime [imposes requirements](https://pkg.go.dev/os/signal#hdr-Non_Go_programs_that_call_Go_code) on being hosted in a process with another runtime. Specifically, that requirement is the use of the `SA_ONSTACK` flag on threads that run signal handlers. These requirements are not currently met by .NET.
+## Go (golang)
 
-The recommended way to interoperate with golang is to use a golang-hosted process and communicate through an inter-process communication mechanism.
+The [Go programming language](https://go.dev/) isn't supported for in-process interoperability. The Go runtime [imposes requirements](https://pkg.go.dev/os/signal#hdr-Non_Go_programs_that_call_Go_code) on being hosted in a process with another runtime. Specifically, all signal handlers must be registered with the `SA_ONSTACK` flag. .NET doesn't currently meet these requirements.
+
+The recommended way to interoperate with Go is to run Go code in a separate process and communicate through an inter-process communication mechanism.
 
 ## ARM64EC
 
-The [ARM64EC](/cpp/build/arm64ec-windows-abi-conventions) ABI is not supported.
+The [ARM64EC](/cpp/build/arm64ec-windows-abi-conventions) ABI isn't supported.

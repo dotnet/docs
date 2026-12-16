@@ -165,7 +165,7 @@ There's one final attribute you might also need. Sometimes the null state of a r
 If the `url` argument isn't null, the output isn't `null`. Once nullable references are enabled, you need to add more annotations if your API can accept a null argument. You could annotate the return type as shown in the following code:
 
 ```csharp
-string? GetTopLevelDomainFromFullUrl(string? url)
+string? GetTopLevelDomain(string? url)
 ```
 
 That annotation also works, but often forces callers to implement extra `null` checks. The contract is that the return value is `null` only when the argument `url` is `null`. To express that contract, annotate this method as shown in the following code:

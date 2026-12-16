@@ -55,7 +55,7 @@ public class NullableOblivious
     // </ThrowWhenNull>
 
     // <ExtractComponent>
-    string GetTopLevelDomainFromFullUrl(string url)
+    string GetTopLevelDomain(string url)
     // </ExtractComponent>
     {
         return default;
@@ -185,7 +185,7 @@ public class NullableAttributes
 
     // <ExtractComponentIfNotNull>
     [return: NotNullIfNotNull(nameof(url))]
-    string? GetTopLevelDomainFromFullUrl(string? url)
+    string? GetTopLevelDomain(string? url)
     // </ExtractComponentIfNotNull>
     {
         if (url is null)

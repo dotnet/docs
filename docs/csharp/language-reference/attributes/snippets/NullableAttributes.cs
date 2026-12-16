@@ -112,6 +112,14 @@ public class NullableAttributes
         return default;
     }
 
+    // <MaybeNullWhenTryGetValue>
+    bool TryGetValue<T>(string key, [MaybeNullWhen(false)] out T value)
+    // </MaybeNullWhenTryGetValue>
+    {
+        value = default(T);
+        return false;
+    }
+
     // <NotNullThrowHelper>
     public static void ThrowWhenNull([NotNull] object? value, string valueExpression = "")
     {

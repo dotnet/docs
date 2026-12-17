@@ -190,7 +190,11 @@ Use these attributes to specify your intent when you refactor common code from c
 
 :::code language="csharp" source="snippets/InitializeMembers.cs" ID="MemberNotNullExample":::
 
-You can specify multiple field names as arguments to the `MemberNotNull` attribute constructor.
+You can specify multiple field names as arguments to the `MemberNotNull` attribute constructor:
+
+```csharp
+[MemberNotNull(nameof(_firstField), nameof(_secondField))]
+```
 
 The <xref:System.Diagnostics.CodeAnalysis.MemberNotNullWhenAttribute> has a `bool` argument. Use `MemberNotNullWhen` in situations where your helper method returns a `bool` indicating whether your helper method initialized fields.
 

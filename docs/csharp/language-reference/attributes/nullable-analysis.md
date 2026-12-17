@@ -158,6 +158,10 @@ In a nullable enabled context, you can communicate that idiom using the `NotNull
 
 In the preceding example, the value of `message` is known to be not null when `TryGetMessage` returns `true`. You should annotate similar methods in your codebase in the same way: the arguments could be `null`, and are known to be not null when the method returns `true`.
 
+The `MaybeNullWhen` attribute is similar to the `NotNullWhen` attribute, but applies to non-nullable types. Like the `MaybeNull` attribute, it allows a non-nullable type to be null when the method returns the specified `bool` value. The attribute is particularly useful for generic types, but isn't limited to them.
+
+:::code language="csharp" source="snippets/NullableAttributes.cs" ID="MaybeNullWhenTryGetValue" :::
+
 There's one final attribute you might also need. Sometimes the null state of a return value depends on the null state of one or more arguments. These methods return a non-null value whenever certain arguments aren't `null`. To correctly annotate these methods, use the `NotNullIfNotNull` attribute. Consider the following method:
 
 :::code language="csharp" source="snippets/NullableAttributes.cs" ID="ExtractComponent" :::
@@ -165,7 +169,7 @@ There's one final attribute you might also need. Sometimes the null state of a r
 If the `url` argument isn't null, the output isn't `null`. Once nullable references are enabled, you need to add more annotations if your API can accept a null argument. You could annotate the return type as shown in the following code:
 
 ```csharp
-string? GetTopLevelDomainFromFullUrl(string? url)
+string? GetTopLevelDomain(string? url)
 ```
 
 That annotation also works, but often forces callers to implement extra `null` checks. The contract is that the return value is `null` only when the argument `url` is `null`. To express that contract, annotate this method as shown in the following code:

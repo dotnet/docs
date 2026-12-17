@@ -192,6 +192,10 @@ Use these attributes to specify your intent when you refactor common code from c
 
 You can specify multiple field names as arguments to the `MemberNotNull` attribute constructor.
 
+This attribute can be useful when you have multiple constructors with duplicated initialization logic and cannot use the `: this()` constructor initializer.
+
+It can also be useful when a constructor contains complex initialization logic, such as multiple conditional branches, that you want to extract into a separate helper method to keep the constructor body clean and easy to read.
+
 The <xref:System.Diagnostics.CodeAnalysis.MemberNotNullWhenAttribute> has a `bool` argument. Use `MemberNotNullWhen` in situations where your helper method returns a `bool` indicating whether your helper method initialized fields.
 
 ## Stop nullable analysis when called method throws

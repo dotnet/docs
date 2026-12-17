@@ -26,7 +26,7 @@ The following instructions demonstrate the recommended way to install, run, and 
 
 ### Install the tool
 
-If the folder `%ProgramFiles%\dotnet-tools` already exists, do the following to check whether the "Users" group has permission to write or modify that directory to ensure lease access to the tools you plan to run elevated:
+If the folder `%ProgramFiles%\dotnet-tools` already exists, do the following to check whether the "Users" group has permission to write or modify that directory to ensure least access to the tools you plan to run elevated:
 
 - Right-click the `%ProgramFiles%\dotnet-tools` folder and select **Properties**. The **Common Properties** dialog box opens.
 - Select the **Security** tab. Under **Group or user names**, check whether the "Users" group has permission to write or modify the directory.

@@ -205,4 +205,60 @@ public class NullableAttributes
             return ".com";
         }
     }
+
+    // <NotNullIfNotNullToDto>
+    [return: NotNullIfNotNull(nameof(user))]
+    [return: NotNullIfNotNull(nameof(guest))]
+    public static UserDto? ToDto(UserEntity? user, GuestEntity? guest)
+    {
+        if (user != null)
+        {
+            return new UserDto
+            {
+                Name = user.Name,
+                Email = user.Email,
+                Type = "Registered",
+            };
+        }
+
+        if (guest != null)
+        {
+            return new UserDto
+            {
+                Name = guest.GuestName,
+                Email = string.Empty,
+                Type = "Guest"
+            };
+        }
+
+        return null;
+    }
+    // </NotNullIfNotNullToDto>
+
+    public static void ToDtoExample(UserEntity user, GuestEntity guest)
+    {
+        // <NotNullIfNotNullToDtoCaller>
+        string userEmail = ToDto(user, null).Email; // OK
+        string guestEmail = ToDto(null, guest).Email; // OK
+        string nullEmail = ToDto(null, null).Email; // CS8602: Dereference of a possibly null reference.
+        // </NotNullIfNotNullToDtoCaller>
+    }
+}
+
+public class UserEntity
+{
+    public required string Name { get; set; }
+    public required string Email { get; set; }
+}
+
+public class GuestEntity
+{
+    public required string GuestName { get; set; }
+}
+
+public class UserDto
+{
+    public required string Name { get; set; }
+    public required string Email { get; set; }
+    public required string Type { get; set; }
 }

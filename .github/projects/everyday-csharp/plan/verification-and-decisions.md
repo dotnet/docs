@@ -20,8 +20,15 @@
   [Phase H](phase-h-classes.md) records the three new foundation articles, retained/revised
   introductions, class and records snippet homes, exact live navigation, and two retirements.
   The five legacy access/fields/constants/static/nested guides remain with foundation pointers;
-  BS12 holds aren't released. H follow-ons and I-P/R remain open; #56749's first draft waits
-  for Bill's new branch. Don't infer complete Classes delivery from this framework.
+  BS12 holds aren't released. H follow-ons and I-P/R remain open. #56749 is 🔄 in review as
+  [#57019](https://github.com/dotnet/docs/pull/57019) (opened 2026-11-25, not merged). Don't infer complete Classes delivery from this framework.
+- When #57019 merges, re-verify the final diff against the
+  [Phase H in-review record](phase-h-classes.md#as-proposed-in-57019-in-review-not-shipped)
+  before marking anything shipped. Check the merge SHA and date, and the eight deletions and
+  redirects. The lightweight-class redirect should target `#choose-when-callers-can-assign-a-value`
+  (the fix was prepared locally on 2026-12-18). Also check the orphan `RequiredMembers.cs`. Held sources are
+  settled by [Decision 18](../decisions.md#decision-18-accept-pr-26-property-source-retirement-and-harvest-from-pinned-history):
+  confirm that the pinned SHA `80dc3e6a5a3a8dc9b4e3a4f2ed04ad1f65afef65` still predates the deletions.
 - Phases H-P explicitly account for Classes (§15), Structs (§16), Arrays (§17), extended indexing and slicing (§18), Interfaces (§19), Enums (§20), Delegates (§21), Exceptions (§22), Attributes (§23), and Documentation comments (Annex D). Unsafe code and all other appendixes are excluded.
 - We adopted the language-foundations/applied-guidance architecture and expanded task coverage on 2026-10-29 in [Decision 16](../decisions.md#decision-16-adopt-language-foundations-and-applied-guidance-as-the-governing-plan). Resolve detailed article splits, final paths, and redirect targets during assigned work; plan approval doesn't start implementation. Phase G remains namespace consolidation and the checkpoint before concrete OOP redistribution. PR #56333's shipped Building software placement isn't reopened.
 - Validate all relative planning-file links/anchors, new numeric task-ID uniqueness, legacy task routing, and the Programming Guide source ledger. Its 82-article count is the 2026-10-16 snapshot, not a current-file count after #56333 and #56923 each retired two Programming Guide sources. Preserve those shipped rows as provenance; recheck remaining sources before future migrations.

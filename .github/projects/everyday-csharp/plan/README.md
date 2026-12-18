@@ -18,9 +18,10 @@ namespace path, shared snippets, and preserved later sources. **H's PR 25 framew
 in [#56923](https://github.com/dotnet/docs/pull/56923) on 2026-11-25: three class foundation
 articles and revised class/object/record introductions, not all of Classes.
 [Phase H](phase-h-classes.md) records exact paths, shared snippets, two retirements, and five
-retained legacy guides. PR 26 / [#56749](https://github.com/dotnet/docs/issues/56749) is the
-next article; Bill deferred its first draft until he prepares a new branch. No article work
-starts in this reconciliation.
+retained legacy guides. PR 26 / [#56749](https://github.com/dotnet/docs/issues/56749) is
+🔄 in review as [#57019](https://github.com/dotnet/docs/pull/57019) (opened 2026-11-25, not
+merged); PR 27 / [#56754](https://github.com/dotnet/docs/issues/56754) is the next planned
+article. No article work starts in this reconciliation.
 The approved roadmap isn't a new delivery commitment, a phase start, or authorization to create
 issues or move content. Preserve the three shipped practical guides without requiring new
 language-foundations homes.
@@ -163,7 +164,7 @@ Historical PR IDs remain stable and aren't sorted numerically.
 |---|---|
 | Completed prerequisite | Phase E expressions/statements/collections/equality and Phase F patterns/practical guides/tutorial are shipped. PR 17 is merged; PR 18's two intended inbound links are present in `types/built-in-types.md` and `null-safety/null-operators.md` (verified 2026-10-29). No foundation tail-work is invented from the old deferred labels. |
 | G: Namespaces — ✅ Shipped | PR 24 / #56771, merged 2026-11-12: canonical depth, retained orientation URL and shared snippet project; later class/OOP sources preserved. Reconciled 2026-11-16. |
-| H: Classes — framework shipped; follow-ons remain | PR 25 framework / #56923 merged 2026-11-25. Continue 26 → 27 → 28 → 29 → 31 → 46; PR 26 / #56749 draft waits for Bill's new branch. Retained-source retirement and applied extracts aren't complete. |
+| H: Classes — framework shipped; follow-ons remain | PR 25 framework / #56923 merged 2026-11-25. Continue 26 → 27 → 28 → 29 → 31 → 46; PR 26 / #56749 🔄 in review as #57019 (opened 2026-11-25, not merged); PR 27 / #56754 is next and assumes #57019 merges. Retained-source retirement and applied extracts aren't complete. |
 | I: Structs | PR 39: class/struct differences and the shared records comparison, after H. |
 | J: Arrays/indexes/ranges | PR 40 → PR 30 concept work → its tutorial if split. Properties already exist from H; defer interface-specific cross-links to K. |
 | K: Interfaces | PR 41: implementation and interface views, after J; finish the shared interface-indexer extract. |

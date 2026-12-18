@@ -54,7 +54,7 @@ advanced routes and conditional article splits stay explicit implementation ques
 | Class members and instances | `programming-guide/classes-and-structs/members.md`; static-class and nested-type introductions | ✅ Shipped at `fundamentals/classes/index.md` in #56923; only `members.md` deleted/redirected, static/nested guides retained |
 | Class accessibility | `programming-guide/classes-and-structs/access-modifiers.md` | ✅ Foundation shipped at `fundamentals/classes/access-modifiers.md` in #56923; source retained with pointer and deeper coverage |
 | Fields and constants | `programming-guide/classes-and-structs/fields.md` + `constants.md` + `how-to-define-constants.md` | ✅ Foundation shipped at `fundamentals/classes/fields-constants.md` in #56923; only the how-to deleted/redirected, fields/constants guides retained |
-| Properties | `programming-guide/classes-and-structs/properties.md` + related | Pull + major revise for everday C# features |
+| Properties | `programming-guide/classes-and-structs/properties.md` + related | 🔄 In review in #57019 (opened 2026-11-25, not merged): proposed **Declare and initialize properties** at `fundamentals/classes/properties.md`; proposes deleting/redirecting eight property sources, with advanced sections moved to `get`/`set`/`abstract`/`interface`/`new` keyword references |
 | Constructors | `programming-guide/classes-and-structs/constructors.md` + related | Pull + add primary constructors |
 | Methods | `programming-guide/classes-and-structs/methods.md` + `methods.md` | Merge mechanics in PR 28; extract API-shape guidance into BS03/BS04 |
 | Polymorphism | Existing `fundamentals/object-oriented/` inheritance/polymorphism material; Programming Guide abstract/sealed and override/new guides | Reconcile actual existing sources in PR 29; extract design choices into BS01/BS05 |
@@ -89,7 +89,31 @@ The legacy access, fields, constants, static-class, and nested-type guides remai
 foundation pointers, their deeper material, and existing snippet consumers. No legacy snippet
 files were deleted by this PR. Their applied/advanced extracts and final retirement routes
 remain subject to BS12 holds. Properties, constructors, methods, inheritance, partial types,
-and extensions remain follow-ons; #56749's first draft waits for Bill's new branch.
+and extensions remain follow-ons; #56749's first draft waited for Bill's new branch (now open
+as #57019, below).
+
+**Properties source proposal, in review 2026-12-18:** [#57019](https://github.com/dotnet/docs/pull/57019),
+opened 2026-11-25, fixes #56749, open head `c786d061f969`. **Not merged; no source below is
+retired yet.** As proposed, it deletes and redirects these `programming-guide/classes-and-structs/`
+sources:
+
+| Source | Proposed redirect |
+|---|---|
+| `properties.md`, `using-properties.md`, `how-to-declare-and-use-read-write-properties.md` | `/dotnet/csharp/fundamentals/classes/properties` |
+| `auto-implemented-properties.md` | `…/fundamentals/classes/properties#declare-an-auto-implemented-property` |
+| `how-to-implement-a-lightweight-class-with-auto-implemented-properties.md` | `…/fundamentals/classes/properties#initialize-a-get-only-property-in-a-constructor` at head `c786d061` (fragment missing); local uncommitted fix retargets to `#choose-when-callers-can-assign-a-value` |
+| `restricting-accessor-accessibility.md` | `…/language-reference/keywords/set#accessor-accessibility` |
+| `how-to-define-abstract-properties.md` | `…/language-reference/keywords/abstract#abstract-properties` |
+| `interface-properties.md` | `…/language-reference/keywords/interface#interface-properties` |
+
+The legacy `snippets/properties/` files and the read/write how-to snippet project are deleted.
+The legacy project file moves to `language-reference/keywords/property-snippets/`, which gains a
+new `Program.cs` for the keyword-reference examples. `object-and-collection-initializers.md`
+is retained but delegates its `required`/`init` teaching to the new article. Several of these
+sources carried BS02/BS03/BS05/BS09 and PR 41 holds. The team accepted their deletion on 2026-12-18
+([Decision 18](decisions.md#decision-18-accept-pr-26-property-source-retirement-and-harvest-from-pinned-history)).
+Later extracts read them from pinned commit `80dc3e6a5a3a8dc9b4e3a4f2ed04ad1f65afef65`; see the
+[inventory](plan/programming-guide-inventory.md#shared-source-retirement-holds).
 
 ## Building software source reconciliation
 

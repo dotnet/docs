@@ -111,7 +111,8 @@ Historical identifiers are retained; their work isn't scheduled twice.
 [#56923](https://github.com/dotnet/docs/pull/56923), not under the historical
 `object-oriented/` destinations below. [Phase H](phase-h-classes.md) records the three new
 `fundamentals/classes/` articles, revised introductions, and two source retirements.
-PR 26-28 and later class follow-ons remain; the OOP index only gains a repaired member link.
+PR 26-28 and later class follow-ons remain (PR 26 is 🔄 in review in #57019, not merged); the
+OOP index only gains a repaired member link.
 
 | Legacy task | Current plan owner |
 |---|---|

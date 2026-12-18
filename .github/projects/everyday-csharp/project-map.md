@@ -80,7 +80,8 @@ material. The Programming Guide is a source to retire incrementally, not a new c
 The construct/design organization and expanded task coverage are **the approved active plan**.
 Exact per-article split boundaries, final paths, and redirect targets are resolved during assigned
 phase work; conditional outputs still require their gap reviews. Phase G's namespace checkpoint
-shipped in #56771; H's first class/record framework shipped in #56923. Further OOP redistribution
+shipped in #56771; H's first class/record framework shipped in #56923, and PR 26's properties
+article is in review in #57019 (not merged). Further OOP redistribution
 remains assigned phase work. The
 [execution sequence](plan/README.md#execution-sequence), after completed G Namespaces, is H Classes → I Structs →
 J Arrays/indexes/ranges → K Interfaces → L Enums → M Delegates/events → N Exceptions →
@@ -92,7 +93,7 @@ Plan approval doesn't supersede #56333's
 shipped placement, turn open work into shipped content, start a phase, or authorize content moves,
 new issues, commits, or pushes.
 
-## Current reconciliation: F/G complete; H framework shipped
+## Current reconciliation: F/G complete; H framework shipped; PR 26 in review
 
 **Classes framework reconciliation, 2026-11-25:**
 [#56923](https://github.com/dotnet/docs/pull/56923), merged 2026-11-25 at
@@ -109,7 +110,20 @@ new articles. This isn't full Phase H completion or the target TOC's complete re
 [Phase H](plan/phase-h-classes.md) and [source reconciliation](content-sources.md#classes-and-records-source-reconciliation)
 record exact shipped titles, paths, and boundaries. Properties (PR 26 / #56749), constructors,
 methods, inheritance, partial types, extensions, and the deeper Structs comparison remain.
-Bill deferred #56749's first draft until he prepares a new branch; this pass updates plans only.
+
+**Properties in review, 2026-12-18:** PR 26 is open as
+[#57019](https://github.com/dotnet/docs/pull/57019) (opened 2026-11-25 from `property-decl-init`,
+fixes #56749, head `c786d061f969`; checks pass, review still required). **It isn't merged; nothing
+here is recorded as shipped.** It proposes **Declare and initialize properties** at
+`fundamentals/classes/properties.md` with its own snippet project, a Classes TOC entry after
+Fields and constants, new property sections in five keyword references, and deletion/redirect of
+eight Programming Guide property sources. Some of those sources were held for BS02/BS03/BS05/BS09
+and PR 41. On 2026-12-18 the team accepted the deletions, with later extracts read from pinned
+commit `80dc3e6a5a3a8dc9b4e3a4f2ed04ad1f65afef65`
+([Decision 18](decisions.md#decision-18-accept-pr-26-property-source-retirement-and-harvest-from-pinned-history);
+see also [Phase H](plan/phase-h-classes.md#as-proposed-in-57019-in-review-not-shipped)).
+The next planned work is PR 27 / [#56754](https://github.com/dotnet/docs/issues/56754), constructors
+and object-initialization mechanics.
 
 **Namespace reconciliation, 2026-11-16:** [#56771](https://github.com/dotnet/docs/pull/56771),
 merged 2026-11-12 at `678c15c744ffe9f18ad6d721a9553635f755db41`, closes #56747 and completes

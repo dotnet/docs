@@ -367,6 +367,19 @@ shipped in #56923 on 2026-11-25. H follow-ons, I-P, and applied R remain open. P
 first draft is deferred until Bill prepares a new branch. No article work starts in this
 tracking reconciliation; the sequence and source-preservation obligations are unchanged.
 
+**Progress reconciled 2026-12-18 (in review, not shipped):** PR 26 / #56749 is open as
+[#57019](https://github.com/dotnet/docs/pull/57019), opened 2026-11-25 from the new
+`property-decl-init` branch, head `c786d061f969`, unmerged. The sequence is unchanged:
+PR 27 / #56754 follows. The PR proposes deleting eight property sources, including
+mixed sources that the Harvesting paragraph below holds for BS02/BS03/BS09 and PR 41.
+This receipt doesn't release those holds or amend this decision; the team must decide
+whether #57019's reference-section relocations and git history are enough preservation,
+or whether the applied sources stay until their extracts land.
+
+**Resolved 2026-12-18:** The team accepted the retirement in
+[Decision 18](#decision-18-accept-pr-26-property-source-retirement-and-harvest-from-pinned-history).
+The Harvesting rule below now has that recorded exception.
+
 **Execution detail:** The [phase index](plan/README.md#execution-sequence) preserves historical
 PR identifiers and distinguishes internal task dependencies from review order. Supporting Q
 work uses its genuine dependencies; optional style/analyzer/console work is not a new priority
@@ -377,12 +390,45 @@ contracts/values/extensions (BS05, BS09, BS10), supplied behavior/sequences (BS0
 lifetime/failure/input (BS07/PR 32, BS08, BS11), and retirement closeout (BS12). BS12 starts
 tracking during foundations, not only in the last batch. Foundation pulls preserve named
 applied extracts until their later batch; no partial extraction authorizes deleting a mixed source.
+(Exception: [Decision 18](#decision-18-accept-pr-26-property-source-retirement-and-harvest-from-pinned-history)
+accepts PR 26's property-source deletions, with extracts taken from pinned git history.)
 Programming Guide remains a source to retire, not a permanent destination.
 
 **Boundary:** Exact conditional article splits and advanced redirect targets remain assigned
 implementation questions, with evidence required before retirement. This decision sequences
 the plan only: no article moves, live navigation changes, new issues, commits, pushes, calendar
 or file-count commitments.
+
+### Decision 18: Accept PR 26 property-source retirement and harvest from pinned history
+
+**Decided:** 2026-12-18, approved by Bill Wagner.
+
+**Context:** PR 26, open as [#57019](https://github.com/dotnet/docs/pull/57019) and not merged,
+deletes and redirects eight Programming Guide property sources. Several of them were held under
+Decision 17 for later applied extracts (BS02, BS03, BS05, BS09) and for the PR 41 interface harvest.
+
+**Choice:** We accept the deletion of all eight sources. Later extracts come from git history
+at one pinned commit instead of from live files:
+
+- **Pinned SHA:** `80dc3e6a5a3a8dc9b4e3a4f2ed04ad1f65afef65` (dotnet/docs `main`, 2026-12-17,
+  "Update package index with latest published versions (#57224)"). It is the merge-base of
+  `property-decl-init` with `upstream/main`, so it's the last `main` commit before the PR's
+  deletions. All the paths below exist there, and none changed on `main` through
+  `2d34b400015c` (checked 2026-12-18).
+- **Pinned paths** (under `docs/csharp/programming-guide/classes-and-structs/`):
+  `properties.md`, `using-properties.md`, `auto-implemented-properties.md`,
+  `how-to-declare-and-use-read-write-properties.md`, `restricting-accessor-accessibility.md`,
+  `how-to-implement-a-lightweight-class-with-auto-implemented-properties.md`,
+  `interface-properties.md`, `how-to-define-abstract-properties.md`, and their snippets
+  `snippets/properties/*` and `snippets/how-to-declare-and-use-read-write-properties/*`.
+- **Retrieve with:** `git show 80dc3e6a5a3a8dc9b4e3a4f2ed04ad1f65afef65:<path>`.
+
+**Consequences:** The shared-source holds on these eight sources are released, but the extract
+work isn't cancelled. BS02/BS03/BS05/BS09 and PR 41 still harvest the same material, citing the
+pinned SHA and path. Material that #57019 moves into the `get`/`set`/`abstract`/`interface`/`new`
+keyword references counts as its retained reference home. This is a scoped exception to Decision 17's
+"no partial extraction authorizes deleting a mixed source"; that rule still applies to every
+other held source.
 
 ## Roadmap instruction: October 2026 planning expansion
 

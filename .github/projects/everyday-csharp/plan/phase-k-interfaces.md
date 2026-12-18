@@ -13,7 +13,11 @@ Harvest:
 - `programming-guide/interfaces/explicit-interface-implementation.md`.
 - `programming-guide/interfaces/how-to-explicitly-implement-interface-members.md`.
 - `programming-guide/interfaces/how-to-explicitly-implement-members-of-two-interfaces.md`.
-- `programming-guide/classes-and-structs/interface-properties.md`.
+- `programming-guide/classes-and-structs/interface-properties.md`. 🔄 In-review #57019 deletes it
+  and moves its content to `language-reference/keywords/interface.md#interface-properties`. The team
+  accepted that in [Decision 18](../decisions.md#decision-18-accept-pr-26-property-source-retirement-and-harvest-from-pinned-history).
+  Harvest from the keyword section and from
+  `git show 80dc3e6a5a3a8dc9b4e3a4f2ed04ad1f65afef65:docs/csharp/programming-guide/classes-and-structs/interface-properties.md`.
 - `programming-guide/indexers/indexers-in-interfaces.md`, coordinated with PR 30.
 - Consuming examples from `programming-guide/generics/generic-interfaces.md`; generic authoring and detailed variance belong in deeper material.
 

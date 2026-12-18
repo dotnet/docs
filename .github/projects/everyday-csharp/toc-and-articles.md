@@ -29,8 +29,13 @@ The following outline shows article coverage in the approved Fundamentals plan, 
 > and constants, between Namespaces and the retained Object-oriented programming node.
 > The target skeleton below isn't a claim that the full Classes regrouping shipped.
 
+> **Properties in review (2026-12-18):** PR 26 is open as
+> [#57019](https://github.com/dotnet/docs/pull/57019), opened 2026-11-25, fixes #56749, head
+> `c786d061f969`. **Not merged.** Row #43 and the target skeleton record its proposed title,
+> path, and retirements as in-review, not shipped. The next planned work is PR 27 / #56754.
+
 **Execution, not a live TOC move:** [Decision 17](decisions.md#decision-17-foundations-first-execution-and-source-harvesting)
-records G Namespaces and H's PR 25 framework as shipped; remaining delivery is H's follow-ons → I Structs → J Arrays/indexes/ranges →
+records G Namespaces and H's PR 25 framework as shipped and PR 26 as in review (#57019); remaining delivery is PR 26's merge, H's follow-ons from PR 27 → I Structs → J Arrays/indexes/ranges →
 K Interfaces → L Enums → M Delegates/events → N Exceptions → O Attributes → P Documentation
 comments, then R's applied harvesting batches. Expressions/statements/patterns are completed
 prerequisites. Q stays dependency-based supporting work. The shipped Build software node stays
@@ -224,8 +229,8 @@ the same retained records article instead of independent guides.
 | 114 | Class members and instances | ✅ Shipped, #56923 | `fundamentals/classes/index.md`; instance/static state, static classes, small nested type, and member routing. Legacy `members.md` deleted/redirected here. |
 | 41 | Class accessibility | ✅ Shipped, #56923 | `fundamentals/classes/access-modifiers.md`; common/default access and containing-type limits. `private protected`, other combinations, and specialized cases link to reference. Legacy access guide retained. |
 | 42 | Fields and constants | ✅ Shipped, #56923 | `fundamentals/classes/fields-constants.md`; initialization, default values, `readonly`, `const`, and `static readonly`. Only constants how-to retired; fields/constants guides retained. Backing-field attributes remain follow-on coverage. |
-| 43 | Properties | 📥 Pull; #56749 draft deferred | Auto-properties (C# 3), initializers (C# 6), getter-only (C# 6), init-only (C# 9), required (C# 11), `field` keyword (C# 14), expression-bodied, separate accessibility (C# 2). Bill prepares a new branch before the first draft. |
-| 44 | Constructors | 📥 Pull | Instance, static, primary (C# 12) |
+| 43 | Properties | 🔄 In review, [#57019](https://github.com/dotnet/docs/pull/57019) (opened 2026-11-25; not merged) | Proposed `fundamentals/classes/properties.md`, titled **Declare and initialize properties**, with its own `classes/snippets/properties/` project. Covers auto-properties (C# 3), initializers (C# 6), getter-only (C# 6), init-only (C# 9), required (C# 11), `field` keyword (C# 14), an expression-bodied computed property, and separate accessibility (C# 2). Proposes retiring 8 Programming Guide property sources, which the team accepted in Decision 18 (2026-12-18); see [Phase H](plan/phase-h-classes.md#as-proposed-in-57019-in-review-not-shipped) for remaining drift. |
+| 44 | Constructors | 📥 Pull; next, PR 27 / #56754 | Instance, static, primary (C# 12) |
 | 45 | Methods | 📥 Pull | Named/optional args (C# 4), non-trailing named (C# 7.2), expression-bodied (C# 6+), `ref`/`out`, `params` → `params` collections (C# 13), out variables (C# 7) |
 | 47 | Inheritance and polymorphism | 🟡 Merge | Reconcile existing Inheritance and Polymorphism articles; `virtual`/`override`/`new`, `sealed`, covariant returns (C# 9), `abstract`/`base`. |
 | 50 | Extensions | 📝 New | C# 14 syntax, extension properties; note legacy `this` syntax |
@@ -317,11 +322,12 @@ the same retained records article instead of independent guides.
 | Approved architecture and task coverage | Decision 16, 2026-10-29 | Language foundations plus applied guidance; detailed splits/paths remain phase work, with concrete OOP redistribution after the Phase G checkpoint; no implementation started by approval |
 | Phase F complete | PRs 19-23, all merged | Pattern section, deconstruction, two pattern tutorials, four Build software guides, and the badge-label tutorial; see the [merge evidence](plan/phase-f-patterns-functional.md) |
 | Phase G complete | PR 24 / #56771, merged 2026-11-12 | Two-level namespace path, shared snippets, depth links and five retargeted legacy redirects; [reconciled 2026-11-16](plan/phase-g-namespaces-oop.md) |
-| Phase H framework shipped | PR 25 / #56923, merged 2026-11-25 | Three class foundation articles and revised class/object/record introductions; two source retirements, five legacy guides retained. PR 26 / #56749 and later H tasks remain. |
+| Phase H framework shipped | PR 25 / #56923, merged 2026-11-25 | Three class foundation articles and revised class/object/record introductions; two source retirements, five legacy guides retained. |
+| Phase H properties in review | PR 26 / #57019, opened 2026-11-25, not merged | Proposed Declare and initialize properties article plus 8 proposed Programming Guide retirements, accepted by the team in Decision 18 with extracts read from pinned history. PR 27 / #56754 is next; later H tasks remain. |
 | Former October completion target | #55930 / PR 23 | Delivered in #56528 on 2026-10-29; no next phase scheduled by this reconciliation |
 | Standard-aligned expansion | Remaining H follow-ons through P | Classes framework shipped, not the complete section; reuse current introductions and deeper reference |
 | Applied guidance and retirement | BS01-BS12 | Future backlog; BS12 isn't an article and BS11 may merge into existing coverage |
-| Programming Guide ledger | 82 articles at the 2026-10-16 snapshot | Two retirements in #56333 and two in #56923; five other PR 25 sources retained after foundation coverage. Remaining holds/dispositions stay open. |
+| Programming Guide ledger | 82 articles at the 2026-10-16 snapshot | Two retirements in #56333 and two in #56923; five other PR 25 sources retained after foundation coverage. Eight more are proposed in open #57019, not yet retired. Remaining holds/dispositions stay open. |
 
 The old ~93-article estimate is retired rather than presented as a current census. Some rows are
 retained introductions, some are planned merges/extracts, and some are conditional new articles;
@@ -641,7 +647,8 @@ review justifies separate articles. Never publish those nodes before real conten
       # SHIPPED: #56923; fields/constants legacy guides retained.
       href: fundamentals/classes/fields-constants.md
     - name: Properties
-      # PLANNED: PR 26 / #56749; draft waits for Bill's new branch.
+      # IN REVIEW: PR 26 / #57019 (opened 2026-11-25, not merged) proposes the
+      # TOC name "Declare and initialize properties" after Fields and constants.
       href: fundamentals/classes/properties.md
     - name: Constructors
       href: fundamentals/classes/constructors.md

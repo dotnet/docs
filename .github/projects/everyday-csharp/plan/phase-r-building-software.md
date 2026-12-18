@@ -303,6 +303,17 @@ This is a tracking/redistribution task, not a new Fundamentals article.
   The access/fields/constants/static/nested guides retain deeper content and gain foundation
   pointers. Their useful applied extracts and advanced retirement routes remain held;
   PR 25's shipped framework doesn't complete BS01/BS03/BS09 or BS12.
+- **Properties proposal, in review 2026-12-18:** open #57019 (opened 2026-11-25, not merged)
+  deletes eight property sources: properties, using-properties, restricting-accessor,
+  auto-implemented, read/write, lightweight-class, interface-properties, and abstract-property.
+  Several were held for BS02/BS03/BS05/BS09. Advanced material moves into the
+  `get`/`set`/`abstract`/`interface`/`new` keyword references. ✅ **Resolved:** the team accepted
+  the retirement in
+  [Decision 18](../decisions.md#decision-18-accept-pr-26-property-source-retirement-and-harvest-from-pinned-history).
+  BS02, BS03, BS05, BS09, and PR 41 harvest these sources with
+  `git show 80dc3e6a5a3a8dc9b4e3a4f2ed04ad1f65afef65:docs/csharp/programming-guide/classes-and-structs/<file>`.
+  Record that SHA and path as provenance in each extract. This scoped exception doesn't relax the
+  rule below for any other source.
 - Don't delete entire mixed articles after copying only their introductory paragraphs. Record each extract, remaining destination, snippets, redirect, TOC removal, and inbound-link repair.
 - Advanced generic authoring/variance, runtime behavior, custom delegate/multicast rules, custom events, and compatibility/versioning are not Building software beginner articles just because they live in Programming Guide.
 - Propose named advanced/reference homes before retiring retained material. No indefinite new Programming Guide destinations are introduced.

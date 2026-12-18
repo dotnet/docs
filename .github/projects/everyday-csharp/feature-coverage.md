@@ -35,9 +35,14 @@ class/object/record introductions. H follow-ons, I-P, and applied R remain open.
 [Phase H receipt](plan/phase-h-classes.md) distinguishes shipped beginner coverage from
 reference pointers and retained sources; no complete Classes-section delivery is implied.
 
+**Properties, in review 2026-12-18:** [#57019](https://github.com/dotnet/docs/pull/57019),
+opened 2026-11-25 and not merged, proposes **Declare and initialize properties** for PR 26.
+Rows marked 🔄 record proposed coverage only. They become shipped when the PR merges and is
+re-verified. Backing-field attributes aren't in the proposal.
+
 | Feature | Version | Planned or shipped location (see status) |
 |---|---|---|
-| `field` keyword (field-backed properties) | C# 14 | Classes > Properties (PR 26); API choices in BS03 |
+| `field` keyword (field-backed properties) | C# 14 | Classes > Properties (PR 26); 🔄 proposed in #57019 (in review, not merged) with a field-backed property and `value`; API choices in BS03 |
 | Extensions (new syntax) | C# 14 | Classes > Extensions (PR 46); extension/wrapper choices in BS10 |
 | `params` collections | C# 13 | Classes > Methods (PR 28) |
 | Collection expressions | C# 12 | Type system > Generics |
@@ -45,14 +50,14 @@ reference pointers and retained sources; no complete Classes-section delivery is
 | Raw string literals | C# 11 | Strings > Raw string literals |
 | List patterns | C# 11 | Pattern matching > List and slice patterns; shipped in #56113 |
 | File-local types | C# 11 | Program structure (in context of top-level statements) |
-| Required members | C# 11 | #56923 explains `required` on the retained records example; full property/initialization mechanics remain PR 26-27, with initialization choices in BS02 |
+| Required members | C# 11 | #56923 explains `required` on the retained records example; full property/initialization mechanics remain PR 26-27 (🔄 PR 26 proposes `required`, CS9035, `SetsRequiredMembers`, and required-vs-validation in #57019, in review), with initialization choices in BS02 |
 | Auto-default structs | C# 11 | Structs (PR 39); retained Type system introduction URL |
 | Record structs | C# 10 | Structs (PR 39): differences from record classes in retained `types/records.md` |
 | Global using directives | C# 10 | Namespaces > Organize types with namespaces; project-wide versus regular file/namespace-body imports and SDK implicit usings, shipped in #56771 |
 | File-scoped namespaces | C# 10 | Namespaces > Organize types with namespaces; preferred common layout, equivalent block form and repeated declarations across files, shipped in #56771; short Program structure introduction retained |
 | Parameterless struct constructors | C# 10 | Structs (PR 39) |
 | Records and `with` expressions | C# 9 | Record-class depth shipped in #56923 at retained `fundamentals/types/records.md`: reference assignment, value equality, shallow `with` copies, and shared array state. Compact class/struct comparison retained; deeper comparison remains PR 39. |
-| Init-only setters | C# 9 | #56923 explains positional record-class defaults and why init-only access doesn't imply deep immutability; full property mechanics remain PR 26 |
+| Init-only setters | C# 9 | #56923 explains positional record-class defaults and why init-only access doesn't imply deep immutability; full property mechanics remain PR 26 (🔄 `init` versus get-only plus constructor proposed in #57019, in review) |
 | Top-level statements | C# 9 | Program structure |
 | Pattern matching (relational, combinator, parenthesized, type) | C# 9 | Pattern matching; type patterns shipped in #55966, relational/logical/parenthesized in #56113 |
 | Native sized integers (`nint`) | C# 9 | Type system > Built-in types (mention) |
@@ -65,7 +70,7 @@ reference pointers and retained sources; no complete Classes-section delivery is
 | Static local functions | C# 8 | Building software > Local functions: explicit inputs vs. captured context; shipped in #56333 |
 | Readonly members | C# 8 | Structs (PR 39) |
 | Tuple comparison `==` and `!=` | C# 7.3 | Type system > Tuples |
-| Attributes on backing fields | C# 7.3 | Remaining property/attribute coverage (PR 26/35); not taught by #56923's fields/constants foundation |
+| Attributes on backing fields | C# 7.3 | Remaining property/attribute coverage (PR 26/35); not taught by #56923's fields/constants foundation, and not taught by in-review #57019 either |
 | Non-trailing named arguments | C# 7.2 | Classes > Methods (PR 28) |
 | `private protected` accessibility | C# 7.2 | Class accessibility shipped in #56923 at `fundamentals/classes/access-modifiers.md`; combined modifiers are reference pointers, not a full worked lesson |
 | Digit separator after base specifier | C# 7.2 | Type system > Built-in types |
@@ -78,10 +83,10 @@ reference pointers and retained sources; no complete Classes-section delivery is
 | Deconstruction | C# 7 | Pattern matching > Deconstruct tuples and other types; shipped in #56286 |
 | Discards | C# 7 | Pattern matching > Discards and the discard pattern; moved/reworked in #55966 |
 | Local functions | C# 7 | Building software > Local functions: member-local helpers, parameters/capture, recursion, comparison with lambdas and type-level methods; shipped in #56333 |
-| Expression-bodied members (more) | C# 7 | Classes > Methods/properties (PR 26/28) |
-| Auto-property initializers | C# 6 | Classes > Properties (PR 26) |
-| Getter-only property defaults | C# 6 | Classes > Properties (PR 26) |
-| Expression-bodied members | C# 6 | Classes > Methods/properties (PR 26/28) |
+| Expression-bodied members (more) | C# 7 | Classes > Methods/properties (PR 26/28); in-review #57019 shows only an expression-bodied computed property |
+| Auto-property initializers | C# 6 | Classes > Properties (PR 26); 🔄 proposed in #57019 (in review) |
+| Getter-only property defaults | C# 6 | Classes > Properties (PR 26); 🔄 proposed in #57019 (in review) |
+| Expression-bodied members | C# 6 | Classes > Methods/properties (PR 26/28); in-review #57019 shows only an expression-bodied computed property |
 | Null propagator `?.` and `?[` | C# 6 | Null safety > Null operators |
 | String interpolation | C# 6 | Strings > Interpolation |
 | `nameof` operator | C# 6 | Strings > nameof |
@@ -92,18 +97,18 @@ reference pointers and retained sources; no complete Classes-section delivery is
 | Co-/contra-variance for generic delegates and interfaces | C# 4 | Type system > Generics |
 | Implicitly typed local variables (`var`) | C# 3 | Type system > Built-in types |
 | Object and collection initializers | C# 3 | Classes > Constructors (PR 27) / collections; choices in BS02/BS06 |
-| Auto-implemented properties | C# 3 | Classes > Properties (PR 26) |
+| Auto-implemented properties | C# 3 | Classes > Properties (PR 26); 🔄 proposed in #57019 (in review) |
 | Lambda expressions | C# 3 | Delegates introduction (PR 43), existing URL retained; Building software > Lambda expressions adds parameter/body forms, capture, and inline vs. named behavior; shipped in #56333 |
 | LINQ query expressions | C# 3 | Statements > LINQ |
 | Generics | C# 2 | Type system > Generics |
 | Iterators (`yield`) | C# 2 | Building software > Iterators: synchronous `yield return`/`yield break`, `foreach`, deferred production, iterator vs. completed collection or ordinary loop; shipped in #56333 |
 | Nullable value types | C# 2 | Null safety > Nullable value types |
-| Getter/setter separate accessibility | C# 2 | Classes > Properties (PR 26) |
+| Getter/setter separate accessibility | C# 2 | Classes > Properties (PR 26); 🔄 `private set` proposed in #57019 (in review), with the full accessor-accessibility rules moved to the `set` keyword reference |
 | Static classes | C# 2 | Shipped in #56923 at `fundamentals/classes/index.md#static-classes`; short class introduction URL retained, specialized legacy static-class guide retained with pointer |
 | Covariance and contravariance | C# 2 | Type system > Generics |
 | Classes, Structs, Enums, Interfaces | C# 1 | Explicit phases H/I/K/L; retain current introduction URLs and early type-system links |
 | Events | C# 1 | Delegates > Events (PR 44); notification choices in BS04 |
-| Properties, Indexers | C# 1 | Classes > Properties (PR 26); Arrays/indexes/ranges > Indexers (PR 30) |
+| Properties, Indexers | C# 1 | Classes > Properties (PR 26; 🔄 in review in #57019); Arrays/indexes/ranges > Indexers (PR 30) |
 | Reference parameters (`ref`/`out`) | C# 1 | Classes > Methods (PR 28) |
 | `params` arrays | C# 1 | Classes > Methods (PR 28) |
 | Expressions | C# 1 | Expressions and operators |

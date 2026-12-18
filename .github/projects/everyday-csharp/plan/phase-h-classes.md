@@ -1,4 +1,4 @@
-> Part of the [Everyday C# plan](README.md). PR 25's framework shipped; follow-ons remain backlog.
+> Part of the [Everyday C# plan](README.md). PR 25's framework shipped; PR 26 is in review in #57019; later follow-ons remain backlog.
 
 ## Phase H: Classes (§15)
 
@@ -63,12 +63,68 @@ deeper paired struct semantics and cross-links. PR 26/27/29 mechanics remain fol
 
 ### PR 26 — Properties
 
-**Next article, not started here:** [#56749](https://github.com/dotnet/docs/issues/56749).
+**🔄 In review:** [#57019](https://github.com/dotnet/docs/pull/57019) "Add property information
+in classes", opened 2026-11-25 from `property-decl-init` against `main`, fixes
+[#56749](https://github.com/dotnet/docs/issues/56749). **Not merged.** Reconciled 2026-12-18
+against open head `c786d061f969896aae0a6d3de328c8d35f5bda55`; all reported checks pass,
+review decision is still required. The plan bullets below are unchanged; the receipt after them
+records the *proposed* shape. Re-verify it at merge, because the PR can still change.
 
 - Harvest `programming-guide/classes-and-structs/{properties,auto-implemented-properties,using-properties,restricting-accessor-accessibility}.md` and `how-to-declare-and-use-read-write-properties.md`.
 - Proposed output: `fundamentals/classes/properties.md`. Cover accessors, auto/computed/field-backed properties, `init`, `required`, and accessor accessibility using released syntax.
 - Extract state validation, computed versus stored values, and mutation choices into BS03; don't conflate `required` with non-null validation or shallow readonly access with deep immutability.
 - Done when one teaching article owns the mechanics and examples show initialization and subsequent mutation separately. Ref-return and interop details go to existing reference/advanced homes.
+
+#### As proposed in #57019 (in review, not shipped)
+
+- New article: **Declare and initialize properties** (H1 and TOC name; planned row name was
+  **Properties**) at the planned path `fundamentals/classes/properties.md`, `ai-usage: ai-assisted`.
+  Sections cover auto-implemented properties and initializers, `+=` mutation, field-backed
+  properties with `field` (C# 14) and `value`, a computed expression-bodied property, `private set`,
+  `init` versus get-only plus constructor, `required` with an isolated CS9035 example and
+  `[SetsRequiredMembers]`, `required` versus null/runtime validation, and a "Which one should I use?"
+  summary. Initialization and later mutation are shown separately.
+- New snippet project `fundamentals/classes/snippets/properties/` (`Properties.csproj`, `net11.0`,
+  nullable/implicit usings, `Program.cs`, and `expected-errors/{MissingRequired,RequiredMembers}.cs`
+  selected by an `Example` property). This is a separate project, not the shared
+  `classes/snippets/index/` project PR 25 used. `RequiredMembers.cs` isn't referenced by any article.
+- Live TOC (proposed): **Declare and initialize properties** is added to the Classes node after
+  Fields and constants. The legacy Programming Guide **Properties** node (7 entries) and
+  "How to define abstract properties" are removed.
+- Proposed retirements (8 Programming Guide sources, all with redirects): `properties.md`,
+  `using-properties.md`, `auto-implemented-properties.md`, and
+  `how-to-declare-and-use-read-write-properties.md` → the new article (auto-implemented to
+  `#declare-an-auto-implemented-property`); `restricting-accessor-accessibility.md` →
+  `language-reference/keywords/set#accessor-accessibility`; `how-to-define-abstract-properties.md` →
+  `keywords/abstract#abstract-properties`; `interface-properties.md` →
+  `keywords/interface#interface-properties`; the lightweight-class how-to →
+  `properties#initialize-a-get-only-property-in-a-constructor`. That fragment doesn't exist at
+  head `c786d061`; a local, uncommitted fix on `property-decl-init` retargets it to
+  `properties#choose-when-callers-can-assign-a-value`. The older `/docs/csharp/properties.md` redirect is retargeted to avoid a chain.
+  Legacy `snippets/properties/` and `snippets/how-to-declare-and-use-read-write-properties/` are
+  deleted; the legacy project file moves to `language-reference/keywords/property-snippets/`.
+- Advanced material moves to new reference sections: `get.md` (properties and reference arguments,
+  cached values, factory methods with get-only properties), `set.md` (accessor accessibility),
+  `abstract.md` (abstract properties), `interface.md` (interface properties), and
+  `new-modifier.md` (hidden properties).
+- `object-and-collection-initializers.md` (a PR 27/BS02/BS06 shared source) is retained but its
+  `required`/`init` sections now delegate to the new article; it also gets snippet-ID fixes.
+- Inbound links across Fundamentals, Language Reference, compiler messages, `misc/`,
+  code-analysis rules, serialization, tour, and what's-new are retargeted; all new fragments
+  resolve except the lightweight-class redirect noted above (fix prepared, not yet pushed).
+- **Resolved 2026-12-18:** the team accepted deleting the BS02/BS03/BS05/BS09/PR 41-held sources
+  ([Decision 18](../decisions.md#decision-18-accept-pr-26-property-source-retirement-and-harvest-from-pinned-history)).
+  Later extracts come from pinned commit `80dc3e6a5a3a8dc9b4e3a4f2ed04ad1f65afef65`.
+- Remaining drift, recorded as findings rather than plan edits: early consolidation of PR 41's
+  `interface-properties.md` and PR 29's abstract-property material into keyword reference;
+  PR 27-owned initializer edits; the title change; and the orphan `RequiredMembers.cs`. See the
+  [Shared-source holds](programming-guide-inventory.md#shared-source-retirement-holds) and
+  [BS12](phase-r-building-software.md#bs12--programming-guide-retirement-and-preservation-ledger).
+
+**Next after PR 26:** PR 27 / [#56754](https://github.com/dotnet/docs/issues/56754)
+"Consolidate constructors and object-initialization mechanics". Branch from `main` and assume
+#57019 merges; because #57019 already edits `object-and-collection-initializers.md`, PR 27 must
+build on that version.
 
 ### PR 27 — Constructors and initialization mechanics
 

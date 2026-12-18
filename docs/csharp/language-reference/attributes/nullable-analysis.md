@@ -1,7 +1,7 @@
 ---
 title: "Attributes interpreted by the compiler: Nullable static analysis"
 description: Learn about attributes interpreted by the compiler to provide better static analysis for nullable and non-nullable reference types.
-ms.date: 01/14/2026
+ms.date: 12/18/2026
 ---
 # Attributes for null-state static analysis interpreted by the C# compiler
 

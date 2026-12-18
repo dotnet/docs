@@ -204,7 +204,7 @@ The <xref:System.Diagnostics.CodeAnalysis.MemberNotNullWhenAttribute> has a `boo
 
 ## Stop nullable analysis when called method throws
 
-Some methods, typically exception helpers, or other utility methods, always exit by throwing an exception. Or, a helper throws an exception based on the value of a Boolean argument.
+Some methods, typically exception helpers, or other utility methods, always exit by throwing an exception. Or, a helper throws an exception based on the value of a `bool` argument.
 
 In the first case, add the <xref:System.Diagnostics.CodeAnalysis.DoesNotReturnAttribute> attribute to the method declaration. The compiler's *null-state* analysis doesn't check any code in a method that follows a call to a method annotated with `DoesNotReturn`. Consider this method:
 
@@ -212,7 +212,7 @@ In the first case, add the <xref:System.Diagnostics.CodeAnalysis.DoesNotReturnAt
 
 The compiler doesn't issue any warnings after the call to `FailFast`.
 
-In the second case, add the <xref:System.Diagnostics.CodeAnalysis.DoesNotReturnIfAttribute?displayProperty=nameWithType> attribute to a Boolean parameter of the method. You can modify the previous example as follows:
+In the second case, add the <xref:System.Diagnostics.CodeAnalysis.DoesNotReturnIfAttribute?displayProperty=nameWithType> attribute to a `bool` parameter of the method. You can modify the previous example as follows:
 
 :::code language="csharp" source="snippets/NullableAttributes.cs" ID="DoesNotReturnIf":::
 

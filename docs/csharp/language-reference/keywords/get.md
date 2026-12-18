@@ -70,7 +70,7 @@ A factory method can call a private constructor to initialize get-only auto-impl
 
 :::code language="csharp" source="property-snippets/Program.cs" id="FactoryUsage":::
 
-A get-only property prevents assignment after construction, but doesn't freeze an object referenced by the property. A private setter permits changes within the containing type after construction. For a comparison with `init`, see [Declare and initialize properties](../../fundamentals/classes/properties.md#initialize-a-get-only-property-in-a-constructor).
+A get-only property prevents assignment after construction, but doesn't freeze an object referenced by the property. A private setter permits changes within the containing type after construction.
 
 ## C# Language Specification
 

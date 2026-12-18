@@ -86,7 +86,7 @@ Object initializers let callers supply member values without making each value a
 
 ## Object initializers with the `init` accessor
 
-For an init-only property, use an object initializer to supply the value. See [Allow initialization with init](../../fundamentals/classes/properties.md#allow-initialization-with-init) for declarations and examples that distinguish initialization from later assignment.
+For an init-only property, use an object initializer to supply the value. See [Require an initial assignment](../../fundamentals/classes/properties.md#require-an-initial-assignment) for declarations and examples that distinguish initialization from later assignment.
 
 An init-only property restricts reassignment of the property, not changes to an object the property references. The following section shows how an initializer can update an existing nested object.
 

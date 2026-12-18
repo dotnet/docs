@@ -202,8 +202,8 @@ It can also be useful when a constructor contains complex initialization logic, 
 
 The <xref:System.Diagnostics.CodeAnalysis.MemberNotNullWhenAttribute> has a `bool` argument. Use `MemberNotNullWhen` in situations where your helper method returns a `bool` indicating whether your helper method initialized fields.
 
-- [MemberNotNull](xref:System.Diagnostics.CodeAnalysis.MemberNotNull): The specified members aren't null when the method or property returns.
-- [MemberNotNullWhen](xref:System.Diagnostics.CodeAnalysis.MemberNotNullWhen): The specified members aren't null when the method or property returns the specified `bool` value.
+- [MemberNotNull](xref:System.Diagnostics.CodeAnalysis.MemberNotNullAttribute): The specified members aren't null when the method or property returns.
+- [MemberNotNullWhen](xref:System.Diagnostics.CodeAnalysis.MemberNotNullWhenAttribute): The specified members aren't null when the method or property returns the specified `bool` value.
 
 ## Stop nullable analysis when called method throws
 

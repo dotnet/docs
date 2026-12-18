@@ -1,7 +1,7 @@
 ---
 title: dotnet run command
 description: The dotnet run command provides a convenient option to run your application from the source code.
-ms.date: 09/04/2026
+ms.date: 12/18/2026
 ai-usage: ai-assisted
 ---
 # dotnet run
@@ -33,6 +33,8 @@ dotnet run -h|--help
 ## Description
 
 The `dotnet run` command provides a convenient option to run your application from the source code with one command. It's useful for fast iterative development from the command line. The command depends on the [`dotnet build`](dotnet-build.md) command to build the code. Any requirements for the build apply to `dotnet run` as well.
+
+Starting with the .NET 10 SDK, `dotnet run` also supports [file-based apps](../sdk/file-based-apps.md). File-based apps enable Native AOT by default, which can cause `NETSDK1207` when the target framework doesn't support Native AOT. To resolve this error, see [Native AOT publishing for file-based apps](../sdk/file-based-apps.md#native-aot-publishing).
 
 Output files are written into the default location, which is `bin/<configuration>/<target>`. For example if you have a `netcoreapp2.1` application and you run `dotnet run`, the output is placed in `bin/Debug/netcoreapp2.1`. Files are overwritten as needed. Temporary files are placed in the `obj` directory.
 

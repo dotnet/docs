@@ -49,17 +49,17 @@ An interface declaration can contain the following members:
 
 An interface property with semicolon accessors specifies which operations an implementing type must provide. Unlike an auto-implemented class property, the declaration doesn't create a backing field. The contract can require `get`, `set`, or `init` accessors, or a supported combination.
 
-:::code language="csharp" source="snippets/properties/Program.cs" id="Interface":::
+:::code language="csharp" source="property-snippets/Program.cs" id="Interface":::
 
 `IName` requires a public getter. `NamedItem` supplies that getter and adds a private setter for its own use.
 
 When two interfaces declare compatible properties with the same name, one public property can implement both contracts. To supply different behavior for each interface, use [explicit interface implementations](../../programming-guide/interfaces/explicit-interface-implementation.md):
 
-:::code language="csharp" source="snippets/properties/Program.cs" id="ExplicitInterface":::
+:::code language="csharp" source="property-snippets/Program.cs" id="ExplicitInterface":::
 
 Access each explicit implementation through its interface type:
 
-:::code language="csharp" source="snippets/properties/Program.cs" id="InterfaceUsage":::
+:::code language="csharp" source="property-snippets/Program.cs" id="InterfaceUsage":::
 
 An interface can also supply a default property implementation, but it can't store per-instance data in an instance field or auto-implemented property. A default accessor can compute a result from other members.
 

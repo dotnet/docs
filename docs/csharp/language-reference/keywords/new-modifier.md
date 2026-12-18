@@ -52,11 +52,11 @@ The keyword new is required on 'MyDerivedC.x' because it hides inherited member 
 
 A property declared with `new` is distinct from the inherited property with the same name. The compile-time type of the expression determines which property a caller accesses:
 
-:::code language="csharp" source="snippets/properties/Program.cs" id="Hiding":::
+:::code language="csharp" source="property-snippets/Program.cs" id="Hiding":::
 
 To access the hidden base property, cast the reference to the base type:
 
-:::code language="csharp" source="snippets/properties/Program.cs" id="HidingUsage":::
+:::code language="csharp" source="property-snippets/Program.cs" id="HidingUsage":::
 
 The public derived property has a private setter. Assigning `derived.Name` from outside `DerivedItem` is an error, even though the base property has a public setter. To assign the base property explicitly, use `((BaseItem)derived).Name = "Updated";`. For the interaction between member lookup and restricted accessors, see [Accessor accessibility](set.md#accessor-accessibility).
 

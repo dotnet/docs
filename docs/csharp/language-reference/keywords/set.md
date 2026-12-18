@@ -40,17 +40,17 @@ An accessor normally has the accessibility of its property or indexer. To restri
 
 When you override a property or indexer, match the accessibility required by the base declaration. The overridden accessors must also be accessible to the derived class. This example preserves the `protected set` accessor:
 
-:::code language="csharp" source="snippets/properties/Program.cs" id="Override":::
+:::code language="csharp" source="property-snippets/Program.cs" id="Override":::
 
 The inherited `Update` method invokes the overridden setter:
 
-:::code language="csharp" source="snippets/properties/Program.cs" id="OverrideUsage":::
+:::code language="csharp" source="property-snippets/Program.cs" id="OverrideUsage":::
 
 For a `protected internal` member declared in another assembly, the override uses `protected`; see [`protected internal`](protected-internal.md).
 
 An accessor that implicitly implements an interface member must be public. If the interface requires only `get`, the implementing property can add a restricted setter:
 
-:::code language="csharp" source="snippets/properties/Program.cs" id="Interface":::
+:::code language="csharp" source="property-snippets/Program.cs" id="Interface":::
 
 An explicit interface implementation has no access modifiers on either the property or its accessors. See [Interface properties](interface.md#interface-properties).
 

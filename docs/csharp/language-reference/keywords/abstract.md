@@ -99,15 +99,15 @@ The `Shape` class is declared `abstract`, which means you can't instantiate it d
 
 An abstract property declares the accessors that a derived class must implement. Put `abstract` on the property declaration, not on individual accessors. Semicolon accessors declare the contract rather than an auto-implemented property with storage:
 
-:::code language="csharp" source="snippets/properties/Program.cs" id="Abstract":::
+:::code language="csharp" source="property-snippets/Program.cs" id="Abstract":::
 
 `Shape.Area` requires a getter. `Square` supplies the implementation with `override`, so a caller can read the area through a `Shape` reference:
 
-:::code language="csharp" source="snippets/properties/Program.cs" id="AbstractUsage":::
+:::code language="csharp" source="property-snippets/Program.cs" id="AbstractUsage":::
 
 An abstract property can also declare a setter. Each non-abstract derived class must implement all inherited abstract accessors. The following override converts between meters and centimeters through its `get` and `set` accessors:
 
-:::code language="csharp" source="snippets/properties/Program.cs" id="AbstractGetSet":::
+:::code language="csharp" source="property-snippets/Program.cs" id="AbstractGetSet":::
 
 ## C# Language Specification
 

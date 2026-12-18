@@ -46,17 +46,17 @@ A property that returns a value isn't a variable that you can pass as a [`ref`](
 
 For an expensive calculation, a getter can store the result in a private field and reuse it. This technique is *lazy evaluation*: the calculation runs when the value is first requested rather than when the object is created. Keep other property reads free of observable state changes.
 
-:::code language="csharp" source="snippets/properties/Program.cs" id="FixedCache":::
+:::code language="csharp" source="property-snippets/Program.cs" id="FixedCache":::
 
 The [`??=` operator](../operators/null-coalescing-operator.md) assigns the result only when `_fullName` is `null`. The input strings have `init` accessors, so callers can't reassign them after initialization.
 
 If the inputs can change, invalidate the cached result in every setter that changes an input:
 
-:::code language="csharp" source="snippets/properties/Program.cs" id="MutableCache":::
+:::code language="csharp" source="property-snippets/Program.cs" id="MutableCache":::
 
 The next read recalculates the result after either name changes:
 
-:::code language="csharp" source="snippets/properties/Program.cs" id="CacheUsage":::
+:::code language="csharp" source="property-snippets/Program.cs" id="CacheUsage":::
 
 These examples assume access from one thread at a time. For coordinated initialization across threads, consider <xref:System.Lazy`1>.
 
@@ -64,11 +64,11 @@ These examples assume access from one thread at a time. For coordinated initiali
 
 A factory method can call a private constructor to initialize get-only auto-implemented properties:
 
-:::code language="csharp" source="snippets/properties/Program.cs" id="Factory":::
+:::code language="csharp" source="property-snippets/Program.cs" id="Factory":::
 
 `Text` stores a value for each instance. `Count` is a static property shared by the type, and its private setter lets the constructor update the count:
 
-:::code language="csharp" source="snippets/properties/Program.cs" id="FactoryUsage":::
+:::code language="csharp" source="property-snippets/Program.cs" id="FactoryUsage":::
 
 A get-only property prevents assignment after construction, but doesn't freeze an object referenced by the property. A private setter permits changes within the containing type after construction. For a comparison with `init`, see [Declare and initialize properties](../../fundamentals/classes/properties.md#initialize-a-get-only-property-in-a-constructor).
 

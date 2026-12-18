@@ -56,9 +56,6 @@ dotnet build -c Release --no-restore
 dotnet publish -c Release --no-build --no-restore
 ```
 
-> [!NOTE]
-> Self-contained apps don't currently work with separate build and publish steps. When `PublishSelfContained` is `true`, `dotnet publish --no-build` succeeds, but the published app doesn't start. For more information, see [dotnet/sdk#57491](https://github.com/dotnet/sdk/issues/57491). Until that issue is fixed, publish self-contained apps without `--no-build`.
-
 ## See also
 
 - [dotnet publish](../dotnet-publish.md)

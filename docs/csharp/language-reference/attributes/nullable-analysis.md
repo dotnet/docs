@@ -202,7 +202,7 @@ It can also be useful when a constructor contains complex initialization logic, 
 
 The <xref:System.Diagnostics.CodeAnalysis.MemberNotNullWhenAttribute> has a `bool` argument. Use `MemberNotNullWhen` in situations where your helper method returns a `bool` indicating whether your helper method initialized fields.
 
-## Stop nullable analysis when called method throws
+## Unreachable code: `DoesNotReturn` and `DoesNotReturnIf`
 
 Some methods, typically exception helpers, or other utility methods, always exit by throwing an exception. Or, a helper throws an exception based on the value of a Boolean argument.
 

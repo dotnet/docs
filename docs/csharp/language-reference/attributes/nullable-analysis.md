@@ -64,7 +64,7 @@ The preceding example demonstrates what to look for when adding the `AllowNull` 
 1. The general contract for that variable is that it shouldn't be `null`, so you want a non-nullable reference type.
 1. There are scenarios for a caller to pass `null` as the argument, though they aren't the most common usage.
 
-Most often you need this attribute for properties, or `in`, `out`, and `ref` arguments. The `AllowNull` attribute is the best choice when a variable is typically non-null, but you need to allow `null` as a precondition.
+Most often you need this attribute for properties and `ref` arguments. The `AllowNull` attribute is the best choice when a variable is typically non-null, but you need to allow `null` as a precondition.
 
 > [!NOTE]
 > The `AllowNull` attribute does not allow null values to be passed to non-nullable value types.
@@ -111,7 +111,7 @@ The method returns `null` when the sought item isn't found. You can clarify that
 
 :::code language="csharp" source="snippets/NullableAttributes.cs" ID="FindMethodMaybeNull" :::
 
-The preceding code informs callers that the return value *can* actually be null. It also informs the compiler that the method can return a `null` expression even though the type is non-nullable. When you have a generic method that returns an instance of its type parameter, `T`, you can express that it never returns `null` by using the `NotNull` attribute.
+The preceding code informs callers that the return value *can* actually be `null`. It also informs the compiler that the method can return a `null` expression even though the type is non-nullable when `T` is a reference type. This is useful when you want to allow `null` for reference types while preserving the default value for non-nullable value types, rather than making the return type nullable. When you have a generic method that returns an instance of its type parameter, `T`, you can express that it never returns `null` by using the `NotNull` attribute.
 
 You can also specify that a return value or an argument isn't null even though the type is a nullable reference type. The following method is a helper method that throws if its first argument is `null`:
 
@@ -158,6 +158,10 @@ In a nullable enabled context, you can communicate that idiom using the `NotNull
 
 In the preceding example, the value of `message` is known to be not null when `TryGetMessage` returns `true`. You should annotate similar methods in your codebase in the same way: the arguments could be `null`, and are known to be not null when the method returns `true`.
 
+The `MaybeNullWhen` attribute is similar to the `NotNullWhen` attribute, but applies to non-nullable types. Like the `MaybeNull` attribute, it allows a non-nullable type to be null when the method returns the specified `bool` value. The attribute is particularly useful for generic types, but isn't limited to them.
+
+:::code language="csharp" source="snippets/NullableAttributes.cs" ID="MaybeNullWhenTryGetValue" :::
+
 There's one final attribute you might also need. Sometimes the null state of a return value depends on the null state of one or more arguments. These methods return a non-null value whenever certain arguments aren't `null`. To correctly annotate these methods, use the `NotNullIfNotNull` attribute. Consider the following method:
 
 :::code language="csharp" source="snippets/NullableAttributes.cs" ID="ExtractComponent" :::
@@ -165,7 +169,7 @@ There's one final attribute you might also need. Sometimes the null state of a r
 If the `url` argument isn't null, the output isn't `null`. Once nullable references are enabled, you need to add more annotations if your API can accept a null argument. You could annotate the return type as shown in the following code:
 
 ```csharp
-string? GetTopLevelDomainFromFullUrl(string? url)
+string? GetTopLevelDomain(string? url)
 ```
 
 That annotation also works, but often forces callers to implement extra `null` checks. The contract is that the return value is `null` only when the argument `url` is `null`. To express that contract, annotate this method as shown in the following code:
@@ -186,7 +190,15 @@ Use these attributes to specify your intent when you refactor common code from c
 
 :::code language="csharp" source="snippets/InitializeMembers.cs" ID="MemberNotNullExample":::
 
-You can specify multiple field names as arguments to the `MemberNotNull` attribute constructor.
+You can specify multiple field names as arguments to the `MemberNotNull` attribute constructor:
+
+```csharp
+[MemberNotNull(nameof(_firstField), nameof(_secondField))]
+```
+
+This attribute can be useful when you have multiple constructors with duplicated initialization logic and cannot use the `: this()` constructor initializer.
+
+It can also be useful when a constructor contains complex initialization logic, such as multiple conditional branches, that you want to extract into a separate helper method to keep the constructor body clean and easy to read.
 
 The <xref:System.Diagnostics.CodeAnalysis.MemberNotNullWhenAttribute> has a `bool` argument. Use `MemberNotNullWhen` in situations where your helper method returns a `bool` indicating whether your helper method initialized fields.
 

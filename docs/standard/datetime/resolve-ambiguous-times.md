@@ -22,24 +22,20 @@ This topic shows how to resolve an ambiguous time by assuming that it represents
 
 ### To map an ambiguous time to a time zone's standard time
 
-1. Call the <xref:System.TimeZoneInfo.IsAmbiguousTime*> method to determine whether the time is ambiguous.
+1. Use a <xref:System.DateTime> whose <xref:System.DateTime.Kind> is <xref:System.DateTimeKind.Unspecified?displayProperty=nameWithType> to represent the clock time in the source time zone.
 
-2. If the time is ambiguous, subtract the time from the <xref:System.TimeSpan> object returned by the time zone's <xref:System.TimeZoneInfo.BaseUtcOffset> property.
+2. Call <xref:System.TimeZoneInfo.IsAmbiguousTime*> on the source time zone to check whether the clock time occurs twice.
 
-3. Call the `static` (`Shared` in Visual Basic .NET) <xref:System.DateTime.SpecifyKind*> method to set the UTC date and time value's <xref:System.DateTime.Kind> property to <xref:System.DateTimeKind.Utc?displayProperty=nameWithType>.
+3. Pass the clock time and the source time zone to <xref:System.TimeZoneInfo.ConvertTimeToUtc*>. For an ambiguous time, this method assumes standard time and applies the adjustment rule for that date. Subtracting <xref:System.TimeZoneInfo.BaseUtcOffset> directly can give the wrong result if the zone's standard offset has changed.
 
 ## Example
 
-The following example illustrates how to convert an ambiguous time to UTC by assuming that it represents the local time zone's standard time.
+On November 3, 2024, clocks in the U.S. Pacific time zone moved back from 2:00 AM to 1:00 AM. The first 1:30 AM occurred during daylight saving time (08:30 UTC). The second occurred during standard time (09:30 UTC).
 
 [!code-csharp[System.TimeZone2.Concepts#10](./snippets/timezone-concepts/TimeZone2Concepts.cs#10)]
 [!code-vb[System.TimeZone2.Concepts#10](../../../samples/snippets/visualbasic/VS_Snippets_CLR_System/system.TimeZone2.Concepts/VB/TimeZone2Concepts.vb#10)]
 
-The example consists of a method named `ResolveAmbiguousTime` that determines whether the <xref:System.DateTime> value passed to it is ambiguous. If the value is ambiguous, the method returns a <xref:System.DateTime> value that represents the corresponding UTC time. The method handles this conversion by subtracting the value of the local time zone's <xref:System.TimeZoneInfo.BaseUtcOffset> property from the local time.
-
-Ordinarily, an ambiguous time is handled by calling the <xref:System.TimeZoneInfo.GetAmbiguousTimeOffsets*> method to retrieve an array of <xref:System.TimeSpan> objects that contain the ambiguous time's possible UTC offsets. However, this example makes the arbitrary assumption that an ambiguous time should always be mapped to the time zone's standard time. The <xref:System.TimeZoneInfo.BaseUtcOffset> property returns the offset between UTC and a time zone's standard time.
-
-In this example, all references to the local time zone are made through the <xref:System.TimeZoneInfo.Local?displayProperty=nameWithType> property; the local time zone is never assigned to an object variable. This is a recommended practice because a call to the <xref:System.TimeZoneInfo.ClearCachedData*?displayProperty=nameWithType> method invalidates any objects that the local time zone is assigned to.
+If you always want to assume standard time, you can call <xref:System.TimeZoneInfo.ConvertTimeToUtc*> without checking for ambiguity first. If the clock skips over the input time when it moves forward, the method throws an <xref:System.ArgumentException>. Use <xref:System.TimeZoneInfo.IsInvalidTime*> to check for that case before converting user input.
 
 ## See also
 

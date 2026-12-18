@@ -55,7 +55,7 @@ public class NullableOblivious
     // </ThrowWhenNull>
 
     // <ExtractComponent>
-    string GetTopLevelDomainFromFullUrl(string url)
+    string GetTopLevelDomain(string url)
     // </ExtractComponent>
     {
         return default;
@@ -110,6 +110,14 @@ public class NullableAttributes
             if (predicate(item)) return item;
         }
         return default;
+    }
+
+    // <MaybeNullWhenTryGetValue>
+    bool TryGetValue<T>(string key, [MaybeNullWhen(false)] out T value)
+    // </MaybeNullWhenTryGetValue>
+    {
+        value = default(T);
+        return false;
     }
 
     // <NotNullThrowHelper>
@@ -185,7 +193,7 @@ public class NullableAttributes
 
     // <ExtractComponentIfNotNull>
     [return: NotNullIfNotNull(nameof(url))]
-    string? GetTopLevelDomainFromFullUrl(string? url)
+    string? GetTopLevelDomain(string? url)
     // </ExtractComponentIfNotNull>
     {
         if (url is null)

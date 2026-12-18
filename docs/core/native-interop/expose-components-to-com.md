@@ -100,17 +100,37 @@ For example, the following code block adds the `Server.tlb` type library at inde
 </ItemGroup>
 ```
 
-## Loading in the default `AssemblyLoadContext`
+## Choose the `AssemblyLoadContext`
 
 During activation, the assembly containing the COM component is loaded in a separate <xref:System.Runtime.Loader.AssemblyLoadContext> based on the assembly path. If there is one assembly providing multiple COM servers, the `AssemblyLoadContext` is reused such that all of the servers from that assembly reside in the same load context. If there are multiple assemblies providing COM servers, a new `AssemblyLoadContext` is created for each assembly, and each server resides in the load context that corresponds to its assembly.
 
-In .NET 8 and later versions, the assembly can specify that it should be loaded in the default `AssemblyLoadContext`. To enable loading in the default context, add the following [RuntimeHostConfigurationOption](../runtime-config/index.md#msbuild-properties) item to the project:
+You can change this behavior by adding a [RuntimeHostConfigurationOption](../runtime-config/index.md#msbuild-properties) item to the project of the assembly that contains the COM component. The setting applies only to that component.
+
+<a name="loading-in-the-default-assemblyloadcontext"></a>
+
+### Load in the default context
+
+In .NET 8 and later versions, the assembly can specify that it should be loaded in the default `AssemblyLoadContext`. To enable loading in the default context, add the following item to the project:
 
 ```xml
 <ItemGroup>
   <RuntimeHostConfigurationOption Include="System.Runtime.InteropServices.COM.LoadComponentInDefaultContext" Value="true" />
 </ItemGroup>
 ```
+
+### Share a load context between components
+
+In .NET 12 and later versions, you can group COM components into a shared, non-default `AssemblyLoadContext` by specifying a load context identifier. Components that specify the same identifier are loaded into the same `AssemblyLoadContext`, so they can share types and static state.
+
+To specify a load context identifier, add the following item to the project of each component that should share the context:
+
+```xml
+<ItemGroup>
+  <RuntimeHostConfigurationOption Include="System.Runtime.InteropServices.COM.LoadContextIdentifier" Value="Contoso.MyApp.Plugins" />
+</ItemGroup>
+```
+
+Identifiers are case-sensitive and apply process-wide. It is invalid to set both `LoadContextIdentifier` and `LoadComponentInDefaultContext` for the same component. For more information, see the [load context design](https://github.com/dotnet/runtime/blob/main/docs/design/features/native-hosting-load-context.md).
 
 ## Sample
 

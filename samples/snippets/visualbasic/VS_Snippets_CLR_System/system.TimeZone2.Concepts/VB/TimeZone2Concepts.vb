@@ -27,8 +27,7 @@ Module modMain
         Console.WriteLine(vbCrLf & "ConvertHawaiianToLocal:")
         ConvertHawaiianToLocal()
         Console.WriteLine("Resolving ambiguous times:")
-        Console.WriteLine(ResolveAmbiguousTime(#10/29/2006 2:03:15AM#))
-        Console.WriteLine(ResolveAmbiguousTime(Date.Now))
+        ResolveAmbiguousTime()
         Console.WriteLine()
         Console.WriteLine("GetUserDateInput:")
         GetUserDateInput()
@@ -198,81 +197,65 @@ Module modMain
 
     ' Map an ambiguous time to the time zone's standard time
     ' <Snippet10>
-    Private Function ResolveAmbiguousTime(ambiguousTime As Date) As Date
-        ' Time is not ambiguous
-        If Not TimeZoneInfo.Local.IsAmbiguousTime(ambiguousTime) Then
-            Return TimeZoneInfo.ConvertTimeToUtc(ambiguousTime)
-            ' Time is ambiguous
-        Else
-            Dim utcTime As Date = DateTime.SpecifyKind(ambiguousTime - TimeZoneInfo.Local.BaseUtcOffset, DateTimeKind.Utc)
-            Console.WriteLine("{0} local time corresponds to {1} {2}.", ambiguousTime, utcTime, utcTime.Kind.ToString())
-            Return utcTime
+    Private Sub ResolveAmbiguousTime()
+        Dim zone As TimeZoneInfo = TimeZoneInfo.FindSystemTimeZoneById("Pacific Standard Time")
+        Dim time As New Date(2024, 11, 3, 1, 30, 0, DateTimeKind.Unspecified)
+
+        If zone.IsAmbiguousTime(time) Then
+            Dim utcTime As Date = TimeZoneInfo.ConvertTimeToUtc(time, zone)
+            Console.WriteLine($"{utcTime:u}")
         End If
-    End Function
+    End Sub
+    ' Output: 2024-11-03 09:30:00Z
     ' </Snippet10>
 
     ' Allow the user to resolve an ambiguous time
     ' <Snippet11>
     Private Sub GetUserDateInput()
-        ' Get date and time from user
-        Dim inputDate As Date = GetUserDateTime()
-        Dim utcDate As Date
-
-        ' Exit if date has no significant value
-        If inputDate = Date.MinValue Then Exit Sub
-
-        If TimeZoneInfo.Local.IsAmbiguousTime(inputDate) Then
-            Console.WriteLine("The date you've entered is ambiguous.")
-            Console.WriteLine("Please select the correct offset from Universal Coordinated Time:")
-            Dim offsets() As TimeSpan = TimeZoneInfo.Local.GetAmbiguousTimeOffsets(inputDate)
-            For ctr As Integer = 0 to offsets.Length - 1
-                Dim zoneDescription As String
-                If offsets(ctr).Equals(TimeZoneInfo.Local.BaseUtcOffset) Then
-                    zoneDescription = TimeZoneInfo.Local.StandardName
-                Else
-                    zoneDescription = TimeZoneInfo.Local.DaylightName
-                End If
-                Console.WriteLine("{0}.) {1} hours, {2} minutes ({3})", _
-                                  ctr, offsets(ctr).Hours, offsets(ctr).Minutes, zoneDescription)
-            Next
-            Console.Write("> ")
-            Dim selection As Integer = CInt(Console.ReadLine())
-
-            ' Convert local time to UTC, and set Kind property to DateTimeKind.Utc
-            utcDate = Date.SpecifyKind(inputDate - offsets(selection), DateTimeKind.Utc)
-
-            Console.WriteLine("{0} local time corresponds to {1} {2}.", inputDate, utcDate, utcDate.Kind.ToString())
-        Else
-            utcDate = inputDate.ToUniversalTime()
-            Console.WriteLine("{0} local time corresponds to {1} {2}.", inputDate, utcDate, utcDate.Kind.ToString())
+        Console.Write("Enter a local date and time without an offset: ")
+        Dim inputDate As Date
+        If Not Date.TryParse(Console.ReadLine(), inputDate) OrElse
+            inputDate.Kind <> DateTimeKind.Unspecified Then
+            Console.WriteLine("Enter a date and time without a time zone or offset.")
+            Return
         End If
-    End Sub
 
-    Private Function GetUserDateTime() As Date
-        Dim exitFlag As Boolean = False            ' flag to exit loop if date is valid
-        Dim dateString As String
-        Dim inputDate As Date = Date.MinValue
+        If TimeZoneInfo.Local.IsInvalidTime(inputDate) Then
+            Console.WriteLine("This time doesn't exist in the local time zone.")
+            Return
+        End If
 
-        Console.Write("Enter a local date and time: ")
-        Do While Not exitFlag
-            dateString = Console.ReadLine()
-            If dateString.ToUpper = "E" Then exitFlag = True
-            If Date.TryParse(dateString, inputDate) Then
-                exitFlag = true
-            Else
-                Console.Write("Enter a valid date and time, or enter 'e' to exit: ")
+        Dim utcDate As Date
+        If TimeZoneInfo.Local.IsAmbiguousTime(inputDate) Then
+            Dim offsets() As TimeSpan = TimeZoneInfo.Local.GetAmbiguousTimeOffsets(inputDate)
+            Console.WriteLine("Which occurrence did you mean?")
+            For i As Integer = 0 To offsets.Length - 1
+                Dim candidate As New DateTimeOffset(inputDate, offsets(i))
+                Console.WriteLine($"{i}. {candidate:zzz} ({candidate.UtcDateTime:u})")
+            Next
+
+            Console.Write("> ")
+            Dim selection As Integer
+            If Not Integer.TryParse(Console.ReadLine(), selection) OrElse
+                selection < 0 OrElse selection >= offsets.Length Then
+                Console.WriteLine("Invalid selection.")
+                Return
             End If
-        Loop
 
-        Return inputDate
-    End Function
+            utcDate = New DateTimeOffset(inputDate, offsets(selection)).UtcDateTime
+        Else
+            utcDate = TimeZoneInfo.ConvertTimeToUtc(inputDate)
+        End If
+
+        Console.WriteLine($"UTC time: {utcDate:u}")
+    End Sub
     ' </Snippet11>
 End Module
 
 Public Class TZListForm : Inherits System.Windows.Forms.Form
 
-    Friend WithEvents timeZoneList As System.Windows.Forms.ListBox
-    Friend WithEvents OkButton As System.Windows.Forms.Button
+    Private WithEvents timeZoneList As System.Windows.Forms.ListBox
+    Private WithEvents OkButton As System.Windows.Forms.Button
 
     Public Sub New()
         Me.timeZoneList = New System.Windows.Forms.ListBox

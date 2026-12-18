@@ -2,7 +2,7 @@
 title: Native library loading
 description: Learn which paths the runtime will search when loading native libraries via P/Invoke. Also learn how to use SetDllImportResolver.
 author: saul
-ms.date: 03/14/2022
+ms.date: 12/15/2026
 ---
 
 # Native library loading
@@ -13,6 +13,8 @@ This article explains which paths the runtime searches when loading native libra
 ## Library name variations
 
 To facilitate simpler cross platform P/Invoke code, the runtime adds the canonical shared library extension (`.dll`, `.so` or `.dylib`) to native library names. On Unix-based platforms, the runtime will also try prepending `lib`. These library names variations are automatically searched when you use APIs that load native libraries, such as <xref:System.Runtime.InteropServices.DllImportAttribute>.
+
+Starting in .NET 12, the `NativeLibrary.Load` and `NativeLibrary.TryLoad` overloads that take an assembly reject an empty library name. For more information, see [NativeLibrary load methods reject empty names](../../core/compatibility/interop/12/nativelibrary-empty-name.md).
 
 > [!NOTE]
 > Absolute paths in library names (for example, `/usr/lib/libc.so`) are treated as-is and no variations will be searched.

@@ -16,14 +16,6 @@ clip.DurationSeconds += 3;
 Console.WriteLine(clip.DurationSeconds); // => 15
 // </CompoundUsage>
 
-// <ComputedUsage>
-var rectangle = new Rectangle { Width = 3, Height = 4 };
-Console.WriteLine(rectangle.Area); // => 12
-
-rectangle.Width = 5;
-Console.WriteLine(rectangle.Area); // => 20
-// </ComputedUsage>
-
 // <FieldUsage>
 var volume = new Volume();
 Console.WriteLine(volume.Percent); // => 50
@@ -40,6 +32,14 @@ catch (ArgumentOutOfRangeException)
     Console.WriteLine(volume.Percent); // => 75
 }
 // </FieldUsage>
+
+// <ComputedUsage>
+var rectangle = new Rectangle { Width = 3, Height = 4 };
+Console.WriteLine(rectangle.Area); // => 12
+
+rectangle.Width = 5;
+Console.WriteLine(rectangle.Area); // => 20
+// </ComputedUsage>
 
 // <GetOnlyUsage>
 var ticket = new Ticket("A12");
@@ -67,6 +67,14 @@ var emptyTitle = new Playlist { Title = "" };
 Console.WriteLine(emptyTitle.Title.Length); // => 0
 // </RequiredUsage>
 
+// <RequiredConstructorUsage>
+var fromConstructor = new Track("Overture");
+Console.WriteLine(fromConstructor.Title); // => Overture
+
+var fromInitializer = new Track { Title = "Finale" };
+Console.WriteLine(fromInitializer.Title); // => Finale
+// </RequiredConstructorUsage>
+
 // <RequiredNullable>
 var caption = new Caption { Text = null };
 Console.WriteLine(caption.Text is null); // => True
@@ -77,14 +85,6 @@ var label = new Label { Text = "  Draft  " };
 Console.WriteLine(label.Text); // => Draft
 // </ValidatedInitUsage>
 
-// <RequiredConstructorUsage>
-var fromConstructor = new Track("Overture");
-Console.WriteLine(fromConstructor.Title); // => Overture
-
-var fromInitializer = new Track { Title = "Finale" };
-Console.WriteLine(fromInitializer.Title); // => Finale
-// </RequiredConstructorUsage>
-
 // <AutoDeclaration>
 public class AudioClip
 {
@@ -92,15 +92,6 @@ public class AudioClip
     public int DurationSeconds { get; set; }
 }
 // </AutoDeclaration>
-
-// <ComputedDeclaration>
-public class Rectangle
-{
-    public int Width { get; set; }
-    public int Height { get; set; }
-    public int Area => Width * Height;
-}
-// </ComputedDeclaration>
 
 // <FieldDeclaration>
 public class Volume
@@ -117,6 +108,15 @@ public class Volume
     } = 50;
 }
 // </FieldDeclaration>
+
+// <ComputedDeclaration>
+public class Rectangle
+{
+    public int Width { get; set; }
+    public int Height { get; set; }
+    public int Area => Width * Height;
+}
+// </ComputedDeclaration>
 
 // <GetOnlyDeclaration>
 public class Ticket
@@ -151,6 +151,18 @@ public class Playlist
 }
 // </RequiredDeclaration>
 
+// <RequiredConstructorDeclaration>
+public class Track
+{
+    public Track() { }
+
+    [SetsRequiredMembers]
+    public Track(string title) => Title = title;
+
+    public required string Title { get; init; }
+}
+// </RequiredConstructorDeclaration>
+
 // <RequiredNullableDeclaration>
 public class Caption
 {
@@ -172,15 +184,3 @@ public class Label
     }
 }
 // </ValidatedInitDeclaration>
-
-// <RequiredConstructorDeclaration>
-public class Track
-{
-    public Track() { }
-
-    [SetsRequiredMembers]
-    public Track(string title) => Title = title;
-
-    public required string Title { get; init; }
-}
-// </RequiredConstructorDeclaration>

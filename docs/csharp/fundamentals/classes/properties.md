@@ -1,6 +1,6 @@
 ---
 title: Declare and initialize properties
-description: Learn how to declare auto-implemented, computed, and field-backed properties in C#, control accessor access, and use init and required for initialization.
+description: Learn how to implement a C# type that holds data by choosing how each property stores its value and how callers initialize and change it.
 ms.date: 12/17/2026
 ms.topic: concept-article
 ai-usage: ai-assisted
@@ -14,22 +14,36 @@ helpviewer_keywords:
 
 # Declare and initialize properties
 
-A *property* is a member that exposes a value through methods called *accessors*. Use properties to expose a class's data while the class controls how callers read or change it. A property can store a value, calculate a result, or validate an assignment without changing how callers use the member.
+When you design a type that holds data, you expose that data through *properties*. A property is a member that callers read and assign like a field, while methods called *accessors* let your type control how the value is stored, read, and changed. Because callers use the same syntax however you implement a property, you can change the implementation later without changing the code that uses it.
 
 > [!NOTE]
 > This article is part of the **Fundamentals** section for developers who already know at least one programming language and are learning C#. If you're new to programming, start with the [Get started](../../tour-of-csharp/tutorials/index.md) tutorials first.
 
-Use this article to declare properties, supply initial values, and control later changes. For an introduction to class members, see [Class members and instances](index.md).
+For each property, you choose how much of the implementation to write yourself:
+
+- An *auto-implemented property* lets the compiler define the storage and the accessors.
+- A *field-backed property* lets the compiler define the storage while you write the accessor logic you need, such as validation.
+- A full implementation lets you write each accessor yourself, for example to calculate a value from other data.
+
+Independently of that choice, you decide how callers work with the property:
+
+- Its accessibility, and whether one accessor is more restrictive than the other.
+- Whether callers can change the value at any time, set it only while they create an object, or only read it.
+- Whether callers must supply a value when they create an object.
+
+Start with an auto-implemented property and the modifiers you need. Move to a field-backed property or a full implementation when the compiler-defined behavior doesn't meet your requirements.
+
+Properties are members of a type, so everything you learned in [Class members and instances](index.md) applies to them. For example, a property can belong to each instance or be `static` and shared by the type, and a derived class can override a [virtual property](../object-oriented/polymorphism.md#virtual-members).
 
 ## Declare an auto-implemented property
 
-When you want a property to store a value without accessor bodies, declare an auto-implemented property. The `AudioClip` class exposes its `Title` and `DurationSeconds` values with auto-implemented properties:
+Start with an auto-implemented property when your type needs to store a value and let callers read or change it. The `AudioClip` class exposes its `Title` and `DurationSeconds` values with auto-implemented properties:
 
 :::code language="csharp" source="snippets/properties/Program.cs" id="AutoDeclaration":::
 
 The [`get`](../../language-reference/keywords/get.md) accessor returns the value when you read the property. The [`set`](../../language-reference/keywords/set.md) accessor receives a new value when you assign to the property.
 
-An *auto-implemented property* declares accessors with semicolons instead of bodies. The compiler supplies the accessors and a private *backing field*, a field that stores the property's value. For the complete property rules, see [Properties in the C# specification](~/_csharpstandard/standard/classes.md#157-properties).
+An auto-implemented property declares accessors with semicolons instead of bodies. The compiler supplies the accessors and a private *backing field*, a field that stores the property's value. For the complete property rules, see [Properties in the C# specification](~/_csharpstandard/standard/classes.md#157-properties).
 
 Use the property name to read or assign its value, just as you would with a field:
 
@@ -47,29 +61,13 @@ To add to a property's current value, use `+=`:
 
 A *compound assignment* combines an operation with assignment. For the integer property in this example, `+=` reads the current value through `get`, adds `3`, and writes the result through `set`. See [Compound assignment](../../language-reference/operators/assignment-operator.md#compound-assignment) for the complete rules.
 
-## Calculate a value from other properties
-
-If you want a value to reflect other members, you might calculate it in a `get` accessor:
-
-:::code language="csharp" source="snippets/properties/Program.cs" id="ComputedDeclaration":::
-
-A *computed property* calculates its value when you read it. `Area` has no backing field. Its *expression body*, the `=>` followed by an expression, is shorthand for `get { return Width * Height; }`. See [Expression body definitions](../../language-reference/operators/lambda-operator.md#expression-body-definition).
-
-Each read uses the current width and height:
-
-:::code language="csharp" source="snippets/properties/Program.cs" id="ComputedUsage":::
-
-`Area` is *read-only*: it has a `get` accessor and no `set` or `init` accessor. Assign to `Width` or `Height` to change the result. A read-only computed property can return different values as the object's other state changes.
-
-For expensive or stateful calculations, a design might calculate the value eagerly, calculate it lazily on the first read, or cache a result. Choose an approach based on when the input data changes and when callers need the value. See [Cached property values](../../language-reference/keywords/get.md#cached-property-values) for an example.
-
 ## Add logic with a field-backed property
 
-When you want to check a value before you store it, give the `set` accessor a body:
+When you want to check a value before you store it, keep the compiler-defined storage and give the `set` accessor a body:
 
 :::code language="csharp" source="snippets/properties/Program.cs" id="FieldDeclaration":::
 
-A *field-backed property* uses the [`field`](../../language-reference/keywords/field.md) keyword to access its compiler-generated backing field. This syntax is available in C# 14 and later. The compiler implements `get;`, and the custom `set` accessor checks the supplied value before it updates `field`.
+A field-backed property uses the [`field`](../../language-reference/keywords/field.md) keyword to access its compiler-generated backing field. This syntax is available in C# 14 and later. The compiler implements `get;`, and the custom `set` accessor checks the supplied value before it updates `field`.
 
 If your code already declares a field named `field`, use `@field` to refer to that field inside an accessor. To avoid conflicts with the contextual keyword and make upgrades easier, don't name fields `field`, even when you target an earlier C# version.
 
@@ -80,6 +78,22 @@ Inside a `set` or `init` accessor, the [`value`](../../language-reference/keywor
 A property initializer such as `= 50` writes the backing field directly, without calling the `set` accessor. Choose an initial value that meets the same rules as later assignments.
 
 For a field-backed property, you can implement `get`, `set`, or `init`, or combine an implemented accessor with a semicolon accessor. You can also declare a separate private backing field when your implementation needs one. Callers use the same property syntax regardless of how you store or calculate the value.
+
+## Calculate a value from other properties
+
+When a value depends only on other members, it doesn't need storage of its own. Write the `get` accessor yourself and calculate the value:
+
+:::code language="csharp" source="snippets/properties/Program.cs" id="ComputedDeclaration":::
+
+A *computed property* is a full implementation that calculates its value when you read it. `Area` has no backing field. Its *expression body*, the `=>` followed by an expression, is shorthand for `get { return Width * Height; }`. See [Expression body definitions](../../language-reference/operators/lambda-operator.md#expression-body-definition).
+
+Each read uses the current width and height:
+
+:::code language="csharp" source="snippets/properties/Program.cs" id="ComputedUsage":::
+
+`Area` is *read-only*: it has a `get` accessor and no `set` or `init` accessor. Assign to `Width` or `Height` to change the result. A read-only computed property can return different values as the object's other state changes.
+
+For expensive or stateful calculations, a design might calculate the value eagerly, calculate it lazily on the first read, or cache a result. Choose an approach based on when the input data changes and when callers need the value. See [Cached property values](../../language-reference/keywords/get.md#cached-property-values) for an example.
 
 ## Create a read-only property
 
@@ -141,31 +155,19 @@ By default, an accessor has the accessibility of its property. When a property h
 
 ## Require an initial assignment
 
-If you want the compiler to require an initial assignment, add `required` to the property declaration:
+When every object needs a value that only the caller knows, such as a title, add [`required`](../../language-reference/keywords/required.md) to the property declaration:
 
 :::code language="csharp" source="snippets/properties/Program.cs" id="RequiredDeclaration":::
 
-The [`required`](../../language-reference/keywords/required.md) modifier makes initialization a compile-time requirement. Callers ordinarily satisfy that requirement with an object initializer:
+The `required` modifier makes initialization a compile-time requirement. Callers satisfy it with an object initializer:
 
 :::code language="csharp" source="snippets/properties/Program.cs" id="RequiredUsage":::
 
-Think of `required` as a compile-time definite-assignment check for object creation: code that creates an object must assign each required property or use a constructor marked with <xref:System.Diagnostics.CodeAnalysis.SetsRequiredMembersAttribute>. A nullable required property still needs an assignment, but that assignment can be `null`. The `required` modifier checks that an assignment exists; it doesn't check whether the value is useful. The earlier `new Playlist { Title = "" }` satisfies the requirement with an empty string.
-
-The following **separate, intentionally invalid example** omits the required assignment. It produces compiler error **CS9035** and is excluded from the runnable examples:
+Code that creates the object must assign each required property. The following **separate, intentionally invalid example** omits the assignment. It produces compiler error **CS9035** and is excluded from the runnable examples:
 
 :::code language="csharp" source="snippets/properties/expected-errors/MissingRequired.cs" id="MissingRequired":::
 
-Unlike the `Label` example, `required` doesn't validate the assigned value. A *nullable reference type*, such as `string?`, expresses that a reference can be `null`. See [Nullable reference types](../null-safety/nullable-reference-types.md). A required nullable property still requires an assignment, but that assignment can be `null`:
-
-:::code language="csharp" source="snippets/properties/Program.cs" id="RequiredNullableDeclaration":::
-
-:::code language="csharp" source="snippets/properties/Program.cs" id="RequiredNullable":::
-
-With [nullable warnings enabled](../null-safety/nullable-reference-types.md#nullable-context), `new Playlist { Title = null }` satisfies `required` but produces warning **CS8625** because `Title` is a non-nullable `string`. Neither `required` nor nullable annotations add a runtime check. The `Label` example uses its `init` accessor to validate the value at runtime.
-
-### Let a constructor assign required properties
-
-To let a constructor satisfy the required-member check, mark it with <xref:System.Diagnostics.CodeAnalysis.SetsRequiredMembersAttribute>. Add `using System.Diagnostics.CodeAnalysis;` to use the short attribute name, `[SetsRequiredMembers]`, as in the following example:
+To let callers supply required values through a constructor instead, mark that constructor with <xref:System.Diagnostics.CodeAnalysis.SetsRequiredMembersAttribute>. Add `using System.Diagnostics.CodeAnalysis;` to use the short attribute name, `[SetsRequiredMembers]`:
 
 :::code language="csharp" source="snippets/properties/Program.cs" id="RequiredConstructorDeclaration":::
 
@@ -173,15 +175,19 @@ Callers can choose the constructor or an object initializer:
 
 :::code language="csharp" source="snippets/properties/Program.cs" id="RequiredConstructorUsage":::
 
-The attribute is a promise that the constructor initializes **all** required members, including inherited ones. The compiler doesn't inspect the constructor body, so make sure a constructor in a derived type also assigns any required members that it adds. Nullable analysis can still warn about a non-nullable member left uninitialized.
+The attribute is a promise that the constructor initializes **all** required members, including inherited ones. The compiler doesn't inspect the constructor body, so make sure a constructor in a derived type also assigns any required members that it adds. Nullable analysis can still warn about a non-nullable member left uninitialized. If a constructor calls another constructor marked with `[SetsRequiredMembers]` through `this(...)` or `base(...)`, mark the calling constructor with `[SetsRequiredMembers]` too.
 
-If a constructor calls another constructor marked with `[SetsRequiredMembers]` through `this(...)` or `base(...)`, mark the calling constructor with `[SetsRequiredMembers]` too. See the [`required` reference](../../language-reference/keywords/required.md) for the full rules.
+The `required` modifier checks that an assignment exists. It doesn't validate the value: the earlier `new Playlist { Title = "" }` satisfies the requirement with an empty string. A *nullable reference type*, such as `string?`, expresses that a reference can be `null`. See [Nullable reference types](../null-safety/nullable-reference-types.md). A required nullable property still requires an assignment, and that assignment can be `null`:
 
-Properties are members of a type. Apply modifiers such as [`static`](../../language-reference/keywords/static.md), [`virtual`](../../language-reference/keywords/virtual.md), [`abstract`](../../language-reference/keywords/abstract.md), and [`override`](../../language-reference/keywords/override.md) to the property declaration, or declare a property in an [interface](../../language-reference/keywords/interface.md#interface-properties). For properties split between a declaration and an implementation, see [Partial properties](../../language-reference/keywords/partial-member.md). A class property can't combine `static` with `virtual`, `abstract`, or `override`.
+:::code language="csharp" source="snippets/properties/Program.cs" id="RequiredNullableDeclaration":::
+
+:::code language="csharp" source="snippets/properties/Program.cs" id="RequiredNullable":::
+
+Neither `required` nor nullable annotations add a runtime check. To validate the value at runtime, write an `init` accessor that checks it, as the `Label` example does. See the [`required` reference](../../language-reference/keywords/required.md) for the full rules.
 
 ## Next steps
 
-Use get-only properties for constructor-supplied values, `init` for caller initialization, and `private set` for class-controlled updates. Add `required` when callers must supply an initial value.
+Start with an auto-implemented property, and move to a field-backed property or a full implementation when you need custom logic. Use get-only properties for constructor-supplied values, `init` for caller initialization, and `private set` for class-controlled updates. Add `required` when callers must supply an initial value.
 
 - [Fields and constants](fields-constants.md) explains the storage that your type manages.
 - [Object and collection initializers](../../programming-guide/classes-and-structs/object-and-collection-initializers.md) covers more ways to supply initial values.

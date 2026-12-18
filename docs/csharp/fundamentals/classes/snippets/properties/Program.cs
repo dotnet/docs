@@ -49,7 +49,6 @@ Console.WriteLine(ticket.Code); // => A12
 // <InitUsage>
 var export = new ExportOptions { Format = "svg" };
 Console.WriteLine(export.Format); // => svg
-Console.WriteLine(export.Extension); // => .svg
 Console.WriteLine(new ExportOptions().Format); // => png
 // </InitUsage>
 
@@ -74,11 +73,6 @@ Console.WriteLine(fromConstructor.Title); // => Overture
 var fromInitializer = new Track { Title = "Finale" };
 Console.WriteLine(fromInitializer.Title); // => Finale
 // </RequiredConstructorUsage>
-
-// <RequiredNullable>
-var caption = new Caption { Text = null };
-Console.WriteLine(caption.Text is null); // => True
-// </RequiredNullable>
 
 // <ValidatedInitUsage>
 var label = new Label { Text = "  Draft  " };
@@ -140,7 +134,6 @@ public class Counter
 public class ExportOptions
 {
     public string Format { get; init; } = "png";
-    public string Extension => $".{Format}";
 }
 // </InitDeclaration>
 
@@ -163,19 +156,12 @@ public class Track
 }
 // </RequiredConstructorDeclaration>
 
-// <RequiredNullableDeclaration>
-public class Caption
-{
-    public required string? Text { get; init; }
-}
-// </RequiredNullableDeclaration>
-
 // <ValidatedInitDeclaration>
 public class Label
 {
     public required string Text
     {
-        get => field;
+        get;
         init
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(value);

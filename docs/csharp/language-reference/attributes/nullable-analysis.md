@@ -1,7 +1,7 @@
 ---
 title: "Attributes interpreted by the compiler: Nullable static analysis"
 description: Learn about attributes interpreted by the compiler to provide better static analysis for nullable and non-nullable reference types.
-ms.date: 01/14/2026
+ms.date: 12/18/2026
 ---
 # Attributes for null-state static analysis interpreted by the C# compiler
 
@@ -200,7 +200,9 @@ This attribute can be useful when you have multiple constructors with duplicated
 
 It can also be useful when a constructor contains complex initialization logic, such as multiple conditional branches, that you want to extract into a separate helper method to keep the constructor body clean and easy to read.
 
-The <xref:System.Diagnostics.CodeAnalysis.MemberNotNullWhenAttribute> has a `bool` argument. Use `MemberNotNullWhen` in situations where your helper method returns a `bool` indicating whether your helper method initialized fields.
+The <xref:System.Diagnostics.CodeAnalysis.MemberNotNullWhenAttribute> has a `bool` argument. Use `MemberNotNullWhen` in situations where your helper method returns a `bool` indicating whether your helper method initialized fields:
+
+:::code language="csharp" source="snippets/InitializeMembers.cs" ID="MemberNotNullWhenExample":::
 
 ## Stop nullable analysis when called method throws
 

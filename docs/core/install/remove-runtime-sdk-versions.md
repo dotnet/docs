@@ -103,6 +103,34 @@ sudo rm -rf /usr/share/dotnet/sdk/6.0.406
 > [!IMPORTANT]
 > The version directories might not match the "version" you're uninstalling. The individual runtimes and SDKs that are installed with a single .NET release might have different versions. For example, you might have installed ASP.NET Core 8 Runtime, which installed the 8.0.2 ASP.NET Core runtime and the 8.0.8 .NET runtime. Each has a different versioned directory. For more information, see [Overview of how .NET is versioned](../versions/index.md).
 
+### Uninstall from the command line
+
+You can also uninstall .NET from a terminal, such as PowerShell or Command Prompt.
+
+#### WinGet
+
+If you installed .NET by using the Windows Package Manager (WinGet), you can use WinGet to uninstall it. To find the package ID, list the installed .NET packages:
+
+```cmd
+winget list Microsoft.DotNet
+```
+
+Then uninstall the package by ID. For example, to uninstall the .NET 9 SDK:
+
+```cmd
+winget uninstall --id Microsoft.DotNet.SDK.9 --exact
+```
+
+#### .NET installer
+
+If you still have the installer executable for the version you want to remove, run it with the `/uninstall` option. For example:
+
+```cmd
+dotnet-sdk-9.0.321-win-x64.exe /uninstall /quiet /norestart
+```
+
+For other ways to remove .NET, see [.NET Uninstall Tool](#net-uninstall-tool).
+
 ::: zone-end
 
 ::: zone pivot="os-macos"

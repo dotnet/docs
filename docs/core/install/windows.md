@@ -456,6 +456,37 @@ To set the variables system-wide for all users, replace `"User"` with `"Machine"
 
 Close and reopen your terminal for the changes to take effect.
 
+## Verify your installation
+
+After installing .NET, open a **new** terminal window and confirm the installation succeeded.
+
+To check the active SDK version:
+
+```cmd
+dotnet --version
+```
+
+The output displays the version number of the .NET SDK, for example:
+
+```output
+11.0.101
+```
+
+To see all installed SDKs and runtimes:
+
+```cmd
+dotnet --info
+```
+
+The output lists every installed SDK, runtime, and the host information. Use this command when diagnosing version conflicts or when opening a support request.
+
+> [!TIP]
+> If the `dotnet` command isn't recognized, close and reopen your terminal. Changes to the `PATH` environment variable require a new terminal session to take effect. If the command is still not found after reopening, see [No .NET SDK was found](#no-net-sdk-was-found).
+
+## Pin the SDK version
+
+When multiple .NET SDKs are installed, the .NET CLI uses the highest installed version by default. To ensure all developers on your team — and your CI/CD pipeline — use the same SDK version, create a _global.json_ file in the root of your repository.
+
 ## Validation
 
 [!INCLUDE [verify-download-intro](includes/verify-download-intro.md)]

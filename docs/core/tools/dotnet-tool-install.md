@@ -1,7 +1,7 @@
 ---
 title: dotnet tool install command
 description: The dotnet tool install command installs the specified .NET tool on your machine.
-ms.date: 11/12/2025
+ms.date: 12/18/2026
 ---
 # dotnet tool install
 

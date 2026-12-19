@@ -272,6 +272,8 @@ items:
             items:
               - name: Casting IDispatchEx COM object to IReflect fails
                 href: interop/10.0/idispatchex-ireflect-cast.md
+              - name: Relative paths to macOS system frameworks
+                href: interop/10.0/macos-relative-framework-paths.md
               - name: Single-file apps no longer look for native libraries in executable directory
                 href: interop/10.0/native-library-search.md
               - name: Specifying DllImportSearchPath.AssemblyDirectory only searches the assembly directory

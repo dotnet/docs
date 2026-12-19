@@ -1,7 +1,7 @@
 ---
 title: Dependency injection guidelines
 description: Discover effective dependency injection guidelines and best practices for developing .NET apps. Deepen your understanding of inversion of control.
-ms.date: 01/14/2026
+ms.date: 12/15/2026
 ms.topic: concept-article
 ai-usage: ai-assisted
 ---
@@ -96,10 +96,11 @@ The app requires an <xref:System.IDisposable> instance with a transient lifetime
 
 **Solution**
 
-Use the factory pattern to create an instance outside of the parent scope. In this situation, the app generally has a `Create` method that calls the final type's constructor directly. If the final type has other dependencies, the factory can:
+Use a factory to create the instance directly and let the caller dispose it. The factory can call the type's constructor directly or use <xref:Microsoft.Extensions.DependencyInjection.ActivatorUtilities.CreateInstance*?displayProperty=nameWithType> with an <xref:System.IServiceProvider> to resolve constructor dependencies.
 
-- Receive an <xref:System.IServiceProvider> in its constructor.
-- Use <xref:Microsoft.Extensions.DependencyInjection.ActivatorUtilities.CreateInstance*?displayProperty=nameWithType> to instantiate the instance outside of the container, while using the container for its dependencies.
+The caller owns the instance returned by `CreateInstance`. The container still tracks disposable transient dependencies that it resolves, including indirect dependencies. It disposes them when the scope used to resolve them is disposed, or when the root provider is disposed if they were resolved from the root. Disposing the factory-created instance doesn't release those dependencies from the container.
+
+If the disposable dependencies also need a shorter lifetime, create a [dedicated scope](#shared-instance-limited-lifetime) for the operation and pass its service provider to `CreateInstance`. Dispose the created instance before disposing the scope. Alternatively, have the factory create the short-lived dependencies explicitly and pass them as constructor arguments to `CreateInstance`. Arrange for the app to dispose any instances it creates directly.
 
 #### Shared instance, limited lifetime
 

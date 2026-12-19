@@ -1,7 +1,7 @@
 ---
 title: .NET Generic Host
 description: Learn about the .NET Generic Host, which is responsible for app startup and lifetime management.
-ms.date: 02/04/2026
+ms.date: 12/15/2026
 ai-usage: ai-assisted
 ---
 
@@ -275,9 +275,9 @@ Before .NET 6, there wasn't a way for .NET code to gracefully handle SIGTERM. To
 
 The process exit handler would allow for the clean-up code in the application to run—for example, <xref:Microsoft.Extensions.Hosting.IHost.StopAsync*?displayProperty=nameWithType> and code after <xref:Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Run*?displayProperty=nameWithType> in the `Main` method.
 
-However, there were other issues with this approach because SIGTERM wasn't the only way `ProcessExit` was raised. SIGTERM is also raised when app code calls `Environment.Exit`. `Environment.Exit` isn't a graceful way of shutting down a process in the `Microsoft.Extensions.Hosting` app model. It raises the `ProcessExit` event and then exits the process. The end of the `Main` method doesn't get executed. Background and foreground threads are terminated, and `finally` blocks *aren't* executed.
+`Environment.Exit` also raises `ProcessExit` before terminating the process. If app code calls `Environment.Exit`, execution doesn't continue to the end of `Main`, foreground and background threads terminate, and `finally` blocks don't run.
 
-Since `ConsoleLifetime` blocked `ProcessExit` while waiting for the host to shut down, this behavior led to [deadlocks][deadlocks] from `Environment.Exit` also blocks waiting for the call to `ProcessExit`. Additionally, since the SIGTERM handling was attempting to gracefully shut down the process, `ConsoleLifetime` would set the <xref:System.Environment.ExitCode> to `0`, which [clobbered][clobbered] the user's exit code passed to `Environment.Exit`.
+Before .NET 6, calling `Environment.Exit` during host startup could [deadlock][deadlocks]. `Environment.Exit` waited for the `ProcessExit` handler to return, and the handler waited for the host to shut down. The host couldn't complete shutdown while startup code was still blocked in `Environment.Exit`. The handler could also set <xref:System.Environment.ExitCode> to `0`, [overwriting][clobbered] the exit code passed to `Environment.Exit`.
 
 [deadlocks]: https://github.com/dotnet/runtime/issues/50397
 [clobbered]: https://github.com/dotnet/runtime/issues/42224

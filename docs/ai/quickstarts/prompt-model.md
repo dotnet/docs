@@ -39,7 +39,7 @@ Complete the following steps to create a .NET console app to connect to an AI mo
     cd ExtensionsAI
     ```
 
-1. Install the required packages:
+1. Install the required packages. If your project targets .NET 8, use `--version 10.11.1` for `Microsoft.Extensions.AI.OpenAI` and `--version 10.0.10` for both `Microsoft.Extensions.Configuration` and `Microsoft.Extensions.Configuration.UserSecrets`. The latest configuration packages might require a newer .NET target.
 
     :::zone target="docs" pivot="azure-openai"
 

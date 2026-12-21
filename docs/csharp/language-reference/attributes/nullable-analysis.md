@@ -1,7 +1,7 @@
 ---
 title: "Attributes interpreted by the compiler: Nullable static analysis"
 description: Learn about attributes interpreted by the compiler to provide better static analysis for nullable and non-nullable reference types.
-ms.date: 01/14/2026
+ms.date: 12/18/2026
 ---
 # Attributes for null-state static analysis interpreted by the C# compiler
 
@@ -200,11 +200,16 @@ This attribute can be useful when you have multiple constructors with duplicated
 
 It can also be useful when a constructor contains complex initialization logic, such as multiple conditional branches, that you want to extract into a separate helper method to keep the constructor body clean and easy to read.
 
-The <xref:System.Diagnostics.CodeAnalysis.MemberNotNullWhenAttribute> has a `bool` argument. Use `MemberNotNullWhen` in situations where your helper method returns a `bool` indicating whether your helper method initialized fields.
+The <xref:System.Diagnostics.CodeAnalysis.MemberNotNullWhenAttribute> has a `bool` argument. Use `MemberNotNullWhen` in situations where your helper method returns a `bool` indicating whether your helper method initialized fields:
+
+:::code language="csharp" source="snippets/InitializeMembers.cs" ID="MemberNotNullWhenExample":::
+
+- [MemberNotNull](xref:System.Diagnostics.CodeAnalysis.MemberNotNullAttribute): The specified members aren't null when the method or property returns.
+- [MemberNotNullWhen](xref:System.Diagnostics.CodeAnalysis.MemberNotNullWhenAttribute): The specified members aren't null when the method or property returns the specified `bool` value.
 
 ## Stop nullable analysis when called method throws
 
-Some methods, typically exception helpers, or other utility methods, always exit by throwing an exception. Or, a helper throws an exception based on the value of a Boolean argument.
+Some methods, typically exception helpers, or other utility methods, always exit by throwing an exception. Or, a helper throws an exception based on the value of a `bool` argument.
 
 In the first case, add the <xref:System.Diagnostics.CodeAnalysis.DoesNotReturnAttribute> attribute to the method declaration. The compiler's *null-state* analysis doesn't check any code in a method that follows a call to a method annotated with `DoesNotReturn`. Consider this method:
 
@@ -212,7 +217,7 @@ In the first case, add the <xref:System.Diagnostics.CodeAnalysis.DoesNotReturnAt
 
 The compiler doesn't issue any warnings after the call to `FailFast`.
 
-In the second case, add the <xref:System.Diagnostics.CodeAnalysis.DoesNotReturnIfAttribute?displayProperty=nameWithType> attribute to a Boolean parameter of the method. You can modify the previous example as follows:
+In the second case, add the <xref:System.Diagnostics.CodeAnalysis.DoesNotReturnIfAttribute?displayProperty=nameWithType> attribute to a `bool` parameter of the method. You can modify the previous example as follows:
 
 :::code language="csharp" source="snippets/NullableAttributes.cs" ID="DoesNotReturnIf":::
 

@@ -28,6 +28,29 @@ To resolve the issue, use one of the following approaches:
 - Copy or preserve the restore-generated `obj` folder and the complete global packages folder from the restore stage. The `obj` folder includes files such as `project.assets.json`, `*.nuget.g.props`, and `*.nuget.g.targets`. If you set `NUGET_PACKAGES` or `RestorePackagesPath`, preserve the global packages folder at that configured location.
 - If the test stage contains already-built test applications but not the project restore state, use [`dotnet test --test-modules <EXPRESSION>`](../tools/dotnet-test-mtp.md#options). This option selects built test modules without project evaluation.
 
+## Missing or incompatible apphost
+
+The apphost is the native executable that launches a .NET test application. It's specific to the operating system and architecture it targets. If you copy test outputs to another operating system, the apphost might be missing or incompatible, even when the managed assemblies are portable.
+
+To run portable, framework-dependent test applications without rebuilding, copy the complete build output folders to the test runner and install a compatible .NET runtime there. With `dotnet test` in MTP mode, choose one of these approaches:
+
+- **Use project or solution discovery.** Restore on the test runner, then run `dotnet test` with `--no-build` and `-p:UseAppHost=false`. Match the build configuration used to produce the copied outputs. Project evaluation still honors target frameworks that the project conditionally excludes on the test runner's operating system.
+
+  ```dotnetcli
+  dotnet restore
+  dotnet test --no-build -c Release -p:UseAppHost=false
+  ```
+
+  Pass `UseAppHost=false` only to the test command. Don't set it at build time for xUnit v3 projects, which reject that setting during the build.
+
+- **Select built test assemblies directly.** If the runner doesn't have the projects or their restore state, use `--test-modules` with a glob that selects the test DLLs in the build output. Scope the pattern to the output folders so it doesn't pick up intermediate copies under `obj`. This option doesn't evaluate project conditions, so select only assemblies compatible with the runner.
+
+  ```dotnetcli
+  dotnet test --test-modules "artifacts/**/bin/Release/*/*.Tests.dll"
+  ```
+
+Both approaches launch the test DLL through `dotnet exec` rather than the apphost. The `dotnet` host determines the runtime and process architecture, and <xref:System.Environment.ProcessPath> points to `dotnet`. Neither approach tests the native apphost. If your outputs are runtime-specific, self-contained, or depend on platform-specific native assets, produce compatible outputs for each target platform instead.
+
 ## Exit codes
 
 MTP uses known exit codes to communicate test failure or app errors. Exit codes start at `0` and are non-negative.

@@ -106,6 +106,8 @@ The SDK also supplies the terminal reporter used by `dotnet test`. Its supported
 
   Filters test modules using file globbing. Only tests belonging to those test modules run. Because this option doesn't evaluate projects, use it to run already-built test applications when project restore state isn't available. Starting with .NET 11, prefix a pattern with `!` to exclude matching modules. Separate multiple patterns with semicolons; whitespace around each pattern is ignored.
 
+  To run portable test outputs on another operating system without rebuilding, see [Missing or incompatible apphost](../testing/microsoft-testing-platform-troubleshooting.md#missing-or-incompatible-apphost).
+
 - **`--root-directory <ROOT_PATH>`**
 
   Specifies the root directory of the `--test-modules` option. It can only be used with the `--test-modules` option.

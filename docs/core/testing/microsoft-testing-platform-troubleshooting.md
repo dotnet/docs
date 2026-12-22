@@ -49,7 +49,7 @@ To run portable, framework-dependent test applications without rebuilding, copy 
   dotnet test --test-modules "artifacts/**/bin/Release/*/*.Tests.dll"
   ```
 
-Both approaches launch the test DLL through `dotnet exec` rather than the apphost. With `UseAppHost=false`, the project uses `dotnet` from `PATH`. With `--test-modules`, the CLI uses the `dotnet` host that started the command. That host determines the runtime and process architecture, and <xref:System.Environment.ProcessPath> points to `dotnet`. Neither approach tests the native apphost. If your outputs are runtime-specific, self-contained, or depend on platform-specific native assets, produce compatible outputs for each target platform instead.
+Both approaches launch the test DLL through `dotnet exec` rather than the apphost, normally using the same `dotnet` host that runs `dotnet test`. That host determines the runtime and process architecture, and <xref:System.Environment.ProcessPath> points to `dotnet`. Neither approach tests the native apphost. If your outputs are runtime-specific, self-contained, or depend on platform-specific native assets, produce compatible outputs for each target platform instead.
 
 ## Exit codes
 

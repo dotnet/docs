@@ -10,7 +10,7 @@ In a nullable enabled context, the compiler performs static analysis of code to 
 - *not-null*: Static analysis determines that a variable has a non-null value.
 - *maybe-null*: Static analysis can't determine that a variable is assigned to a non-null value.
 
-These states enable the compiler to provide warnings when you might dereference a null value, throwing a <xref:System.NullReferenceException?displayProperty=nameWithType>. These attributes provide the compiler with semantic information about the *null-state* of arguments, return values, and object members. The attributes clarify the state of arguments and return values. The compiler provides more accurate warnings when your APIs are properly annotated with this semantic information.
+These states enable the compiler to provide warnings when you might dereference a null value, throwing a <xref:System.NullReferenceException?displayProperty=nameWithType>. These attributes provide the compiler with semantic information about the *null-state* of arguments, return values, and members. The attributes clarify the state of these elements. The compiler provides more accurate warnings when your APIs are properly annotated with this semantic information.
 
 [!INCLUDE[csharp-version-note](../includes/initial-version.md)]
 
@@ -20,13 +20,13 @@ Let's start with an example. Imagine your library has the following API that ret
 
 :::code language="csharp" source="snippets/NullableAttributes.cs" ID="TryGetExample" :::
 
-The preceding example follows the familiar `Try*` pattern in .NET. There are two reference parameters for this API: the `key` and the `message`. This API has the following rules relating to the *null-state* of these parameters:
+The preceding example follows the familiar `Try*` pattern in .NET. There are two reference-type parameters for this API: the `key` and the `message`. This API has the following rules relating to the *null-state* of these parameters:
 
 - Callers shouldn't pass `null` as the argument for `key`.
 - Callers can pass a variable whose value is `null` as the argument for `message`.
 - If the `TryGetMessage` method returns `true`, the value of `message` isn't null. If the return value is `false`, the value of `message` is null.
 
-The rule for `key` can be expressed succinctly: `key` should be a non-nullable reference type. The `message` parameter is more complex. It allows a variable that is null as the argument, but guarantees, on success, that the `out` argument isn't null. For these scenarios, you need a richer vocabulary to describe the expectations. The [`NotNullWhen`](#conditional-postconditions-notnullwhen-maybenullwhen-and-notnullifnotnull) attribute describes the *null-state* for the argument used for the `message` parameter.
+The rule for `key` can be expressed succinctly: `key` should be a non-nullable reference type. The `message` parameter is more complex. It allows a variable that is null as the argument, but guarantees, on success, that the `out` argument isn't null. For these scenarios, you need a richer vocabulary to describe the expectations. The [`NotNullWhen`](#conditional-postconditions-notnullwhen-maybenullwhen-and-notnullifnotnull) attribute describes the *null-state* for the argument used for the `message` parameter based on the method's return value.
 
 > [!NOTE]
 > Adding these attributes gives the compiler more information about the rules for your API. When calling code is compiled in a nullable enabled context, the compiler warns callers when they violate those rules. These attributes don't enable more checks on your implementation.

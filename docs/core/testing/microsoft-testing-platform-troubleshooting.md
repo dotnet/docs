@@ -3,7 +3,7 @@ title: Microsoft.Testing.Platform (MTP) troubleshooting
 description: Troubleshoot MTP issues, exit codes, and known problems.
 author: Evangelink
 ms.author: amauryleve
-ms.date: 09/21/2026
+ms.date: 12/22/2026
 ai-usage: ai-assisted
 ---
 
@@ -32,7 +32,7 @@ To resolve the issue, use one of the following approaches:
 
 The apphost is the native executable that launches a .NET test application. It's specific to the operating system and architecture it targets. If you copy test outputs to another operating system, the apphost might be missing or incompatible, even when the managed assemblies are portable.
 
-To run portable, framework-dependent test applications without rebuilding, copy the complete build output folders to the test runner and install a compatible .NET runtime there. With `dotnet test` in MTP mode, choose one of these approaches:
+To run portable, framework-dependent test applications without rebuilding, copy the complete build output folders, including the `.runtimeconfig.json` and `.deps.json` files, dependencies, and content. Install a compatible .NET runtime on each runner and [select MTP in `global.json`](unit-testing-with-dotnet-test.md#mtp-mode-of-dotnet-test). Then choose one of these approaches:
 
 - **Use project or solution discovery.** Restore on the test runner, then run `dotnet test` with `--no-build` and `-p:UseAppHost=false`. Match the build configuration used to produce the copied outputs. Project evaluation still honors target frameworks that the project conditionally excludes on the test runner's operating system.
 
@@ -41,15 +41,15 @@ To run portable, framework-dependent test applications without rebuilding, copy 
   dotnet test --no-build -c Release -p:UseAppHost=false
   ```
 
-  Pass `UseAppHost=false` only to the test command. Don't set it at build time for xUnit v3 projects, which reject that setting during the build.
+  Restore on the runner rather than relying on a copied `obj` folder: the generated NuGet imports can point to the build machine's package cache, causing [`No test projects were found`](#dotnet-test-reports-no-test-projects-were-found). Pass `UseAppHost=false` only to the test command. Don't set it at build time for xUnit v3 projects, which reject that setting during the build.
 
-- **Select built test assemblies directly.** If the runner doesn't have the projects or their restore state, use `--test-modules` with a glob that selects the test DLLs in the build output. Scope the pattern to the output folders so it doesn't pick up intermediate copies under `obj`. This option doesn't evaluate project conditions, so select only assemblies compatible with the runner.
+- **Select built test assemblies directly.** Use `--test-modules` with a glob that selects the test DLLs in the build output. This option doesn't require a restore or evaluate project conditions, so select only assemblies compatible with the runner. Scope the pattern to the output folders so it doesn't pick up intermediate and reference assemblies under `obj`. To resolve the glob from a different directory, use `--root-directory`.
 
   ```dotnetcli
   dotnet test --test-modules "artifacts/**/bin/Release/*/*.Tests.dll"
   ```
 
-Both approaches launch the test DLL through `dotnet exec` rather than the apphost. The `dotnet` host determines the runtime and process architecture, and <xref:System.Environment.ProcessPath> points to `dotnet`. Neither approach tests the native apphost. If your outputs are runtime-specific, self-contained, or depend on platform-specific native assets, produce compatible outputs for each target platform instead.
+Both approaches launch the test DLL through `dotnet exec` rather than the apphost. With `UseAppHost=false`, the project uses `dotnet` from `PATH`. With `--test-modules`, the CLI uses the `dotnet` host that started the command. That host determines the runtime and process architecture, and <xref:System.Environment.ProcessPath> points to `dotnet`. Neither approach tests the native apphost. If your outputs are runtime-specific, self-contained, or depend on platform-specific native assets, produce compatible outputs for each target platform instead.
 
 ## Exit codes
 

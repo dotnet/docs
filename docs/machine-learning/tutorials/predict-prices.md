@@ -85,15 +85,17 @@ Add the following additional `using` directives to the top of the *Program.cs* f
 
 [!code-csharp[AddUsings](./snippets/predict-prices/csharp/Program.cs#1 "Add necessary usings")]
 
-You need to create three fields to hold the paths to the files with data sets and the file to save the model:
+You need to create two fields to hold the paths to the files with data sets:
 
 * `_trainDataPath` contains the path to the file with the data set used to train the model.
 * `_testDataPath` contains the path to the file with the data set used to evaluate the model.
-* `_modelPath` contains the path to the file where the trained model is stored.
 
-Add the following code right below the usings section to specify those paths and for the `_textLoader` variable:
+Add the following code right below the usings section to specify those paths:
 
 [!code-csharp[InitializePaths](./snippets/predict-prices/csharp/Program.cs#2 "Define variables to store the data file paths")]
+
+> [!TIP]
+> This tutorial keeps the trained model in memory. To save a trained model to a `.zip` file and load it later, see [Save and load trained models](../how-to-guides/save-load-machine-learning-models-ml-net.md).
 
 All ML.NET operations start in the [MLContext class](xref:Microsoft.ML.MLContext). Initializing `mlContext` creates a new ML.NET environment that can be shared across the model creation workflow objects. It's similar, conceptually, to `DBContext` in Entity Framework.
 

@@ -3,6 +3,7 @@ title: Install .NET on Alpine
 description: Learn about which versions of .NET SDK and .NET Runtime are supported, and how to install .NET on Alpine.
 ms.date: 11/11/2026
 ms.custom: linux-related-content
+ai-usage: ai-assisted
 ---
 
 # Install the .NET SDK or the .NET Runtime on Alpine
@@ -10,8 +11,6 @@ ms.custom: linux-related-content
 .NET is supported on Alpine and this article describes how to install .NET on Alpine. When an Alpine version falls out of support, .NET is no longer supported with that version.
 
 If you're using Docker, consider using [official .NET Docker images](../docker/introduction.md#net-images) instead of installing .NET yourself.
-
-[!INCLUDE [linux-release-wait](includes/linux-release-wait.md)]
 
 [!INCLUDE [linux-intro-sdk-vs-runtime](includes/linux-intro-sdk-vs-runtime.md)]
 
@@ -29,6 +28,12 @@ The following table is a list of currently supported .NET releases and the versi
 [!INCLUDE [versions-not-supported](includes/versions-not-supported.md)]
 
 ## Install .NET
+
+# [.NET 11](#tab/dotnet11)
+
+.NET 11 is supported on Alpine 3.23 and 3.24.
+
+[!INCLUDE [linux-install-110-script](includes/linux-install-110-script.md)]
 
 # [.NET 10](#tab/dotnet10)
 

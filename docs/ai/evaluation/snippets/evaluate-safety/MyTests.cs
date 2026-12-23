@@ -119,7 +119,6 @@ public sealed class MyTests
         var chatOptions =
             new ChatOptions
             {
-                Temperature = 0.0f,
                 ResponseFormat = ChatResponseFormat.Text
             };
 

@@ -128,6 +128,8 @@ The .NET 11 SDK includes F# 11, with these features:
 - [Less retained memory and less repeated work](../../../fsharp/whats-new/fsharp-11.md#less-retained-memory-and-less-repeated-work)
 - [More precise API calls and everyday conveniences](../../../fsharp/whats-new/fsharp-11.md#more-precise-api-calls-and-everyday-conveniences)
 
+In the .NET 11.0.100 SDK, F# 11.2 features require `<LangVersion>preview</LangVersion>`. For more information, see [Language version and indentation](../../../fsharp/language-reference/compiler-options.md#language-version-and-indentation).
+
 For information about new F# features, see [What's new in F# 11](../../../fsharp/whats-new/fsharp-11.md).
 
 ## EF Core

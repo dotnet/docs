@@ -6,7 +6,6 @@ using TaxiFarePrediction;
 // <Snippet2>
 string _trainDataPath = Path.Combine(Environment.CurrentDirectory, "Data", "taxi-fare-train.csv");
 string _testDataPath = Path.Combine(Environment.CurrentDirectory, "Data", "taxi-fare-test.csv");
-string _modelPath = Path.Combine(Environment.CurrentDirectory, "Data", "Model.zip");
 // </Snippet2>
 
 Console.WriteLine(Environment.CurrentDirectory);

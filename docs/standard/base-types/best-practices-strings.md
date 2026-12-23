@@ -438,7 +438,7 @@ Because ICU and NLS implement different logic in their linguistic comparers, the
 > [!NOTE]
 > This is not an exhaustive list of affected APIs.
 
-One notable difference is the handling of embedded null and other control characters. When you use a linguistic comparer under NLS, some control characters such as the null character (`\0`) might be treated as ignorable in certain comparison contexts. Under ICU, these characters are treated as actual characters in the string. This can cause `string.IndexOf(string)` to return different results when the search string contains a null character.
+One notable difference is the handling of embedded null and other control characters. When you use a linguistic comparer under ICU, some control characters such as the null character (`\0`) are treated as ignorable, so a search string that consists only of such characters matches at the start of the string. Under NLS, these characters are treated as actual characters in the string. This can cause `string.IndexOf(string)` to return different results when the search string contains a null character.
 
 For example, the following code can produce a different answer depending on the current runtime:
 

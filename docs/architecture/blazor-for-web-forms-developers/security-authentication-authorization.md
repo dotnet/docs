@@ -4,7 +4,7 @@ description: Learn how to handle authentication and authorization in ASP.NET Web
 author: ardalis
 ms.author: daroth
 no-loc: [Blazor]
-ms.date: 04/11/2022
+ms.date: 12/21/2026
 ms.custom: sfi-ropc-nochange
 ---
 # Security: Authentication and Authorization in ASP.NET Web Forms and Blazor
@@ -331,7 +331,7 @@ If you further had denied access except to those users belonging to a certain ro
 @attribute [Authorize(Roles ="administrators")]
 ```
 
-The `[Authorize]` attribute only works on `@page` components that are reached via the Blazor Router. The attribute does not work with child components, which should instead use `AuthorizeView`.
+The `[Authorize]` attribute only works on `@page` components that are reached via the Blazor Router when the router renders pages with `AuthorizeRouteView`, as shown in the `App.razor` example later in this article. `RouteView` doesn't check the attribute. The attribute does not work with child components, which should instead use `AuthorizeView`.
 
 If you have logic within page markup for determining whether to display some code to a certain user, you can replace this with the `AuthorizeView` component. The [AuthorizeView component](/aspnet/core/blazor/security#authorizeview-component) selectively displays UI depending on whether the user is authorized to see it. It also exposes a `context` variable that can be used to access user information.
 

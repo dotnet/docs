@@ -2,7 +2,7 @@
 title: What's new in .NET 11
 description: Learn about the new features introduced in .NET 11 for the runtime, libraries, and SDK. Also find links to what's new in other areas, such as ASP.NET Core.
 titleSuffix: ""
-ms.date: 11/10/2026
+ms.date: 12/23/2026
 ai-usage: ai-assisted
 ---
 
@@ -114,6 +114,21 @@ C# 15 is the default language version for projects that target .NET 11 and inclu
 - [Memory safety](../../../csharp/whats-new/csharp-15.md#memory-safety)
 
 For information about new C# features, see [What's new in C# 15](../../../csharp/whats-new/csharp-15.md).
+
+## F# 11
+
+The .NET 11 SDK includes F# 11, with these features:
+
+- [Record spreads](../../../fsharp/whats-new/fsharp-11.md#record-spreads-distinct-models-without-repetitive-mappings)
+- [Extension members for generic algorithms, operators, and tuples](../../../fsharp/whats-new/fsharp-11.md#extension-members-for-generic-algorithms-operators-and-tuples)
+- [.NET integration and the development experience](../../../fsharp/whats-new/fsharp-11.md#net-integration-and-the-development-experience)
+- [Async and task coordination](../../../fsharp/whats-new/fsharp-11.md#async-and-task-coordination)
+- [FSharp.Core on modern .NET](../../../fsharp/whats-new/fsharp-11.md#fsharpcore-can-build-on-modern-net)
+- [Native AOT-friendly text and two-dimensional arrays](../../../fsharp/whats-new/fsharp-11.md#native-aot-friendly-text-and-two-dimensional-arrays)
+- [Less retained memory and less repeated work](../../../fsharp/whats-new/fsharp-11.md#less-retained-memory-and-less-repeated-work)
+- [More precise API calls and everyday conveniences](../../../fsharp/whats-new/fsharp-11.md#more-precise-api-calls-and-everyday-conveniences)
+
+For information about new F# features, see [What's new in F# 11](../../../fsharp/whats-new/fsharp-11.md).
 
 ## EF Core
 

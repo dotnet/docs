@@ -209,6 +209,9 @@ static Assembly LoadPlugin(string relativePath)
 
 By using a different `PluginLoadContext` instance for each plugin, the plugins can have different or even conflicting dependencies without issue.
 
+> [!NOTE]
+> If a shared plugin interface uses types from an assembly that is also referenced by the host (for example, a NuGet package such as `System.Text.Json`), loading a second copy of that assembly into `PluginLoadContext` causes type identity mismatches or `TypeLoadException`. For shared exchange dependencies, either exclude their runtime assets from the plugin project (using `<ExcludeAssets>runtime</ExcludeAssets>` or `<Private>false</Private>`) or return `null` from `Load` for those specific assemblies so they resolve from `AssemblyLoadContext.Default`.
+
 ## Simple plugin with no dependencies
 
 Back in the root folder, do the following:

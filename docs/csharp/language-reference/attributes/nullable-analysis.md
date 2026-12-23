@@ -223,6 +223,8 @@ In the second case, add the <xref:System.Diagnostics.CodeAnalysis.DoesNotReturnI
 
 When the value of the argument matches the value of the `DoesNotReturnIf` constructor, the compiler doesn't perform any *null-state* analysis after that method.
 
+These attributes are particularly useful when you want to extract exception-throwing logic into separate helper methods that perform additional operations before throwing an exception, such as logging, recording metrics, or collecting diagnostic information. This is especially helpful when these operations cannot be moved into the exception constructor itself.
+
 ## Summary
 
 Adding nullable reference types provides an initial vocabulary to describe your API's expectations for variables that could be `null`. The attributes provide a richer vocabulary to describe the null state of variables as preconditions and postconditions. By using these attributes, you more clearly describe your expectations and provide a better experience for the developers using your APIs.

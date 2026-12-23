@@ -23,6 +23,6 @@ jobs:
         with:
           egress-policy: audit
 
-      - uses: dotnet/docs-actions/status-checker@e92e67a4b93ea5976eea3d65af4b2082818c7045 # main
+      - uses: dotnet/docs-actions/status-checker@2723f5aa9e5327503075d8514dcac1706268ba14 # dotnet/docs-actions#60
         with:
           repo_token: ${{ secrets.GITHUB_TOKEN }}

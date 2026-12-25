@@ -314,12 +314,12 @@ Arity is expressed with a minimum value and a maximum value, as the following ta
 
 You can explicitly set arity by using the `Arity` property, but in most cases that isn't necessary. `System.CommandLine` automatically determines the arity based on the argument type and on whether the values belong to an option or to an argument of a command:
 
-| Argument type         | Default arity for an option | Default arity for a command's argument |
-|-----------------------|-----------------------------|----------------------------------------|
-| `Boolean`, `Boolean?` | `ArgumentArity.ZeroOrOne`   | `ArgumentArity.ZeroOrOne`              |
-| Collection types      | `ArgumentArity.OneOrMore`   | `ArgumentArity.ZeroOrMore`             |
-| Nullable value types  | `ArgumentArity.ExactlyOne`  | `ArgumentArity.ZeroOrOne`              |
-| Everything else       | `ArgumentArity.ExactlyOne`  | `ArgumentArity.ExactlyOne`             |
+| Argument type              | Default arity for an option | Default arity for a command's argument |
+|----------------------------|-----------------------------|----------------------------------------|
+| `Boolean`, `Boolean?`      | `ArgumentArity.ZeroOrOne`   | `ArgumentArity.ZeroOrOne`              |
+| Collection types           | `ArgumentArity.OneOrMore`   | `ArgumentArity.ZeroOrMore`             |
+| Other nullable value types | `ArgumentArity.ExactlyOne`  | `ArgumentArity.ZeroOrOne`              |
+| Everything else            | `ArgumentArity.ExactlyOne`  | `ArgumentArity.ExactlyOne`             |
 
 If a command's argument has a default value and its default arity would be `ArgumentArity.ExactlyOne`, the default arity is `ArgumentArity.ZeroOrOne` instead.
 
@@ -435,7 +435,7 @@ Here are syntax rules that determine how the text in a response file is interpre
 
 * Tokens are delimited by spaces. A line that contains *Good morning!* is treated as two tokens, *Good* and *morning!*.
 * Multiple tokens enclosed in quotes are interpreted as a single token. A line that contains *"Good morning!"* is treated as one token, *Good morning!*.
-* A line whose first nonspace character is a `#` symbol is treated as a comment and ignored. A `#` symbol elsewhere in a line doesn't start a comment.
+* A line whose first non-white-space character is a `#` symbol is treated as a comment and ignored. A `#` symbol elsewhere in a line doesn't start a comment.
 * Tokens prefixed with `@` can reference additional response files.
 * The response file can have multiple lines of text. The lines are concatenated and interpreted as a sequence of tokens.
 
@@ -486,7 +486,8 @@ myapp [diagram] --delay not-an-int --interactive --file filename.txt extra
 In the preceding example:
 
 * The command (`myapp`), its child options, and the arguments to those options are grouped using square brackets.
-* For the option result `![ --delay <not-an-int> ]`, the `!` indicates a parsing error. The value `not-an-int` for an `int` option can't be parsed to the expected type. The error is also flagged by `!` in front of the command that contains the errored option: `![ myapp...`.
+* For the option result `![ --delay <not-an-int> ]`, the `!` indicates a parsing error. The value `not-an-int` for an `int` option can't be parsed to the expected type.
+* The `!` in front of the command, `![ myapp...`, indicates an error on the command itself. In this example, that error is the unmatched input `extra`.
 * For the option result `*[ --fgcolor <White> ]`, the option wasn't specified on the command line, so the configured default was used. `White` is the effective value for this option. The asterisk indicates that the value is the default.
 * `???-->` points to input that wasn't matched to any of the app's commands or options.
 

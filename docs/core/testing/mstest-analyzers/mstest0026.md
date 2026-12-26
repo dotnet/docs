@@ -1,7 +1,7 @@
 ---
 title: "MSTEST0026: Avoid conditional access in assertions"
 description: "Learn about code analysis rule MSTEST0026: Avoid conditional access in assertions"
-ms.date: 11/05/2026
+ms.date: 12/26/2026
 ai-usage: ai-assisted
 f1_keywords:
 - MSTEST0026
@@ -51,6 +51,8 @@ This rule raises a diagnostic when an argument containing a [null conditional op
 - `StringAssert.EndsWith`
 - `StringAssert.Matches`
 - `StringAssert.DoesNotMatch`
+
+Starting with MSTest 5.0, `CollectionAssert` and `StringAssert` are removed, so the rule applies only to the `Assert` methods.
 
 ## Rule description
 

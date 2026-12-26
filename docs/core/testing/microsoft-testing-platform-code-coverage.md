@@ -3,7 +3,7 @@ title: Microsoft.Testing.Platform (MTP) code coverage
 description: Learn about collecting code coverage data with MTP.
 author: evangelink
 ms.author: amauryleve
-ms.date: 11/05/2026
+ms.date: 12/26/2026
 ai-usage: ai-assisted
 ---
 
@@ -78,6 +78,31 @@ Collectors choose whether to publish this model. Use the collector's documented 
 If you author a collector, publish `TestCoverageMessage`, `TestCoverageThresholdMessage`, and `TestCoverageReportMessage` through the message bus. For contracts and runnable examples, see [Publish coverage results](./microsoft-testing-platform-architecture-extensions.md#publish-coverage-results). For correlated data in a report extension, use the [`ITestCoverageCapabilities`](./microsoft-testing-platform-architecture-services.md#the-itestcoveragecapabilities-service) and [`ITestCoverageResult`](./microsoft-testing-platform-architecture-services.md#the-itestcoverageresult-service) services.
 
 When a published threshold evaluation fails, an otherwise successful run exits with code `14`. Use `--ignore-exit-code 14` when a threshold failure shouldn't fail the process.
+
+### Require minimum coverage
+
+Starting with MTP 3.0, you can require minimum overall line and branch coverage for each test application with the following platform options:
+
+| Option | Description |
+|---|---|
+| `--coverage-threshold-line` | The minimum overall line coverage percentage. Accepts a value from 0 to 100, inclusive. Decimal values use a period as the separator, for example `82.5`. |
+| `--coverage-threshold-branch` | The minimum overall branch coverage percentage. Accepts a value from 0 to 100, inclusive. Decimal values use a period as the separator. |
+
+The following command collects coverage with Microsoft code coverage and requires 80% line coverage and 70% branch coverage:
+
+```dotnetcli
+dotnet test -- --coverage --coverage-threshold-line 80 --coverage-threshold-branch 70
+```
+
+The options work as follows:
+
+- Each option is optional. When you specify both, both requirements must pass.
+- The options don't enable coverage collection. Enable and configure collection through your collector's options, such as `--coverage`.
+- MTP evaluates the overall covered and coverable counts that the collector publishes for the current test application. It doesn't average module percentages or parse report files. Collectors that only write report files can't satisfy a threshold.
+- Missing, unsupported, empty, or ambiguous measurements fail the requirement, even when the threshold is `0`.
+- A violation returns exit code `14` only when the run would otherwise succeed. Test failures, cancellation, and minimum-test policies take precedence, and individual test results don't change. Use `--ignore-exit-code 14` to suppress the exit code.
+- You can't combine the options with `--list-tests` or with process-level retry (`--retry-failed-tests`). Retries that a test framework runs in-process aren't affected.
+- `dotnet test` evaluates each test application separately. A solution-wide coverage threshold isn't available.
 
 ## Version compatibility
 

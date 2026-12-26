@@ -3,7 +3,7 @@ title: Microsoft.Testing.Platform (MTP) OpenTelemetry
 description: Learn how to use the OpenTelemetry extension to emit traces and metrics from MTP.
 author: Evangelink
 ms.author: amauryleve
-ms.date: 10/01/2026
+ms.date: 12/26/2026
 ai-usage: ai-assisted
 ---
 
@@ -105,7 +105,9 @@ The extension emits telemetry under:
 
 MTP emits standard OpenTelemetry testing and code attributes where a convention exists, including `test.case.name`, `test.case.result.status`, `test.suite.name`, `code.function.name`, `code.file.path`, `code.line.number`, `code.stacktrace`, and `error.type`. Failed tests set the span status to `Error` and add an `exception` event.
 
-MTP extends the conventions with additional result states (`skipped`, `error`, `timeout`, `cancelled`, and `unknown`) and test attributes for concepts that OpenTelemetry doesn't define. To preserve existing dashboards, legacy attribute and instrument names remain enabled by default.
+MTP extends the conventions with additional result states (`skipped`, `error`, `timeout`, `cancelled`, and `unknown`) and test attributes for concepts that OpenTelemetry doesn't define.
+
+Starting with MTP 3.0, MTP emits only these canonical attribute and instrument names. The legacy names, such as `test.name`, `test.result`, and `tests.passed`, are no longer emitted, and the `TESTINGPLATFORM_OTEL_EMIT_LEGACY_ATTRIBUTES` environment variable is ignored. To update dashboards, alerts, and queries, see [OpenTelemetry uses canonical names only](microsoft-testing-platform-migration-from-v2-to-v3.md#opentelemetry-uses-canonical-names-only). In earlier versions, the legacy names were emitted alongside the canonical names by default.
 
 When the launching process supplies `TRACEPARENT` and `TRACESTATE`, MTP places the test run under that trace instead of starting an unrelated root trace.
 
@@ -127,6 +129,19 @@ Test frameworks that don't use the canonical execution API retain the compatibil
 | `test.run.duration` | Histogram | `s` | Run duration, grouped by result status and exit code. |
 | `test.case.retry.count` | Counter | `{test}` | Tests scheduled for another attempt by the retry extension. |
 
+### Process metrics
+
+Starting with MTP 3.0, set the `TESTINGPLATFORM_OTEL_PROCESS_METRICS` environment variable to `1` to add metrics about the test-host process. The variable doesn't configure an exporter. The metrics are recorded only when MTP diagnostics are activated and a listener or provider is subscribed to the `Microsoft.Testing.Platform` meter.
+
+| Instrument | Type | Unit | Description |
+|---|---|---|---|
+| `test.host.process.cpu.time` | ObservableCounter | `s` | CPU time that the test-host process consumed. |
+| `test.host.process.cpu.logical_count` | ObservableGauge | `{cpu}` | Number of logical processors available to the test-host process, from `Environment.ProcessorCount`. |
+| `test.host.process.memory.working_set` | ObservableGauge | `By` | Working set of the test-host process. |
+| `test.host.process.memory.private` | ObservableGauge | `By` | Private memory of the test-host process. |
+
+Each measurement includes the `process.pid` and `test.host.process.instance_id` dimensions. The values describe only the current test-host process, not child processes or the whole machine.
+
 ## Environment configuration
 
 | Environment variable | Default | Description |
@@ -134,7 +149,7 @@ Test frameworks that don't use the canonical execution API retain the compatibil
 | `TRACEPARENT`, `TRACESTATE` | Unset | W3C trace context for the parent run. |
 | `TESTINGPLATFORM_OTEL_CAPTURE_TEST_OUTPUT` | `1` | Attaches captured standard output and error to test spans. Set to `0` when output might contain secrets. |
 | `TESTINGPLATFORM_OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT` | `8192` | Sets the maximum characters retained for a string attribute. |
-| `TESTINGPLATFORM_OTEL_EMIT_LEGACY_ATTRIBUTES` | `1` | Emits legacy attribute and instrument names alongside semantic-convention names. |
+| `TESTINGPLATFORM_OTEL_PROCESS_METRICS` | Unset | Set to `1` to emit test-host process metrics. Available starting with MTP 3.0. For more information, see [Process metrics](#process-metrics). |
 | `OTEL_SDK_DISABLED` | Unset | Set to `true` to disable the OpenTelemetry SDK. |
 | `OTEL_SERVICE_NAME` | Unset | Overrides the service name. |
 | `OTEL_EXPORTER_OTLP_ENDPOINT` | Unset | Sets the OTLP endpoint. |

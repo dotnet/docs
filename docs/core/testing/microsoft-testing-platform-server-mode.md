@@ -3,7 +3,7 @@ title: Microsoft.Testing.Platform (MTP) server mode
 description: Learn how tools and IDEs drive MTP test applications through JSON-RPC server mode.
 author: Evangelink
 ms.author: amauryleve
-ms.date: 11/05/2026
+ms.date: 12/26/2026
 ai-usage: ai-assisted
 ---
 
@@ -81,9 +81,15 @@ The client processes updates in order and invokes the corresponding handlers bef
 
 Pass a cancellation token to discovery or run methods to request cancellation through the protocol. If the test framework supports tree filters, use `DiscoverTestsWithFilterAsync` or `RunTestsWithFilterAsync` with an MTP tree-filter expression to select tests without first creating a UID collection. These methods don't accept VSTest `--filter` expressions.
 
+Starting with MTP 3.0, JSON-RPC test results include UTC start and stop timestamps alongside test durations when those times are known. Unknown endpoints are omitted. Both the System.Text.Json and Jsonite serializers include the timestamps.
+
+Starting with MTP 3.0, the server and the source-only client negotiate the JSON-RPC `client/showMessage` notification for user-facing output. The server keeps using `client/log` for legacy peers or peers that don't acknowledge `client/showMessage`.
+
 ## Meet client requirements
 
 Use C# 12 or later. The package respects your project's language-version setting. If your target framework defaults to an earlier C# version, set `LangVersion` to `12.0` or later. The package also supplies internal compatibility types for .NET Framework 4.6.2 and `netstandard2.0`.
+
+Starting with MTP 3.0, the package's modern source slice targets .NET 10. Projects that target an earlier .NET version, including .NET 8 and .NET 9, use the Jsonite serializer fallback instead of the in-box System.Text.Json source slice.
 
 Remove any hand-written copy of the MTP client before you add the package to avoid duplicate internal types.
 

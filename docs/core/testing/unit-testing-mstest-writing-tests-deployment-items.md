@@ -3,7 +3,7 @@ title: Deploy files alongside MSTest tests
 description: Learn how to use the DeploymentItemAttribute in MSTest to copy files and folders alongside test assemblies for use during test execution.
 author: Evangelink
 ms.author: amauryleve
-ms.date: 06/09/2026
+ms.date: 12/26/2026
 ai-usage: ai-assisted
 ---
 
@@ -149,6 +149,15 @@ By default, MSTest creates a per-run deployment directory and copies items into 
 ```
 
 When deployment is disabled, `[DeploymentItem]` attributes have no effect, and the test runs in the build output directory itself. For more configuration options, see [Configure MSTest](unit-testing-mstest-configure.md).
+
+### Runs without deployment items
+
+On modern .NET, when deployment is enabled but no test declares a deployment item, MSTest v4 and earlier don't create a per-run directory. Instead, `TestRunDirectory`, `ResultsDirectory`, `TestRunResultsDirectory`, and `TestResultsDirectory` all point to the test assembly directory.
+
+Starting with MSTest 5.0, which is in preview, MSTest creates the per-run directory layout in this case too, so result files that tests write can't overwrite test inputs or binaries. `DeploymentDirectory` still points to the test assembly directory. To restore the v4 behavior, set `CreateDeploymentDirectoriesWithoutDeploymentItems` to `false` in *.runsettings*, or `mstest:deployment:createDirectoriesWithoutDeploymentItems` to `false` in *testconfig.json*. For more information, see [Migrate from MSTest v4 to v5](unit-testing-mstest-migration-v4-v5.md#result-directories-no-longer-fall-back-to-the-assembly-directory).
+
+> [!NOTE]
+> Starting with MSTest 5.0, `DeploymentItemAttribute` isn't available to projects that target .NET Standard 2.0. Target a supported .NET Framework or .NET version to use `[DeploymentItem]`.
 
 ## Legacy mode and `.testsettings`
 

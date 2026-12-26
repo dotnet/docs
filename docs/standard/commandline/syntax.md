@@ -1,7 +1,7 @@
 ---
 title: Command-line syntax overview for System.CommandLine
 description: "An introduction to the command-line syntax that the System.CommandLine library recognizes by default. Shows how to define commands, options, and arguments."
-ms.date: 05/24/2022
+ms.date: 12/25/2026
 no-loc: [System.CommandLine]
 helpviewer_keywords:
   - "command line interface"
@@ -157,7 +157,7 @@ dotnet tool update dotnet-suggest --global true
                                   ^-----------^
 ```
 
-An argument that's defined without a default value is treated as a required argument.
+An argument that's defined without a default value is treated as a required argument, unless its [arity](#argument-arity) allows zero values.
 
 ## Parse errors
 
@@ -312,13 +312,16 @@ Arity is expressed with a minimum value and a maximum value, as the following ta
 * <xref:System.CommandLine.ArgumentArity.ZeroOrMore> - Can have one value, multiple values, or no values.
 * <xref:System.CommandLine.ArgumentArity.OneOrMore> - Can have multiple values; must have at least one value.
 
-You can explicitly set arity by using the `Arity` property, but in most cases that isn't necessary. `System.CommandLine` automatically determines the argument arity based on the argument type:
+You can explicitly set arity by using the `Arity` property, but in most cases that isn't necessary. `System.CommandLine` automatically determines the arity based on the argument type and on whether the values belong to an option or to an argument of a command:
 
-| Argument type    | Default arity              |
-|------------------|----------------------------|
-| `Boolean`        | `ArgumentArity.ZeroOrOne`  |
-| Collection types | `ArgumentArity.ZeroOrMore` |
-| Everything else  | `ArgumentArity.ExactlyOne` |
+| Argument type              | Default arity for an option | Default arity for a command's argument |
+|----------------------------|-----------------------------|----------------------------------------|
+| `Boolean`, `Boolean?`      | `ArgumentArity.ZeroOrOne`   | `ArgumentArity.ZeroOrOne`              |
+| Collection types           | `ArgumentArity.OneOrMore`   | `ArgumentArity.ZeroOrMore`             |
+| Other nullable value types | `ArgumentArity.ExactlyOne`  | `ArgumentArity.ZeroOrOne`              |
+| Everything else            | `ArgumentArity.ExactlyOne`  | `ArgumentArity.ExactlyOne`             |
+
+If a command's argument has a default value and its default arity would be `ArgumentArity.ExactlyOne`, the default arity is `ArgumentArity.ZeroOrOne` instead.
 
 ### Option overrides
 
@@ -432,13 +435,13 @@ Here are syntax rules that determine how the text in a response file is interpre
 
 * Tokens are delimited by spaces. A line that contains *Good morning!* is treated as two tokens, *Good* and *morning!*.
 * Multiple tokens enclosed in quotes are interpreted as a single token. A line that contains *"Good morning!"* is treated as one token, *Good morning!*.
-* Any text between a `#` symbol and the end of the line is treated as a comment and ignored.
+* A line whose first non-white-space character is a `#` symbol is treated as a comment and ignored. A `#` symbol elsewhere in a line doesn't start a comment.
 * Tokens prefixed with `@` can reference additional response files.
 * The response file can have multiple lines of text. The lines are concatenated and interpreted as a sequence of tokens.
 
 ## Directives
 
-`System.CommandLine` introduces a syntactic element called a *directive* represented by the <xref:System.CommandLine.Directive> type. For example, the [`[diagram]` directive](#the-diagram-directive) is a built-in directive. When you include `[diagram]` after the app's name, `System.CommandLine` displays a diagram of the parse result instead of invoking the command-line app:
+`System.CommandLine` introduces a syntactic element called a *directive* represented by the <xref:System.CommandLine.Directive> type. For example, the [`[diagram]` directive](#the-diagram-directive) is a built-in directive. When an app enables that directive and you include `[diagram]` after the app's name, `System.CommandLine` displays a diagram of the parse result instead of invoking the command-line app:
 
 ```dotnetcli
 dotnet [diagram] build --no-restore --output ./build-output/
@@ -446,8 +449,10 @@ dotnet [diagram] build --no-restore --output ./build-output/
 ```
 
 ```output
-[ dotnet [ build [ --no-restore <True> ] [ --output <./build-output/> ] ] ]
+[ dotnet [ build [ --no-restore ] [ --output <./build-output/> ] ... ] ... ]
 ```
+
+In the preceding output, `...` stands for the options that aren't specified on the command line.
 
 The purpose of directives is to provide cross-cutting functionality that can apply across command-line apps. Because directives are syntactically distinct from the app's own syntax, they can provide functionality that applies across apps.
 
@@ -457,31 +462,32 @@ A directive must conform to the following syntax rules:
 * It's enclosed in square brackets.
 * It doesn't contain spaces.
 
-An unrecognized directive is ignored without causing a parsing error.
+By default, an unrecognized directive causes a parsing error in an app that uses <xref:System.CommandLine.RootCommand>.
 
 A directive can include an argument, separated from the directive name by a colon.
 
  The following directives are built in:
 
-* [`[diagram]`](#the-diagram-directive)
-* [`[suggest]`](#suggest-directive)
+* [`[diagram]`](#the-diagram-directive), which you have to enable.
+* [`[suggest]`](#suggest-directive), which `RootCommand` enables by default.
 
 ### The `[diagram]` directive
 
-Both users and developers might find it useful to see how an app will interpret a given input. One of the default features of a `System.CommandLine` app is the `[diagram]` directive, which lets you preview the result of parsing command input. For example:
+Both users and developers might find it useful to see how an app will interpret a given input. The `[diagram]` directive lets you preview the result of parsing command input. To enable it, add a <xref:System.CommandLine.DiagramDirective> to the <xref:System.CommandLine.RootCommand.Directives?displayProperty=nameWithType> collection. For example:
 
 ```console
 myapp [diagram] --delay not-an-int --interactive --file filename.txt extra
 ```
 
 ```output
-![ myapp [ --delay !<not-an-int> ] [ --interactive <True> ] [ --file <filename.txt> ] *[ --fgcolor <White> ] ]   ???--> extra
+![ myapp ![ --delay <not-an-int> ] [ --interactive ] [ --file <filename.txt> ] *[ --fgcolor <White> ] ]   ???--> extra
 ```
 
 In the preceding example:
 
 * The command (`myapp`), its child options, and the arguments to those options are grouped using square brackets.
-* For the option result `[ --delay !<not-an-int> ]`, the `!` indicates a parsing error. The value `not-an-int` for an `int` option can't be parsed to the expected type. The error is also flagged by `!` in front of the command that contains the errored option: `![ myapp...`.
+* For the option result `![ --delay <not-an-int> ]`, the `!` indicates a parsing error. The value `not-an-int` for an `int` option can't be parsed to the expected type.
+* The `!` in front of the command, `![ myapp...`, indicates an error on the command itself. In this example, that error is the unmatched input `extra`.
 * For the option result `*[ --fgcolor <White> ]`, the option wasn't specified on the command line, so the configured default was used. `White` is the effective value for this option. The asterisk indicates that the value is the default.
 * `???-->` points to input that wasn't matched to any of the app's commands or options.
 

@@ -3,7 +3,7 @@ title: MSTest TestContext
 description: Learn about the TestContext class of MSTest.
 author: Evangelink
 ms.author: amauryleve
-ms.date: 10/01/2026
+ms.date: 12/26/2026
 ai-usage: ai-assisted
 ---
 
@@ -43,6 +43,9 @@ The <xref:Microsoft.VisualStudio.TestTools.UnitTesting.TestContext> provides inf
 - <xref:Microsoft.VisualStudio.TestTools.UnitTesting.TestContext.TestRunResultsDirectory?displayProperty=nameWithType> - the directory where the test results are stored. Typically a subdirectory of the <xref:Microsoft.VisualStudio.TestTools.UnitTesting.TestContext.ResultsDirectory?displayProperty=nameWithType>.
 - <xref:Microsoft.VisualStudio.TestTools.UnitTesting.TestContext.TestResultsDirectory?displayProperty=nameWithType> - the directory where the test results are stored. Typically a subdirectory of the <xref:Microsoft.VisualStudio.TestTools.UnitTesting.TestContext.ResultsDirectory?displayProperty=nameWithType>.
 - Starting with MSTest 3.9, <xref:Microsoft.VisualStudio.TestTools.UnitTesting.TestContext.TestRunCount?displayProperty=nameWithType> - the number of times the current test has run, counting from 1. The value is greater than 1 when a test is retried with `[Retry]`.
+
+> [!NOTE]
+> On modern .NET, MSTest v4 and earlier map `TestRunDirectory`, `ResultsDirectory`, `TestRunResultsDirectory`, and `TestResultsDirectory` to the test assembly directory when the run has no deployment items. Starting with MSTest 5.0, MSTest creates a per-run directory layout instead, so files that tests write to these directories can't overwrite test inputs or binaries. `DeploymentDirectory` is unchanged. For details and the opt-out setting, see [Result directories no longer fall back to the assembly directory](unit-testing-mstest-migration-v4-v5.md#result-directories-no-longer-fall-back-to-the-assembly-directory).
 
 ### Per-test temporary directory
 
@@ -133,6 +136,45 @@ When <xref:Microsoft.VisualStudio.TestTools.UnitTesting.TestContext> is injected
 
 > [!TIP]
 > MSTest analyzer rule [MSTEST0049](mstest-analyzers/mstest0049.md) helps identify async calls where `TestContext.CancellationToken` should be passed. It also provides a code fixer to apply the change automatically.
+
+#### Receive the token as a test method parameter
+
+Starting with MSTest 5.0, which is in preview, a test method can declare a trailing <xref:System.Threading.CancellationToken> parameter. When the test data doesn't supply a value for that parameter, MSTest passes the current `TestContext.CancellationToken`. You don't need a `TestContext` property to observe cancellation:
+
+```csharp
+[TestMethod]
+[Timeout(5000, CooperativeCancellation = true)]
+public async Task DownloadAsync(CancellationToken cancellationToken)
+{
+    using var client = new HttpClient();
+    HttpResponseMessage response = await client.GetAsync("https://example.com", cancellationToken);
+
+    Assert.IsTrue(response.IsSuccessStatusCode);
+}
+```
+
+Data-driven tests can declare the token after their data parameters:
+
+```csharp
+[TestMethod]
+[DataRow("https://example.com")]
+[DataRow("https://contoso.com")]
+public async Task PingAsync(string url, CancellationToken cancellationToken)
+{
+    using var client = new HttpClient();
+    HttpResponseMessage response = await client.GetAsync(url, cancellationToken);
+
+    Assert.IsTrue(response.IsSuccessStatusCode);
+}
+```
+
+The following rules apply:
+
+- Only a single trailing, by-value `CancellationToken` parameter is injected. Nullable tokens, `CancellationTokenSource` parameters, and `ref`, `in`, or `out` tokens aren't injected. A `params CancellationToken[]` parameter remains ordinary test data.
+- If the test data explicitly supplies a value for the trailing token, MSTest uses that value instead.
+- Display names, `TestContext.TestData`, and data serialization contain only the data arguments, not the injected token.
+- MSTest binds the token immediately before it invokes the test body, after initialization and inside the timeout scope. Each data row and each retry attempt receives its own token.
+- Reflection-based and source-generated execution behave the same way. Lifecycle methods such as `[TestInitialize]` don't support token injection.
 
 ## Related analyzers
 

@@ -3,7 +3,7 @@ title: Test execution and control in MSTest
 description: Learn how to control test execution in MSTest with parallelization, threading, timeouts, retries, and conditional execution.
 author: Evangelink
 ms.author: amauryleve
-ms.date: 10/01/2026
+ms.date: 12/26/2026
 ai-usage: ai-assisted
 ---
 
@@ -378,6 +378,9 @@ Benefits of cooperative cancellation:
 > [!NOTE]
 > Cooperative cancellation requires your test code to check the cancellation token regularly. If your code doesn't check the token, the test won't actually stop when timeout is reached.
 
+> [!NOTE]
+> The preceding examples receive the token as a trailing test method parameter, which requires MSTest 5.0 or later. In earlier versions, read the token from `TestContext.CancellationToken` instead. For more information, see [Receive the token as a test method parameter](unit-testing-mstest-writing-tests-testcontext.md#receive-the-token-as-a-test-method-parameter).
+
 > [!TIP]
 > You can enable cooperative cancellation globally for all timeout attributes through [runsettings](unit-testing-mstest-configure.md#mstest-element) or [testconfig.json](unit-testing-mstest-configure.md#timeout-settings) instead of setting it on each attribute individually.
 
@@ -385,6 +388,35 @@ Benefits of cooperative cancellation:
 > Related analyzers:
 >
 > - [MSTEST0045](mstest-analyzers/mstest0045.md) - recommends using cooperative cancellation for timeout attributes.
+> - [MSTEST0094](mstest-analyzers/mstest0094.md) - reports test methods that have a timeout but never observe the test cancellation token.
+
+## Expected duration
+
+Starting with MSTest 5.0, which is in preview, use <xref:Microsoft.VisualStudio.TestTools.UnitTesting.ExpectedDurationAttribute> to declare a soft duration budget for a test method. Unlike `[Timeout]`, an expected duration never stops or fails a test. When a passed or failed result takes longer than the budget, MSTest reports a warning that includes the test name, the actual duration, and the budget. The warning also appears in the result's output, so test reports keep it.
+
+```csharp
+[TestClass]
+public class CheckoutTests
+{
+    [TestMethod]
+    [ExpectedDuration(500)] // Warn when the test takes more than 500 ms.
+    public void CalculateTotal_WithManyItems()
+    {
+        // ...
+    }
+}
+```
+
+The budget behaves as follows:
+
+- The attribute applies only to methods, isn't inherited, and takes a positive number of milliseconds. A zero or negative value throws <xref:System.ArgumentOutOfRangeException>.
+- MSTest compares the budget with the duration that's reported for the result. That duration includes per-test initialization, the test class constructor, the test body, cleanup, and disposal. It doesn't include assembly-level or class-level initialization and cleanup.
+- A duration equal to the budget is within budget. Only a strictly greater duration produces a warning.
+- Skipped, inconclusive, timed-out, and aborted results don't receive a duration warning.
+- For data-driven tests, MSTest applies the budget independently to each data row.
+- With `[Retry]`, MSTest evaluates only the final attempt.
+
+Outcomes, exit codes, cancellation, timeouts, and retry decisions are unchanged. Expected durations are diagnostic expectations, not benchmarks: machine load, debugging, and cold starts all affect the measured duration, so choose generous budgets. The framework and adapter packages must both be MSTest 5.0 or later; older adapters ignore the attribute.
 
 ## Retry attributes
 
@@ -531,6 +563,22 @@ public class OSSpecificTests
 | `FreeBSD` | FreeBSD |
 
 Combine operating systems with the bitwise OR operator (`|`).
+
+#### Assembly-level OS conditions
+
+Starting with MSTest 5.0, which is in preview, you can apply `OSConditionAttribute` to an assembly. An assembly-level condition constrains every test in the assembly, so you don't need to repeat the same condition on each test class:
+
+```csharp
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+[assembly: OSCondition(OperatingSystems.Windows)]
+```
+
+Conditions at the assembly, class, and method levels combine with a logical AND. A narrower scope can't re-enable a test that a broader scope excludes. Within each scope, the existing behavior is unchanged: conditions in the same group combine with OR, and different groups combine with AND.
+
+When the assembly condition excludes the current operating system, MSTest reports the selected tests as skipped with the condition's ignore message. MSTest skips them before it runs any assembly, class, or test initialization, and it doesn't run cleanup for scopes that were never initialized.
+
+The `MSTest.TestFramework`, `MSTest.TestAdapter`, and `MSTest.Analyzers` packages must all be MSTest 5.0 or later. An older adapter doesn't enforce the assembly-level condition, even though the code compiles.
 
 > [!TIP]
 > Related analyzers:

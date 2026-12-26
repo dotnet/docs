@@ -3,7 +3,7 @@ title: Microsoft.Testing.Platform (MTP) test reports
 description: Learn about the MTP extensions that create test report files (TRX, HTML, JUnit, CTRF, Azure DevOps, GitHub Actions).
 author: evangelink
 ms.author: amauryleve
-ms.date: 11/13/2026
+ms.date: 12/26/2026
 ai-usage: ai-assisted
 ---
 
@@ -82,8 +82,30 @@ builder.AddTrxReportProvider();
 |---|---|
 | `--report-trx` | Generates the TRX report. |
 | `--report-trx-filename` | The name of the generated TRX report. Starting with MTP 2.3.0, the default is the deterministic `{asm}_{tfm}_{arch}.trx` form; before MTP 2.3.0, the default was `<UserName>_<MachineName>_<yyyy-MM-dd_HH_mm_ss.fffffff>.trx`. To customize the name, see [Report file names](#report-file-names). |
+| `--trx-mode` | Selects how the TRX report is generated. Valid values are `in-process` and `out-of-process`. When you don't specify the option, MTP keeps the default behavior. Requires `--report-trx`. Available starting with MTP 3.0. For more information, see [Choose a TRX generation mode](#choose-a-trx-generation-mode). |
 
 The report is saved inside the default _TestResults_ folder that can be specified through the `--results-directory` command line argument.
+
+### Choose a TRX generation mode
+
+Starting with MTP 3.0, you can use `--trx-mode` to choose whether TRX generation uses a test-host controller:
+
+- `in-process` generates the report without starting a controller for TRX. A controller adds another process and can increase startup time. This mode is useful when a launcher runs tests in a separate app, for example on a device or simulator. In this mode, MTP can't recover the report if the test host crashes, hangs, or is terminated. Other options, such as `--crashdump` or `--hangdump`, can still start a controller, but TRX recovery stays disabled. When another extension starts a controller, the completed TRX still includes that controller's file attachments.
+- `out-of-process` explicitly requests controller-backed recovery. This mode is unavailable on Android, iOS, Mac Catalyst, tvOS, WASI, and in browsers, where TRX always runs in-process.
+
+```dotnetcli
+dotnet test -- --report-trx --trx-mode in-process
+```
+
+To make in-process mode the default for a project, set it as a [passive command-line option default](microsoft-testing-platform-config.md#passive-command-line-option-defaults) in *testconfig.json*. The default takes effect only with `--report-trx`, and an explicit `--trx-mode` value overrides it:
+
+```json
+{
+  "commandLineOptionDefaults": {
+    "trx-mode": "in-process"
+  }
+}
+```
 
 ### Merge TRX files manually
 
@@ -187,6 +209,16 @@ Starting with MTP 2.5 preview, `testId` derives from the framework's complete MT
 
 The terminal summary identifies flaky and retried tests. TRX and JUnit reports keep one final result per test instead of recording every attempt.
 
+### CTRF schema versions
+
+The Microsoft.Testing.Extensions.CtrfReport 2.x packages, including 2.5.3, keep their documented CTRF 0.2.0 report semantics. Starting with version 3.0, the package uses the [CTRF 0.3.0 schema](https://github.com/ctrf-io/ctrf/blob/v0.3.0/spec/ctrf.md) by default. The public registration API and the command-line options are unchanged.
+
+In CTRF 0.3.0 reports, a failed attempt with an available structured comparison includes one `assertionFailures` entry with producer-formatted `expected` and `actual` strings. An unavailable side is omitted. Each attempt keeps its own entries, so earlier failures stay in `retryAttempts` instead of appearing on a later passing result. The overall `message` and `trace` stay on the enclosing result.
+
+When you merge reports, the merged report declares CTRF 0.3.0 if any input declares 0.3.0. The merger still accepts compatible earlier reports from this extension.
+
+With MSTest.Sdk, the CTRF extension stays opt-in. To include it, set `<EnableMicrosoftTestingExtensionsCtrfReport>true</EnableMicrosoftTestingExtensionsCtrfReport>` in the project file.
+
 ## Azure DevOps reports
 
 The Azure DevOps report extension integrates MTP test runs with Azure Pipelines. It formats errors and warnings for pipeline logs, adds annotations for failed and skipped tests, creates a Markdown job summary, and can group output by test assembly. The extension can also identify flaky or quarantined failures, upload test artifacts, and stream results to an Azure DevOps test run.
@@ -244,6 +276,8 @@ Starting with MTP 2.4.0, Azure DevOps Markdown summaries aggregate results acros
 
 Starting with MTP 2.5 preview, the summary also presents pass rates, flaky-test history, duration comparisons, test dependency edges, focused failure diagnostics, and a compact deterministic layout for multi-module runs.
 
+Starting with MTP 3.0, the summary groups skipped tests by skip reason and execution platform, and renders the groups as wrapping list entries instead of tables. A single-module summary shows the shared module and platform context once. The summary also distinguishes elapsed time from cumulative test time, and explains runner-policy exits separately from failed test results.
+
 Starting with MTP 2.4, live publishing automatically uploads file attachments for unsuccessful results to Azure DevOps test results. Unsuccessful outcomes include failed, errored, timed-out, and canceled results.
 
 When a result supplies standard output or standard error, the extension can attach up to 256 KiB of each inline stream. Each file-backed attachment has a 16-MiB limit.
@@ -284,12 +318,53 @@ builder.AddGitHubActionsProvider();
 | `--report-gh-annotations` | 2.3.0 | Enables or disables annotations for failed and skipped tests. Valid values are `on` (default) and `off`. Requires `--report-gh`. |
 | `--report-gh-step-summary` | 2.3.0 | Controls whether the extension writes a Markdown job summary to the file referenced by `GITHUB_STEP_SUMMARY`. Valid values are `on` (default), `off`, and, starting with MTP 2.4.0, `on-failure`. Requires `--report-gh`. |
 | `--report-gh-step-summary-sections` | 2.4.0 | Selects summary content. Valid values are `test-results`, `slow-tests`, `coverage`, and `all` (default). Requires `--report-gh` and a summary mode other than `off`. |
-| `--report-gh-failure-details` | 2.4.0 | Enables or disables bounded failure details in the job summary. Use `on` (default) or `off`. Details include the message, exception type, source location, and stack trace when available. Requires `--report-gh`. |
+| `--report-gh-failure-details` | 2.4.0 | Enables or disables bounded failure details in the job summary. Use `on` (default) or `off`. Details include the message, exception type, source location, and stack trace when available. Starting with MTP 3.0, details also include the captured standard output and standard error of each failed test. Requires `--report-gh`. |
+| `--report-gh-attachments` | 3.0 | Copies attachments declared by failed tests, plus an `attachments.json` manifest, into the specified absolute directory so that a later workflow step can upload them. For more information, see [Publish failed-test attachments](#publish-failed-test-attachments). Requires `--report-gh`. |
 | `--report-gh-history` | 2.4.0 | Reads and updates a bounded local test-history snapshot at the specified file path. The workflow must download the previous snapshot before the run and upload the updated file afterward. Requires `--report-gh`. |
 | `--report-gh-history-window` | 2.4.0 | Sets the retained history window from 1 through 90 days. The default is 30 days. Requires `--report-gh-history`. |
+| `--report-gh-history-window-runs` | 3.0 | Limits flaky-test context to the most recent 1 through 1,000 run attempts for each test within the day-based history window. The default uses all retained attempts. A GitHub Actions rerun attempt counts separately. Requires `--report-gh-history`. |
 | `--report-gh-slow-test-notices` | 2.3.0 | Enables or disables slow-test notices. Valid values are `on` (default) and `off`. Requires `--report-gh`. |
 | `--report-gh-slow-test-threshold` | 2.3.0 | The duration a test can run before a slow-test notice is emitted. Accepts a bare number of seconds or a value with a unit suffix such as `90s`, `2m`, or `1.5h`. The default is `60s`. Requires `--report-gh`. |
 
 Starting with MTP 2.4.0, GitHub Actions Markdown summaries aggregate results across every test module in a `dotnet test` invocation. Cross-module aggregation also requires the .NET 11 SDK or later. When you also enable code coverage, select `coverage` or `all` to include covered and total counts, percentages, threshold results, and an indicator when coverage data is partial.
 
 Failure details stay within bounded message, stack, failure-count, and whole-summary budgets. When content exceeds a limit, the report truncates or condenses it and states that reduction in the summary.
+
+Starting with MTP 3.0, failure details show captured standard output and standard error in separate blocks, in both standalone and aggregated summaries. Empty streams are omitted. Each stream is clipped at 4,000 characters or 30 lines. If the full details don't fit in the summary budget, the test remains listed by name.
+
+### Tests that pass after earlier failures
+
+Starting with MTP 3.0, when you enable `--report-gh-history`, the `test-results` summary section lists tests that pass in the current run but failed earlier within the history window. Each entry shows the prior passed and failed attempt counts. Skipped attempts are excluded from those counts. This context doesn't change the test result or the retry-recovered flaky count, and a fixed test can also have earlier failures. No history is available before snapshots were first retained. Existing history snapshots, including those written by version 2.5.3, can be reused.
+
+In an aggregated multi-module run, older reporters don't provide the data for this section. To include a module's passing tests with earlier failures, upgrade that module's reporter to MTP 3.0.
+
+### Publish failed-test attachments
+
+Starting with MTP 3.0, pass `--report-gh-attachments <directory>` with an absolute directory path to copy attachments that failed tests declare into a staging directory. For example, MSTest attaches files that you add with `TestContext.AddResultFile`. Attachments from passing, skipped, and superseded in-process retry results aren't collected. Session-level artifacts, including crash and hang dumps, aren't covered by this option.
+
+The extension doesn't authenticate to GitHub or upload files. Add an upload step, such as [actions/upload-artifact](https://github.com/actions/upload-artifact), after the test step. The following example stages attachments and uploads them:
+
+```yaml
+steps:
+  - name: Run tests
+    run: dotnet test --report-gh --report-gh-attachments "${{ runner.temp }}/mtp-attachments"
+
+  - name: Upload failed-test attachments
+    id: attachments
+    if: always() && !cancelled()
+    uses: actions/upload-artifact@v7
+    with:
+      name: test-attachments-${{ github.job }}-${{ strategy.job-index }}-${{ github.run_attempt }}
+      path: ${{ runner.temp }}/mtp-attachments
+      if-no-files-found: ignore
+      retention-days: 7
+```
+
+With the .NET 8 or .NET 9 SDK, add `--` before the platform options. To link the archive from the job summary, add a later step that reads the upload step's `artifact-url` output.
+
+Each test session writes a unique directory that contains the staged files and an `attachments.json` manifest (schema version 1). The manifest identifies the assembly, target framework, architecture, session, retry attempt, and each test's UID, fully qualified name, and display name. Each attachment records its file name, archive-relative path, size, and status. Missing or unreadable files and exceeded limits are reported as warnings without changing the test verdict.
+
+Staging is limited to 25 MiB per file, 250 MiB and 1,000 attachment entries per module, and 10 files per failed test.
+
+> [!WARNING]
+> Attachments can contain sensitive data, and uploaded artifacts are accessible to people with read access to the repository. Before you opt in, review what your tests attach and choose an appropriate retention period.

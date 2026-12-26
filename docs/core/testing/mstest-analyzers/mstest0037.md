@@ -1,7 +1,8 @@
 ---
 title: "MSTEST0037: Use proper 'Assert' methods"
 description: "Learn about code analysis rule MSTEST0037: Use proper 'Assert' methods."
-ms.date: 11/17/2024
+ms.date: 12/26/2026
+ai-usage: ai-assisted
 f1_keywords:
 - MSTEST0037
 - UseProperAssertMethodsAnalyzer
@@ -49,6 +50,36 @@ There are multiple cases where you get this warning:
     Using `Assert.IsNull(<expression>)` or `Assert.IsNotNull<expression>` is a better alternative.
 
 In many cases, the better alternatives provide better messages when they fail and are also easier to read.
+
+### Additional suggestions in MSTest 5.0
+
+Starting with MSTest 5.0, the rule also suggests dedicated assertions for the following patterns:
+
+| Pattern | Suggested assertion |
+|---------|---------------------|
+| `Assert.IsTrue(x is T)` | `Assert.IsInstanceOfType<T>(x)` |
+| `Assert.IsFalse(x is T)` or `Assert.IsTrue(x is not T)` | `Assert.IsNotInstanceOfType<T>(x)` |
+| `Assert.IsTrue(ReferenceEquals(a, b))` | `Assert.AreSame(a, b)` |
+| `Assert.IsFalse(ReferenceEquals(a, b))` | `Assert.AreNotSame(a, b)` |
+| `Assert.IsTrue(Regex.IsMatch(input, pattern))` or `Assert.IsTrue(regex.IsMatch(input))` | `Assert.MatchesRegex(pattern, input)` or `Assert.MatchesRegex(regex, input)` |
+| `Assert.IsFalse(Regex.IsMatch(input, pattern))` | `Assert.DoesNotMatchRegex(pattern, input)` |
+| `Assert.IsTrue(x > 0)`, `Assert.IsTrue(0 < x)`, or `Assert.IsFalse(x <= 0)` | `Assert.IsPositive(x)` |
+| `Assert.IsTrue(x < 0)`, `Assert.IsTrue(0 > x)`, or `Assert.IsFalse(x >= 0)` | `Assert.IsNegative(x)` |
+| `Assert.IsTrue(1 <= x && x <= 10)` | `Assert.IsInRange(1, 10, x)` |
+| `Assert.IsTrue(items.All(i => i is T))`, where `items` is an array | `Assert.AreAllOfType<T>(items)` |
+| `Assert.IsTrue(items.All(predicate))` | `Assert.ContainsOnly(predicate, items)` |
+
+The code fix keeps the message argument when it rewrites the call. To avoid changing behavior, the rule skips these suggestions in some cases:
+
+- Type checks that use pattern designations or property patterns, such as `x is T t`.
+- Reference-identity checks on value types or `null` literals, or between unrelated types.
+- Regular-expression calls that pass options, a timeout, or a start position.
+- Sign checks on `char`, and `Assert.IsFalse` sign checks on `float` or `double`, because `IsFalse(d <= 0)` passes for `NaN` while `IsPositive(double.NaN)` fails. For `x >= 0`, the rule keeps suggesting `Assert.IsGreaterThanOrEqualTo`.
+- Range checks that use floating-point values, non-constant bounds, or bounds where the minimum is greater than the maximum.
+- `Assert.IsFalse(items.All(...))` and `Queryable.All` calls.
+- Calls where the referenced version of MSTest doesn't provide the suggested assertion.
+
+`Assert.ContainsOnly` reports the index and value of the first element that doesn't match the predicate, which makes failures easier to diagnose than a plain `false` from `Assert.IsTrue`.
 
 ## How to fix violations
 

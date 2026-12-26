@@ -3,7 +3,7 @@ title: Test organization and metadata in MSTest
 description: Learn how to organize and categorize tests in MSTest using categories, properties, priorities, owners, and work item references.
 author: Evangelink
 ms.author: amauryleve
-ms.date: 06/16/2026
+ms.date: 12/26/2026
 ai-usage: ai-assisted
 ---
 
@@ -156,6 +156,42 @@ Properties appear in the Visual Studio **Properties** window under **Test specif
 # Filter by custom property
 dotnet test --filter "Feature=Authentication"
 ```
+
+### `TestPropertiesBaseAttribute`
+
+Starting with MSTest 5.0, which is in preview, derive from the abstract <xref:Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertiesBaseAttribute> to emit several test properties from a single attribute. For example, a team can define one attribute that records the component, feature, and owner of a test:
+
+```csharp
+[AttributeUsage(AttributeTargets.Method | AttributeTargets.Class, AllowMultiple = true)]
+public sealed class TestFeatureAttribute : TestPropertiesBaseAttribute
+{
+    public TestFeatureAttribute(string feature)
+        : base(
+            new KeyValuePair<string, string>("Component", "Payments"),
+            new KeyValuePair<string, string>("Feature", feature),
+            new KeyValuePair<string, string>("Owner", "payments-team"))
+    {
+    }
+}
+
+[TestClass]
+public class CheckoutTests
+{
+    [TestMethod]
+    [TestFeature("Checkout")]
+    public void Checkout_WithValidCart_Succeeds()
+    {
+    }
+}
+```
+
+The emitted properties behave like `[TestProperty]` values:
+
+- You can filter on them with `--filter` on both VSTest and Microsoft.Testing.Platform.
+- They're reported as test metadata, and they appear in `TestContext.Properties`.
+- Method-level properties come before class-level properties.
+
+Pass the properties to the protected constructor. MSTest reads them once, when the attribute is constructed. To avoid breaking discovery of the whole member, invalid input never throws: MSTest drops pairs that have a `null` or empty name, and it converts a `null` value to an empty string.
 
 ## Test ownership and priority
 

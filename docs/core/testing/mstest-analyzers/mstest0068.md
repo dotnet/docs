@@ -1,7 +1,7 @@
 ---
 title: "MSTEST0068: Use Assert instead of CollectionAssert"
 description: "Learn about code analysis rule MSTEST0068: Use Assert instead of CollectionAssert"
-ms.date: 06/04/2026
+ms.date: 12/26/2026
 f1_keywords:
 - MSTEST0068
 - CollectionAssertToAssertAnalyzer
@@ -28,7 +28,7 @@ dev_langs:
 | **Is there a code fix**             | Yes                                                |
 
 > [!NOTE]
-> This rule is available starting with MSTest 4.3.
+> This rule is available starting with MSTest 4.3. Starting with MSTest 5.0, `CollectionAssert` is removed. Use this rule and its code fix to migrate to the equivalent `Assert` methods before you upgrade.
 
 ## Cause
 

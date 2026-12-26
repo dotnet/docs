@@ -3,7 +3,7 @@ title: Microsoft.Testing.Platform (MTP) config options
 description: Learn how to configure MTP using testconfig.json configuration settings and environment variables.
 author: Evangelink
 ms.author: amauryleve
-ms.date: 10/01/2026
+ms.date: 12/26/2026
 ai-usage: ai-assisted
 ---
 
@@ -63,6 +63,7 @@ The `platformOptions` section of the *testconfig.json* file configures the core 
 |-------|---------|-------------|
 | `resultDirectory` | `TestResults` | The directory where the test results are placed. Can be a relative path (resolved from [MTP's working directory](microsoft-testing-platform-cli-options.md)) or an absolute path. The `--results-directory` command-line option takes precedence. |
 | `exitProcessOnUnhandledException` | `false` | When set to `true`, the test host process exits immediately on unhandled exceptions instead of allowing graceful shutdown. The `TESTINGPLATFORM_EXIT_PROCESS_ON_UNHANDLED_EXCEPTION` environment variable (values `1` or `0`) takes precedence. |
+| `slowTestThresholdSeconds` | `60` | The number of seconds after which the terminal reporter shows a slow-test notice for a running test. Set to `0` to disable the notice. The `MTP_PROGRESS_SLOW_TEST_SECONDS` environment variable takes precedence. Available starting with MTP 3.0. |
 
 > [!NOTE]
 > Additional internal platform options exist for advanced scenarios (such as named-pipe timeouts for test host controllers). These options are intended for infrastructure use and are not covered here.
@@ -93,6 +94,43 @@ The `environmentVariables` section sets environment variables for the test proce
   }
 }
 ```
+
+Values in `environmentVariables` always override the value that the test process inherits. To provide a fallback instead, use [`environmentVariableDefaults`](#environment-variable-defaults-in-testconfigjson).
+
+### Environment variable defaults in testconfig.json
+
+> [!NOTE]
+> Available in MTP starting with version 3.0.
+
+The `environmentVariableDefaults` section provides fallback values for environment variables. A default applies only when the variable is missing from the environment that MTP inherits, or when the inherited value is empty. This behavior matches the `${VAR:-default}` shell syntax. For example, a committed local placeholder doesn't overwrite the value that your CI pipeline passes in:
+
+```json
+{
+  "environmentVariables": {
+    "DOTNET_ENVIRONMENT": "Test"
+  },
+  "environmentVariableDefaults": {
+    "AZURE_WORKSPACE": "CHANGE_ME"
+  }
+}
+```
+
+When several sources set the same variable, MTP uses the following precedence, highest first:
+
+1. Values set later by extensions, such as user-provided environment variable providers, VSTest bridge *.runsettings* values, and values locked by extensions.
+1. The `environmentVariables` section.
+1. A non-empty value inherited from the environment.
+1. The `environmentVariableDefaults` section.
+
+The section uses the same flat schema as `environmentVariables`. Consider the following details:
+
+- A non-empty section starts the test host controller, so local and CI runs use the same process topology whether or not a default ends up applied. Defaults change only the environment of the test host child process, not the controller's environment.
+- The run fails before the test host starts when a value is `null` or empty, when a value contains a NUL character, when the section uses a reserved `TESTINGPLATFORM_DEADLINE*` name, or when the same name also appears in `environmentVariables`. The error message names the variable but doesn't print its value. Reserved-name and duplicate-name checks are case-insensitive on every operating system. Lookups against the inherited environment follow the operating system's casing rules.
+- Like `environmentVariables`, the section is ignored on browser WebAssembly, unsupported on WASI, and not forwarded by packaged MSIX activation. A `--list-tests` command-line run skips it.
+- Boolean values become `True` or `False`, and numbers can be normalized. To keep the exact text, use string values.
+
+> [!CAUTION]
+> Don't store secrets in *testconfig.json*. The file is usually committed to source control, and `--diagnostic` logs include the configuration content.
 
 ### CLI options in testconfig.json
 
@@ -249,14 +287,14 @@ The output directory of the diagnostic logging. If not specified, the file is ge
 The prefix for the log file name. By default, MTP uses `<asm>_<tfm>_<arch>` and appends a timestamp. The resulting file name is `<asm>_<tfm>_<arch>_<timestamp>.diag`. The variable matches the `--diagnostic-file-prefix` command-line option.
 
 > [!NOTE]
-> This environment variable name is available in MTP starting with version 2.3.0. The legacy `TESTINGPLATFORM_DIAGNOSTIC_OUTPUT_FILEPREFIX` environment variable is still honored for backward compatibility but is deprecated and might be removed in a future major version. When both variables are set, `TESTINGPLATFORM_DIAGNOSTIC_FILE_PREFIX` takes precedence.
+> This environment variable name is available in MTP starting with version 2.3.0. Starting with MTP 3.0, the legacy `TESTINGPLATFORM_DIAGNOSTIC_OUTPUT_FILEPREFIX` environment variable is removed and ignored. In MTP 2.x, the legacy name is still honored, and `TESTINGPLATFORM_DIAGNOSTIC_FILE_PREFIX` takes precedence when both are set.
 
 ### `TESTINGPLATFORM_DIAGNOSTIC_SYNCHRONOUS_WRITE` environment variable
 
 Forces the built-in file logger to synchronously write logs. Useful for scenarios where you don't want to lose any log entries (if the process crashes). This does slow down the test execution. Matches the `--diagnostic-synchronous-write` command-line option.
 
 > [!NOTE]
-> This environment variable name is available in MTP starting with version 2.3.0. The legacy `TESTINGPLATFORM_DIAGNOSTIC_FILELOGGER_SYNCHRONOUSWRITE` environment variable is still honored for backward compatibility but is deprecated and might be removed in a future major version. When both variables are set, `TESTINGPLATFORM_DIAGNOSTIC_SYNCHRONOUS_WRITE` takes precedence.
+> This environment variable name is available in MTP starting with version 2.3.0. Starting with MTP 3.0, the legacy `TESTINGPLATFORM_DIAGNOSTIC_FILELOGGER_SYNCHRONOUSWRITE` environment variable is removed and ignored. In MTP 2.x, the legacy name is still honored, and `TESTINGPLATFORM_DIAGNOSTIC_SYNCHRONOUS_WRITE` takes precedence when both are set.
 
 ### `TESTINGPLATFORM_EXITCODE_IGNORE` environment variable
 

@@ -1,7 +1,8 @@
 ---
 title: "MSTEST0044: Prefer TestMethod over DataTestMethod"
 description: "Learn about code analysis rule MSTEST0044: Prefer TestMethod over DataTestMethod"
-ms.date: 07/24/2025
+ms.date: 12/26/2026
+ai-usage: ai-assisted
 f1_keywords:
 - MSTEST0044
 - PreferTestMethodOverDataTestMethodAnalyzer
@@ -23,6 +24,9 @@ ms.author: amauryleve
 | **Default severity**                | Warning                                                                                  |
 | **Introduced in version**           | 3.10.0                                                                                    |
 | **Is there a code fix**             | Yes                                                                                       |
+
+> [!NOTE]
+> Starting with MSTest 5.0, `DataTestMethodAttribute` is removed. Replace `[DataTestMethod]` with `[TestMethod]` before you upgrade. Unlike `DataTestMethodAttribute`, `TestMethodAttribute` isn't inherited, so apply `[TestMethod]` explicitly to overrides that previously inherited `[DataTestMethod]` from a virtual base method.
 
 ## Cause
 

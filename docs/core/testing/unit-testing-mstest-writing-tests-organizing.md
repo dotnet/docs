@@ -159,7 +159,7 @@ dotnet test --filter "Feature=Authentication"
 
 ### `TestPropertiesBaseAttribute`
 
-Starting with MSTest 5.0, which is in preview, derive from the abstract <xref:Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertiesBaseAttribute> to emit several test properties from a single attribute. For example, a team can define one attribute that records the component, feature, and owner of a test:
+Starting with MSTest 5.0, which is in preview, derive from the abstract `TestPropertiesBaseAttribute` to emit several test properties from a single attribute. For example, a team can define one attribute that records the component, feature, and owner of a test:
 
 ```csharp
 [AttributeUsage(AttributeTargets.Method | AttributeTargets.Class, AllowMultiple = true)]

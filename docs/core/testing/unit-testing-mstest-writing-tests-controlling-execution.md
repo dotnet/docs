@@ -392,7 +392,7 @@ Benefits of cooperative cancellation:
 
 ## Expected duration
 
-Starting with MSTest 5.0, which is in preview, use <xref:Microsoft.VisualStudio.TestTools.UnitTesting.ExpectedDurationAttribute> to declare a soft duration budget for a test method. Unlike `[Timeout]`, an expected duration never stops or fails a test. When a passed or failed result takes longer than the budget, MSTest reports a warning that includes the test name, the actual duration, and the budget. The warning also appears in the result's output, so test reports keep it.
+Starting with MSTest 5.0, which is in preview, use `ExpectedDurationAttribute` to declare a soft duration budget for a test method. Unlike `[Timeout]`, an expected duration never stops or fails a test. When a passed or failed result takes longer than the budget, MSTest reports a warning that includes the test name, the actual duration, and the budget. The warning also appears in the result's output, so test reports keep it.
 
 ```csharp
 [TestClass]

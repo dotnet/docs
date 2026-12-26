@@ -3,7 +3,7 @@ title: Microsoft.Testing.Platform (MTP) retry
 description: Learn about retrying failed tests with MTP.
 author: evangelink
 ms.author: amauryleve
-ms.date: 08/06/2026
+ms.date: 12/26/2026
 ai-usage: ai-assisted
 ---
 
@@ -67,6 +67,23 @@ Retry failed tests up to 3 times, but stop retrying if more than 10 tests failed
 ```dotnetcli
 dotnet run --project Contoso.MyTests -- --retry-failed-tests 3 --retry-failed-tests-max-tests 10
 ```
+
+### Publish retry results to Azure Pipelines
+
+To publish retry attempts together, use the [TRX report extension](microsoft-testing-platform-test-reports.md) and set the `AllowPtrToDetectTestRunRetryFiles` pipeline variable to `true` in the job that runs [`PublishTestResults@2`](/azure/devops/pipelines/tasks/reference/publish-test-results-v2).
+
+| Publisher | Minimum implementation versions |
+| --- | --- |
+| Default Windows publisher | [`PublishTestResults` 2.264.0](https://github.com/microsoft/azure-pipelines-tasks/pull/21379) |
+| Agent-backed publisher used on Linux | [`PublishTestResults` 2.273.0](https://github.com/microsoft/azure-pipelines-tasks/pull/21934) and [Azure Pipelines agent 4.272.0](https://github.com/microsoft/azure-pipelines-agent/releases/tag/v4.272.0) |
+
+These minimums don't guarantee availability in your Azure DevOps Services organization or support in your Azure DevOps Server release. Check the task version in the publish step's log header and the agent version in the job initialization log. For example, task version 2.254.0 can't enable retry detection even if the opt-in variable is set.
+
+Run tests with `--report-trx` and a dedicated `--results-directory`, such as `$(Agent.TempDirectory)/mtp-test-results`. In the publish step, set `searchFolder` to that same directory, `testResultsFormat` to `VSTest` (the value for TRX files), and `testResultsFiles` to `'**/*.trx'`. Use `condition: succeededOrFailed()` to publish even if the test step fails.
+
+If tests run again, the top-level TRX contains the final, filtered attempt. Earlier attempts, including the initial full run, are under `Retries/`. Publishing only the top-level TRX can omit tests that passed before the final attempt. Set `System.Debug` to `true` and check the publish step's matched paths for both the top-level and nested TRX files. On the agent-backed path, also check for `isDetectTestRunRetry=true` in the `results.publish` command. The matched paths show what the task collected; the flag shows whether it requested retry detection.
+
+A publish step inside a matrix creates separate test runs for each leg. `mergeTestResults` combines files matched by one task invocation. It doesn't collect files across agents or enable retry detection. To publish one run for the matrix, upload each leg's complete results tree as a separate artifact, including when tests fail. In a dependent job, download each tree into a separate subdirectory, then publish once from their common parent with `mergeTestResults: true` and retry detection enabled.
 
 ### Limitations
 

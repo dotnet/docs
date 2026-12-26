@@ -57,7 +57,7 @@ public void ActiveCustomers_AreReturned()
 {
     IQueryable<Customer> query = dbContext.Customers.Where(c => c.IsActive);
 
-    Assert.HasCount(3, query.AsEnumerable()); // MSTEST0090
+    Assert.HasCount(1, query.AsEnumerable()); // MSTEST0090
     Assert.ContainsSingle(query); // MSTEST0090
 }
 ```
@@ -72,7 +72,7 @@ public void ActiveCustomers_AreReturned()
 {
     IQueryable<Customer> query = dbContext.Customers.Where(c => c.IsActive);
 
-    Assert.HasCount(3, query);
+    Assert.HasCount(1, query);
     Assert.AreEqual(1, query.Count());
     Assert.IsTrue(query.Any());
 }
@@ -84,7 +84,7 @@ No automatic code fix is available because the right replacement depends on whet
 
 ## When to suppress warnings
 
-You can suppress warnings from this rule when the query runs in memory, for example over `Enumerable.AsQueryable()`, and enumeration cost doesn't matter, or when you intentionally test the enumeration behavior of the query.
+You can suppress warnings from this rule when the query runs in memory, for example over `Queryable.AsQueryable()`, and enumeration cost doesn't matter, or when you intentionally test the enumeration behavior of the query.
 
 ## Suppress a warning
 

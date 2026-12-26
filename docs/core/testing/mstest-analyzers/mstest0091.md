@@ -34,7 +34,13 @@ The suppressor applies whether or not the assembly uses `[DiscoverInternals]`. I
 
 ## When to disable suppressor
 
-.NET suppressors can't be disabled.
+If you want CA1515 to report public test classes, disable this suppressor. To disable it, add the suppression ID to the `NoWarn` property in your project file:
+
+```xml
+<PropertyGroup>
+  <NoWarn>$(NoWarn);MSTEST0091</NoWarn>
+</PropertyGroup>
+```
 
 ## See also
 

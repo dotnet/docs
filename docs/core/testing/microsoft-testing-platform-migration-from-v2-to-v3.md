@@ -14,7 +14,7 @@ MTP v3 ships alongside MSTest 5. This migration guide describes the breaking cha
 > [!NOTE]
 > MTP v3 is currently in preview. The information in this article might change before the stable release.
 
-To avoid mismatched binaries, update every `Microsoft.Testing.Platform` and `Microsoft.Testing.Extensions.*` package reference to the same MTP v3 version.
+To avoid mismatched binaries, update `Microsoft.Testing.Platform` and the extension packages that ship with it, such as TRX report, CrashDump, HangDump, and Retry, to the same MTP v3 version. Some extensions, such as `Microsoft.Testing.Extensions.CodeCoverage`, use their own version numbers. For those extensions, use a release that supports MTP v3. For code coverage, see [Version compatibility](microsoft-testing-platform-code-coverage.md#version-compatibility).
 
 ## Source breaking changes
 
@@ -72,7 +72,7 @@ MTP v3 removes several compatibility shims that older extension binaries depend 
 - The platform no longer exports its legacy polyfill helpers. Extensions that target .NET Framework or .NET Standard must embed their own helpers or use the corresponding base class library API.
 - The retired `Microsoft.Testing.Framework` and `MSTest.Engine` assemblies can no longer access platform internals. Old versions of those engines can fail with <xref:System.MethodAccessException>. Migrate to the current `MSTest.SourceGeneration` package.
 
-As a result, some older extension binaries don't work with MTP v3. For example, CrashDump, HangDump, Retry, and TRX report 2.2.1 binaries depend on the removed shim, and the Telemetry, TRX report, and VSTestBridge 2.0.x assets for legacy targets depend on the removed polyfills. To avoid these failures, update every MTP extension package to the version that matches MTP v3.
+As a result, some older extension binaries don't work with MTP v3. For example, CrashDump, HangDump, Retry, and TRX report 2.2.1 binaries depend on the removed shim, and the Telemetry, TRX report, and VSTestBridge 2.0.x assets for legacy targets depend on the removed polyfills. To avoid these failures, update the extensions that ship with MTP to the same MTP v3 version, and update independently versioned extensions to a release that supports MTP v3.
 
 ## Behavior breaking changes
 

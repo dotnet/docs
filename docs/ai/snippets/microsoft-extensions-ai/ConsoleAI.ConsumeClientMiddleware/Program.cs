@@ -4,9 +4,18 @@ using Microsoft.Extensions.AI;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using OllamaSharp;
+using System.Threading.RateLimiting;
 
 // <SnippetUse>
 HostApplicationBuilder builder = Host.CreateApplicationBuilder(args);
+
+// Register the services that the pipeline gets from the DI container.
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSingleton<RateLimiter>(new ConcurrencyLimiter(new()
+{
+    PermitLimit = 1,
+    QueueLimit = int.MaxValue
+}));
 
 IChatClient client = new OllamaApiClient(
     new Uri("http://localhost:11434/"),

@@ -27,10 +27,10 @@ class StrictSchema
             {
                 Name = "report_weather",
                 Description = "Reports the weather for a location with temperature and rain status",
-                // Enable strict mode by adding the Strict property (OpenAI only).
+                // Enable strict mode by adding the case-sensitive "strict" property (OpenAI only).
                 AdditionalProperties = new Dictionary<string, object?>
                 {
-                    { "Strict", true }
+                    { "strict", true }
                 }
             }
         );

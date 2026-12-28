@@ -4,7 +4,7 @@ description: Learn how to create pages in Blazor, work with client-side routing,
 author: danroth27
 ms.author: daroth
 no-loc: [Blazor]
-ms.date: 04/11/2022
+ms.date: 12/21/2026
 ---
 # Pages, routing, and layouts
 
@@ -134,7 +134,7 @@ Routing in Blazor is handled by the `Router` component. The `Router` component i
 
 The `Router` component discovers the routable components in the specified `AppAssembly` and in the optionally specified `AdditionalAssemblies`. When the browser navigates, the `Router` intercepts the navigation and renders the contents of its `Found` parameter with the extracted `RouteData` if a route matches the address, otherwise the `Router` renders its `NotFound` parameter.
 
-The `RouteView` component handles rendering the matched component specified by the `RouteData` with its layout if it has one. If the matched component doesn't have a layout, then the optionally specified `DefaultLayout` is used.
+The `RouteView` component handles rendering the matched component specified by the `RouteData` with its layout if it has one. If the matched component doesn't have a layout, then the optionally specified `DefaultLayout` is used. `RouteView` doesn't check the `[Authorize]` attribute. If your pages use `[Authorize]`, use `AuthorizeRouteView` instead, as shown in [Security: Authentication and Authorization](security-authentication-authorization.md#updating-individual-pages-to-use-aspnet-core-identity-abstractions).
 
 The `LayoutView` component renders its child content within the specified layout. We'll look at layouts more in detail later in this chapter.
 

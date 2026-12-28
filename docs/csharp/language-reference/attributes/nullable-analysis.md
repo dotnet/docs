@@ -207,7 +207,7 @@ The <xref:System.Diagnostics.CodeAnalysis.MemberNotNullWhenAttribute> has a `boo
 - [MemberNotNull](xref:System.Diagnostics.CodeAnalysis.MemberNotNullAttribute): The specified members aren't null when the method or property returns.
 - [MemberNotNullWhen](xref:System.Diagnostics.CodeAnalysis.MemberNotNullWhenAttribute): The specified members aren't null when the method or property returns the specified `bool` value.
 
-## Stop nullable analysis when called method throws
+## Unreachable code: `DoesNotReturn` and `DoesNotReturnIf`
 
 Some methods, typically exception helpers, or other utility methods, always exit by throwing an exception. Or, a helper throws an exception based on the value of a `bool` argument.
 

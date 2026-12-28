@@ -1,7 +1,7 @@
 ---
 title: Target frameworks in SDK-style projects - .NET
 description: Learn about target frameworks for .NET apps and libraries.
-ms.date: 11/12/2026
+ms.date: 11/30/2026
 ms.service: dotnet
 ms.custom: updateeachrelease
 ms.subservice: standard-library
@@ -49,6 +49,9 @@ A target framework is typically referenced by a TFM. The following table shows t
 | Silverlight                | sl4<br>sl5 |
 | Windows Phone              | wp [wp7]<br>wp7<br>wp75<br>wp8<br>wp81<br>wpa81 |
 | Universal Windows Platform | uap [uap10.0]<br>uap10.0 [win10] [netcore50] |
+
+> [!NOTE]
+> Support for a .NET Framework TFM doesn't mean that `dotnet build` or `dotnet pack` supports every project build feature. For example, .NET Framework projects with non-string resources, such as Windows Forms icons or images, might require a different resource-embedding process when built with the .NET SDK. To use the default .NET Framework resource-embedding process, build with MSBuild.exe or Visual Studio. Alternatively, set `GenerateResourceUsePreserializedResources` to `true` and reference the `System.Resources.Extensions` package, which is required at runtime. For more information, see [MSB3822](/visualstudio/msbuild/errors/msb3822) and [MSB3823](/visualstudio/msbuild/errors/msb3823).
 
 \* .NET 5 and later TFMs include some operating system-specific variations. For more information, see the following section, [OS-specific TFMs](#os-specific-tfms).
 

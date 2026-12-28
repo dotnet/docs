@@ -22,6 +22,9 @@ In this quickstart, you create an MSTest app to evaluate the quality of a chat r
 
 To provision an Azure OpenAI service and model using the Azure portal, complete the steps in the [Create and deploy an Azure OpenAI Service resource](/azure/ai-services/openai/how-to/create-resource?pivots=web-portal) article. In the "Deploy a model" step, select the `gpt-5` model.
 
+> [!IMPORTANT]
+> The built-in quality evaluators in `Microsoft.Extensions.AI.Evaluation.Quality` send `Temperature`, `TopP`, `PresencePenalty`, and `FrequencyPenalty` to the judge model. Reasoning models such as `gpt-5` reject those parameters, so use a non-reasoning model (for example, `gpt-4o`) for the judge `ChatConfiguration`.
+
 ## Create the test app
 
 Complete the following steps to create an MSTest project that connects to an AI model.
@@ -71,7 +74,7 @@ Complete the following steps to create an MSTest project that connects to an AI 
     This method accomplishes the following tasks:
 
    - Sets up the <xref:Microsoft.Extensions.AI.Evaluation.ChatConfiguration>.
-   - Sets the <xref:Microsoft.Extensions.AI.ChatOptions>, including the <xref:Microsoft.Extensions.AI.ChatOptions.Temperature> and the <xref:Microsoft.Extensions.AI.ChatOptions.ResponseFormat>.
+   - Sets the <xref:Microsoft.Extensions.AI.ChatOptions>, including the <xref:Microsoft.Extensions.AI.ChatOptions.ResponseFormat>.
    - Fetches the response to be evaluated by calling <xref:Microsoft.Extensions.AI.IChatClient.GetResponseAsync(System.Collections.Generic.IEnumerable{Microsoft.Extensions.AI.ChatMessage},Microsoft.Extensions.AI.ChatOptions,System.Threading.CancellationToken)>, and stores it in a static variable.
 
 1. Add the `GetAzureOpenAIChatConfiguration` method, which creates the <xref:Microsoft.Extensions.AI.IChatClient> that the evaluator uses to communicate with the model.
@@ -95,7 +98,7 @@ Run the test using your preferred test workflow, for example, by using the CLI c
 
 ## Clean up resources
 
-If you no longer need them, delete the Azure OpenAI resource and GPT-4 model deployment.
+If you no longer need them, delete the Azure OpenAI resource and `gpt-5` model deployment.
 
 1. In the [Azure portal](https://aka.ms/azureportal), navigate to the Azure OpenAI resource.
 1. Select the Azure OpenAI resource, and then select **Delete**.

@@ -19,6 +19,9 @@ In this tutorial, you create an MSTest app to evaluate the chat response of an O
 
 To provision an Azure OpenAI service and model using the Azure portal, complete the steps in the [Create and deploy an Azure OpenAI Service resource](/azure/ai-services/openai/how-to/create-resource?pivots=web-portal) article. In the "Deploy a model" step, select the `gpt-5` model.
 
+> [!IMPORTANT]
+> The built-in quality evaluators in `Microsoft.Extensions.AI.Evaluation.Quality` send `Temperature`, `TopP`, `PresencePenalty`, and `FrequencyPenalty` to the judge model. Reasoning models such as `gpt-5` reject those parameters, so use a non-reasoning model (for example, `gpt-4o`) for the judge `ChatConfiguration`.
+
 ## Create the test app
 
 Complete the following steps to create an MSTest project that connects to an AI model.

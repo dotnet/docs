@@ -21,7 +21,6 @@ This repository contains the conceptual documentation for .NET. The [.NET docume
 API reference documentation is published from the following repositories:
 
 - [.NET API reference](https://github.com/dotnet/dotnet-api-docs)
-- [.NET MAUI API reference](https://github.com/dotnet/maui-api-docs)
 - [Android API reference](https://github.com/dotnet/android-api-docs)
 - [Entity Framework 6/Core API reference](https://github.com/dotnet/EntityFramework.ApiDocs)
 - [Roslyn API reference](https://github.com/dotnet/roslyn-api-docs)
@@ -54,7 +53,7 @@ to clarify expected behavior in our community. For more information, see the [.N
 ## :octocat: GitHub Action workflows
 
 - [![Live branch protection](https://github.com/dotnet/docs/actions/workflows/live-protection.yml/badge.svg)](https://github.com/dotnet/docs/actions/workflows/live-protection.yml): Adds a comment to PRs that were not automated, but rather manually created that target the `live` branch.
-- [![`dependabot` auto-approve and auto-merge](https://github.com/dotnet/docs/actions/workflows/dependabot-approve-and-automerge.yml/badge.svg)](https://github.com/dotnet/docs/actions/workflows/dependabot-approve-and-automerge.yml):  Automatically approves and auto-merges PRs originating from the `dependabbot[bot]`.
+- `dependabot` auto-approve and auto-merge:  Automatically approves and auto-merges PRs originating from the `dependabbot[bot]`.
 - [![Generate what's new article](https://github.com/dotnet/docs/actions/workflows/whats-new.yml/badge.svg)](https://github.com/dotnet/docs/actions/workflows/whats-new.yml):  Creates a PR to generate the "What's new" article on the first of every month.
 - [![Markdownlint](https://github.com/dotnet/docs/actions/workflows/markdownlint.yml/badge.svg)](https://github.com/dotnet/docs/actions/workflows/markdownlint.yml):  The current status for the entire repositories Markdown linter status.
 - [![MSDocs build verifier](https://github.com/dotnet/docs/actions/workflows/docs-verifier.yml/badge.svg)](https://github.com/dotnet/docs/actions/workflows/docs-verifier.yml):  Runs various Markdown verifications, beyond the linter, such as ensuring links and redirects are valid.

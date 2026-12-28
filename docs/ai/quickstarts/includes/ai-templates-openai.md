@@ -1,11 +1,11 @@
 ---
-ms.date: 2/21/2025
+ms.date: 12/28/2026
 ms.topic: include
 ---
 
 ## Prerequisites
 
-* [.NET 9.0 SDK](https://dotnet.microsoft.com/download)
+* [.NET 10 SDK](https://dotnet.microsoft.com/download) or later
 * Access to an [OpenAI service](https://openai.com/api/) and the corresponding API key
 * One of the following IDEs (optional):
   * [Visual Studio](https://visualstudio.microsoft.com/)
@@ -29,7 +29,7 @@ After you install the AI app templates, you can use them to create starter apps 
 1. On the **Create a new project** screen, search for **AI Chat Web App**. Select the matching result and then choose **Next**.
 1. On the **Configure your new project** screen, enter the desired name and location for your project and then choose **Next**.
 1. On the **Additional information** screen:
-    - For the **Framework** option, select **.NET 9.0**.
+    - For the **Framework** option, select **.NET 10.0**.
     - For the **AI service provider** option, select **OpenAI**.
     - For the **Vector store** option, select **Local on-disk (for prototyping)**.
 1. Select **Create** to complete the process.
@@ -50,10 +50,10 @@ After you install the AI app templates, you can use them to create starter apps 
 1. Create a new app with the `dotnet new` command and the following parameters:
 
     ```dotnetcli
-    dotnet new aichatweb --Framework net9.0 --provider openai --vector-store local
+    dotnet new aichatweb --Framework net10.0 --provider openai --vector-store local
     ```
 
-    The .NET CLI creates a new .NET 9.0 app with the configurations you specified.
+    The .NET CLI creates a new .NET 10.0 app with the configurations you specified.
 
 1. Open the new app in your editor of choice, such as Visual Studio Code.
 
@@ -91,10 +91,13 @@ dotnet user-secrets set OpenAi:Key <your-OpenAI-key>
 
 ---
 
-By default, the app template assumes the use of certain AI models. If necessary, update the model name parameters to match your the models you want to target:
+By default, the app template assumes the use of certain AI models. If necessary, update the model name parameters to match the models you want to target:
 
 ```csharp
 // Update these parameter values to match your preferred OpenAI models
-var chatClient = openAIClient.AsChatClient("gpt-4o-mini");
-var embeddingGenerator = openAIClient.AsEmbeddingGenerator("text-embedding-3-small");
+var chatClient = openAIClient.GetResponsesClient().AsIChatClient("gpt-4o-mini");
+var embeddingGenerator = openAIClient.GetEmbeddingClient("text-embedding-3-small").AsIEmbeddingGenerator();
 ```
+
+> [!TIP]
+> You can also set the model names when you create the project by passing the `--ChatModel` and `--EmbeddingModel` options to `dotnet new aichatweb`.

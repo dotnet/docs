@@ -42,8 +42,7 @@ grain identifier that can track individual requests, or portions of requests, re
 is spread across different threads.
 
 > [!NOTE]
-> The Activity ID concept referred to here is not the same as the System.Diagnostics.Tracing.Activity, despite the
-> similar naming.
+> The Activity IDs described in this article are distinct from the distributed-tracing activities represented by <xref:System.Diagnostics.Activity?displayProperty=nameWithType>. An <xref:System.Diagnostics.Activity> represents a unit of work and is typically created using <xref:System.Diagnostics.ActivitySource>. To learn more, see [Distributed tracing concepts](distributed-tracing-concepts.md).
 
 ## Tracking work using an Activity ID
 
@@ -163,6 +162,12 @@ automatically follows async control flow when using `async` and `await`. Althoug
 you may name the events anything you like by explicitly annotating them using the
 <xref:System.Diagnostics.Tracing.EventAttribute.Opcode?displayProperty=nameWithType> property. Set the first event to
 `EventOpcode.Start` and the second to `EventOpcode.Stop`.
+
+## Enable Activity ID tracking
+
+Automatic Activity ID tracking for Start and Stop events is off by default. The samples in this article turn it on by enabling keyword `0x80` on the `System.Threading.Tasks.TplEventSource` event source. This keyword is named `TasksFlowActivityIds` in the .NET runtime source. It isn't exposed as a public constant, which is why the samples use the numeric value.
+
+You can also collect Activity IDs from outside the process. Some tools, such as [dotnet-trace](dotnet-trace.md), require you to enable the same keyword explicitly. Enable the `System.Threading.Tasks.TplEventSource` provider with keyword `0x80` at the `Informational` or `Verbose` level. For example, specify `System.Threading.Tasks.TplEventSource:0x80:4` in the dotnet-trace provider list. For an example of collecting the `System.Threading.Tasks.TplEventSource` provider with `dotnet-trace`, see [Networking events in .NET](../../fundamentals/networking/telemetry/events.md).
 
 ## Log requests that do parallel work
 

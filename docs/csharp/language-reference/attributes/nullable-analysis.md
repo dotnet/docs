@@ -176,7 +176,17 @@ That annotation also works, but often forces callers to implement extra `null` c
 
 :::code language="csharp" source="snippets/NullableAttributes.cs" ID="ExtractComponentIfNotNull" :::
 
-The previous example uses the [`nameof`](../operators/nameof.md) operator for the parameter `url`. The return value and the argument are both annotated with the `?` indicating that either could be `null`. The attribute further clarifies that the return value isn't null when the `url` argument isn't `null`.
+The previous example uses the [`nameof`](../operators/nameof.md) operator for the parameter `url`. The return value and the argument are both annotated with the `?` indicating that either could be `null`. The attribute further clarifies that the return value isn't null when the `url` argument isn't `null`. The parameter type doesn't have to match the return type.
+
+You can also apply multiple attributes to specify that the return value is not `null` if any of the specified parameters is not `null`:
+
+:::code language="csharp" source="snippets/NullableAttributes.cs" ID="NotNullIfNotNullToDto" :::
+
+You could call this as follows:
+
+:::code language="csharp" source="snippets/NullableAttributes.cs" ID="NotNullIfNotNullToDtoCaller" :::
+
+In this case, if either the first or the second parameter is not `null`, the return value is guaranteed to be not `null`. If both parameters are `null`, the return value might be `null`.
 
 You specify conditional postconditions using these attributes:
 

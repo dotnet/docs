@@ -51,7 +51,7 @@ When returning error messages to enable AI self-correction, provide clear, actio
 
 When using OpenAI models, you can enable strict JSON schema mode to enforce that the model's output strictly adheres to your function's schema. This helps prevent type mismatches and missing required fields.
 
-Enable strict mode using the `Strict` additional property on your function metadata. When enabled, OpenAI models try to ensure their output matches your schema exactly:
+Enable strict mode using the `strict` additional property on your function metadata. The property name is case-sensitive. When enabled, OpenAI models try to ensure their output matches your schema exactly:
 
 :::code language="csharp" source="snippets/handle-invalid-tool-input/csharp/StrictSchema.cs" id="StrictMode":::
 

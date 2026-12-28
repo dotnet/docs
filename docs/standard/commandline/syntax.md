@@ -114,6 +114,10 @@ The following example shows how to implement a verbosity option that accepts bot
 
 :::code language="csharp" source="snippets/global-options/csharp/Program.cs" id="verbosityoption" :::
 
+System.CommandLine uses the default value factory when you omit the option or pass it without a value. To distinguish those cases, the example checks for an explicit option result with no value tokens. An omitted option uses normal verbosity, and a bare `-v` uses diagnostic verbosity.
+
+In the snippet project, update `Main` to call `VerbosityOptionExample(args)`.
+
 You can invoke the app with any of these command lines:
 
 ```console

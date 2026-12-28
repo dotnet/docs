@@ -13,7 +13,7 @@ public class DynamicDataModel
         {
             Properties =
             [
-                new VectorStoreKeyProperty("Key", typeof(string)),
+                new VectorStoreKeyProperty("Key", typeof(ulong)),
                 new VectorStoreDataProperty("Term", typeof(string)),
                 new VectorStoreDataProperty("Definition", typeof(string)),
                 new VectorStoreVectorProperty("DefinitionEmbedding", typeof(ReadOnlyMemory<float>), dimensions: 1536)
@@ -32,7 +32,7 @@ public class DynamicDataModel
 
         // When retrieving a record from the collection,
         // access key, data, and vector values via the dictionary entries.
-        Dictionary<string, object?>? record = await dynamicDataModelCollection.GetAsync("SK");
+        Dictionary<string, object?>? record = await dynamicDataModelCollection.GetAsync(1UL);
         Console.WriteLine(record["Definition"]);
         // </Example1>
     }

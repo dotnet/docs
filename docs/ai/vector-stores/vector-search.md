@@ -112,7 +112,7 @@ class Product
     public ReadOnlyMemory<float> FeatureListEmbedding { get; set; }
 }
 
-IAsyncEnumerable<VectorSearchResult<Hotel>> results = collection.SearchAsync(
+IAsyncEnumerable<VectorSearchResult<Product>> results = collection.SearchAsync(
     "I'm looking for a product with a specific feature.",
     top: 3,
     new() { VectorProperty = r => r.FeatureListEmbedding });

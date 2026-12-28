@@ -29,13 +29,13 @@ Your Linux distribution might already include snap. Try running `snap` from a te
 
 ## 1. Install the runtime
 
-The following steps install the .NET 10 runtime snap package:
+The following steps install the .NET 11 runtime snap package:
 
 01. Open a terminal.
-01. Use `snap install` to install the .NET Runtime snap package. For example, the following command installs the .NET 10 runtime.
+01. Use `snap install` to install the .NET Runtime snap package. For example, the following command installs the .NET 11 runtime.
 
     ```bash
-    sudo snap install dotnet-runtime-100
+    sudo snap install dotnet-runtime-110
     ```
 
 Each .NET Runtime is published as an individual snap package. The following table lists the packages:
@@ -59,7 +59,7 @@ Each .NET Runtime is published as an individual snap package. The following tabl
 Because Snap doesn't create an unversioned `dotnet` command, create a symbolic link to make `dotnet` available system-wide. Create this link only if you want to map the `dotnet` command to this specific Snap installation. If `/usr/local/bin/dotnet` already exists, remove it before creating the link; otherwise, `ln -s` fails.
 
 ```bash
-sudo ln -s /snap/dotnet-runtime-100/current/usr/bin/dotnet /usr/local/bin/dotnet
+sudo ln -s /snap/dotnet-runtime-110/current/usr/bin/dotnet /usr/local/bin/dotnet
 ```
 
 Some runtime snaps expose a `dotnet` app for backwards compatibility. For example, with `dotnet-runtime-80`, you can instead enable the unversioned command with:
@@ -72,10 +72,10 @@ Content-only snaps such as `dotnet-runtime-90`, `dotnet-runtime-100`, and `dotne
 
 ## 3. Export the install location
 
-The `DOTNET_ROOT` environment variable is often used by tools to determine where .NET is installed. When .NET is installed through Snap, this environment variable isn't configured. You should configure the *DOTNET_ROOT* environment variable in your profile. The path uses the following format: `/snap/{package}/current/usr/lib/dotnet`. For example, if you installed the `dotnet-runtime-100` snap, use the following command to set the environment variable to where .NET is located:
+The `DOTNET_ROOT` environment variable is often used by tools to determine where .NET is installed. When .NET is installed through Snap, this environment variable isn't configured. You should configure the *DOTNET_ROOT* environment variable in your profile. The path uses the following format: `/snap/{package}/current/usr/lib/dotnet`. For example, if you installed the `dotnet-runtime-110` snap, use the following command to set the environment variable to where .NET is located:
 
 ```bash
-export DOTNET_ROOT=/snap/dotnet-runtime-100/current/usr/lib/dotnet
+export DOTNET_ROOT=/snap/dotnet-runtime-110/current/usr/lib/dotnet
 ```
 
 ### Export the environment variable permanently
@@ -88,7 +88,7 @@ You can edit your shell profile to permanently add the commands. There are a num
 - **Korn Shell**: *~/.kshrc* or *.profile*
 - **Z Shell**: *~/.zshrc* or *.zprofile*
 
-Edit the appropriate source file for your shell and add `export DOTNET_ROOT=/snap/dotnet-runtime-100/current/usr/lib/dotnet`.
+Edit the appropriate source file for your shell and add `export DOTNET_ROOT=/snap/dotnet-runtime-110/current/usr/lib/dotnet`.
 
 ## Troubleshooting
 
@@ -100,10 +100,10 @@ Edit the appropriate source file for your shell and add `export DOTNET_ROOT=/sna
 Content-only .NET Runtime snaps, including `dotnet-runtime-90`, `dotnet-runtime-100`, and `dotnet-runtime-110`, don't create an unversioned `dotnet` command. To make the `dotnet` command available, create a symbolic link to the `dotnet` executable in the snap package:
 
 ```bash
-sudo ln -s /snap/dotnet-runtime-100/current/usr/bin/dotnet /usr/local/bin/dotnet
+sudo ln -s /snap/dotnet-runtime-110/current/usr/bin/dotnet /usr/local/bin/dotnet
 ```
 
-Substitute `dotnet-runtime-100` with the name of your runtime package. If `/usr/local/bin/dotnet` already exists, remove it before you create the link.
+Substitute `dotnet-runtime-110` with the name of your runtime package. If `/usr/local/bin/dotnet` already exists, remove it before you create the link.
 
 For a runtime snap that exposes a `dotnet` app, such as `dotnet-runtime-80`, you can use `snap alias` instead:
 

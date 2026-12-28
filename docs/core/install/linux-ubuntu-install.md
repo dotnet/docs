@@ -4,6 +4,7 @@ description: Demonstrates the various ways to install .NET SDK and .NET Runtime 
 ms.date: 12/04/2026
 ms.custom: updateeachrelease, linux-related-content
 zone_pivot_groups: ubuntu-install-set-one
+ai-usage: ai-assisted
 ---
 
 # Install .NET SDK or .NET Runtime on Ubuntu

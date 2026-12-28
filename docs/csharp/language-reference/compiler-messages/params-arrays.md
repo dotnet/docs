@@ -44,8 +44,8 @@ There are a few *errors* related to the `lock` statement and thread synchronizat
 <!-- The text in this list generates issues for Acrolinx, because they don't use contractions.
 That's by design. The text closely matches the text of the compiler error / warning for SEO purposes.
  -->
-- [**CS0225**](#parameter-and-argument-type-rules): *The params parameter must be a single-dimensional array or have a valid collection type*
-- [**CS0231**](#method-declaration-rules): *A params parameter must be the last parameter in a formal parameter list.*
+- [**CS0225**](#parameter-and-argument-type-rules): *The params parameter must have a valid collection type*
+- [**CS0231**](#method-declaration-rules): *A params parameter must be the last parameter in a parameter list*
 - [**CS0466**](#other-params-errors): *'method1' should not have a params parameter since 'method2' does not*
 - [**CS0674**](#other-params-errors): *Do not use `System.ParamArrayAttribute` or `System.ParamArrayAttribute`/`System.Runtime.CompilerServices.ParamCollectionAttribute`. Use the `params` keyword instead.*
 - [**CS0758**](#other-params-errors): *Both partial method declarations must use a `params` parameter or neither may use a `params` parameter*
@@ -65,7 +65,7 @@ That's by design. The text closely matches the text of the compiler error / warn
 
 The following errors indicate using a `params` modifier on a parameter when the `params` modifier isn't allowed in that context:
 
-- **CS0231**: *A params parameter must be the last parameter in a formal parameter list.*
+- **CS0231**: *A params parameter must be the last parameter in a parameter list*
 - **CS1104**: *A parameter array cannot be used with `this` modifier on an extension method.*
 - **CS1611**: *The params parameter cannot be declared as in `ref` or `out`*
 - **CS1670**: *`params` is not valid in this context*
@@ -86,7 +86,7 @@ In versions before C# 12, the `params` modifier can't be used on the parameter o
 The following errors indicate that the type of the parameter used with `params` is invalid:
 
 - **CS9218**: *The type arguments for method cannot be inferred from the usage because an argument with dynamic type is used and the method has a non-array params collection parameter. Try specifying the type arguments explicitly.*
-- **CS0225**: *The params parameter must be a single-dimensional array or have a valid collection type*
+- **CS0225**: *The params parameter must have a valid collection type*
 - **CS9227**: *Type does not contain a definition for a suitable instance `Add` method.*
 - **CS9228**: *Non-array params collection type must have an applicable constructor that can be called with no arguments.*
 

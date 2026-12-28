@@ -29,6 +29,9 @@ public class Hotel
 
     [VectorStoreData(IsIndexed = true)]
     public required string[] Tags { get; set; }
+
+    [VectorStoreData(IsIndexed = true)]
+    public int Rating { get; set; }
 }
 ```
 
@@ -146,6 +149,9 @@ var hotel = await collection.GetAsync(
     new() { IncludeVectors = true });
 ```
 
+> [!NOTE]
+> You can't retrieve vectors that the vector store generates automatically. If the vector property has a source type such as `string`, as in the preceding `Hotel` class, setting `IncludeVectors` to `true` throws a <xref:System.NotSupportedException>. To retrieve vectors, define the property as a vector type, such as `ReadOnlyMemory<float>`. For more information, see [Vector properties and embedding generation](./define-your-data-model.md#vector-properties-and-embedding-generation).
+
 ## Retrieve records by filter
 
 Use the filter overload of <xref:Microsoft.Extensions.VectorData.VectorStoreCollection`2.GetAsync*> to retrieve records that match a given condition, rather than by key or vector similarity:
@@ -178,9 +184,12 @@ IAsyncEnumerable<Hotel> hotels = collection.GetAsync(
     {
         Skip = 20,
         IncludeVectors = false,
-        OrderBy = order => order.Ascending(h => h.HotelName)
+        OrderBy = order => order.Descending(h => h.Rating)
     });
 ```
+
+> [!NOTE]
+> The property types that you can order by vary by database. For example, Qdrant can't order by a `string` property.
 
 The following table describes the available options:
 

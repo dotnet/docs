@@ -91,6 +91,8 @@ Starting with .NET 8, you can use the `ContainerFamily` MSBuild property to choo
 
 The preceding project configuration results in a final tag of `8.0-alpine` for a .NET 8-targeting app.
 
+For families that end in `-chiseled`, such as `noble-chiseled`, the SDK also appends `-extra` to the tag (for example, `10.0-noble-chiseled-extra`) unless the app sets `InvariantGlobalization` to `true`, so that the app has globalization support.
+
 This field is free-form, and often can be used to select different operating system distributions, default package configurations, or any other _flavor_ of changes to a base image. This field is ignored when `ContainerBaseImage` is set. For more information, see [.NET container images](../docker/container-images.md).
 
 ### `ContainerRuntimeIdentifier(s)`

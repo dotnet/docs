@@ -3,7 +3,7 @@ title: Microsoft.Testing.Platform overview - .NET test runner
 description: Learn about Microsoft.Testing.Platform (MTP), a lightweight and portable .NET test runner and VSTest alternative for running unit tests in CI pipelines, CLI, and IDEs.
 author: Evangelink
 ms.author: amauryleve
-ms.date: 10/01/2026
+ms.date: 12/26/2026
 ai-usage: ai-assisted
 ---
 
@@ -65,7 +65,9 @@ The main driving factors for the evolution of the new testing platform are detai
 
 ## Supported target frameworks
 
-MTP supports .NET (.NET 8 and later), .NET Framework (versions 4.6.2 and later), and targets NETStandard 2.0 for maximum compatibility with other runtimes.
+MTP 2.x supports .NET (.NET 8 and later), .NET Framework (versions 4.6.2 and later), and targets NETStandard 2.0 for maximum compatibility with other runtimes.
+
+Starting with MTP 3.0, MTP and its extensions no longer ship dedicated .NET 8 and .NET 9 assets. The supported modern .NET targets are .NET 10 and .NET 11. Existing .NET Framework and .NET Standard 2.0 assets remain where the packages already provided them. For more information, see [Migration guide from MTP v2 to v3](microsoft-testing-platform-migration-from-v2-to-v3.md#target-framework-changes).
 
 Starting with MTP 2.5 and MSTest 4.5, MTP also supports classic UWP, modern .NET UWP, and WinUI 3 AppContainer test hosts through the MSTest.Sdk app-model sidecar. Packaged full-trust and unpackaged WinUI 3 test hosts are also supported. For details, see [Test UWP and WinUI 3 apps with MSTest and MTP](unit-testing-mstest-winui.md).
 

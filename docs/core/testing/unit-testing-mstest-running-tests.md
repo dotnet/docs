@@ -3,7 +3,7 @@ title: Run tests with MSTest
 description: Learn about how to run MSTest tests using VSTest or Microsoft.Testing.Platform (MTP).
 author: Evangelink
 ms.author: amauryleve
-ms.date: 11/10/2026
+ms.date: 12/26/2026
 ai-usage: ai-assisted
 ---
 
@@ -167,6 +167,48 @@ Using the executable:
 ```dotnetcli
 Contoso.MyTests.exe --filter "FullyQualifiedName~UnitTest1|TestCategory=CategoryA"
 ```
+
+## Partition tests
+
+Starting with MSTest 5.0, which is in preview, native MSTest applications on MTP accept `--partition index/count` to run one numbered part of a test assembly. Use partitions to split a large test assembly across separate CI jobs. This option isn't available with VSTest.
+
+```dotnetcli
+dotnet test --project Contoso.MyTests --partition 2/4
+```
+
+-or-
+
+```dotnetcli
+Contoso.MyTests.exe --partition 2/4
+```
+
+`index` and `count` are positive integers, and partitions are numbered from `1` through `count`. For example, `2/4` runs only partition 2 of 4. The option doesn't start extra processes or enable parallelism. To cover all tests, run every index with the same count, test binaries, and filter in separate jobs:
+
+```dotnetcli
+dotnet test --project Contoso.MyTests --partition 1/4 --results-directory TestResults/partition-1
+dotnet test --project Contoso.MyTests --partition 2/4 --results-directory TestResults/partition-2
+dotnet test --project Contoso.MyTests --partition 3/4 --results-directory TestResults/partition-3
+dotnet test --project Contoso.MyTests --partition 4/4 --results-directory TestResults/partition-4
+```
+
+When jobs share a file system, give each invocation its own results directory, as shown in the preceding example.
+
+MSTest assigns tests to partitions as follows:
+
+- Assignment is deterministic for the same module file name, class names, dependency topology, and count. Checkout paths and discovery order don't affect it. Changing the count, renaming a class or module, or changing dependencies can move tests between partitions.
+- A test class and all its data rows stay in the same partition. Classes connected through declared [test dependencies](unit-testing-mstest-writing-tests-controlling-execution.md#test-dependencies) also stay together. A single large class can't be split.
+- Assignment uses hashing, so partitions don't necessarily have equal test counts or durations, and some partitions can be empty.
+- Filters still apply, and partitioning never adds a filtered-out test back into the run. You can combine `--partition` with `--filter` and `--list-tests`.
+
+Each invocation runs the normal fixture lifecycle for its selected tests. Separate processes don't share static state, but they still share external resources such as files, databases, and ports. `[DoNotParallelize]` and resource locks don't coordinate separate jobs.
+
+When the [Retry extension](microsoft-testing-platform-retry.md) is registered, it retries failures inside the selected partition, and retry thresholds apply only to that partition.
+
+An empty partition follows the normal zero-test policy and returns exit code `8` by default. A zero-test result can also indicate an incorrect filter, so don't treat it as proof of success.
+
+Server mode and WebAssembly don't support partitions.
+
+To distribute one invocation across local processes instead of separate CI jobs, use the MTP `--shard-count` option. For more information, see [Shard test runs](microsoft-testing-platform-sharding.md).
 
 ## See also
 

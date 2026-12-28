@@ -3,7 +3,7 @@ title: Microsoft.Testing.Platform (MTP) test host deployment
 description: Learn how MTP extensions control test host deployment and startup.
 author: evangelink
 ms.author: amauryleve
-ms.date: 10/01/2026
+ms.date: 12/26/2026
 ai-usage: ai-assisted
 ---
 
@@ -26,6 +26,20 @@ The package was introduced in MTP 2.3. Starting with MTP 2.5, it supports packag
 - WinUI 3 `packagedClassicApp` hosts that set `TrustLevel="appContainer"`.
 
 MSTest.Sdk 4.5 or later configures this extension and the required full-trust app-model sidecar automatically. For application setup and run commands, see [Test UWP and WinUI 3 apps with MSTest and MTP](unit-testing-mstest-winui.md).
+
+### Choose the controller architecture
+
+The Microsoft.Testing.Extensions.PackagedApp.MSBuild package supplies the out-of-process controller that runs packaged test applications from MSBuild and `dotnet test`. Starting with MTP 3.0, the package ships native `win-arm64` controller layouts beside the `win-x64` layouts, for .NET 10 and .NET 11. On Arm64 machines, packaged WinUI and UWP tests run without an x64 .NET runtime or emulation.
+
+The MSBuild targets select the controller architecture from the .NET SDK in use. To override the selection, set the `TestingPlatformPackagedAppControllerArchitecture` MSBuild property to `x64` or `arm64`:
+
+```xml
+<PropertyGroup>
+  <TestingPlatformPackagedAppControllerArchitecture>arm64</TestingPlatformPackagedAppControllerArchitecture>
+</PropertyGroup>
+```
+
+The controller architecture is independent of the packaged application's architecture. In MTP 3.0, the controller layouts are under `tools/AppModelController/<tfm>/<rid>/` in the package.
 
 > [!CAUTION]
 > Starting with MTP 2.4, `Microsoft.Testing.Extensions.PackagedApp` follows the MTP release version, and its public registration API is no longer experimental. The generic `ITestHostLauncher` extension point remains experimental and might change in a future release.

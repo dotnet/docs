@@ -3,7 +3,7 @@ title: Build extensions for Microsoft.Testing.Platform (MTP)
 description: Learn how to create in-process and out-of-process extensions for Microsoft.Testing.Platform (MTP).
 author: MarcoRossignoli
 ms.author: mrossignoli
-ms.date: 10/26/2026
+ms.date: 12/26/2026
 ai-usage: ai-assisted
 ---
 
@@ -159,7 +159,7 @@ var builder = await TestApplication.CreateBuilderAsync(args);
 
 // ...
 
-builder.TestHost.AddTestSessionLifetimeHandle(
+builder.TestHost.AddTestSessionLifetimeHandler(
     static serviceProvider => new CustomTestSessionLifetimeHandler());
 ```
 
@@ -676,7 +676,7 @@ public interface ITestHostProcessInformation
 {
     int PID { get; }
     int ExitCode { get; }
-    bool HasExitedGracefully { get; }
+    bool HasReceivedTestHostCompletedMessage { get; }
 }
 ```
 
@@ -696,7 +696,78 @@ The `ITestHostProcessInformation` interface provides the following details:
 
 * `PID`: The process ID of the test host.
 * `ExitCode`: The exit code of the process. This value is only available within the `OnTestHostProcessExitedAsync` method. Attempting to access it within the `OnTestHostProcessStartedAsync` method will result in an exception.
-* `HasExitedGracefully`: A boolean value indicating whether the test host has crashed. If true, it signifies that the test host did not exit gracefully.
+* `HasReceivedTestHostCompletedMessage`: A boolean value indicating whether the controller received the test host's completion message. The value can be `true` even if the process crashes afterward, so check `ExitCode` separately to determine whether the process exited successfully.
+
+> [!NOTE]
+> Starting with MTP 3.0, `HasReceivedTestHostCompletedMessage` replaces the `HasExitedGracefully` property, which is removed.
+
+### Controller data consumers
+
+Starting with MTP 3.0, a test host controller extension can register an [`IDataConsumer`](#the-idataconsumer-extensions) that runs in the controller process. Use the experimental `AddDataConsumerWhenControllerStarts` extension method on `builder.TestHostControllers`:
+
+```csharp
+var builder = await TestApplication.CreateBuilderAsync(args);
+
+// ...
+
+#pragma warning disable TPEXP
+builder.TestHostControllers.AddDataConsumerWhenControllerStarts(
+    static serviceProvider => new CustomControllerDataConsumer());
+#pragma warning restore TPEXP
+```
+
+An overload accepts a [`CompositeExtensionFactory<T>`](#the-compositeextensionfactoryt). Consider the following behavior:
+
+* The consumer receives only data published on the controller's message bus. It doesn't receive data produced in the child test host.
+* Registration doesn't start a controller process. MTP creates and invokes the consumer only when another extension requires a controller.
+* Delivery is best effort during cancellation or controller-finalization timeouts. The API doesn't provide a run-completion notification or aggregate data across reports or retry attempts.
+* On browser platforms, registration has no effect.
+
+> [!CAUTION]
+> This API is experimental (`TPEXP`) and might change or be removed in a future release.
+
+### The `IInvocationLifetimeHandler` extensions
+
+Starting with MTP 3.0, an `IInvocationLifetimeHandler` extension runs setup and cleanup code once for each test invocation. For example, a handler can start a shared resource before any test process starts, and stop it after the invocation completes.
+
+```csharp
+public interface IInvocationLifetimeHandler : IExtension
+{
+    Task OnInvocationStartingAsync(
+        InvocationStartingContext context,
+        CancellationToken cancellationToken);
+
+    Task OnInvocationCompletedAsync(
+        InvocationCompletedContext context,
+        CancellationToken cancellationToken);
+}
+```
+
+To register a handler, cast the builder to the experimental `IInvocationLifetimeApplicationBuilder` interface and use its `InvocationLifetime` property:
+
+```csharp
+var builder = await TestApplication.CreateBuilderAsync(args);
+
+// ...
+
+#pragma warning disable TPEXP
+IInvocationLifetimeManager invocationLifetime =
+    ((IInvocationLifetimeApplicationBuilder)builder).InvocationLifetime;
+invocationLifetime.AddInvocationLifetimeHandler(
+    static serviceProvider => new CustomInvocationLifetimeHandler());
+#pragma warning restore TPEXP
+```
+
+Consider the following details for this API:
+
+* Handlers run in the outermost MTP process of the invocation: the test host orchestrator if one exists, otherwise the test host controller, otherwise the test host. Invocation-wide coordination across the test modules of a `dotnet test` run requires a .NET SDK that supports it. Older SDKs run the handlers once for each test module.
+* Handlers don't run for `--help`, `--info`, registered tools, or test discovery, including `--list-tests`. In server mode, handlers run around each `testing/runTests` request.
+* `OnInvocationStartingAsync` can call `InvocationStartingContext.SetEnvironmentVariable` to publish an environment variable to the test processes. Names that start with `TESTINGPLATFORM_INVOCATIONLIFETIME_` are reserved.
+* If a setup method throws, the invocation fails. Cleanup still runs for every handler whose setup started, in reverse registration order.
+* `InvocationCompletedContext` provides the invocation's `ExitCode` and `IsCanceled` values. In server mode, `ExitCode` is `0` for a completed request.
+
+> [!CAUTION]
+> This API is experimental (`TPEXP`) and might change or be removed in a future release.
 
 ## Auto-register your extension with `TestingPlatformBuilderHook`
 
@@ -877,7 +948,7 @@ var builder = await TestApplication.CreateBuilderAsync(args);
 
 var factory = new CompositeExtensionFactory<CustomExtension>(serviceProvider => new CustomExtension());
 
-builder.TestHost.AddTestSessionLifetimeHandle(factory);
+builder.TestHost.AddTestSessionLifetimeHandler(factory);
 builder.TestHost.AddDataConsumer(factory);
 ```
 

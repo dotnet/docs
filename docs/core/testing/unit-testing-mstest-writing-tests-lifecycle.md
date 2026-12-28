@@ -3,7 +3,7 @@ title: MSTest test lifecycle
 description: Learn about the creation and lifecycle of test classes and test methods in MSTest, including initialization and cleanup at assembly, class, and test levels.
 author: marcelwgn
 ms.author: marcelwagner
-ms.date: 11/06/2026
+ms.date: 12/26/2026
 ai-usage: ai-assisted
 ---
 
@@ -132,10 +132,10 @@ These extra loads can change <xref:System.AppDomain.GetAssemblies> results and l
 > [!IMPORTANT]
 > If your tests depend on an unused assembly remaining unloaded and don't use shared fixtures, a temporary workaround for these affected versions is to declare **both** a local `[AssemblyInitialize]` method and a local `[AssemblyCleanup]` method. With both local methods, MSTest skips this provider scan. Declaring only one local method doesn't stop the scan. The workaround bypasses shared-fixture behavior; it isn't required MSTest boilerplate and doesn't prevent other code from loading assemblies.
 
-#### Metadata-first discovery (unreleased)
+#### Metadata-first discovery
 
-> [!IMPORTANT]
-> Metadata-first provider discovery is under development. MSTest 4.5.2 still uses the reflection-based search described above. No fixed release version has been assigned, and a 4.5 servicing backport hasn't been accepted.
+> [!NOTE]
+> Metadata-first provider discovery is available starting with MSTest 4.5.3.
 
 To avoid loads caused solely by the provider scan, the metadata-first implementation reads assembly references and provider markers from portable executable (PE) metadata.
 
@@ -156,7 +156,23 @@ Fallback diagnostics include `using runtime resolution for AssemblyFixtureProvid
 
 The existing marker-placement rules, local-method precedence, duplicate-provider diagnostics, and Native AOT restrictions still apply.
 
-Neither `.runsettings` nor `testconfig.json` provides a switch to enable or disable shared-provider discovery. For the available configuration options, see [Configure MSTest](unit-testing-mstest-configure.md#shared-assembly-fixture-discovery).
+#### Restrict discovery to the test assembly
+
+Starting with MSTest 5.0, which is in preview, you can turn off the search through referenced assemblies. Set `DiscoverReferencedAssemblyFixtureProviders` to `false` in *.runsettings*, or `mstest:execution:discoverReferencedAssemblyFixtureProviders` to `false` in *testconfig.json*:
+
+```json
+{
+  "mstest": {
+    "execution": {
+      "discoverReferencedAssemblyFixtureProviders": false
+    }
+  }
+}
+```
+
+With this setting, MSTest inspects only the test assembly itself and doesn't walk its references. Unlike declaring both local assembly lifecycle methods, an explicit `[assembly: AssemblyFixtureProvider(...)]` marker on the test assembly still supplies a shared fixture. MSTest ignores markers that are declared only in dependencies, and any diagnostics for those markers. The setting doesn't prevent assemblies from loading for other reasons. Automatic discovery through referenced assemblies remains the default.
+
+For the available configuration options, see [Configure MSTest](unit-testing-mstest-configure.md#shared-assembly-fixture-discovery).
 
 ## Class-level lifecycle
 

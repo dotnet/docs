@@ -3,7 +3,7 @@ title: MSTest code analysis
 description: Learn about the MSTest code analysis.
 author: evangelink
 ms.author: amauryleve
-ms.date: 11/05/2026
+ms.date: 12/26/2026
 ai-usage: ai-assisted
 ---
 
@@ -20,6 +20,8 @@ Not every rule describes a runtime requirement. Design rules can express a proje
 ## Editor support
 
 The `MSTest.Analyzers` NuGet package reports diagnostics in supported editors and during builds. Starting with `MSTest.TestFramework` 3.7, the framework depends on this package. For earlier versions, use the `MSTest` metapackage or add an explicit package reference to `MSTest.Analyzers`.
+
+Starting with MSTest 5.0, `MSTest.Analyzers` and its code fixes require Roslyn 4.14 or later. Roslyn is supplied by the compiler host, such as Visual Studio or the .NET SDK, and isn't bundled with the package. Use Visual Studio 2022 version 17.14 or later, or .NET SDK 9.0.300 or later. The requirement applies to the host, not to your test project's target framework. If you can't update the host, continue to use `MSTest.Analyzers` 4.x.
 
 In Visual Studio, many rules have associated *code fixes* in the light bulb menu. Each rule page lists whether a code fix is available, but not every violation can be fixed automatically.
 
@@ -131,6 +133,7 @@ Rules that help ensure your test classes and methods are properly structured and
 - [MSTEST0085](mstest0085.md) - `[TestClass]` should not be applied to abstract classes
 - [MSTEST0086](mstest0086.md) - Remove redundant test method attribute
 - [MSTEST0088](mstest0088.md) - MSTest host test-class injection is not supported by the selected build mode
+- [MSTEST0091](mstest0091.md) - Suppress CA1515 for public test classes
 
 Related documentation: [Write tests with MSTest](../unit-testing-mstest-writing-tests.md)
 
@@ -148,6 +151,7 @@ Rules for writing asynchronous test code correctly:
 - [MSTEST0054](mstest0054.md) - Use CancellationToken property
 - [MSTEST0064](mstest0064.md) - Prefer async assertion methods
 - [MSTEST0067](mstest0067.md) - Avoid synchronously blocking calls in test code
+- [MSTEST0094](mstest0094.md) - Tests with a timeout should observe the cancellation token
 
 Related documentation: [TestContext](../unit-testing-mstest-writing-tests-testcontext.md)
 
@@ -162,6 +166,10 @@ Rules for working with data-driven test scenarios:
 - [MSTEST0052](mstest0052.md) - Avoid explicit DynamicDataSourceType
 - [MSTEST0062](mstest0062.md) - Avoid out/ref test method parameters
 - [MSTEST0087](mstest0087.md) - Avoid duplicated `DataRow` display names
+- [MSTEST0089](mstest0089.md) - Do not combine `DisplayName` and `ArgumentsDisplayName`
+- [MSTEST0092](mstest0092.md) - Combinatorial test data should be valid
+- [MSTEST0095](mstest0095.md) - Use `CombinatorialData` instead of exhaustive `DataRow` attributes
+- [MSTEST0096](mstest0096.md) - Remove redundant `CombinatorialValues` attribute
 
 Related documentation: [Data-driven testing](../unit-testing-mstest-writing-tests-data-driven.md)
 
@@ -207,6 +215,7 @@ Rules for using assertion methods correctly and effectively:
 - [MSTEST0064](mstest0064.md) - Prefer async assertion methods
 - [MSTEST0065](mstest0065.md) - Avoid Assert.AreEqual on collection types
 - [MSTEST0068](mstest0068.md) - Use Assert instead of CollectionAssert
+- [MSTEST0090](mstest0090.md) - Avoid enumerating queries for count or existence assertions
 
 Related documentation: [Assertions](../unit-testing-mstest-writing-tests-assertions.md)
 
@@ -221,6 +230,7 @@ Rules for properly using the TestContext object:
 - [MSTEST0048](mstest0048.md) - TestContext property usage
 - [MSTEST0049](mstest0049.md) - Flow TestContext CancellationToken
 - [MSTEST0054](mstest0054.md) - Use CancellationToken property
+- [MSTEST0094](mstest0094.md) - Tests with a timeout should observe the cancellation token
 
 Related documentation: [TestContext](../unit-testing-mstest-writing-tests-testcontext.md)
 
@@ -259,6 +269,8 @@ Rules for configuring test execution, parallelization, and other test settings:
 - [MSTEST0083](mstest0083.md) - Use `[ExecutableCondition]` instead of `File.Exists` checks before `Process.Start`
 - [MSTEST0084](mstest0084.md) - Platform compatibility attributes should be consistent with `[OSCondition]`
 - [MSTEST0088](mstest0088.md) - MSTest host test-class injection is not supported by the selected build mode
+- [MSTEST0093](mstest0093.md) - Test attribute values should be valid
+- [MSTEST0094](mstest0094.md) - Tests with a timeout should observe the cancellation token
 
 Related documentation: [Configure MSTest](../unit-testing-mstest-configure.md), [Running tests](../unit-testing-mstest-running-tests.md)
 
@@ -354,6 +366,14 @@ Related documentation: [Configure MSTest](../unit-testing-mstest-configure.md), 
 | [MSTEST0086](mstest0086.md) | Usage | Remove redundant test method attribute | Info |
 | [MSTEST0087](mstest0087.md) | Usage | Avoid duplicated `DataRow` display names | Warning |
 | [MSTEST0088](mstest0088.md) | Usage | MSTest host test-class injection is not supported by the selected build mode | Error |
+| [MSTEST0089](mstest0089.md) | Usage | Do not combine `DisplayName` and `ArgumentsDisplayName` | Warning |
+| [MSTEST0090](mstest0090.md) | Performance | Avoid enumerating queries for count or existence assertions | Info |
+| [MSTEST0091](mstest0091.md) | Suppression | Suppress CA1515 for public test classes | N/A |
+| [MSTEST0092](mstest0092.md) | Usage | Combinatorial test data should be valid | Warning |
+| [MSTEST0093](mstest0093.md) | Usage | Test attribute values should be valid | Warning |
+| [MSTEST0094](mstest0094.md) | Usage | Tests with a timeout should observe the cancellation token | Info |
+| [MSTEST0095](mstest0095.md) | Usage | Use `CombinatorialData` instead of exhaustive `DataRow` attributes | Info |
+| [MSTEST0096](mstest0096.md) | Usage | Remove redundant `CombinatorialValues` attribute | Info |
 
 \* Escalated to Error in `Recommended` and `All` modes.
 

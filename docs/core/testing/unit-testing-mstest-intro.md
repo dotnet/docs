@@ -3,7 +3,7 @@ title: MSTest overview
 description: Learn about MSTest, Microsoft's testing framework for .NET, including supported platforms, key features, and getting started.
 author: Evangelink
 ms.author: amauryleve
-ms.date: 10/01/2026
+ms.date: 12/26/2026
 ai-usage: ai-assisted
 ---
 
@@ -38,6 +38,9 @@ MSTest supports a wide range of .NET platforms and target frameworks. The follow
 | **Native AOT** | .NET 8+ | Full parallelization | Most attributes | Limited feature set; see [Native AOT sample](https://github.com/microsoft/testfx/tree/main/samples/public/mstest-runner/NativeAotRunner) |
 | **Browser WebAssembly** | .NET 10+ custom host | Single-threaded | Limited | MTP execution support starts with MSTest 4.4 |
 | **WASI WebAssembly** | .NET 10+ custom host | Single-threaded | Limited | MTP execution support starts with MSTest 4.4 |
+
+> [!NOTE]
+> Starting with MSTest 5.0, which is in preview, the modern .NET assets target .NET 10 and .NET 11. MSTest 5.0 drops the dedicated .NET 8 and .NET 9 assets, including the modern UWP and WinUI assets. .NET Framework, .NET Standard, and classic UWP assets remain available. To keep targeting .NET 8 or .NET 9, use MSTest 4.x. For more information, see [Migrate from MSTest v4 to v5](unit-testing-mstest-migration-v4-v5.md#supported-target-frameworks).
 
 ### Platform-specific considerations
 
@@ -93,6 +96,8 @@ The `MSTest.Windows.UIAutomation` package integrates MSTest lifecycle management
 
 Native AOT compilation is supported with some limitations due to reduced reflection capabilities. Use source generators where possible and test your AOT scenarios with the [NativeAotRunner sample](https://github.com/microsoft/testfx/tree/main/samples/public/mstest-runner/NativeAotRunner).
 
+Starting with MSTest 5.0, Native AOT WinUI and UWP test applications discover the test assembly that's compiled into the app. In earlier versions, discovery could fail with a `FileNotFoundException` for the test assembly and run no tests.
+
 #### Browser and WASI WebAssembly
 
 MSTest 4.4 supports custom .NET 10 browser or WASI WebAssembly hosts. To run tests from a referenced MSTest assembly, call `AddMSTest`. In the host project, set `EnableMSTestRunner` to `true` and `GenerateTestingPlatformEntryPoint` to `false`. Keep the MSTest and MTP package versions aligned.
@@ -129,10 +134,11 @@ MSTest has undergone significant evolution across major versions:
 - **MSTest v1**: The original Visual Studio testing framework
 - **MSTest v2**: First open-source release with cross-platform support
 - **MSTest v3**: Modern rewrite with improved architecture and features
-- **MSTest v4**: Current version with enhanced features
+- **MSTest v4**: Current stable version with enhanced features
+- **MSTest v5**: Next major version, currently in preview
 
 > [!NOTE]
-> MSTest 4.5 is under development as of October 2026. Features marked as introduced in MSTest 4.5 require a preview build until version 4.5.0 is released.
+> MSTest 5.0 is in preview as of December 2026. Features marked as introduced in MSTest 5.0 require a preview build until version 5.0.0 is released.
 
 For details on all releases, see the [MSTest changelog](https://github.com/microsoft/testfx/blob/main/docs/Changelog.md).
 
@@ -140,6 +146,7 @@ If you're upgrading from an older version, see the migration guides:
 
 - [Migrate from MSTest v1 to v3](unit-testing-mstest-migration-from-v1-to-v3.md)
 - [Migrate from MSTest v3 to v4](unit-testing-mstest-migration-v3-v4.md)
+- [Migrate from MSTest v4 to v5](unit-testing-mstest-migration-v4-v5.md)
 
 ### Breaking changes
 

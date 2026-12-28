@@ -1,7 +1,7 @@
 ---
 title: "MSTEST0032: Review or remove the assertion as its condition is known to be always true."
 description: "Learn about code analysis rule MSTEST0032: Review or remove the assertion as its condition is known to be always true."
-ms.date: 11/05/2026
+ms.date: 12/26/2026
 ai-usage: ai-assisted
 f1_keywords:
 - MSTEST0032
@@ -37,7 +37,30 @@ Review the assertion for a copy-and-paste error, a missing comparison, or the wr
 
 ## How to fix violations
 
-Ensure that calls to `Assert.IsTrue`, `Assert.IsFalse`, `Assert.AreEqual`, `Assert.AreNotEqual`, `Assert.IsNull` or `Assert.IsNotNull` aren't producing always-true conditions.
+Ensure that calls to `Assert.IsTrue`, `Assert.IsFalse`, `Assert.AreEqual`, `Assert.AreNotEqual`, `Assert.IsNull`, or `Assert.IsNotNull` aren't producing always-true conditions.
+
+### Assertions guaranteed by the enclosing branch
+
+Starting with MSTest 5.0, the rule also reports `Assert.IsTrue` and `Assert.IsFalse` calls that the enclosing `if` or `else` branch already guarantees. The rule reports the assertion when it's the only statement in the branch and checks the same `bool` local variable or parameter as the branch condition, including a negated condition or the `else` branch.
+
+```csharp
+bool response = await client.TryConnectAsync();
+
+if (response)
+{
+    // MSTEST0032: The branch condition guarantees that response is true.
+    Assert.IsTrue(response);
+}
+```
+
+To fix the violation, assert the value directly, without the branch:
+
+```csharp
+bool response = await client.TryConnectAsync();
+Assert.IsTrue(response);
+```
+
+The rule doesn't report the assertion when the other branch ends with `Assert.Fail`, `Assert.Inconclusive`, or a `throw` statement, or when the condition uses a user-defined conversion to `bool`. Because the rule's default severity is Warning, projects that treat warnings as errors might see new build errors after they upgrade.
 
 ## When to suppress warnings
 

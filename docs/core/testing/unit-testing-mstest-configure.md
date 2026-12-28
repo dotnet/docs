@@ -3,7 +3,7 @@ title: Configure MSTest
 description: Learn how to configure MSTest.
 author: Evangelink
 ms.author: amauryleve
-ms.date: 11/06/2026
+ms.date: 12/26/2026
 ai-usage: ai-assisted
 ---
 
@@ -19,12 +19,12 @@ Shared assembly fixture providers don't require a `.runsettings` or `testconfig.
 
 The search follows assembly references emitted into compiled metadata, not every `ProjectReference` or `PackageReference`. A fixture-only library that the compiler omits from that graph needs an explicit consumer-side provider marker. You don't need to call a library API at runtime to force a load.
 
-Neither configuration file provides a setting to enable or disable this provider search. Assembly-resolution settings control where MSTest resolves dependencies, not whether it searches for fixture providers.
+Starting with MSTest 5.0, which is in preview, you can restrict the search to the test assembly itself. Set `DiscoverReferencedAssemblyFixtureProviders` to `false` in *.runsettings*, or `mstest:execution:discoverReferencedAssemblyFixtureProviders` to `false` in *testconfig.json*. An explicit provider marker on the test assembly still supplies a shared fixture. For more information, see [Restrict discovery to the test assembly](unit-testing-mstest-writing-tests-lifecycle.md#restrict-discovery-to-the-test-assembly). Assembly-resolution settings control where MSTest resolves dependencies, not whether it searches for fixture providers.
 
 In MSTest 4.3.0 through 4.5.2, the automatic search can load otherwise-unused assemblies and lock DLLs on Windows with .NET Framework. For marker placement, local-method precedence, and the temporary both-method workaround for affected versions, see [Shared assembly fixtures with AssemblyFixtureProvider](unit-testing-mstest-writing-tests-lifecycle.md#shared-assembly-fixtures-with-assemblyfixtureprovider).
 
 > [!NOTE]
-> The [metadata-first discovery change (unreleased)](unit-testing-mstest-writing-tests-lifecycle.md#metadata-first-discovery-unreleased) doesn't add a configuration switch. Its runtime-resolution fallback can still load unmarked references. MSTest 4.5.2 doesn't include the change.
+> Starting with MSTest 4.5.3, [metadata-first discovery](unit-testing-mstest-writing-tests-lifecycle.md#metadata-first-discovery) avoids most of these loads. Its runtime-resolution fallback can still load unmarked references.
 
 ## Runsettings
 
@@ -51,9 +51,11 @@ The following runsettings entries let you configure how MSTest behaves.
 |`ClassCleanupTimeout`|None|Specify globally the timeout to apply on each instance of class cleanup method. `[Timeout]` attribute specified on the class cleanup method overrides the global timeout.|
 |`ClassInitializeTimeout`|None|Specify globally the timeout to apply on each instance of class initialize method. `[Timeout]` attribute specified on the class initialize method overrides the global timeout.|
 |`ConsiderFixturesAsSpecialTests`|false|To display `AssemblyInitialize`, `AssemblyCleanup`, `ClassInitialize`, `ClassCleanup` as individual entries in Visual Studio and Visual Studio Code `Test Explorer` and _.trx_ log, set this value to **true**|
+|`CreateDeploymentDirectoriesWithoutDeploymentItems`|true|Starting with MSTest 5.0, on modern .NET, MSTest creates the per-run deployment directories when deployment is enabled, even if the run has no deployment items. Set this value to **false** to restore the MSTest v4 behavior, where the result directories fall back to the test assembly directory.|
 |`DeleteDeploymentDirectoryAfterTestRunIsComplete`|true|To retain the deployment directory after a test run, set this value to **false**.|
 |`DeploymentEnabled`|true|If you set the value to **false**, deployment items that you specify in your test method aren't copied to the deployment directory.|
 |`DeployTestSourceDependencies`|true|A value indicating whether the test source references are to be deployed.|
+|`DiscoverReferencedAssemblyFixtureProviders`|true|Starting with MSTest 5.0, set this value to **false** to search only the test assembly, not its references, for [shared assembly fixture providers](unit-testing-mstest-writing-tests-lifecycle.md#restrict-discovery-to-the-test-assembly).|
 |`EnableBaseClassTestMethodsFromOtherAssemblies`|true|A value indicating whether to enable discovery of test methods from base classes in a different assembly from the inheriting test class.|
 |`ForcedLegacyMode`|false|In older versions of Visual Studio, the MSTest adapter was optimized to make it faster and more scalable. Some behavior, such as the order in which tests are run, might not be exactly as it was in previous editions of Visual Studio. Set the value to **true** to use the older test adapter.<br /><br />For example, you might use this setting if you have an *app.config* file specified for a unit test.<br /><br />We recommend that you consider refactoring your tests to allow you to use the newer adapter.|
 |`GlobalTestCleanupTimeout`|`TestCleanupTimeout`|Starting with MSTest 4.4, specify the timeout for each global test cleanup method. When you omit this entry, MSTest uses `TestCleanupTimeout`. A `[Timeout]` attribute on the method overrides both values.|
@@ -63,6 +65,7 @@ The following runsettings entries let you configure how MSTest behaves.
 |`MapNotRunnableToFailed`|true|A value indicating whether a not runnable result is mapped to failed test.|
 |`OrderTestsByNameInClass`|false|If you want to run tests by test names both in Test Explorers and on the command line, set this value to **true**.|
 |`Parallelize`||Used to set the parallelization settings:<br /><br />`Workers`: The number of threads/workers to be used for parallelization, which is by default **the number of processors on the current machine**.<br /><br />`Scope`: The scope of parallelization. You can set it to `MethodLevel`. By default, it's `ClassLevel`.<br /><br />`<Parallelize><Workers>32</Workers><Scope>MethodLevel</Scope></Parallelize>`|
+|`PreloadReferencedAssemblies`|false|Starting with MSTest 5.0, set this value to **true** to load the test assembly's direct and transitive references before MSTest reports the first test start. For more information, see [Preload referenced assemblies](#preload-referenced-assemblies).|
 |`RandomizeTestOrder`|false|Starting with MSTest 4.3, set this value to **true** to run tests in a random order, which helps surface hidden ordering dependencies between tests. This setting can't be combined with `OrderTestsByNameInClass`.|
 |`RandomTestOrderSeed`||Starting with MSTest 4.3, when `RandomizeTestOrder` is **true**, set an integer seed to make the random order reproducible across runs. When unset, a new seed is used for each run.|
 |`SettingsFile`||You can specify a test settings file to use with the MSTest adapter here. You can also specify a test settings file [from the settings menu](/visualstudio/test/configure-unit-tests-by-using-a-dot-runsettings-file#specify-a-run-settings-file-in-the-ide).<br /><br />If you specify this value, you must also set the `ForcedLegacyMode` to **true**.<br /><br />`<ForcedLegacyMode>true</ForcedLegacyMode>`|
@@ -173,6 +176,7 @@ All the settings in this section belong to the `deployment` element.
 | Entry | Default | Description |
 |-------|---------|-------------|
 | deleteDeploymentDirectoryAfterTestRunIsComplete | true | To retain the deployment directory after a test run, set this value to **false**. |
+| createDirectoriesWithoutDeploymentItems | true | Starting with MSTest 5.0, on modern .NET, MSTest creates the per-run deployment directories when deployment is enabled, even if the run has no deployment items. Set this value to **false** to restore the MSTest v4 behavior, where the result directories fall back to the test assembly directory. |
 | deployTestSourceDependencies | true | Indicates whether the test source references are to be deployed. |
 | enabled | true | If you set the value to **false**, deployment items that you specify in your test method aren't copied to the deployment directory. |
 
@@ -246,10 +250,12 @@ All the settings in this section belong to the `execution` element.
 | considerFixturesAsSpecialTests | false | To display `AssemblyInitialize`, `AssemblyCleanup`, `ClassInitialize`, `ClassCleanup` as individual entries in Visual Studio and Visual Studio Code `Test Explorer` and _.trx_ log, set this value to **true**. |
 | captureAssertionFailureDiagnostics | false | Starting with MSTest 4.5 preview, capture up to three JSON assertion-failure diagnostic artifacts per test attempt. The setting maps to `CaptureAssertionFailureDiagnostics` in *.runsettings*. |
 | dependencies | | Starting with MSTest 4.4, declare test dependency `chains` and `nodes`. This setting is available only with Microsoft.Testing.Platform. For more information, see [Test dependencies](unit-testing-mstest-writing-tests-controlling-execution.md#test-dependencies). |
+| discoverReferencedAssemblyFixtureProviders | true | Starting with MSTest 5.0, set this value to `false` to search only the test assembly, not its references, for [shared assembly fixture providers](unit-testing-mstest-writing-tests-lifecycle.md#restrict-discovery-to-the-test-assembly). |
 | mapInconclusiveToFailed | false | If a test completes with an inconclusive status, it's mapped to the skipped status in **Test Explorer**. If you want inconclusive tests to be shown as failed, set the value to **true**. |
 | launchDebuggerOnTestFailure | false | Starting with MSTest 4.2, when set to `true`, MSTest launches the debugger when a test fails. |
 | mapNotRunnableToFailed | true | A value indicating whether a not runnable result is mapped to failed test. |
-| orderTestsByNameInClass | false | Run tests in alphabetical order within each class. Starting with MSTest 4.3, use `mstest.execution.orderTestsByNameInClass`. The earlier `mstest.orderTestsByNameInClass` key still works but produces a deprecation warning. |
+| orderTestsByNameInClass | false | Run tests in alphabetical order within each class. Starting with MSTest 4.3, use `mstest.execution.orderTestsByNameInClass`. In MSTest 4.x, the earlier `mstest.orderTestsByNameInClass` key still works but produces a deprecation warning. Starting with MSTest 5.0, MSTest ignores the earlier key. |
+| preloadReferencedAssemblies | false | Starting with MSTest 5.0, set this value to `true` to load the test assembly's direct and transitive references before MSTest reports the first test start. For more information, see [Preload referenced assemblies](#preload-referenced-assemblies). |
 | randomizeTestOrder | false | Starting with MSTest 4.3, set this value to `true` to run tests in a random order, which helps surface hidden ordering dependencies between tests. This setting can't be combined with `orderTestsByNameInClass`. |
 | randomTestOrderSeed | | Starting with MSTest 4.3, when `randomizeTestOrder` is `true`, set an integer seed to make the random order reproducible across runs. When unset, a new seed is used for each run. |
 | treatClassAndAssemblyCleanupWarningsAsErrors | false | To see your failures in class cleanups as errors, set this value to **true**. |
@@ -276,6 +282,32 @@ The generated files use names such as `mstest-assertion-failure-state-attempt-1-
 
 > [!IMPORTANT]
 > Assertion-failure diagnostic artifacts can contain source file paths, test names, assertion values, and process metadata. If you publish these files as CI artifacts, restrict access to them and use the shortest retention period that meets your needs.
+
+##### Preload referenced assemblies
+
+When a test is the first code to use a dependency, loading that dependency adds to the test's measured duration. Starting with MSTest 5.0, which is in preview, set `preloadReferencedAssemblies` to `true` to load the test assembly's direct and transitive references before MSTest reports the first test start:
+
+```json
+{
+  "mstest": {
+    "execution": {
+      "preloadReferencedAssemblies": true
+    }
+  }
+}
+```
+
+In *.runsettings*, use the `PreloadReferencedAssemblies` element:
+
+```xml
+<RunSettings>
+  <MSTest>
+    <PreloadReferencedAssemblies>true</PreloadReferencedAssemblies>
+  </MSTest>
+</RunSettings>
+```
+
+The setting moves assembly-loading work out of individual tests. It doesn't JIT-compile methods, change timeout accounting, or guarantee a faster run. Enabling it can increase startup time and lock libraries that the tests never use. MSTest walks references with the same exclusions as shared fixture provider discovery, and it skips the walk when no tests match the host filter. Unresolvable references are traced and don't fail tests. Classic UWP and runtimes without dynamic code support skip the walk with a warning.
 
 #### `timeout` settings
 

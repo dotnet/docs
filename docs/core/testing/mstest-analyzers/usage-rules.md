@@ -3,7 +3,7 @@ title: MSTest Usage rules (code analysis)
 description: Learn about MSTest code analysis usage rules.
 author: evangelink
 ms.author: amauryleve
-ms.date: 10/06/2026
+ms.date: 12/26/2026
 ai-usage: ai-assisted
 ---
 
@@ -84,6 +84,12 @@ Usage rules support proper usage of MSTest attributes, methods, and patterns. Th
 | [MSTEST0086](mstest0086.md) | Remove redundant test method attribute. | Info | Yes |
 | [MSTEST0087](mstest0087.md) | Avoid duplicated `DataRow` display names. | Warning | No |
 | [MSTEST0088](mstest0088.md) | MSTest host test-class injection is not supported by the selected build mode. | Error | No |
+| [MSTEST0089](mstest0089.md) | Do not combine `DisplayName` and `ArgumentsDisplayName`. | Warning | No |
+| [MSTEST0092](mstest0092.md) | Combinatorial test data should be valid. | Warning | No |
+| [MSTEST0093](mstest0093.md) | Test attribute values should be valid. | Warning | No |
+| [MSTEST0094](mstest0094.md) | Tests with a timeout should observe the cancellation token. | Info | No |
+| [MSTEST0095](mstest0095.md) | Use `CombinatorialData` instead of exhaustive `DataRow` attributes. | Info | No |
+| [MSTEST0096](mstest0096.md) | Remove redundant `CombinatorialValues` attribute. | Info | No |
 
 \* Escalated to Error in `Recommended` and `All` modes.
 
@@ -129,6 +135,10 @@ Ensure data attributes are used correctly:
 - **[MSTEST0052](mstest0052.md)**: Use AutoDetect for DynamicDataSourceType.
 - **[MSTEST0062](mstest0062.md)**: Avoid out/ref parameters.
 - **[MSTEST0087](mstest0087.md)**: Give every explicit `DataRow` display name a unique value.
+- **[MSTEST0089](mstest0089.md)**: Don't set both `DisplayName` and `ArgumentsDisplayName`.
+- **[MSTEST0092](mstest0092.md)**: Combinatorial value providers and inferred parameter types must be valid.
+- **[MSTEST0095](mstest0095.md)**: Replace exhaustive `DataRow` attributes with `CombinatorialData`.
+- **[MSTEST0096](mstest0096.md)**: Remove `CombinatorialValues` attributes that repeat the inferred values.
 
 ### Writing better assertions
 
@@ -158,6 +168,7 @@ Proper usage of the TestContext object:
 - **[MSTEST0048](mstest0048.md)**: Restricted property access in fixtures.
 - **[MSTEST0049](mstest0049.md)**: Flow cancellation tokens from TestContext.
 - **[MSTEST0054](mstest0054.md)**: Use TestContext.CancellationToken property.
+- **[MSTEST0094](mstest0094.md)**: Observe the test cancellation token in tests that have a timeout.
 
 ### Async patterns
 
@@ -198,6 +209,7 @@ Rules for tests that run in parallel:
 - **[MSTEST0083](mstest0083.md)**: Use `ExecutableCondition` instead of an imperative executable check.
 - **[MSTEST0084](mstest0084.md)**: Align platform compatibility attributes with `OSCondition`.
 - **[MSTEST0088](mstest0088.md)**: Don't combine host-owned test-class injection with AOT, browser WebAssembly, or MSTest source generation.
+- **[MSTEST0093](mstest0093.md)**: Use valid `Timeout`, `Retry`, and `ExpectedDuration` values.
 
 ## Related documentation
 

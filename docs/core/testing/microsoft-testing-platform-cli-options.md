@@ -3,7 +3,7 @@ title: Microsoft.Testing.Platform (MTP) CLI options reference
 description: Find platform and extension command-line options for MTP in one place.
 author: Evangelink
 ms.author: amauryleve
-ms.date: 11/05/2026
+ms.date: 12/26/2026
 ai-usage: ai-assisted
 ---
 
@@ -55,6 +55,20 @@ This article gives a central entry point for MTP command-line options.
 - **`--config-file`**
 
   Specifies a [*testconfig.json*](microsoft-testing-platform-config.md) file.
+
+- **`--coverage-threshold-branch`**
+
+  Requires the specified minimum overall branch coverage percentage (0 to 100) for the test application. The option doesn't enable coverage collection. For more information, see [Require minimum coverage](./microsoft-testing-platform-code-coverage.md#require-minimum-coverage).
+
+  > [!NOTE]
+  > This option is available in MTP starting with version 3.0.
+
+- **`--coverage-threshold-line`**
+
+  Requires the specified minimum overall line coverage percentage (0 to 100) for the test application. The option doesn't enable coverage collection. For more information, see [Require minimum coverage](./microsoft-testing-platform-code-coverage.md#require-minimum-coverage).
+
+  > [!NOTE]
+  > This option is available in MTP starting with version 3.0.
 
 - **`--debug`**
 
@@ -174,6 +188,13 @@ This article gives a central entry point for MTP command-line options.
   > [!IMPORTANT]
   > The `dotnettestcli` value and its transport arguments are internal to the .NET SDK integration. Don't pass them manually.
 
+- **`--shard-count`**
+
+  Splits the test application's tests across the specified number of local child processes. This option appears only when the test framework supports test partitioning. For requirements and limitations, see [Run tests in parallel shards](./microsoft-testing-platform-sharding.md).
+
+  > [!NOTE]
+  > This option is available in MTP starting with version 3.0.
+
 - **`--show-slowest-tests`**
 
   Shows the requested number of slowest tests in the terminal summary. When a run contains multiple test modules, MTP reports the slowest tests for each module.
@@ -243,6 +264,9 @@ Use the following table to find each extension's package and options. A test SDK
 | Generate test reports | The extension package for the selected format, such as `Microsoft.Testing.Extensions.TrxReport` | [Test reports](./microsoft-testing-platform-test-reports.md) |
 | Customize terminal output | MTP core (no additional package) | [Terminal output](./microsoft-testing-platform-terminal-output.md) |
 | Retry failed tests | `Microsoft.Testing.Extensions.Retry` | [Retry](./microsoft-testing-platform-retry.md#retry) |
+
+> [!NOTE]
+> Starting with MTP 3.0, the terminal output options `--no-ansi` and `--no-progress` are removed. Use `--ansi off` and `--progress off` instead. For more information, see [Terminal output](./microsoft-testing-platform-terminal-output.md).
 
 ## Discover options in your test app
 

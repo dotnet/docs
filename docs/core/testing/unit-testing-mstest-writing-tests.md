@@ -3,7 +3,7 @@ title: Write tests with MSTest
 description: Learn how to write tests using MSTest, including attributes, assertions, data-driven testing, and test lifecycle management.
 author: Evangelink
 ms.author: amauryleve
-ms.date: 09/02/2026
+ms.date: 12/26/2026
 ai-usage: ai-assisted
 ---
 
@@ -47,10 +47,10 @@ The <xref:Microsoft.VisualStudio.TestTools.UnitTesting.TestClassAttribute> marks
 
 The <xref:Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute> marks a method as a test to run. Test methods must be:
 
-- Instance methods (not static)
+- Instance methods (not static). Starting with MSTest 5.0, [F# module functions](unit-testing-fsharp-with-mstest.md#write-tests-as-module-functions) are also supported.
 - Public
 - Return `void`, `Task`, or `ValueTask` (MSTest v3.3+)
-- Parameterless, unless using [data-driven attributes](unit-testing-mstest-writing-tests-data-driven.md)
+- Parameterless, unless using [data-driven attributes](unit-testing-mstest-writing-tests-data-driven.md). Starting with MSTest 5.0, a test method can also declare a trailing [CancellationToken parameter](unit-testing-mstest-writing-tests-testcontext.md#receive-the-token-as-a-test-method-parameter).
 
 ```csharp
 [TestClass]
@@ -131,9 +131,9 @@ MSTest documentation is organized by topic:
 | Lifecycle | `AssemblyInitialize`, `ClassInitialize`, `TestInitialize`, and cleanup counterparts | [Test lifecycle](unit-testing-mstest-writing-tests-lifecycle.md) |
 | Threading | `STATestClass`, `STATestMethod`, `UITestMethod` | [Execution control](unit-testing-mstest-writing-tests-controlling-execution.md) |
 | Parallelization | `Parallelize`, `DoNotParallelize` | [Execution control](unit-testing-mstest-writing-tests-controlling-execution.md) |
-| Timeout/Retry | `Timeout`, `Retry` | [Execution control](unit-testing-mstest-writing-tests-controlling-execution.md) |
+| Timeout/Retry | `Timeout`, `Retry`, `ExpectedDuration` | [Execution control](unit-testing-mstest-writing-tests-controlling-execution.md) |
 | Conditional | `Ignore`, `OSCondition`, `CICondition` | [Execution control](unit-testing-mstest-writing-tests-controlling-execution.md) |
-| Metadata | `TestCategory`, `TestProperty`, `Owner`, `Priority` | [Test organization](unit-testing-mstest-writing-tests-organizing.md) |
+| Metadata | `TestCategory`, `TestProperty`, `TestPropertiesBase`, `Owner`, `Priority` | [Test organization](unit-testing-mstest-writing-tests-organizing.md) |
 | Work tracking | `WorkItem`, `GitHubWorkItem` | [Test organization](unit-testing-mstest-writing-tests-organizing.md) |
 | Test resources | `DeploymentItem` | [Deployment items](unit-testing-mstest-writing-tests-deployment-items.md) |
 
@@ -144,8 +144,8 @@ Use the Assert classes of the <xref:Microsoft.VisualStudio.TestTools.UnitTesting
 MSTest assertions are divided into:
 
 - **[`Assert` class](unit-testing-mstest-writing-tests-assertions.md#the-assert-class)**: General-purpose assertions (`AreEqual`, `IsTrue`, `ThrowsException`)
-- **[`StringAssert` class](unit-testing-mstest-writing-tests-assertions.md#the-stringassert-class)**: String-specific assertions (`Contains`, `Matches`, `StartsWith`)
-- **[`CollectionAssert` class](unit-testing-mstest-writing-tests-assertions.md#the-collectionassert-class)**: Collection assertions (`Contains`, `AllItemsAreUnique`, `AreEquivalent`)
+- **[`StringAssert` class](unit-testing-mstest-writing-tests-assertions.md#the-stringassert-class)**: String-specific assertions (`Contains`, `Matches`, `StartsWith`). Removed in MSTest v5.
+- **[`CollectionAssert` class](unit-testing-mstest-writing-tests-assertions.md#the-collectionassert-class)**: Collection assertions (`Contains`, `AllItemsAreUnique`, `AreEquivalent`). Removed in MSTest v5.
 
 ## Testing private members
 

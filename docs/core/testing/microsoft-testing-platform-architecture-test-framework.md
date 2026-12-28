@@ -3,7 +3,7 @@ title: Build a test framework for Microsoft.Testing.Platform (MTP)
 description: Learn how to create a custom test framework for Microsoft.Testing.Platform (MTP), including registration, lifecycle, and test node reporting.
 author: MarcoRossignoli
 ms.author: mrossignoli
-ms.date: 11/05/2026
+ms.date: 12/26/2026
 ai-usage: ai-assisted
 ---
 
@@ -744,3 +744,6 @@ public sealed record CancelledTestNodeStateProperty : TestNodeStateProperty
 ```
 
 `CancelledTestNodeStateProperty` informs the testing platform that this `TestNode` has failed due to cancellation.
+
+> [!IMPORTANT]
+> Starting with MTP 3.0, `CancelledTestNodeStateProperty` is removed. To report cancellation, throw an <xref:System.OperationCanceledException> that's associated with the cancellation token the platform supplies. For more information, see [Migration guide from MTP v2 to v3](microsoft-testing-platform-migration-from-v2-to-v3.md#cancelledtestnodestateproperty-is-removed).

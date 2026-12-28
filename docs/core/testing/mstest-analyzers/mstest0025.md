@@ -1,7 +1,8 @@
 ---
 title: "MSTEST0025: Use 'Assert.Fail' instead of an always-failing assert"
 description: "Learn about code analysis rule MSTEST0025: Use 'Assert.Fail' instead of an always-failing assert"
-ms.date: 05/07/2024
+ms.date: 12/26/2026
+ai-usage: ai-assisted
 f1_keywords:
 - MSTEST0025
 - PreferAssertFailOverAlwaysFalseConditionsAnalyzer
@@ -40,11 +41,37 @@ Overall, using `Assert.Fail` promotes clarity, documentation, and maintainabilit
 
 ## How to fix violations
 
-Ensure that calls to `Assert.IsTrue`, `Assert.IsFalse`, `Assert.AreEqual`, `Assert.AreNotEqual`, `Assert.IsNull` or `Assert.IsNotNull` are not producing always-failing conditions.
+Ensure that calls to `Assert.IsTrue`, `Assert.IsFalse`, `Assert.AreEqual`, `Assert.AreNotEqual`, `Assert.IsNull`, `Assert.IsNotNull`, or `Assert.IsExactInstanceOfType` aren't producing always-failing conditions.
+
+### Exact-type assertions against abstract types
+
+Starting with MSTest 4.5.2, the rule also reports `Assert.IsExactInstanceOfType` calls whose expected type is an abstract class, for example `Assert.IsExactInstanceOfType<Shape>(value)` or `Assert.IsExactInstanceOfType(value, typeof(Shape))`. The runtime type of an object can never be abstract, so the assertion always fails.
+
+```csharp
+public abstract class Shape { }
+public sealed class Circle : Shape { }
+
+[TestMethod]
+public void CreateShape_ReturnsCircle()
+{
+    Shape shape = ShapeFactory.Create();
+
+    // MSTEST0025: Shape is abstract, so this assertion always fails.
+    Assert.IsExactInstanceOfType<Shape>(shape);
+
+    // Fix: assert the concrete type you expect...
+    Assert.IsExactInstanceOfType<Circle>(shape);
+
+    // ...or allow derived types.
+    Assert.IsInstanceOfType<Shape>(shape);
+}
+```
+
+The code fix replaces the call with `Assert.Fail` and keeps the message. The fix isn't offered when the code uses the assertion's return value, including a discard such as `_ = Assert.IsExactInstanceOfType<Shape>(value)`. In that case, update the assertion manually. The rule doesn't report `Type` values that aren't known at compile time, type parameters constrained to an abstract type, or `Assert.IsInstanceOfType`.
 
 ## When to suppress warnings
 
-We do not recommend suppressing warnings from this rule.
+It's _not_ recommended to suppress warnings from this rule.
 
 ## Suppress a warning
 

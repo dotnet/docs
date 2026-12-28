@@ -1,7 +1,8 @@
 ---
 title: "MSTEST0046: Use Assert instead of StringAssert"
 description: "Learn about code analysis rule MSTEST0046: Use Assert instead of StringAssert"
-ms.date: 07/24/2025
+ms.date: 12/26/2026
+ai-usage: ai-assisted
 f1_keywords:
 - MSTEST0046
 - StringAssertToAssertAnalyzer
@@ -23,6 +24,9 @@ ms.author: amauryleve
 | **Default severity**                | Info                                                                                     |
 | **Introduced in version**           | 3.10.0                                                                                   |
 | **Is there a code fix**             | Yes                                                                                      |
+
+> [!NOTE]
+> Starting with MSTest 5.0, `StringAssert` is removed. Use this rule and its code fix to migrate to the equivalent `Assert` methods before you upgrade.
 
 ## Cause
 

@@ -2,7 +2,7 @@
 title: Get started with F# and MSTest
 description: Learn unit test concepts for F# in .NET through an interactive experience building a sample solution step-by-step using dotnet test and MSTest.
 author: billwagner
-ms.date: 11/05/2026
+ms.date: 12/26/2026
 ai-usage: ai-assisted
 ---
 # Get started with F# and MSTest
@@ -174,6 +174,36 @@ let squaresOfOdds xs =
 ```
 
 You've built a small library and a set of unit tests for that library. You've structured the solution so that adding new packages and tests is part of the normal workflow. You've concentrated most of your time and effort on solving the goals of the application.
+
+## Write tests as module functions
+
+Starting with MSTest 5.0, which is in preview, MSTest discovers `[<TestMethod>]` functions in F# modules without a `[<TestClass>]` attribute. Module functions are a natural F# style for tests:
+
+```fsharp
+module MathService.Tests.SquaresOfOddsTests
+
+open Microsoft.VisualStudio.TestTools.UnitTesting
+open MathService
+
+[<TestMethod>]
+let ``Even numbers produce an empty list`` () =
+    Assert.AreEqual<int list>([], MyMath.squaresOfOdds [2; 4; 6])
+
+[<TestMethod>]
+let ``Odd numbers are squared`` () =
+    Assert.AreEqual<int list>([1; 9; 25], MyMath.squaresOfOdds [1; 2; 3; 4; 5])
+```
+
+Module functions behave like test methods on a class:
+
+- Module-level attributes, such as `[<TestCategory>]`, `[<TestProperty>]`, `[<Ignore>]`, `[<Retry>]`, and parallelization attributes, apply to every test function in the module.
+- Module functions can declare lifecycle functions, such as `[<ClassInitialize>]` and `[<TestInitialize>]`, and data-driven attributes such as `[<DataRow>]`.
+- Test functions can return `unit`, `Task`, or non-generic `ValueTask`. F# `Async<unit>` isn't supported.
+
+Each nested module is an independent container: the attributes and fixtures of an outer module don't apply to its nested modules. Mutable module state is shared across tests and retries. Classes, including F# classes, still require `[<TestClass>]` and instance test methods. Module discovery uses reflection, so it isn't supported by the MSTest source generator or Native AOT.
+
+> [!NOTE]
+> After you upgrade the MSTest adapter to version 5.0, MSTest discovers annotated module functions that earlier versions ignored.
 
 ## See also
 

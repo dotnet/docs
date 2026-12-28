@@ -3,7 +3,8 @@ title: MSTest Performance rules (code analysis)
 description: Learn about MSTest code analysis performance rules.
 author: evangelink
 ms.author: amauryleve
-ms.date: 12/20/2023
+ms.date: 12/26/2026
+ai-usage: ai-assisted
 ---
 
 # MSTest performance rules
@@ -15,6 +16,7 @@ Performance rules support high-performance testing by identifying opportunities 
 | Rule ID | Title | Severity | Fix Available |
 |---------|-------|----------|---------------|
 | [MSTEST0001](mstest0001.md) | Use Parallelize attribute. | Info | Yes |
+| [MSTEST0090](mstest0090.md) | Avoid enumerating queries for count or existence assertions. | Info | No |
 
 ## Common scenarios
 
@@ -38,6 +40,14 @@ By default, MSTest runs tests sequentially, which can significantly impact execu
 - Tests modify global state.
 - Tests require specific execution order.
 - You're debugging test failures.
+
+### Assertions on queries
+
+When you pass an `IQueryable` to a collection assertion that enumerates it, the assertion retrieves the query results just to count them.
+
+- **[MSTEST0090](mstest0090.md)**: Recommends `Queryable.Count` or `Queryable.Any` for count and existence checks, so the query provider can run the check instead of returning every result.
+
+**Why this matters**: Queries that a provider such as Entity Framework Core translates can return many rows. A provider-side count or existence check avoids transferring and materializing those rows in your test.
 
 ## Related documentation
 

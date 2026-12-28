@@ -3,7 +3,7 @@ title: Microsoft.Testing.Platform (MTP) telemetry
 description: Learn about the telemetry data collected by MTP and how to disable it.
 author: nohwnd
 ms.author: jajares
-ms.date: 08/26/2026
+ms.date: 12/26/2026
 ai-usage: ai-assisted
 ---
 
@@ -89,6 +89,8 @@ The telemetry feature collects the following data points:
 | All | Guid to correlate events from a single runner. |
 | 1.0.3 | Guid to correlate events from a single test run. |
 | 2.1.0 | Count of tests discovered. |
+| 3.0 | Whether the application appears to run under an AI agent, based on a heuristic. |
+| 3.0 | The `COPILOT_AGENT_SESSION_ID` environment variable value, to correlate events from the same agent session. A value in canonical UUID format is sent as is. Any other value is sent as a lowercase SHA-256 hash. When the variable isn't set, the value is `not_present`. |
 
 ## Continuous integration detection
 

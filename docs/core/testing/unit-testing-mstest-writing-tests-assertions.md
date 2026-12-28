@@ -1,9 +1,9 @@
 ---
 title: MSTest assertions
-description: Learn about MSTest assertions including Assert, StringAssert, and CollectionAssert classes for validating test results.
+description: Learn about MSTest assertions, including the Assert class and the legacy StringAssert and CollectionAssert classes, for validating test results.
 author: Evangelink
 ms.author: amauryleve
-ms.date: 10/01/2026
+ms.date: 12/26/2026
 ai-usage: ai-assisted
 ---
 
@@ -22,7 +22,7 @@ MSTest provides three assertion classes:
 | `CollectionAssert` | Collection assertions for comparing and validating collections. |
 
 > [!IMPORTANT]
-> For new code, always use the `Assert` class. The `StringAssert` and `CollectionAssert` classes are likely to be deprecated in a future release. They're maintained primarily for backward compatibility, but they're not recommended because splitting assertions across three types hurts discoverability.
+> For new code, always use the `Assert` class. MSTest v5 removes the `StringAssert` and `CollectionAssert` classes. In MSTest v4 and earlier, they're maintained for backward compatibility, but they're not recommended because splitting assertions across three types hurts discoverability. For the replacement of each API, see [Migrate from MSTest v4 to v5](unit-testing-mstest-migration-v4-v5.md#stringassert-and-collectionassert-are-removed).
 
 All assertion methods accept an optional message parameter that displays when the assertion fails, helping you identify the cause:
 
@@ -85,6 +85,8 @@ Assert.That(order.Total > 0);
 - <xref:Microsoft.VisualStudio.TestTools.UnitTesting.Assert.AreNotSame*?displayProperty=nameWithType>
 - <xref:Microsoft.VisualStudio.TestTools.UnitTesting.Assert.AreSame*?displayProperty=nameWithType>
 - <xref:Microsoft.VisualStudio.TestTools.UnitTesting.Assert.Contains*?displayProperty=nameWithType>
+- `Assert.ContainsEntry` (MSTest 5.0 and later)
+- `Assert.ContainsOnly` (MSTest 5.0 and later)
 - <xref:Microsoft.VisualStudio.TestTools.UnitTesting.Assert.ContainsSingle*?displayProperty=nameWithType>
 - <xref:Microsoft.VisualStudio.TestTools.UnitTesting.Assert.DoesNotContain*?displayProperty=nameWithType>
 - <xref:Microsoft.VisualStudio.TestTools.UnitTesting.Assert.DoesNotEndWith*?displayProperty=nameWithType>
@@ -161,6 +163,68 @@ With MSTest 4.4 and MTP 2.4, capable IDEs and reporters receive assertion expect
 
 `Assert.AddValueFormatter` returns an <xref:System.IDisposable> registration. Dispose the registration to remove the formatter. The formatter applies only to the current asynchronous context, so parallel tests can use different formatters without changing each other's output. Because the API is experimental in MSTest 4.3, acknowledge or suppress the `MSTESTEXP` diagnostic before you use it.
 
+### New assertions in MSTest 5
+
+> [!NOTE]
+> The following assertions are available starting with MSTest 5.0, which is in preview.
+
+#### Verify that every element matches a predicate
+
+Use `Assert.ContainsOnly` to verify that every element of a collection satisfies a predicate. The predicate comes before the collection, like the existing predicate overloads of `Assert.Contains`. An empty collection passes.
+
+```csharp
+[TestMethod]
+public void AllOrdersArePaid()
+{
+    IReadOnlyList<Order> orders = _service.GetOrders();
+
+    Assert.ContainsOnly(order => order.IsPaid, orders);
+}
+```
+
+When the assertion fails, the message reports the zero-based index and value of the first element that doesn't match, together with the predicate and collection expressions. MSTest visits each element at most once and stops at the first violation.
+
+For the opposite check, use the predicate overload of `Assert.DoesNotContain`. Starting with MSTest 5.0, its failure message also reports the index and value of the first matching element.
+
+```csharp
+Assert.DoesNotContain(order => order.Total < 0, orders);
+```
+
+Analyzer [MSTEST0037](mstest-analyzers/mstest0037.md) suggests `Assert.ContainsOnly` when you write `Assert.IsTrue(collection.All(predicate))`.
+
+#### Verify a dictionary entry
+
+Use `Assert.ContainsEntry` to verify that a dictionary contains a key associated with an expected value:
+
+```csharp
+[TestMethod]
+public void HeadersContainContentType()
+{
+    Dictionary<string, string> headers = _client.GetHeaders();
+
+    Assert.ContainsEntry("Content-Type", "application/json", headers);
+}
+```
+
+`Assert.ContainsEntry` accepts any `IEnumerable<KeyValuePair<TKey, TValue>>`:
+
+- For an `IDictionary<TKey, TValue>` or `IReadOnlyDictionary<TKey, TValue>`, the assertion looks up the key once with `TryGetValue`, so it honors the dictionary's key comparer.
+- For other sequences of pairs, the assertion scans the sequence once by using the default key comparer. It passes when any pair with the key has the expected value, which supports repeated keys such as HTTP headers.
+
+Values are compared by using the default equality comparer. Unlike `Assert.AreEqual(expected, dictionary[key])`, a missing key produces an assertion failure instead of a <xref:System.Collections.Generic.KeyNotFoundException>. The failure message distinguishes a missing key, which lists up to 10 of the available keys, from a key that has a different value.
+
+#### Count queries on the query provider
+
+`Assert.HasCount`, `Assert.IsEmpty`, and `Assert.IsNotEmpty` have <xref:System.Linq.IQueryable`1> overloads. When the argument is statically typed as `IQueryable<T>`, these overloads use the query provider's count and existence operations instead of enumerating the query. For example, with a database query provider, the count runs on the database instead of loading every row:
+
+```csharp
+IQueryable<Customer> inactiveCustomers = dbContext.Customers.Where(c => !c.IsActive);
+
+Assert.IsEmpty(inactiveCustomers);
+```
+
+To keep the enumerable behavior, cast the query to `IEnumerable<T>`. Analyzer [MSTEST0090](mstest-analyzers/mstest0090.md) reports other assertions that enumerate an `IQueryable` when a provider-side operation is available.
+
 ### Soft assertions with `Assert.Scope()`
 
 > [!IMPORTANT]
@@ -232,7 +296,7 @@ You can't nest `Assert.Scope()` calls. Only one assertion scope can be active at
 Use the <xref:Microsoft.VisualStudio.TestTools.UnitTesting.StringAssert> class to compare and examine strings.
 
 > [!WARNING]
-> The `StringAssert` class is likely to be deprecated in a future release. It's maintained for backward compatibility only and isn't recommended for new code. All `StringAssert` methods have equivalents on the `Assert` class, which offers better discoverability. To migrate existing usages, see analyzer [MSTEST0046](mstest-analyzers/mstest0046.md).
+> MSTest v5 removes the `StringAssert` class. In MSTest v4 and earlier, it's maintained for backward compatibility only and isn't recommended for new code. All `StringAssert` methods have equivalents on the `Assert` class, which offers better discoverability. To migrate existing usages, see analyzer [MSTEST0046](mstest-analyzers/mstest0046.md).
 
 Available APIs are:
 
@@ -247,7 +311,7 @@ Available APIs are:
 Use the <xref:Microsoft.VisualStudio.TestTools.UnitTesting.CollectionAssert> class to compare collections of objects, or to verify the state of a collection.
 
 > [!WARNING]
-> The `CollectionAssert` class is likely to be deprecated in a future release. It's maintained primarily for backward compatibility and isn't recommended for new code. When an equivalent method exists on `Assert` (such as `Assert.Contains`, `Assert.DoesNotContain`, or `Assert.HasCount`), use `Assert` for better discoverability.
+> MSTest v5 removes the `CollectionAssert` class. In MSTest v4 and earlier, it's maintained primarily for backward compatibility and isn't recommended for new code. Every `CollectionAssert` method has an `Assert` replacement, which offers better discoverability. To migrate existing usages, see analyzer [MSTEST0068](mstest-analyzers/mstest0068.md) and [Migrate from MSTest v4 to v5](unit-testing-mstest-migration-v4-v5.md#stringassert-and-collectionassert-are-removed).
 
 Available APIs are:
 
@@ -305,7 +369,7 @@ public void Compute_ReturnsPrime()
 
 ### Extension hooks on `StringAssert` and `CollectionAssert`
 
-The <xref:Microsoft.VisualStudio.TestTools.UnitTesting.StringAssert.That?displayProperty=nameWithType> and <xref:Microsoft.VisualStudio.TestTools.UnitTesting.CollectionAssert.That?displayProperty=nameWithType> properties expose the same singleton pattern for backward compatibility. For new custom assertions, always target `Assert.That`. Otherwise, your helpers inherit the same discoverability problems as the legacy classes, and they'll need migration if `StringAssert` and `CollectionAssert` are deprecated.
+The <xref:Microsoft.VisualStudio.TestTools.UnitTesting.StringAssert.That?displayProperty=nameWithType> and <xref:Microsoft.VisualStudio.TestTools.UnitTesting.CollectionAssert.That?displayProperty=nameWithType> properties expose the same singleton pattern for backward compatibility. For new custom assertions, always target `Assert.That`. Otherwise, your helpers inherit the same discoverability problems as the legacy classes. MSTest v5 removes both hooks, so helpers that target them must change their extension receiver to `Assert`.
 
 ### `Assert.That` property versus `Assert.That(...)` method
 
@@ -322,7 +386,7 @@ The <xref:Microsoft.VisualStudio.TestTools.UnitTesting.StringAssert.That?display
 
 - **Use `Throws`/`ThrowsExactly` for exceptions**: In MSTest v3.8+, prefer `Assert.Throws`, `Assert.ThrowsExactly`, and their async counterparts (`ThrowsAsync`, `ThrowsExactlyAsync`) over the `ExpectedException` attribute.
 
-- **Prefer `Assert` over `StringAssert`/`CollectionAssert`**: For better discoverability and consistency, use the `Assert` class. The `StringAssert` and `CollectionAssert` classes are likely to be deprecated in a future release.
+- **Prefer `Assert` over `StringAssert`/`CollectionAssert`**: For better discoverability and consistency, use the `Assert` class. MSTest v5 removes the `StringAssert` and `CollectionAssert` classes.
 
 - **Extend `Assert.That` for custom assertions**: For consistent discoverability, add custom assertions as extension methods on `Assert` and invoke them through `Assert.That`. Don't target `StringAssert.That` or `CollectionAssert.That` in new code.
 
@@ -344,10 +408,13 @@ The following analyzers help ensure proper usage of assertions:
 - [MSTEST0051](mstest-analyzers/mstest0051.md) - `Assert.Throws` should contain a single statement.
 - [MSTEST0053](mstest-analyzers/mstest0053.md) - Avoid `Assert` format parameters.
 - [MSTEST0058](mstest-analyzers/mstest0058.md) - Avoid asserts in catch blocks.
+- [MSTEST0068](mstest-analyzers/mstest0068.md) - Use `Assert` instead of `CollectionAssert`.
+- [MSTEST0090](mstest-analyzers/mstest0090.md) - Avoid enumerating `IQueryable` in assertions.
 
 ## See also
 
 - [Write tests in MSTest](unit-testing-mstest-writing-tests.md)
+- [Migrate from MSTest v4 to v5](unit-testing-mstest-migration-v4-v5.md)
 - [Data-driven testing](unit-testing-mstest-writing-tests-data-driven.md)
 - [TestContext class](unit-testing-mstest-writing-tests-testcontext.md)
 - [MSTest analyzers](mstest-analyzers/overview.md)

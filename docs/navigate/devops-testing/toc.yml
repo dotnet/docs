@@ -126,6 +126,8 @@ items:
                         href: ../../core/testing/mstest-analyzers/performance-rules.md
                       - name: MSTEST0001
                         href: ../../core/testing/mstest-analyzers/mstest0001.md
+                      - name: MSTEST0090
+                        href: ../../core/testing/mstest-analyzers/mstest0090.md
                   - name: Suppression rules
                     items:
                       - name: Overview
@@ -138,6 +140,8 @@ items:
                         href: ../../core/testing/mstest-analyzers/mstest0033.md
                       - name: MSTEST0047
                         href: ../../core/testing/mstest-analyzers/mstest0047.md
+                      - name: MSTEST0091
+                        href: ../../core/testing/mstest-analyzers/mstest0091.md
                   - name: Usage rules
                     items:
                       - name: Overview
@@ -282,12 +286,26 @@ items:
                         href: ../../core/testing/mstest-analyzers/mstest0087.md
                       - name: MSTEST0088
                         href: ../../core/testing/mstest-analyzers/mstest0088.md
+                      - name: MSTEST0089
+                        href: ../../core/testing/mstest-analyzers/mstest0089.md
+                      - name: MSTEST0092
+                        href: ../../core/testing/mstest-analyzers/mstest0092.md
+                      - name: MSTEST0093
+                        href: ../../core/testing/mstest-analyzers/mstest0093.md
+                      - name: MSTEST0094
+                        href: ../../core/testing/mstest-analyzers/mstest0094.md
+                      - name: MSTEST0095
+                        href: ../../core/testing/mstest-analyzers/mstest0095.md
+                      - name: MSTEST0096
+                        href: ../../core/testing/mstest-analyzers/mstest0096.md
               - name: Migration
                 items:
                   - name: Migrate from MSTest v1 to v3
                     href: ../../core/testing/unit-testing-mstest-migration-from-v1-to-v3.md
                   - name: Migrate from MSTest v3 to v4
                     href: ../../core/testing/unit-testing-mstest-migration-v3-v4.md
+                  - name: Migrate from MSTest v4 to v5
+                    href: ../../core/testing/unit-testing-mstest-migration-v4-v5.md
                   - name: Migrate from Legacy Test runner to MSTest
                     href: ../../core/testing/unit-testing-mstest-migration-from-tmi.md
           - name: NUnit
@@ -380,6 +398,9 @@ items:
                   - name: Retry
                     href: ../../core/testing/microsoft-testing-platform-retry.md
                     displayName: MTP,retry,flaky tests
+                  - name: Sharding
+                    href: ../../core/testing/microsoft-testing-platform-sharding.md
+                    displayName: MTP,shard,shard-count,parallel,partition
                   - name: Hot Reload
                     href: ../../core/testing/microsoft-testing-platform-hot-reload.md
                     displayName: MTP,hot reload,live reload
@@ -398,6 +419,9 @@ items:
                   - name: Migrate from MTP v1 to v2
                     href: ../../core/testing/microsoft-testing-platform-migration-from-v1-to-v2.md
                     displayName: MTP v2,upgrade,breaking changes
+                  - name: Migrate from MTP v2 to v3
+                    href: ../../core/testing/microsoft-testing-platform-migration-from-v2-to-v3.md
+                    displayName: MTP v3,upgrade,breaking changes
               - name: Create custom extensions
                 displayName: MTP,extensibility,custom extensions
                 items:

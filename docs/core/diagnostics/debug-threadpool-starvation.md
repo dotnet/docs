@@ -300,6 +300,8 @@ The dotnet-stack approach is effective only for obvious, consistent blocking ope
 
 There's one particular event that helps diagnosing thread pool starvation: the WaitHandleWait event, which was introduced in .NET 9. It's emitted when a thread becomes blocked by operations such as sync-over-async calls (for example, `Task.Result`, `Task.Wait`, and `Task.GetAwaiter().GetResult()`) or by other locking operations like `lock`, `Monitor.Enter`, `ManualResetEventSlim.Wait`, and `SemaphoreSlim.Wait`.
 
+> [!NOTE] > `WaitHandleWait` events show when threads are blocked waiting for something. They don't show ThreadPool threads that are busy running CPU-bound code. If CPU usage is high rather than low, see [Debug high CPU usage](debug-highcpu.md). > 
+
 Run Bombardier again to put the web server under load:
 
 ```dotnetcli

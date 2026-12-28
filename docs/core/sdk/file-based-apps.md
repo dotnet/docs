@@ -1,7 +1,7 @@
 ---
 title: File-based apps
 description: Learn how to create, build, and run C# applications from a single file without a project file.
-ms.date: 12/05/2026
+ms.date: 12/18/2026
 ai-usage: ai-assisted
 ---
 # File-based apps
@@ -318,11 +318,13 @@ Different SDKs include other file types:
 
 File-based apps enable native ahead-of-time (AOT) compilation by default. This feature produces optimized, self-contained executables with faster startup and a smaller memory footprint.
 
-If you need to disable native AOT, use the following setting:
+The `PublishAot` setting also affects builds, including builds initiated by `dotnet run`. If you target a framework that doesn't support Native AOT, such as UWP (`uap`), the build reports `NETSDK1207`. To disable Native AOT, add the following directive at the top of your file:
 
 ```csharp
 #:property PublishAot=false
 ```
+
+Disabling Native AOT resolves that error, but doesn't guarantee that the target framework supports file-based apps or that the app can run.
 
 For more information about native AOT, see [Native AOT deployment](../deploying/native-aot/index.md).
 

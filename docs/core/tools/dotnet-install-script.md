@@ -32,9 +32,9 @@ Linux/macOS:
 
 ```bash
 dotnet-install.sh  [--architecture <ARCHITECTURE>] [--azure-feed]
-    [--channel <CHANNEL>] [--dry-run] [--feed-credential]
+    [--channel <CHANNEL>] [--dry-run] [--feed-credential] [--internal]
     [--install-dir <DIRECTORY>] [--jsonfile <JSONFILE>]
-    [--no-path] [--quality <QUALITY>]
+    [--no-path] [--os <OPERATING_SYSTEM>] [--quality <QUALITY>]
     [--runtime <RUNTIME>] [--runtime-id <RID>]
     [--skip-non-versioned-files] [--uncached-feed] [--keep-zip] [--zip-path <PATH>] [--verbose]
     [--version <VERSION>]
@@ -132,6 +132,10 @@ The install scripts do not update the registry on Windows. They just download th
 - **`-InstallDir|--install-dir <DIRECTORY>`**
 
   Specifies the installation path. The directory is created if it doesn't exist. The default value is *%LocalAppData%\Microsoft\dotnet* on Windows and *$HOME/.dotnet* on Linux/macOS. Binaries are placed directly in this directory.
+
+- **`-Internal|--internal`**
+
+  Downloads internal builds. Requires credentials through the `-FeedCredential|--feed-credential` option.
 
 - **`-JSonFile|--jsonfile <JSONFILE>`**
 

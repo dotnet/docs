@@ -1333,7 +1333,7 @@ The `TieredPGO` property controls whether dynamic or tiered profile-guided optim
 
 ### UseWindowsThreadPool
 
-The `UseWindowsThreadPool` property configures whether thread pool thread management is delegated to the Windows thread pool (Windows only). The default value is `false`, in which case the .NET thread pool is used. For more information, see [Windows thread pool](../runtime-config/threading.md#windows-thread-pool).
+The `UseWindowsThreadPool` property configures whether thread pool thread management is delegated to the Windows thread pool on Windows. It defaults to `true` for Native AOT apps on Windows and `false` for other apps. For Native AOT, set the property before publishing. For more information, see [Windows thread pool](../runtime-config/threading.md#windows-thread-pool).
 
 ```xml
 <PropertyGroup>

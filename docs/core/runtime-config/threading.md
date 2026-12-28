@@ -1,7 +1,7 @@
 ---
 title: Threading config settings
 description: Learn about the settings that configure threading for .NET apps.
-ms.date: 08/28/2026
+ms.date: 12/15/2026
 ---
 # Runtime configuration options for threading
 
@@ -137,8 +137,8 @@ Project file:
 ## Windows thread pool
 
 - For projects on Windows, configures whether thread pool thread management is delegated to the Windows thread pool.
-- If you omit this setting or the platform is not Windows, the .NET thread pool is used instead.
-- Only applications published with Native AOT on Windows use the Windows thread pool by default, for which you can opt to use the .NET thread pool instead by disabling the config setting.
+- On Windows, Native AOT apps use the Windows thread pool by default. Other apps use the .NET thread pool by default.
+- On other platforms, apps use the .NET thread pool.
 - The Windows thread pool may perform better in some cases, such as in cases where the minimum number of threads is configured to a high value, or when the Windows thread pool is already being heavily used by the app. There may also be cases where the .NET thread pool performs better, such as in heavy I/O handling on larger machines. It's advisable to check performance metrics when changing this config setting.
 - Some APIs are not supported when using the Windows thread pool, such as <xref:System.Threading.ThreadPool.SetMinThreads*?displayProperty=nameWithType>, <xref:System.Threading.ThreadPool.SetMaxThreads*?displayProperty=nameWithType>, and <xref:System.Threading.ThreadPool.BindHandle%28System.Runtime.InteropServices.SafeHandle%29?displayProperty=nameWithType>. Thread pool config settings for minimum and maximum threads are also not effective. An alternative to <xref:System.Threading.ThreadPool.BindHandle%28System.Runtime.InteropServices.SafeHandle%29?displayProperty=nameWithType> is the <xref:System.Threading.ThreadPoolBoundHandle> class.
 
@@ -147,6 +147,9 @@ Project file:
 | **runtimeconfig.json** | `System.Threading.ThreadPool.UseWindowsThreadPool` | `true` - enabled<br/>`false` - disabled | .NET 8 |
 | **MSBuild property** | `UseWindowsThreadPool` | `true` - enabled<br/>`false` - disabled | .NET 8 |
 | **Environment variable** | `DOTNET_ThreadPool_UseWindowsThreadPool` | `1` - enabled<br/>`0` - disabled | .NET 8 |
+
+> [!NOTE]
+> For Native AOT apps on Windows, set the `UseWindowsThreadPool` MSBuild property before publishing. To use the .NET thread pool, set it to `false` and republish. The published executable's choice is fixed at publish time, so changing *runtimeconfig.json* or the environment variable afterward has no effect.
 
 ### Examples
 

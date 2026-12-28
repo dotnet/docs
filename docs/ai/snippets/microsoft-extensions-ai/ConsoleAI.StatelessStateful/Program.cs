@@ -50,7 +50,7 @@ while (true)
     Console.Write("Q: ");
     chatHistory.Add(new(ChatRole.User, Console.ReadLine()));
 
-    ChatResponse response = await client.GetResponseAsync(chatHistory);
+    ChatResponse response = await client.GetResponseAsync(chatHistory, chatOptions);
     Console.WriteLine(response);
 
     chatOptions.ConversationId = response.ConversationId;

@@ -13,7 +13,7 @@ public static class RateLimitingChatClientExtensions
         builder.Use((innerClient, services) =>
             new RateLimitingChatClient(
                 innerClient,
-                services.GetRequiredService<RateLimiter>())
+                rateLimiter ?? services.GetRequiredService<RateLimiter>())
         );
 }
 // </two>

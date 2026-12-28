@@ -1,7 +1,7 @@
 ---
 title: File globbing
 description: Learn how to use file globbing in .NET to match various files with the same partial names, extensions, or segments.
-ms.date: 03/13/2023
+ms.date: 12/23/2026
 ---
 
 # File globbing in .NET
@@ -184,13 +184,13 @@ The patterns that are specified in the `AddExclude` and `AddInclude` methods can
     | Value          | Description                                                            |
     |----------------|------------------------------------------------------------------------|
     | `*.txt`        | All files with *.txt* file extension.                                  |
-    | `*.*`          | All files with an extension.                                           |
+    | `*.*`          | All files in top-level directory, with or without an extension.        |
     | `*`            | All files in top-level directory.                                      |
     | `.*`           | File names beginning with '.'.                                         |
     | `*word*`       | All files with 'word' in the filename.                                 |
     | `readme.*`     | All files named 'readme' with any file extension.                      |
     | `styles/*.css` | All files with extension '.css' in the directory 'styles/'.            |
-    | `scripts/*/*`  | All files in 'scripts/' or one level of subdirectory under 'scripts/'. |
+    | `scripts/*/*`  | All files in the immediate subdirectories of 'scripts/'.               |
     | `images*/*`    | All files in a folder with name that is or begins with 'images'.       |
 
 - Arbitrary directory depth (`/**/`).

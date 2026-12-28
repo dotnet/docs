@@ -70,7 +70,7 @@ To enable Runtime Async in a project that targets `net11.0`, add the following p
 
 A `net11.0` project no longer requires `<EnablePreviewFeatures>true</EnablePreviewFeatures>` to use Runtime Async.
 
-The .NET runtime libraries themselves are compiled with `runtime-async=on`. The runtime libraries no longer contain compiler-generated state machines and rely entirely on runtime-provided async. This makes it possible to migrate an entire app (with only library dependencies) to the new model, and it provides broad functional and performance validation of the feature. The product team welcomes any reports—positive or negative—about throughput and library size changes you observe.
+The .NET runtime libraries themselves are compiled with `runtime-async=on` for eligible non-packable `Task`/`ValueTask` methods (while async iterators and explicitly opted-out methods, such as pooled methods, still use compiler-generated state machines). This enables broad functional and performance validation of the feature. The product team welcomes any reports—positive or negative—about throughput and library size changes you observe.
 
 .NET 11 also includes two additional improvements:
 
@@ -78,7 +78,7 @@ The .NET runtime libraries themselves are compiled with `runtime-async=on`. The 
 - **Inlining in crossgen2:** Restrictions that prevented runtime-async methods from being inlined during ReadyToRun (R2R) compilation have been removed. All async tests pass with both crossgen2 and composite R2R, and inlining of await-less async calls (the synchronous fast path) is confirmed end-to-end.
 
 > [!NOTE]
-> The `DOTNET_RuntimeAsync` and `UNSUPPORTED_RuntimeAsync` environment variables that previously controlled runtime-async behavior have been removed. To opt out of runtime-async per project, set `<UseRuntimeAsync>false</UseRuntimeAsync>` in your project file instead of relying on the environment variable.
+> The `DOTNET_RuntimeAsync` and `UNSUPPORTED_RuntimeAsync` environment variables that previously controlled runtime-async behavior have been removed. To opt out of runtime-async in a project after an inherited `runtime-async=on`, set `<Features>$(Features);runtime-async=off</Features>` in your project file (or apply `[RuntimeAsyncMethodGeneration(false)]` to individual methods).
 
 ### Cleaner live stack traces
 

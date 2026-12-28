@@ -288,7 +288,9 @@ Don't use element names in positional patterns when matching via `ITuple` (**CS8
 
 Place the variable designator after the property pattern, not before it (**CS8525**). In a property pattern with a variable designation, the variable name must follow the closing brace of the pattern. For example, write `{ Length: > 0 } s` rather than `s { Length: > 0 }`.
 
-You can't declare variables within `not` or `or` pattern combinators (**CS8780**). Variable declarations in `not` patterns aren't definitely assigned, and variables in `or` patterns are only assigned in one branch. Move the variable declaration outside the pattern combinator.
+You can't declare variables within an `or` pattern or within a `not` pattern that isn't the top-level pattern of an `is` expression (**CS8780**). Move the variable declaration outside the pattern combinator.
+
+When a `not` pattern is the top-level pattern of an `is` expression, a variable declared in the negated pattern is definitely assigned when the `is` expression is `false`, if the variable is definitely assigned when the negated pattern matches. For example, in `if (o is not int a) return;`, `a` is definitely assigned after the `if` statement.
 
 Use an identifier or a simple member access expression as property names in property patterns and positional subpatterns (**CS8918**). Complex expressions, method calls, or other non-simple member accesses aren't valid as the left-hand side of a property subpattern. Each subpattern name must be a direct property or field name, or a dotted member access path like `Property.SubProperty`.
 

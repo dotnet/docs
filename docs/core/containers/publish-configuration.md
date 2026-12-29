@@ -2,7 +2,7 @@
 title: Containerize a .NET app reference
 description: Reference material for containerizing a .NET app and configuring the container image.
 ms.topic: reference
-ms.date: 08/04/2026
+ms.date: 12/29/2026
 ai-usage: ai-assisted
 ---
 
@@ -14,6 +14,7 @@ The following MSBuild properties and items are available for container configura
 
 | Property or item | Description |
 |---|---|
+| [`ContainerAnnotation`](#containerannotation) | OCI annotations added to the container image manifest, multi-platform index, or both. |
 | [`ContainerAppCommand`](#containerappcommand) | The logical entry point of the app. |
 | [`ContainerAppCommandArgs`](#containerappcommandargs) | Logically required arguments for the app. |
 | [`ContainerAppCommandInstruction`](#containerappcommandinstruction) | Controls how the entrypoint and command are combined. |
@@ -24,6 +25,7 @@ The following MSBuild properties and items are available for container configura
 | [`ContainerEntrypointArgs`](#containerentrypointargs) | (**Deprecated**) Default arguments for `ContainerEntrypoint`. |
 | [`ContainerEnvironmentVariable`](#containerenvironmentvariable) | Environment variables added to the container. |
 | [`ContainerFamily`](#containerfamily) | The family variant of the base image, for example `alpine`. |
+| [`ContainerGenerateAnnotations`](#default-container-annotations) | Opt-in generation of standard OCI annotations from project and Source Link metadata. |
 | [`ContainerImageFormat`](#containerimageformat) | The image format: `Docker` or `OCI`. |
 | [`ContainerImageTag`](#containerimagetag) | The tag or tags generated for the image. |
 | [`ContainerLabel`](#containerlabel) | Metadata labels added to the container image. |
@@ -143,10 +145,39 @@ The generated OCI Image Index is widely supported with modern container tooling,
 
 The following properties control metadata and configuration that applies to the generated container image regardless of the target runtime identifier:
 
+- [`ContainerAnnotation`](#containerannotation)
 - [`ContainerImageFormat`](#containerimageformat)
 - [`ContainerImageTag`](#containerimagetag)
 - [`ContainerLabel`](#containerlabel)
 - [`ContainerRepository`](#containerrepository)
+
+### `ContainerAnnotation`
+
+The `ContainerAnnotation` item adds OCI annotations to the generated container image manifest, multi-platform image index, or both. Unlike [container labels](#containerlabel), which are stored inside the image config, OCI annotations are stored on the manifest and index themselves so registries and deployment tools can inspect them without pulling the image configuration blob.
+
+The `ContainerAnnotation` item supports three attributes:
+
+- `Include`: The key of the annotation.
+- `Value`: The value of the annotation.
+- `Scope`: Optional. A comma-delimited list specifying where the annotation is written. Valid values are `Manifest`, `Index`, or `Manifest,Index` (case-insensitive). When omitted or blank, `Scope` defaults to `Manifest`. Invalid values fail the build with error `CONTAINER2035`.
+
+```xml
+<ItemGroup>
+  <ContainerAnnotation Include="com.example.pipeline.id"
+                       Value="$(PipelineId)"
+                       Scope="Manifest,Index" />
+</ItemGroup>
+```
+
+When applicable annotations are present—any `Manifest`-scoped annotation, or any `Index`-scoped annotation during a multi-architecture publish—and `ContainerImageFormat` isn't explicitly set, the SDK automatically selects `OCI`. Explicitly setting `ContainerImageFormat` to `Docker` with applicable annotations fails the build with error `CONTAINER006` (or task-level errors `CONTAINER2036` for manifest annotations and `CONTAINER2037` for index annotations).
+
+> [!IMPORTANT]
+> Explicit `ContainerAnnotation` items take precedence over SDK-generated annotations within their own scope. Because an item without `Scope` applies to `Manifest` only, overriding a generated key (such as `org.opencontainers.image.created`, `org.opencontainers.image.version`, or `org.opencontainers.image.description`) everywhere in a multi-architecture publish requires setting `Scope="Manifest,Index"`.
+
+> [!NOTE]
+> Local container load paths that write a Docker archive tarball (single-image loads to local Docker, Podman, or `wslc`, and multi-architecture loads to Podman) drop OCI annotations and report warning `CONTAINER2038`. Publish to a remote registry or an OCI archive using [`ContainerArchiveOutputPath`](#containerarchiveoutputpath) to preserve annotations.
+
+For opt-in generation of standard OCI annotations from project and Source Link metadata, see [Default container annotations](#default-container-annotations).
 
 ### `ContainerImageFormat`
 
@@ -158,7 +189,7 @@ You can use the `ContainerImageFormat` MSBuild property to specify the image for
 </PropertyGroup>
 ```
 
-Both formats are largely interchangeable without loss of information.
+Both formats are largely interchangeable without loss of information, except that [OCI container annotations](#containerannotation) require the `OCI` format. When applicable `ContainerAnnotation` items are configured and `ContainerImageFormat` isn't explicitly set, the SDK automatically selects `OCI`. Explicitly setting `ContainerImageFormat` to `Docker` with applicable annotations fails with `CONTAINER006`.
 
 > [!NOTE]
 > When building a multi-architecture image, the resulting image format is always OCI.
@@ -587,6 +618,39 @@ Where possible, existing MSBuild properties provide the values for these labels.
 | `org.opencontainers.image.base.digest` | | | | `ContainerGenerateLabelsImageBaseDigest` | This is the SHA digest of the chosen base image. Available from .NET SDK 9.0.100 onwards. |
 | `org.opencontainers.image.source` |                                                                                                    | `PrivateRepositoryUrl` | | `ContainerGenerateLabelsImageSource` | Only written if `PublishRepositoryUrl` is `true`. Also relies on Sourcelink infrastructure being part of the build. |
 | `org.opencontainers.image.revision` | | `SourceRevisionId` | | `ContainerGenerateLabelsImageRevision` | Only written if `PublishRepositoryUrl` is `true`. Also relies on Sourcelink infrastructure being part of the build. |
+
+## Default container annotations
+
+Unlike default container labels, default OCI annotation generation is opt-in so existing builds don't unexpectedly change image formats or manifest digests. Set `ContainerGenerateAnnotations` to `true` to generate standard OCI annotations from project and Source Link metadata:
+
+```xml
+<PropertyGroup>
+  <ContainerGenerateAnnotations>true</ContainerGenerateAnnotations>
+</PropertyGroup>
+```
+
+Each generated annotation has an individual enablement property (`ContainerGenerateAnnotations*`) that inherits its default value from the corresponding `ContainerGenerateLabels*` property (`true` by default). Architecture-neutral metadata is emitted with `Scope="Manifest,Index"`, while base-image and .NET toolset metadata is emitted on `Manifest` only.
+
+| Annotation | Scope | Default value | Dedicated property name | Fallback property name | Enabled property name | Notes |
+|------------|-------|---------------|-------------------------|------------------------|-----------------------|-------|
+| `org.opencontainers.image.created` | `Manifest,Index` | The [RFC 3339](https://tools.ietf.org/html/rfc3339#section-5.6) UTC timestamp from `SOURCE_DATE_EPOCH` or the current UTC time | | | `ContainerGenerateAnnotationsImageCreated` | In multi-architecture builds without `SOURCE_DATE_EPOCH`, one UTC timestamp is shared across all platform manifests and the index. Invalid `SOURCE_DATE_EPOCH` values report `CONTAINER2032`. |
+| `org.opencontainers.image.description` | `Manifest,Index` | | `ContainerDescription` | `Description` | `ContainerGenerateAnnotationsImageDescription` | |
+| `org.opencontainers.image.authors` | `Manifest,Index` | | `ContainerAuthors` | `Authors` | `ContainerGenerateAnnotationsImageAuthors` | |
+| `org.opencontainers.image.url` | `Manifest,Index` | | `ContainerInformationUrl` | `PackageProjectUrl` | `ContainerGenerateAnnotationsImageUrl` | |
+| `org.opencontainers.image.documentation` | `Manifest,Index` | | `ContainerDocumentationUrl` | `PackageProjectUrl` | `ContainerGenerateAnnotationsImageDocumentation` | |
+| `org.opencontainers.image.version` | `Manifest,Index` | | `ContainerVersion` | `PackageVersion` | `ContainerGenerateAnnotationsImageVersion` | |
+| `org.opencontainers.image.vendor` | `Manifest,Index` | | `ContainerVendor` | | `ContainerGenerateAnnotationsImageVendor` | |
+| `org.opencontainers.image.licenses` | `Manifest,Index` | | `ContainerLicenseExpression` | `PackageLicenseExpression` | `ContainerGenerateAnnotationsImageLicenses` | |
+| `org.opencontainers.image.title` | `Manifest,Index` | | `ContainerTitle` | `Title` | `ContainerGenerateAnnotationsImageTitle` | |
+| `org.opencontainers.image.source` | `Manifest,Index` | | `PrivateRepositoryUrl` | | `ContainerGenerateAnnotationsImageSource` | Only written if `PublishRepositoryUrl` is `true` and Source Link metadata is available. |
+| `org.opencontainers.image.revision` | `Manifest,Index` | | `SourceRevisionId` | | `ContainerGenerateAnnotationsImageRevision` | Only written if `PublishRepositoryUrl` is `true` and Source Link metadata is available. |
+| `org.opencontainers.image.base.digest` | `Manifest` | | | | `ContainerGenerateAnnotationsImageBaseDigest` | Resolved to the SHA digest of the platform-specific base image manifest. |
+| `org.opencontainers.image.base.name` | `Manifest` | | `ContainerBaseImage` | | `ContainerGenerateAnnotationsImageBaseName` | |
+| `net.dot.runtime.majorminor` | `Manifest` | | | | `ContainerGenerateAnnotationsDotnetToolset` | Emitted when `TargetFrameworkIdentifier` is `.NETCoreApp`. |
+| `net.dot.sdk.version` | `Manifest` | | | | `ContainerGenerateAnnotationsDotnetToolset` | Set to `NETCoreSdkVersion`. |
+
+> [!TIP]
+> To override a generated annotation in both the platform manifests and the multi-architecture index, include `Scope="Manifest,Index"` on your explicit [`ContainerAnnotation`](#containerannotation) item. Without `Scope`, the explicit item overrides only the `Manifest` scope.
 
 ## See also
 

@@ -1,7 +1,7 @@
 ---
 title: Caching in .NET
 description: Discover effective ways to implement in-memory and distributed caching in .NET. Boost app performance and scalability with .NET caching.
-ms.date: 07/28/2026
+ms.date: 12/29/2026
 ai-usage: ai-assisted
 ---
 
@@ -413,12 +413,12 @@ There are several convenience-based extension methods for reading values. These 
 
 #### Update values
 
-There is no way to update the values in the distributed cache with a single API call. Instead, values can have their sliding expirations reset with one of the refresh APIs:
+To replace the value of an existing entry, call one of the [set APIs](#create-values) again with the same key, and specify the expiration options that you want for the new value. The new value overwrites the existing one. Don't remove the entry first, because any read that occurs between the two calls is a cache miss.
+
+To reset an entry's sliding expiration without changing its value, call one of the refresh APIs:
 
 - <xref:Microsoft.Extensions.Caching.Distributed.IDistributedCache.RefreshAsync*?displayProperty=nameWithType>
 - <xref:Microsoft.Extensions.Caching.Distributed.IDistributedCache.Refresh*?displayProperty=nameWithType>
-
-If the actual value needs to be updated, you must delete the value and then re-add it.
 
 #### Delete values
 

@@ -21,9 +21,10 @@ namespace SerializeToFileAsync
             };
 
             string fileName = "WeatherForecast.json";
-            await using FileStream createStream = File.Create(fileName);
-            await JsonSerializer.SerializeAsync(createStream, weatherForecast);
-
+            await using (FileStream createStream = File.Create(fileName))
+            {
+                await JsonSerializer.SerializeAsync(createStream, weatherForecast);
+            }
             Console.WriteLine(File.ReadAllText(fileName));
         }
     }

@@ -1,7 +1,7 @@
 ---
 title: Channels
 description: Learn the official synchronization data structures in System.Threading.Channels for producers and consumers with .NET.
-ms.date: 03/17/2026
+ms.date: 12/29/2026
 ai-usage: ai-assisted
 ---
 
@@ -31,7 +31,11 @@ Depending on how a `Channel<T>` is created, its reader and writer behave differe
 To create a channel that specifies a maximum capacity, call <xref:System.Threading.Channels.Channel.CreateBounded*?displayProperty=nameWithType>. To create a channel that is used by any number of readers and writers concurrently, call <xref:System.Threading.Channels.Channel.CreateUnbounded*?displayProperty=nameWithType>. Each bounding strategy exposes various creator-defined options, either <xref:System.Threading.Channels.BoundedChannelOptions> or <xref:System.Threading.Channels.UnboundedChannelOptions> respectively.
 
 > [!NOTE]
-> Regardless of the bounding strategy, a channel always throws a <xref:System.Threading.Channels.ChannelClosedException> when it's used after it's been closed.
+> After a channel is closed, items that were already written can still be read. What happens next depends on the method you call, not on the bounding strategy:
+>
+> - `WriteAsync` throws a <xref:System.Threading.Channels.ChannelClosedException>. `ReadAsync` also throws it after all items are read.
+> - `TryWrite` returns `false`. `TryRead` also returns `false` after all items are read.
+> - `WaitToWriteAsync` returns `false`. After all items are read, `WaitToReadAsync` also returns `false` and `ReadAllAsync` finishes. However, if the channel was closed by passing an exception to `Complete` or `TryComplete`, these methods throw that exception instead.
 
 ### Unbounded channels
 
@@ -51,7 +55,7 @@ To create a bounded channel, call one of the <xref:System.Threading.Channels.Cha
 var channel = Channel.CreateBounded<T>(7);
 ```
 
-The preceding code creates a channel that has a maximum capacity of `7` items. When you create a bounded channel, the channel is bound to a maximum capacity. When the bound is reached, the default behavior is that the channel asynchronously blocks the producer until space becomes available. You can configure this behavior by specifying an option when you create the channel. Bounded channels can be created with any capacity value greater than zero. For other examples, see [Bounded creation patterns](#bounded-creation-patterns).
+The preceding code creates a channel that has a maximum capacity of `7` items. When you create a bounded channel, the channel is bound to a maximum capacity. When the bound is reached, the default behavior is that the channel asynchronously blocks the producer until space becomes available. You can configure this behavior by specifying an option when you create the channel. Bounded channels can be created with any capacity value greater than zero. Starting in .NET 10, the capacity can also be zero, which creates a channel that doesn't buffer items. By default, each write to such a channel waits until a reader receives the item. For other examples, see [Bounded creation patterns](#bounded-creation-patterns).
 
 #### Full mode behavior
 
@@ -65,7 +69,7 @@ When using a bounded channel, you can specify the behavior the channel adheres t
 | <xref:System.Threading.Channels.BoundedChannelFullMode.DropWrite?displayProperty=nameWithType> | Drops the item being written. |
 
 > [!IMPORTANT]
-> Whenever a <xref:System.Threading.Channels.Channel`2.Writer*?displayProperty=nameWithType> produces faster than a <xref:System.Threading.Channels.Channel`2.Reader*?displayProperty=nameWithType> can consume, the channel's writer experiences back pressure.
+> When a <xref:System.Threading.Channels.Channel`2.Writer*?displayProperty=nameWithType> produces faster than a <xref:System.Threading.Channels.Channel`2.Reader*?displayProperty=nameWithType> can consume, the writer experiences back pressure only if the channel is bounded and uses `BoundedChannelFullMode.Wait`. With the other full modes, the channel drops items and the writer doesn't wait. An unbounded channel accepts every item, so its memory use can keep growing.
 
 ## Producer APIs
 

@@ -153,7 +153,10 @@ The following properties control metadata and configuration that applies to the 
 
 ### `ContainerAnnotation`
 
-Starting with .NET 12 (SDK 12.0.100), the `ContainerAnnotation` item adds OCI annotations to the generated container image manifest, multi-platform image index, or both. Unlike [container labels](#containerlabel), which are stored inside the image config, OCI annotations are stored on the manifest and index themselves so registries and deployment tools can inspect them without pulling the image configuration blob.
+> [!NOTE]
+> OCI container annotation support is currently pending release ([dotnet/sdk#55415](https://github.com/dotnet/sdk/pull/55415)). Specify the minimum supported .NET SDK version here once confirmed.
+
+The `ContainerAnnotation` item adds OCI annotations to the generated container image manifest, multi-platform image index, or both. Unlike [container labels](#containerlabel), which are stored inside the image config, OCI annotations are stored on the manifest and index themselves so registries and deployment tools can inspect them without pulling the image configuration blob.
 
 The `ContainerAnnotation` item supports three attributes:
 
@@ -621,7 +624,7 @@ Where possible, existing MSBuild properties provide the values for these labels.
 
 ## Default container annotations
 
-Starting with .NET 12 (SDK 12.0.100), default OCI annotation generation is available as an opt-in feature so existing builds don't unexpectedly change image formats or manifest digests. Set `ContainerGenerateAnnotations` to `true` to generate standard OCI annotations from project and Source Link metadata:
+Default OCI annotation generation is opt-in so existing builds don't unexpectedly change image formats or manifest digests. Set `ContainerGenerateAnnotations` to `true` to generate standard OCI annotations from project and Source Link metadata:
 
 ```xml
 <PropertyGroup>

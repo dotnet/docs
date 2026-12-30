@@ -28,9 +28,14 @@ Namespace ca2215
         Inherits TypeA
 
         Protected Overrides Sub Dispose(disposing As Boolean)
-            If Not disposing Then
-                MyBase.Dispose(False)
+            If disposing Then
+                ' dispose managed resources
             End If
+
+            ' free native resources
+
+            ' Always call the base class, whatever the value of disposing.
+            MyBase.Dispose(disposing)
         End Sub
 
     End Class

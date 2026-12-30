@@ -31,10 +31,15 @@ namespace ca2215
     {
         protected override void Dispose(bool disposing)
         {
-            if (!disposing)
+            if (disposing)
             {
-                base.Dispose(false);
+                // Dispose managed resources
             }
+
+            // Free native resources
+
+            // Always call the base class, whatever the value of disposing.
+            base.Dispose(disposing);
         }
     }
 }

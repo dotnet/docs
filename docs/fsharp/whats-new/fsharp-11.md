@@ -2,7 +2,7 @@
 title: What's new in F# 11
 description: Explore F# 11 language features, expanded FSharp.Core APIs, better .NET integration, and compiler performance and memory improvements.
 ms.topic: whats-new
-ms.date: 11/10/2026
+ms.date: 12/31/2026
 ai-usage: ai-generated
 ---
 
@@ -233,6 +233,28 @@ Empty results are another common case of successful work. [FSharpLint's motivati
 The change removes redundant empty-array objects, not every allocation in the pipeline. Don't rely on separate empty results having distinct reference identities.
 
 Thanks to @T-Gro for [inline collection callbacks](https://github.com/dotnet/fsharp/pull/20422) and [shared empty arrays](https://github.com/dotnet/fsharp/pull/20388).
+
+### Skip unused event arguments with HasSubscribers
+
+To raise an event, a class often builds costly arguments, such as a copy of its state. In C#, the class that declares a field-like event can compare it with `null` and skip this work when no handler listens. An F# `Event` object keeps its handlers private, so code used reflection or a custom copy of `Event` for this check ([language suggestion](https://github.com/fsharp/fslang-suggestions/issues/938)). Now `Event<'T>`, `Event<'Delegate, 'Args>`, and `DelegateEvent<'Delegate>` have a `HasSubscribers` property:
+
+```fsharp
+type Inventory() =
+    let items = ResizeArray<string>()
+    let changed = Event<string list>()
+    member _.Changed = changed.Publish
+    member _.Add(item: string) =
+        items.Add item
+        if changed.HasSubscribers then
+            changed.Trigger(List.ofSeq items)
+```
+
+> [!NOTE]
+> `HasSubscribers` requires FSharp.Core 11.0.200 or later, which comes with the .NET 11.0.200 SDK. It doesn't require a preview language version.
+
+Only the code that holds the event object can read the property; the published event doesn't have it. See [Skip costly event work with HasSubscribers](../language-reference/members/events.md#skip-costly-event-work-with-hassubscribers).
+
+Thanks to [@xperiandri](https://github.com/dotnet/fsharp/pull/20940) for `HasSubscribers`.
 
 ## More precise API calls and everyday conveniences
 

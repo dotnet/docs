@@ -197,7 +197,7 @@ Each hole must obey these rules:
 
 - The hole is a constant expression, such as a literal value, a `[<Literal>]` value, or a `nameof` expression. Its value isn't `null`.
 - The hole has type `string`, `char`, `bool`, `decimal`, `float`, `sbyte`, `byte`, `int16`, `uint16`, `int`, `uint`, `int64`, or `uint64`. A numeric type can have a [unit of measure](units-of-measure.md). Enum values, `float32` values, and values cast to `obj` aren't allowed.
-- .NET and .NET Framework format some `float` values differently, so a `float` value must give the same text on both. For example, `1.5` and `100.0` are allowed, but `0.1 + 0.2`, `-0.0`, `1e-5`, `1e15`, and results of `**` aren't allowed.
+- .NET and .NET Framework format some `float` values differently, so a `float` value must be finite and give the same text on both, with no exponent. For example, `1.5` and `100.0` are allowed, but `0.1 + 0.2`, `-0.0`, `1e-5`, `1e15`, and results of `**` aren't allowed.
 - The hole has no alignment, such as `{x,10}`, and no .NET-style format, such as `{x:N2}`.
 - A printf-style format specifier is optional. If you use one, it must be a bare `%s`, `%d`, `%i`, `%c`, or `%M` that matches the type of the hole. Other specifiers, such as `%x` or `%b`, and flags, width, or precision, such as `%5d`, aren't allowed.
 

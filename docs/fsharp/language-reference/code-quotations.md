@@ -111,18 +111,7 @@ The [LeafExpressionConverter](https://fsharp.github.io/fsharp-core-docs/referenc
 
 Starting with FSharp.Core 11.0.200, a union case without fields, such as `Handle`, `ValueNone`, or `[]`, converts to a read of its static property (<xref:System.Linq.Expressions.MemberExpression>), the shape that C# produces. Earlier versions produce a call to the property getter, such as `get_Handle()` (<xref:System.Linq.Expressions.MethodCallExpression>). `None` and other cases of unions marked with [`UseNullAsTrueValue`](https://fsharp.github.io/fsharp-core-docs/reference/fsharp-core-compilationrepresentationflags.html) still convert to the getter call, and so do cases without a static property, for example with `[<DefaultAugmentation(false)>]`. If your LINQ provider or expression visitor looks for the getter call, also match the property read.
 
-```fsharp
-open FSharp.Linq.RuntimeHelpers
-
-type Kind = Handle | Other of int
-
-let show q =
-    let e = LeafExpressionConverter.QuotationToExpression q
-    printfn "%A: %O" e.NodeType e
-
-show <@ Handle @>           // MemberAccess: Kind.Handle (earlier: Call: get_Handle())
-show <@ None: int option @> // Call: get_None()
-```
+:::code language="fsharp" source="snippets/code-quotations/ExpressionTrees.fs" id="ExpressionTrees":::
 
 ## See also
 

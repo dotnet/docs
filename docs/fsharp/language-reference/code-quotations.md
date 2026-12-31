@@ -1,7 +1,8 @@
 ---
 title: Code Quotations
 description: Learn about F# code quotations, a language feature that enables you to generate and work with F# code expressions programmatically.
-ms.date: 08/13/2020
+ms.date: 12/31/2026
+ai-usage: ai-assisted
 ---
 # Code quotations
 
@@ -103,6 +104,14 @@ The code in the other active pattern branches just regenerates the same expressi
 1 + Module1.add(2,Module1.add(3,4))
 1 + Module1.mul(2,Module1.mul(3,4))
 ```
+
+## Convert quotations to expression trees
+
+The [LeafExpressionConverter](https://fsharp.github.io/fsharp-core-docs/reference/fsharp-linq-runtimehelpers-leafexpressionconverter.html) module converts a quotation to a .NET [expression tree](../../csharp/advanced-topics/expression-trees/index.md). [Query expressions](query-expressions.md) use this conversion to give queries to LINQ providers.
+
+Starting with FSharp.Core 11.0.200, a union case without fields, such as `Handle`, `ValueNone`, or `[]`, converts to a read of its static property (<xref:System.Linq.Expressions.MemberExpression>), the shape that C# produces. Earlier versions produce a call to the property getter, such as `get_Handle()` (<xref:System.Linq.Expressions.MethodCallExpression>). `None` and other cases of unions marked with [`UseNullAsTrueValue`](https://fsharp.github.io/fsharp-core-docs/reference/fsharp-core-compilationrepresentationflags.html) still convert to the getter call, and so do cases without a static property, for example with `[<DefaultAugmentation(false)>]`. If your LINQ provider or expression visitor looks for the getter call, also match the property read.
+
+:::code language="fsharp" source="snippets/code-quotations/ExpressionTrees.fs" id="ExpressionTrees":::
 
 ## See also
 

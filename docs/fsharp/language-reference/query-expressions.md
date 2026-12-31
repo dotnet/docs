@@ -522,10 +522,10 @@ In FSharp.Core 11.0.200 and later, you can turn on the `AppContext` switch `Swit
 
 In a lambda for a LINQ provider, the switch replaces these `let` bindings:
 
-- The bindings for record and anonymous record fields that you write out of order. For anonymous records, the declaration order is alphabetical.
+- The bindings for record and anonymous record fields that you write out of order, if one of the last two items in this list also applies to each of these bindings. For anonymous records, the declaration order is alphabetical.
 - The bindings for a tupled lambda parameter, such as `fun (id, name) -> id > 1`.
 - The copy that the compiler makes to read a member of a nullable number or date, such as `p.Created.HasValue`.
-- A binding whose value only reads data, such as `p.Name`, `p.Name.ToUpper()`, `p.Age * 12`, or `p.Age / 2`. Arithmetic qualifies when it uses `+`, `-`, or `*` on members and constants, or `/` by a constant.
+- A binding whose value only reads data, such as `p.Name`, `p.Name.ToUpper()`, `p.Age * 12`, or `p.Age / 2`. Arithmetic qualifies when it uses `+`, `-`, or `*` on members and constants, or `/` by a constant other than `0` and `-1`. Arithmetic on `decimal`, `byte`, or `sbyte` values doesn't qualify. A string that a method makes, such as `p.Name.ToUpper()`, can stay a block when you use it more than one time or in a nested lambda.
 - A binding that you read one time, if nothing else runs before that read.
 
 Other `let` bindings stay blocks. Examples are a call to your own method whose result you read two times, a value of your own struct type, and a `mutable` variable. If the lambda sets a value or runs a statement, all its `let` bindings stay blocks.

@@ -1,7 +1,7 @@
 ---
 title: Query Expressions
 description: Learn about query expression support for LINQ in the F# programming language.
-ms.date: 09/26/2025
+ms.date: 12/31/2026
 ai-usage: ai-assisted
 ---
 # Query expressions
@@ -23,6 +23,17 @@ Query expressions are a type of computation expression similar to sequence expre
 In the previous code example, the query expression is in curly braces. The meaning of the code in the expression is, return every customer in the Customers table in the database in the query results. Query expressions return a type that implements <xref:System.Linq.IQueryable`1> and <xref:System.Collections.Generic.IEnumerable`1>, and so they can be iterated using the [Seq module](https://fsharp.github.io/fsharp-core-docs/reference/fsharp-collections-seqmodule.html) as the example shows.
 
 Every computation expression type is built from a builder class. The builder class for the query computation expression is `QueryBuilder`. For more information, see [Computation Expressions](computation-expressions.md) and [QueryBuilder Class](https://fsharp.github.io/fsharp-core-docs/reference/fsharp-linq-querybuilder.html).
+
+For an `IQueryable` source, such as an Entity Framework Core `DbSet`, the LINQ provider gets the query as an expression tree. The tree contains calls to LINQ methods, such as `Where` and `Select`. In FSharp.Core 11.0.200 and later, when a query ends with a `select` of a tuple or record, the last `Select` call builds that value directly. C# does the same. Earlier versions built a value of the FSharp.Core type `AnonymousObject` in that `Select` and added a second `Select` to convert it. A query that ends with a different operator, such as `distinct`, still has the `AnonymousObject` type and the second `Select`.
+
+```fsharp
+query { for customer in db.Customers do select (customer.CustomerID, customer.CompanyName) }
+// FSharp.Core 11.0.200 and later:
+//   Customers.Select(customer => new Tuple`2(customer.CustomerID, customer.CompanyName))
+// Earlier versions:
+//   Customers.Select(customer => new AnonymousObject`2(Item1 = customer.CustomerID, Item2 = customer.CompanyName))
+//            .Select(after => new Tuple`2(after.Item1, after.Item2))
+```
 
 ## Query Operators
 

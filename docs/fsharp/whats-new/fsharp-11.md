@@ -2,7 +2,7 @@
 title: What's new in F# 11
 description: Explore F# 11 language features, expanded FSharp.Core APIs, better .NET integration, and compiler performance and memory improvements.
 ms.topic: whats-new
-ms.date: 11/10/2026
+ms.date: 12/31/2026
 ai-usage: ai-generated
 ---
 
@@ -311,3 +311,4 @@ Keep these consequential changes in mind when upgrading:
 | Unfinished `let!` | Add the following computation body; an incomplete binding now has a more direct diagnostic. |
 | Older language settings | Supported numbered modes start at F# 8; non-strict indentation mode is removed. See [Language version and indentation](../language-reference/compiler-options.md#language-version-and-indentation). |
 | Enum bitwise operations | Use [integral-backed enums](../language-reference/enumerations.md#bitwise-operations); invalid backing types are rejected. |
+| LINQ providers and code that reads query expression trees | From FSharp.Core 11.0.200, a query that ends with a tuple or record `select` reaches the LINQ provider as [one final `Select` that builds the value](../language-reference/query-expressions.md#remarks). C# does the same. Update code that expects a `Select` of the FSharp.Core `AnonymousObject` type followed by a converting `Select`. Thanks to [@xperiandri](https://github.com/dotnet/fsharp/pull/20898). |

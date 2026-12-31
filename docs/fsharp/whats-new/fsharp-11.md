@@ -2,7 +2,7 @@
 title: What's new in F# 11
 description: Explore F# 11 language features, expanded FSharp.Core APIs, better .NET integration, and compiler performance and memory improvements.
 ms.topic: whats-new
-ms.date: 11/10/2026
+ms.date: 12/31/2026
 ai-usage: ai-generated
 ---
 
@@ -275,6 +275,25 @@ If your file path is non-null, a Path API's nullable result shouldn't force a ch
 Enable `<Nullable>enable</Nullable>`. Nullable inputs still need nullable handling; see [Conditional return contracts](../language-reference/values/null-values.md#conditional-return-contracts). For unconstrained C# `T?` APIs, use the separate [`Unchecked.withNull` helper](../language-reference/values/null-values.md#unconstrained-nullable-generic-interop).
 
 Thanks to [@kerams](https://github.com/dotnet/fsharp/pull/19977) for conditional nullability support.
+
+### Replace `let` bindings in lambdas for LINQ providers
+
+A LINQ provider, such as Entity Framework Core, can fail on a query that creates a record with its fields out of declaration order. To keep the order in which you write the fields, the compiler adds `let` bindings. F# converts them to block expressions, and LINQ providers don't translate block expressions. Tupled lambda parameters, members of nullable values such as `p.Created.HasValue`, and many `let` bindings that you write have the same problem.
+
+To put the value in the place of such a `let` binding when the result is the same, turn on an `AppContext` switch in the project file:
+
+```xml
+<ItemGroup>
+  <RuntimeHostConfigurationOption Include="Switch.Microsoft.FSharp.Linq.ReplaceLetsInExpressionLambdas" Value="true" />
+</ItemGroup>
+```
+
+> [!NOTE]
+> This switch requires FSharp.Core 11.0.200, which the .NET 11.0.200 SDK references by default.
+
+For a `Person` record, `select { Age = p.Age; Name = p.Name }` then gets to the provider as `p => new Person(p.Name, p.Age)`, not as a block. The switch is off by default because F# then computes a value where you use it, not where you bind it. For example, a property getter can run more than one time. See [Let bindings in lambdas for LINQ providers](../language-reference/query-expressions.md#let-bindings-in-lambdas-for-linq-providers).
+
+Thanks to [@xperiandri](https://github.com/dotnet/fsharp/pull/20895) for this change.
 
 ### Smaller language improvements
 

@@ -24,7 +24,7 @@ In the previous code example, the query expression is in curly braces. The meani
 
 Every computation expression type is built from a builder class. The builder class for the query computation expression is `QueryBuilder`. For more information, see [Computation Expressions](computation-expressions.md) and [QueryBuilder Class](https://fsharp.github.io/fsharp-core-docs/reference/fsharp-linq-querybuilder.html).
 
-For an `IQueryable` source, such as an Entity Framework Core `DbSet`, the LINQ provider gets the query as an expression tree of LINQ method calls, such as `Where` and `Select`. Starting with FSharp.Core 11.0.200, when a query ends with a `select` of a tuple or record, the last `Select` call builds that value directly, as C# does. Earlier versions built a value of an internal `AnonymousObject` type in that `Select` and added a second `Select` to convert it. A query that ends with a different operator, such as `distinct`, still has the internal type and the second `Select`.
+For an `IQueryable` source, such as an Entity Framework Core `DbSet`, the LINQ provider gets the query as an expression tree. The tree contains calls to LINQ methods, such as `Where` and `Select`. In FSharp.Core 11.0.200 and later, when a query ends with a `select` of a tuple or record, the last `Select` call builds that value directly. C# does the same. Earlier versions built a value of the FSharp.Core type `AnonymousObject` in that `Select` and added a second `Select` to convert it. A query that ends with a different operator, such as `distinct`, still has the `AnonymousObject` type and the second `Select`.
 
 ```fsharp
 query { for customer in db.Customers do select (customer.CustomerID, customer.CompanyName) }

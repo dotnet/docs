@@ -2,7 +2,7 @@
 title: What's new in F# 11
 description: Explore F# 11 language features, expanded FSharp.Core APIs, better .NET integration, and compiler performance and memory improvements.
 ms.topic: whats-new
-ms.date: 11/10/2026
+ms.date: 12/31/2026
 ai-usage: ai-generated
 ---
 
@@ -105,6 +105,27 @@ To inspect inline helper arguments, set a breakpoint on `let total` in a non-opt
 :::code language="fsharp" source="../language-reference/snippets/inline-functions/DebugInline.fs" id="DebugInline":::
 
 Optimized builds retain inlining. Some constructs must still expand. See [Debug inline functions](../language-reference/functions/inline-functions.md#debug-inline-functions) for those limits and the `--always-inline` control.
+
+### C# collection expressions for F# maps
+
+To create an F# map in C# code, FSharp.Core 11.0.200 supports [C# collection expressions](../../csharp/language-reference/operators/collection-expressions.md) for `FSharpMap`. [FSharp.Core 9 added this support for lists and sets](fsharp-9.md#c-collection-expression-support-for-f-lists-and-sets). Previously, C# code built tuples first:
+
+```csharp
+var ages = MapModule.OfArray([Tuple.Create("Ann", 31), Tuple.Create("Bob", 27)]);
+```
+
+Now each element is a `KeyValuePair<string, int>`, and a spread (`..`) adds the entries of an existing map. When a key repeats, the last value wins, as with `Map.add`:
+
+```csharp
+FSharpMap<string, int> ages = [new("Ann", 31), new("Bob", 27)];
+FSharpMap<string, int> updated = [.. ages, new("Bob", 28)];
+Console.WriteLine(updated["Bob"]); // 28
+```
+
+> [!NOTE]
+> This support requires FSharp.Core 11.0.200 or later, which ships with the .NET 11.0.200 SDK. Recompiled C# code can select a different overload; see [C# collection expressions](../language-reference/fsharp-collection-types.md#c-collection-expressions).
+
+Thanks to [@xperiandri](https://github.com/dotnet/fsharp/pull/21264) for map collection expressions.
 
 ## Async and task coordination
 
@@ -304,6 +325,7 @@ Keep these consequential changes in mind when upgrading:
 | Affected code | Action |
 |---|---|
 | Libraries with `.fsi` files | Copy [enforced contract attributes](../language-reference/signature-files.md#compiler-semantic-attributes) to signatures; omissions are now FS3888 errors. |
+| C# overloads that accept `FSharpMap` | Cast collection expression arguments to the [intended parameter type](../language-reference/fsharp-collection-types.md#c-collection-expressions); recompiled calls can now select `FSharpMap` or fail with CS0121. |
 | Extension-backed inline libraries | Review inferred signatures and [producer/consumer requirements](../language-reference/generics/extension-member-constraints.md#compile-libraries-and-consumers). F# 11.2 inference can retain more general constraints. |
 | Instance-method delegates | Validate receivers before [direct construction](../language-reference/delegates.md#direct-construction-and-framework-metadata), when null-receiver failures now occur. |
 | Localized interpolated output | .NET-format holes use invariant culture. Choose an explicit culture when localized output is intended. |

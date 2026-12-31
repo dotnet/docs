@@ -1,7 +1,8 @@
 ---
 title: Collection Types
 description: Learn about F# collection types and how they differ from collection types .NET.
-ms.date: 08/14/2020
+ms.date: 12/31/2026
+ai-usage: ai-assisted
 ---
 # F# collection types
 
@@ -152,6 +153,28 @@ This section compares the functions that are available on F# collection types. T
 |windowed|-|-|O(N)|-|-|Returns a sequence that yields sliding windows of containing elements that are drawn from the input sequence. Each window is returned as a fresh array.|
 |zip|O(N)|O(N)|O(N)|-|-|Combines the two collections into a list of pairs. The two lists must have equal lengths.|
 |zip3|O(N)|O(N)|O(N)|-|-|Combines the three collections into a list of triples. The lists must have equal lengths.|
+
+## C# collection expressions
+
+C# code can create F# lists, sets, and maps with [collection expressions](../../csharp/language-reference/operators/collection-expressions.md). Each map element is a <xref:System.Collections.Generic.KeyValuePair`2>. If a key occurs more than once, the map keeps the last value, as `Map.add` does.
+
+```csharp
+using Microsoft.FSharp.Collections;
+
+FSharpList<int> numbers = [1, 2, 3];
+FSharpSet<string> tags = ["new", "sale"];
+FSharpMap<string, int> stock = [new("apple", 3), new("pear", 5), new("apple", 4)];
+Console.WriteLine(stock["apple"]); // 4
+```
+
+Lists and sets have this support in FSharp.Core 9 and later. Maps have it in FSharp.Core 11.0.200 and later. The `netstandard2.0` build of FSharp.Core doesn't have this support. To find the build that your project uses, see [FSharp.Core target frameworks](../fsharp-core-targeting.md#which-build-your-project-uses).
+
+When you update FSharp.Core, recompiled C# code can select a different overload. For a collection expression argument:
+
+- If a method has an array overload and an `FSharpMap` overload, the call is now ambiguous ([error CS0121](../../csharp/language-reference/compiler-messages/overload-resolution.md#ambiguous-overloads)).
+- If a method has an `IEnumerable<KeyValuePair<TKey, TValue>>` overload and an `FSharpMap` overload, the call now selects the `FSharpMap` overload.
+
+To select the earlier overload, cast the collection expression to its parameter type, for example `M((KeyValuePair<string, int>[])[])`.
 
 ## See also
 

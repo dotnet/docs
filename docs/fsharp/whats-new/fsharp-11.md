@@ -2,7 +2,7 @@
 title: What's new in F# 11
 description: Explore F# 11 language features, expanded FSharp.Core APIs, better .NET integration, and compiler performance and memory improvements.
 ms.topic: whats-new
-ms.date: 11/10/2026
+ms.date: 12/31/2026
 ai-usage: ai-generated
 ---
 
@@ -307,6 +307,7 @@ Keep these consequential changes in mind when upgrading:
 | Extension-backed inline libraries | Review inferred signatures and [producer/consumer requirements](../language-reference/generics/extension-member-constraints.md#compile-libraries-and-consumers). F# 11.2 inference can retain more general constraints. |
 | Instance-method delegates | Validate receivers before [direct construction](../language-reference/delegates.md#direct-construction-and-framework-metadata), when null-receiver failures now occur. |
 | Localized interpolated output | .NET-format holes use invariant culture. Choose an explicit culture when localized output is intended. |
+| Code that expects an `OperationCanceledException` as an `Error` from `Async.catch` or in an `Async.catchWith` handler | FSharp.Core 11.0.200 [propagates this exception](../language-reference/async-task-functions.md#transform-results-and-recover-from-faults), as the `Task` functions do. To handle it, use `try`/`with` around the call. Thanks to [@bartelink](https://github.com/dotnet/fsharp/pull/21030). |
 | Custom builders with final `do!` | Supply [binding and unit completion](../language-reference/computation-expressions.md#tail-operations-in-custom-builders); final `do!` no longer selects final-forwarding members. |
 | Unfinished `let!` | Add the following computation body; an incomplete binding now has a more direct diagnostic. |
 | Older language settings | Supported numbered modes start at F# 8; non-strict indentation mode is removed. See [Language version and indentation](../language-reference/compiler-options.md#language-version-and-indentation). |

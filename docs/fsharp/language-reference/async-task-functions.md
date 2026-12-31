@@ -1,7 +1,7 @@
 ---
 title: Async and task functions
 description: Choose FSharp.Core functions for task interop, cancellation, result transformations, and bounded concurrency.
-ms.date: 09/29/2026
+ms.date: 12/31/2026
 ai-usage: ai-generated
 ---
 
@@ -88,7 +88,7 @@ let completion: System.Threading.Tasks.Task<unit> =
     Task.result 42 |> Task.ignore<int>
 ```
 
-`catchWith` supplies a replacement value for a non-cancellation failure; it doesn't run another asynchronous computation. `catch` returns `Ok` or `Error`. Cancellation isn't converted to an error value or passed to the recovery handler. `Task.empty` is a `Task<unit>`, not the non-generic `Task.CompletedTask`.
+`catchWith` supplies a replacement value for a non-cancellation failure; it doesn't run another asynchronous computation. `catch` returns `Ok` or `Error`. Cancellation isn't converted to an error value or passed to the recovery handler. This includes an `OperationCanceledException` that the computation raises, for example from an awaited task that a different token canceled. Earlier FSharp.Core 11 versions returned that exception as `Error` from `Async.catch` and passed it to the `Async.catchWith` handler; FSharp.Core 11.0.200 propagates it, as the `Task` functions do. `Task.empty` is a `Task<unit>`, not the non-generic `Task.CompletedTask`.
 
 Unlike lowercase `Async.catch`, existing `Async.Catch` returns `Choice`. Recovery handles failures of the supplied computation, not synchronous exceptions thrown before the call. Async remains deferred; tasks remain eager.
 

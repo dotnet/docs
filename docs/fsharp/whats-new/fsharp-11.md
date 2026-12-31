@@ -2,7 +2,7 @@
 title: What's new in F# 11
 description: Explore F# 11 language features, expanded FSharp.Core APIs, better .NET integration, and compiler performance and memory improvements.
 ms.topic: whats-new
-ms.date: 11/10/2026
+ms.date: 12/31/2026
 ai-usage: ai-generated
 ---
 
@@ -306,6 +306,7 @@ Keep these consequential changes in mind when upgrading:
 | Libraries with `.fsi` files | Copy [enforced contract attributes](../language-reference/signature-files.md#compiler-semantic-attributes) to signatures; omissions are now FS3888 errors. |
 | Extension-backed inline libraries | Review inferred signatures and [producer/consumer requirements](../language-reference/generics/extension-member-constraints.md#compile-libraries-and-consumers). F# 11.2 inference can retain more general constraints. |
 | Instance-method delegates | Validate receivers before [direct construction](../language-reference/delegates.md#direct-construction-and-framework-metadata), when null-receiver failures now occur. |
+| LINQ providers and expression visitors | Match [static property reads](../language-reference/code-quotations.md#convert-quotations-to-expression-trees) for union cases without fields, such as `ValueNone` or `[]`. FSharp.Core 11.0.200 no longer converts them to getter calls such as `get_ValueNone()`; `None` still converts to a call. Thanks to [@pcshrosbree](https://github.com/dotnet/fsharp/pull/21007). |
 | Localized interpolated output | .NET-format holes use invariant culture. Choose an explicit culture when localized output is intended. |
 | Custom builders with final `do!` | Supply [binding and unit completion](../language-reference/computation-expressions.md#tail-operations-in-custom-builders); final `do!` no longer selects final-forwarding members. |
 | Unfinished `let!` | Add the following computation body; an incomplete binding now has a more direct diagnostic. |

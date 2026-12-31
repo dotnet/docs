@@ -1,7 +1,7 @@
 ---
 title: Query Expressions
 description: Learn about query expression support for LINQ in the F# programming language.
-ms.date: 09/26/2025
+ms.date: 12/31/2026
 ai-usage: ai-assisted
 ---
 # Query expressions
@@ -499,6 +499,53 @@ query {
 
 </td></tr>
 </table>
+
+## Let bindings in lambdas for LINQ providers
+
+A LINQ provider, such as Entity Framework Core, gets the lambdas of a query as expression trees and translates them, for example to SQL. F# converts a `let` binding in a lambda to a block expression (<xref:System.Linq.Expressions.BlockExpression>). LINQ providers don't translate block expressions. Thus, the provider can throw an exception, or it can run that part of the query on the client.
+
+The compiler also adds `let` bindings that you don't write. For example, it adds them when you write the fields of a record in an order that isn't the declaration order:
+
+```fsharp
+open System.Linq
+
+type Person = { Name: string; Age: int }
+
+let people = [ { Name = "Ann"; Age = 31 } ].AsQueryable()
+let q = query { for p in people do select { Age = p.Age; Name = p.Name } }
+printfn "%O" q.Expression
+```
+
+By default, the output shows the lambda as `p => {var Age; ... }`, which is a block.
+
+In FSharp.Core 11.0.200 and later, you can turn on the `AppContext` switch `Switch.Microsoft.FSharp.Linq.ReplaceLetsInExpressionLambdas`. When the switch is on, F# puts the value of a `let` binding in the place of its variable if the result is the same. The previous example then shows `p => new Person(p.Name, p.Age)`. You get the same lambda when you write the fields in declaration order.
+
+In a lambda for a LINQ provider, the switch replaces these `let` bindings:
+
+- The bindings for record and anonymous record fields that you write out of order. For anonymous records, the declaration order is alphabetical.
+- The bindings for a tupled lambda parameter, such as `fun (id, name) -> id > 1`.
+- The copy that the compiler makes to read a member of a nullable number or date, such as `p.Created.HasValue`.
+- A binding whose value only reads data, such as `p.Name`, `p.Name.ToUpper()`, `p.Age * 12`, or `p.Age / 2`. Arithmetic qualifies when it uses `+`, `-`, or `*` on members and constants, or `/` by a constant.
+- A binding that you read one time, if nothing else runs before that read.
+
+Other `let` bindings stay blocks. Examples are a call to your own method whose result you read two times, a value of your own struct type, and a `mutable` variable. If the lambda sets a value or runs a statement, all its `let` bindings stay blocks.
+
+To turn on the switch, add a `RuntimeHostConfigurationOption` item to the project file. For more information, see [MSBuild properties](../../core/runtime-config/index.md#msbuild-properties).
+
+```xml
+<ItemGroup>
+  <RuntimeHostConfigurationOption Include="Switch.Microsoft.FSharp.Linq.ReplaceLetsInExpressionLambdas" Value="true" />
+</ItemGroup>
+```
+
+You can also call `AppContext.SetSwitch("Switch.Microsoft.FSharp.Linq.ReplaceLetsInExpressionLambdas", true)` when the app starts. F# reads the switch each time it converts a lambda. Thus, the call applies to the queries that the app creates after it.
+
+The switch is off by default because it changes when a value is computed. F# computes a replaced value where you use the variable, not where you wrote the `let` binding:
+
+- A property getter runs at each use. In a nested lambda, it runs for each element.
+- A value that a code path doesn't use isn't computed.
+
+For example, in a query over `AsQueryable()`, `select (let n = p.Name in n + n)` runs the `Name` getter one time without the switch, and two times with it. Also, if a record type has its own equality, `distinct` compares the records that you write out of order by their fields. It already does this for records that you write in declaration order.
 
 ## Comparison of Transact-SQL and F# Query Expressions
 

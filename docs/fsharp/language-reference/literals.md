@@ -1,7 +1,8 @@
 ---
 title: Literals
 description: Learn about the literal types in the F# programming language.
-ms.date: 05/28/2024
+ms.date: 12/31/2026
+ai-usage: ai-assisted
 ---
 # Literals
 
@@ -90,6 +91,8 @@ let Literal2 = 1 ||| 64
 [<Literal>]
 let Literal3 = System.IO.FileAccess.Read ||| System.IO.FileAccess.Write
 ```
+
+With the preview language version, a named literal can also be an [interpolated string with constant holes](interpolated-strings.md#interpolated-strings-in-constant-expressions), such as `$"{__SOURCE_DIRECTORY__}/{__SOURCE_FILE__}"`.
 
 ### Example of concise pattern matching using Named literals
 

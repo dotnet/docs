@@ -2,7 +2,8 @@
 title: Attributes
 titleSuffix: ""
 description: Learn how F# Attributes enable metadata to be applied to a programming construct.
-ms.date: 02/19/2020
+ms.date: 12/31/2026
+ai-usage: ai-assisted
 ---
 # Attributes (F#)
 
@@ -49,6 +50,8 @@ You can declare multiple attributes individually, as in the previous code exampl
 Typically encountered attributes include the `Obsolete` attribute, attributes for security considerations, attributes for COM support, attributes that relate to ownership of code, and attributes indicating whether a type can be serialized. The following example demonstrates the use of the `Obsolete` attribute.
 
 [!code-fsharp[Main](~/samples/snippets/fsharp/lang-ref-2/snippet6605.fs)]
+
+With the preview language version, an attribute argument can also be an [interpolated string with constant holes](interpolated-strings.md#interpolated-strings-in-constant-expressions), for example an `Obsolete` message that uses `nameof`.
 
 For the attribute targets `assembly` and `module`, you apply the attributes to a top-level `do` binding in your assembly. You can include the word `assembly` or ``` ``module`` ``` in the attribute declaration, as follows:
 

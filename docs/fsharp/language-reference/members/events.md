@@ -45,7 +45,7 @@ Given a value: Event occurred.
 
 ### Skip costly event work with HasSubscribers
 
-To raise an event, a class often builds the event arguments first, for example a copy of its current state. If no handler listens, this work has no use. To skip it, read the `HasSubscribers` property of the `Event` object. The property returns `true` when the event has at least one handler, and `false` otherwise. A handler that you add with `Add`, `AddHandler`, or `Subscribe` counts until you remove it with `RemoveHandler` or dispose its subscription.
+To raise an event, a class often builds the event arguments first, for example a copy of its current state. If no handler listens, this work has no use. To skip it, read the `HasSubscribers` property of the `Event` object. The property returns `true` when the event has at least one handler, and `false` otherwise. A handler that you add with `AddHandler` counts until you remove it with `RemoveHandler`. A handler that you add with `Subscribe` counts until you dispose the object that `Subscribe` returns. You can't remove a handler that you add with `Add`, so use `Subscribe` if you must remove it later.
 
 In the following example, the `Add` method copies the items only when a handler listens:
 

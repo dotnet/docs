@@ -1,7 +1,7 @@
 ---
 title: Interpolated strings
 description: Learn about interpolated strings, a special form of string that allows you to embed F# expressions directly inside them.
-ms.date: 09/25/2026
+ms.date: 12/31/2026
 ai-usage: ai-assisted
 ---
 
@@ -171,6 +171,38 @@ let percent = $$"""50% of 20 is %%.1f{{20m * 0.5m}}"""
 // "50% of 20 is 10.0"
 ```
 
+## Interpolated strings in constant expressions
+
+> [!NOTE]
+> This is a preview feature. It needs `<LangVersion>preview</LangVersion>` and a compiler that includes it. No released .NET SDK includes it yet. With other language versions, the compiler reports error FS0267 for these strings.
+
+Some code needs a constant string: a [`[<Literal>]` value](literals.md#named-literals), an [attribute](attributes.md) argument, or a [type provider](../tutorials/type-providers/index.md) static argument after `const`. To build such a string from other constants, you can use `+`. With the preview language version, you can also use an interpolated string when the compiler can compute the text of each hole:
+
+```fsharp
+[<Literal>]
+let Version = 2
+
+[<Literal>]
+let ItemById = $"api/v{Version}/items/{{id}}"  // "api/v2/items/{id}"
+
+let getItemV2 (id: int) = id
+
+[<System.Obsolete($"Use {nameof getItemV2} instead")>]
+let getItem id = getItemV2 id
+```
+
+The result is the same text that the interpolated string gives at run time. For example, `{true}` gives `True`, `{100.0}` gives `100`, and `{{` gives `{`.
+
+Each hole must obey these rules:
+
+- The hole is a constant expression, such as a literal value, a `[<Literal>]` value, or a `nameof` expression. Its value isn't `null`.
+- The hole has type `string`, `char`, `bool`, `decimal`, `float`, `sbyte`, `byte`, `int16`, `uint16`, `int`, `uint`, `int64`, or `uint64`. A numeric type can have a [unit of measure](units-of-measure.md). Enum values, `float32` values, and values cast to `obj` aren't allowed.
+- .NET and .NET Framework format some `float` values differently, so a `float` value must give the same text on both. For example, `1.5` and `100.0` are allowed, but `0.1 + 0.2`, `-0.0`, `1e-5`, `1e15`, and results of `**` aren't allowed.
+- The hole has no alignment, such as `{x,10}`, and no .NET-style format, such as `{x:N2}`.
+- A printf-style format specifier is optional. If you use one, it must be a bare `%s`, `%d`, `%i`, `%c`, or `%M` that matches the type of the hole. Other specifiers, such as `%x` or `%b`, and flags, width, or precision, such as `%5d`, aren't allowed.
+
+If holes break these rules, the compiler reports error FS0267 at the first such hole. For a `[<Literal>]` value, it also reports error FS0837 for the full string. A format specifier that doesn't match the type of the hole gives a type error, as in other interpolated strings.
+
 ## Native AOT and string-valued interpolation
 
 To format text without a reflection-based formatting engine, use string-valued interpolation with plain or .NET-format holes:
@@ -220,3 +252,4 @@ The [sample project](https://github.com/dotnet/docs/blob/main/docs/fsharp/langua
 * [Strings](strings.md)
 * [F# RFC FS-1001 - Interpolated strings](https://github.com/fsharp/fslang-design/blob/main/FSharp-5.0/FS-1001-StringInterpolation.md)
 * [F# RFC FS-1132 - Extended syntax for interpolated strings](https://github.com/fsharp/fslang-design/blob/main/FSharp-8.0/FS-1132-better-interpolated-triple-quoted-strings.md)
+* [F# RFC FS-1352 - Interpolated strings in constant expressions](https://github.com/fsharp/fslang-design/blob/main/RFCs/FS-1352-interpolated-strings-in-constant-expressions.md)

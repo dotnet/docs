@@ -1,7 +1,8 @@
 ---
 title: Events
 description: Learn how F# events enable you to associate function calls with user actions, which are important in GUI programming.
-ms.date: 08/15/2020
+ms.date: 12/31/2026
+ai-usage: ai-assisted
 ---
 # Events
 
@@ -41,6 +42,42 @@ The output of the previous code is as follows.
 Event occurred.
 Given a value: Event occurred.
 ```
+
+### Skip costly event work with HasSubscribers
+
+To raise an event, a class often builds the event arguments first, for example a copy of its current state. If no handler listens, this work has no use. To skip it, read the `HasSubscribers` property of the `Event` object. The property returns `true` when the event has at least one handler, and `false` otherwise. A handler that you add with `AddHandler` counts until you remove it with `RemoveHandler`. A handler that you add with `Subscribe` counts until you dispose the object that `Subscribe` returns. You can't remove a handler that you add with `Add`, so use `Subscribe` if you must remove it later.
+
+In the following example, the `Add` method copies the items only when a handler listens:
+
+```fsharp
+type Inventory() =
+    let items = ResizeArray<string>()
+    let changed = Event<string list>()
+
+    [<CLIEvent>]
+    member _.Changed = changed.Publish
+
+    member _.Add(item: string) =
+        items.Add item
+        if changed.HasSubscribers then
+            changed.Trigger(List.ofSeq items)
+
+let inventory = Inventory()
+inventory.Add "apples"
+inventory.Changed.Add(fun items -> printfn "Items: %A" items)
+inventory.Add "pears"
+```
+
+The first call to `Add` doesn't copy the items, because no handler listens yet. The output is as follows.
+
+```console
+Items: ["apples"; "pears"]
+```
+
+`Event<'Delegate, 'Args>` and `DelegateEvent<'Delegate>` also have `HasSubscribers`. The published event, the value of `Publish`, doesn't have the property. Thus, only the code that holds the event object can read it. The result is a snapshot: another thread can add or remove a handler right after the read.
+
+> [!NOTE]
+> `HasSubscribers` requires FSharp.Core 11.0.200 or later. This version comes with the .NET 11.0.200 SDK.
 
 ## Processing Event Streams
 

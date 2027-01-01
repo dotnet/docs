@@ -1,7 +1,7 @@
 ---
 title: dotnet tool exec command
 description: The dotnet tool exec command downloads and invokes a .NET tool in one step without permanent installation.
-ms.date: 09/15/2026
+ms.date: 01/01/2027
 ai-usage: ai-assisted
 ---
 # dotnet tool exec
@@ -16,11 +16,10 @@ ai-usage: ai-assisted
 
 ```dotnetcli
 dotnet tool exec <PACKAGE_NAME>[@<VERSION>]
-    [--allow-roll-forward] [-a|--arch <ARCHITECTURE>]
-    [--add-source <SOURCE>] [--configfile <FILE>] [--disable-parallel]
-    [--framework <FRAMEWORK>] [--ignore-failed-sources] [--interactive]
-    [--no-http-cache] [--prerelease] [--source <SOURCE>] [-y|--yes]
-    [-v|--verbosity <LEVEL>]
+    [--add-source <SOURCE>] [--allow-roll-forward] [--configfile <FILE>]
+    [--disable-parallel] [--ignore-failed-sources] [--interactive]
+    [--no-http-cache] [--prerelease] [--source <SOURCE>]
+    [-v|--verbosity <LEVEL>] [--version <VERSION>] [-y|--yes]
     [--] [<tool-arguments>...]
 
 dotnet tool exec -h|--help
@@ -32,14 +31,14 @@ The `dotnet tool exec` command provides a one-shot tool invocation mode for .NET
 
 When you run `dotnet tool exec`, the command:
 
-1. Checks the version (or version range) you specify (or the latest version if none is specified) against your configured NuGet feeds to decide which package to download.
+1. Checks the version (or version range) you specify (or the latest version if none is specified) against your configured NuGet feeds to decide which package to download. Starting with the .NET 11 SDK, if you specify an exact version that's already in the NuGet cache, the command runs it without contacting the feeds. For a version range or no version, if a matching version is cached and the feeds don't respond quickly, the command runs the newest cached match.
 2. Downloads the specified package to the NuGet cache (if not already present).
 3. Invokes the tool with any provided arguments.
 4. Returns the tool's exit code.
 
 `dotnet tool exec` works seamlessly with both global and local tools. If you have a local tool manifest available, it uses the manifest to determine which version of the tool to run.
 
-This command also exists in two other forms for easier use
+`exec` is an alias for `execute`, which is the name that `dotnet tool exec --help` shows. This command also exists in two other forms for easier use:
 
 * `dotnet dnx` - A hidden alias for `dotnet tool exec` that is used as a way to easily implement the `dnx` script itself
 * `dnx` - A shell script provided by the installer and available on `PATH`. It allows for simple use of tools directly via `dnx <toolname>`.
@@ -62,7 +61,9 @@ This command also exists in two other forms for easier use
 
 - **`--add-source <SOURCE>`**
 
-  Adds an additional NuGet package source to use during installation. Feeds are accessed in parallel, not in a fallback cascade sequence. If the same package and version is available in multiple feeds, the fastest feed wins. For more information, see [What happens when a NuGet package is installed](/nuget/concepts/package-installation-process#what-happens-when-a-nuget-package-is-installed). You can control this through the use of NuGet package source mapping. For more information, see [Package Source Mapping](/nuget/consume-packages/package-source-mapping).
+  Adds an additional NuGet package source to use during installation. Feeds are accessed in parallel, not in a fallback cascade sequence. If the same package and version is available in multiple feeds, the fastest feed wins. For more information, see [What happens when a NuGet package is installed](/nuget/concepts/package-installation-process#what-happens-when-a-nuget-package-is-installed).
+
+  Starting with .NET SDK 10.0.300, if [package source mapping](/nuget/consume-packages/package-source-mapping) is enabled, the command fails when it contacts the feeds with this option, unless you also specify `--source`. Instead, add the source and its mapping to your NuGet configuration file. Earlier SDK versions search the added source without applying the mapping.
 
 - [!INCLUDE [configfile](includes/cli-configfile.md)]
 
@@ -84,11 +85,15 @@ This command also exists in two other forms for easier use
 
 - **`-y|--yes`**
 
-  Accepts all confirmation prompts, including the prompt to download and run the tool package. Use this option only with packages and package sources that you trust. Available starting with .NET 11.
+  In .NET SDK versions earlier than 10.0.300, accepts all confirmation prompts, including the prompt to download and run the tool package. Use this option only with packages and package sources that you trust. Later versions don't prompt before they download a package, so the option has no effect.
 
 - [!INCLUDE [source](includes/cli-tool-source.md)]
 
 - [!INCLUDE [verbosity](includes/cli-verbosity-normal.md)]
+
+- **`--version <VERSION>`**
+
+  The version (or version range) of the tool package to run. This option is equivalent to `<PACKAGE_NAME>@<VERSION>`. You can't use both forms in the same command.
 
 - [!INCLUDE [help](includes/cli-help.md)]
 

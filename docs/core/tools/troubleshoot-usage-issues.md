@@ -144,7 +144,7 @@ dotnet tool install -g --version 1.1.0-pre <toolName>
 
 * A NuGet package by this name was found, but it wasn't a .NET tool.
 
-If you try to install a NuGet package that is a regular NuGet package and not a .NET tool, you'll see an error similar to the following:
+If you try to install a NuGet package that isn't a .NET tool, the .NET 10 SDK and later versions report an error similar to the following:
 
 ```console
 Package <toolName> is not a .NET tool.

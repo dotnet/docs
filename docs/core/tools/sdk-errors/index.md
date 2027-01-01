@@ -335,7 +335,7 @@ This list is a complete list of the errors that you might get from the .NET SDK 
 |NETSDK1167|Compression in a single file bundle is only supported when publishing for .NET 6 or higher.|
 |NETSDK1168|WPF is not supported or recommended with trimming enabled. Please go to <https://aka.ms/dotnet-illink/wpf> for more details.|
 |NETSDK1169|The same resource ID {0} was specified for two type libraries '{1}' and '{2}'. Duplicate type library IDs are not allowed.|
-|NETSDK1170|The provided type library ID '{0}' for type libary '{1}' is invalid. The ID must be a positive integer less than 65536.|
+|NETSDK1170|The provided type library ID '{0}' for type library '{1}' is invalid. The ID must be a positive integer less than 65536.|
 |NETSDK1171|An integer ID less than 65536 must be provided for type library '{0}' because more than one type library is specified.|
 |NETSDK1172|The provided type library '{0}' does not exist.|
 |NETSDK1173|The provided type library '{0}' is in an invalid format.|

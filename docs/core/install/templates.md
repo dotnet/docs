@@ -36,7 +36,7 @@ dotnet new install Microsoft.DotNet.Web.Spa.ProjectTemplates@2.2.6
 ```
 
 > [!NOTE]
-> The colon separator `::` was depracated in favor of the `@` character in .NET 9.0.200 SDK.
+> The colon separator `::` was deprecated in favor of the `@` character in .NET 9.0.200 SDK.
 
 ### Local NuGet package
 
@@ -60,7 +60,7 @@ dotnet new install ~/code/nuget-packages/Some.Templates.1.0.0.nupkg
 
 ### Folder
 
-As an alternative to installing template from a *nupkg* file, you can also install templates from a folder directly with the `dotnet new install {folder-path}` command. The folder specified is treated as the template package identifier for any template found. Any template found in the specified folder's hierarchy is installed.
+As an alternative to installing templates from a *nupkg* file, you can also install templates from a folder directly with the `dotnet new install {folder-path}` command. The folder specified is treated as the template package identifier for any template found. Any template found in the specified folder's hierarchy is installed.
 
 ::: zone pivot="os-windows"
 
@@ -196,7 +196,7 @@ The .NET templates are available on NuGet, and you can install them like any oth
 | ASP.NET Core 6.0 | [`Microsoft.DotNet.Web.ProjectTemplates.6.0`](https://www.nuget.org/packages/Microsoft.DotNet.Web.ProjectTemplates.6.0)       |
 | ASP.NET Core 7.0 | [`Microsoft.DotNet.Web.ProjectTemplates.7.0`](https://www.nuget.org/packages/Microsoft.DotNet.Web.ProjectTemplates.7.0)       |
 | ASP.NET Core 8.0 | [`Microsoft.DotNet.Web.ProjectTemplates.8.0`](https://www.nuget.org/packages/Microsoft.DotNet.Web.ProjectTemplates.8.0)       |
-| ASP.NET Core 9.0 | [`Microsoft.DotNet.Web.ProjectTemplates.8.0`](https://www.nuget.org/packages/Microsoft.DotNet.Web.ProjectTemplates.9.0)       |
+| ASP.NET Core 9.0 | [`Microsoft.DotNet.Web.ProjectTemplates.9.0`](https://www.nuget.org/packages/Microsoft.DotNet.Web.ProjectTemplates.9.0)       |
 | ASP.NET Core 10.0 | [`Microsoft.DotNet.Web.ProjectTemplates.10.0`](https://www.nuget.org/packages/Microsoft.DotNet.Web.ProjectTemplates.10.0)       |
 
 For example, the .NET 9 SDK includes templates for a console app targeting .NET 9. If you wanted to target .NET Core 3.1, you would need to install the 3.1 template package.

@@ -5,7 +5,7 @@ ms.date: 01/18/2024
 ---
 # HttpListenerRequest.UserAgent is nullable
 
-The <xref:System.Net.HttpListenerRequest.UserAgent?displayProperty=nameWithType> property was previously annotated as being non-nullable, but it was actually nullable in practice. The nullable annotation for this properties has been updated to indicate that it's nullable. This can result in new build warnings related to use of nullable members.
+The <xref:System.Net.HttpListenerRequest.UserAgent?displayProperty=nameWithType> property was previously annotated as being non-nullable, but it was actually nullable in practice. The nullable annotation for this property has been updated to indicate that it's nullable. This can result in new build warnings related to use of nullable members.
 
 ## Previous behavior
 
@@ -25,7 +25,7 @@ This change can affect [source compatibility](../../categories.md#source-compati
 
 ## Reason for change
 
-The annotations of this property was incorrect. This change applies the appropriate behavior for the property and ensures callers understand the value can be `null`.
+The annotation of this property was incorrect. This change applies the appropriate behavior for the property and ensures callers understand the value can be `null`.
 
 ## Recommended action
 

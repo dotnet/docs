@@ -106,7 +106,7 @@ This provider logs information on the [Task Parallel Library](../../standard/par
 |`TaskWaitEnd`|`Tasks`(`0x2`)|Verbose (5)|Fired when the wait for a <xref:System.Threading.Tasks.Task> completion returns.|
 |`TaskWaitContinuationStarted`|`Tasks`(`0x2`)|Verbose (5)|Fired when the work (method) associated with a `TaskWaitEnd` is started.|
 |`TaskWaitContinuationCompleted`|`TaskStops`(`0x40`)|Verbose (5)|Fired when the work (method) associated with a `TaskWaitEnd` is completed.|
-|`AwaitTaskContinuationScheduled`|`TaskTransfer`(`0x1`)<br /><br />`Tasks`(`0x2`)|Informational (4)|Fired when the an asynchronous continuation for a <xref:System.Threading.Tasks.Task> is scheduled.|
+|`AwaitTaskContinuationScheduled`|`TaskTransfer`(`0x1`)<br /><br />`Tasks`(`0x2`)|Informational (4)|Fired when an asynchronous continuation for a <xref:System.Threading.Tasks.Task> is scheduled.|
 
 ## ASP.NET Core
 

@@ -62,7 +62,7 @@ Examples:
 </ItemGroup>
 ```
 
-If the specified native library has a dependency on other static libraries, then `NativeLibrary` items will need to be added for each of the transitive depenencies as well, otherwise the native linker will fail because of missing symbols.
+If the specified native library has a dependency on other static libraries, then `NativeLibrary` items will need to be added for each of the transitive dependencies as well, otherwise the native linker will fail because of missing symbols.
 
 Platform conventions are followed when it comes to the format of `NativeLibrary` entries. The underlying native linker may search standard library paths or allow rooted file paths.
 

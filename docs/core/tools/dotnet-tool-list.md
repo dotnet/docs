@@ -1,7 +1,7 @@
 ---
 title: dotnet tool list command
 description: The dotnet tool list command lists the .NET tools that are installed on your machine.
-ms.date: 10/28/2025
+ms.date: 01/01/2027
 ---
 # dotnet tool list
 
@@ -14,15 +14,11 @@ ms.date: 10/28/2025
 ## Synopsis
 
 ```dotnetcli
-dotnet tool list -g|--global
+dotnet tool list [<PACKAGE_ID>] -g|--global [--format <json|table>]
 
-dotnet tool list --tool-path <PATH>
+dotnet tool list [<PACKAGE_ID>] --tool-path <PATH> [--format <json|table>]
 
-dotnet tool list --local
-
-dotnet tool list [<PACKAGE_ID>]
-
-dotnet tool list
+dotnet tool list [<PACKAGE_ID>] [--local] [--format <json|table>]
 
 dotnet tool list -h|--help
 ```
@@ -40,9 +36,13 @@ The `dotnet tool list` command provides a way for you to list .NET global, tool-
 
 - **`PACKAGE_ID`**
 
-  Lists the tool that has the supplied package ID if the tool is installed. Can be used in conjunction with options. Provides a way to check if a specific tool was installed. If no tool with the specified package ID is found, the command lists headings with no detail rows. The command always returns 0.
+  Lists the tool that has the supplied package ID if the tool is installed. Can be used in conjunction with options. Provides a way to check if a specific tool was installed. If no tool with the specified package ID is found, the command returns an empty list and exit code 1.
 
 ## Options
+
+- **`--format <json|table>`**
+
+  Specifies the output format. Allowed values are `json` and `table`. The default is `table`. Available since .NET SDK 9.0.100.
 
 - **`-g|--global`**
 

@@ -3,7 +3,7 @@ title: Troubleshoot .NET tool usage issues
 description: Discover the common issues when running .NET tools and possible solutions.
 author: kdollard
 ms.topic: troubleshooting
-ms.date: 09/29/2021
+ms.date: 01/01/2027
 ---
 
 # Troubleshoot .NET tool usage issues
@@ -144,7 +144,13 @@ dotnet tool install -g --version 1.1.0-pre <toolName>
 
 * A NuGet package by this name was found, but it wasn't a .NET tool.
 
-If you try to install a NuGet package that is a regular NuGet package and not a .NET tool, you'll see an error similar to the following:
+If you try to install a NuGet package that isn't a .NET tool, the .NET 10 SDK and later versions report an error similar to the following:
+
+```console
+Package <toolName> is not a .NET tool.
+```
+
+Earlier SDK versions show a different message. The .NET 8 and .NET 9 SDKs report that the package's *tools* folder or its *DotnetToolSettings.xml* file wasn't found. The .NET 7 SDK and earlier versions show the following NuGet error:
 
 > NU1212: Invalid project-package combination for `<toolName>`. DotnetToolReference project style can only contain references of the DotnetTool type.
 

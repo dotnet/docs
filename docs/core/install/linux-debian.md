@@ -40,6 +40,12 @@ sudo dpkg -i packages-microsoft-prod.deb
 rm packages-microsoft-prod.deb
 ```
 
+# [.NET 11](#tab/dotnet11)
+
+[!INCLUDE [linux-install-package-manager-x64-arm64](includes/linux-install-package-manager-x64-arm64.md)]
+
+[!INCLUDE [linux-apt-install-100](includes/linux-install-110-apt.md)]
+
 # [.NET 10](#tab/dotnet10)
 
 [!INCLUDE [linux-install-package-manager-x64-arm64](includes/linux-install-package-manager-x64-arm64.md)]

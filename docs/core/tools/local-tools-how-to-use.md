@@ -2,7 +2,7 @@
 title: "Tutorial: Install and use .NET local tools"
 description: Learn how to install and use a .NET tool as a local tool.
 ms.topic: tutorial
-ms.date: 04/08/2026
+ms.date: 01/02/2027
 ---
 
 # Tutorial: Install and use a .NET local tool using the .NET CLI
@@ -38,7 +38,7 @@ The output indicates successful creation of the file.
 The template "Dotnet local tool manifest file" was created successfully.
 ```
 
-The *.config/dotnet-tools.json* file has no tools in it yet:
+The command creates a *dotnet-tools.json* file in the current directory. SDK versions earlier than .NET 10 create the file in a *.config* subdirectory instead. The file has no tools in it yet:
 
 ```json
 {
@@ -48,7 +48,7 @@ The *.config/dotnet-tools.json* file has no tools in it yet:
 }
 ```
 
-The tools listed in a manifest file are available to the current directory and subdirectories. The current directory is the one that contains the *.config* directory with the manifest file.
+The tools listed in a manifest file are available to the current directory and subdirectories. The current directory is the one that contains the manifest file, or the *.config* directory with the manifest file.
 
 When you use a CLI command that refers to a local tool, the SDK searches for a manifest file in the current directory and parent directories. If it finds a manifest file, but the file doesn't include the referenced tool, it continues the search up through parent directories. The search ends when it finds the referenced tool or it finds a manifest file with `isRoot` set to `true`.
 
@@ -66,10 +66,10 @@ This command adds the tool to the manifest file that you created in the precedin
  You can invoke the tool from this directory using the following command:
  'dotnet tool run dotnet-env' or 'dotnet dotnet-env'
  Tool 'dotnet-env' (version '1.0.0') was successfully installed.
- Entry is added to the manifest file /home/name/repository/.config/dotnet-tools.json
+ Entry is added to the manifest file /home/name/repository/dotnet-tools.json
  ```
 
-The *.config/dotnet-tools.json* file now has one tool:
+The *dotnet-tools.json* file now has one tool:
 
 ```json
 {
@@ -115,7 +115,7 @@ Once installed as a local tool, you can invoke it in multiple ways:
 
 You typically install a local tool in the root directory of the repository. After you check in the manifest file to the repository, other developers can get the latest manifest file. To install all of the tools listed in the manifest file, they can run a single `dotnet tool restore` command.
 
-1. Open the *.config/dotnet-tools.json* file, and replace the contents with the following JSON:
+1. Open the *dotnet-tools.json* file, and replace the contents with the following JSON:
 
    ```json
    {
@@ -167,8 +167,8 @@ You typically install a local tool in the root directory of the repository. Afte
    ```console
    Package Id         Version      Commands       Manifest
    --------------------------------------------------------------------------------------------
-   dotnet-env         1.0.0        dotnet-env     /home/name/repository/.config/dotnet-tools.json
-   dotnetsay          2.1.3        dotnetsay      /home/name/repository/.config/dotnet-tools.json
+   dotnet-env         1.0.0        dotnet-env     /home/name/repository/dotnet-tools.json
+   dotnetsay          2.1.3        dotnetsay      /home/name/repository/dotnet-tools.json
    ```
 
 1. Test the tools:
@@ -190,7 +190,7 @@ The output indicates the new version number:
 
 ```console
 Tool 'dotnetsay' was successfully updated from version '2.1.3' to version '3.0.3'
-(manifest file /home/name/repository/.config/dotnet-tools.json).
+(manifest file /home/name/repository/dotnet-tools.json).
 ```
 
 The update command finds the first manifest file that contains the package ID and updates it. If there is no such package ID in any manifest file that is in the scope of the search, the SDK adds a new entry to the closest manifest file. The search scope is up through parent directories until a manifest file with `isRoot = true` is found.

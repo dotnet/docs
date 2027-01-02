@@ -3,7 +3,7 @@ title: .NET tools
 description: How to install, use, update, and remove .NET tools. Covers global tools, tool-path tools, and local tools. 
 author: KathleenDollard
 ms.topic: how-to
-ms.date: 10/22/2025
+ms.date: 01/02/2027
 ms.custom: devdivchpfy22
 ai-usage: ai-assisted
 ---
@@ -107,7 +107,7 @@ If you want to install a tool for local access only (for the current directory a
 dotnet new tool-manifest
 ```
 
-This command creates a manifest file named *dotnet-tools.json* under the *.config* directory. To add a local tool to the manifest file, use the [dotnet tool install](dotnet-tool-install.md) command and **omit** the `--global` and `--tool-path` options, as shown in the following example:
+This command creates a manifest file named *dotnet-tools.json* in the current directory. SDK versions earlier than .NET 10 create the file in a *.config* subdirectory instead. To add a local tool to the manifest file, use the [dotnet tool install](dotnet-tool-install.md) command and **omit** the `--global` and `--tool-path` options, as shown in the following example:
 
 > [!WARNING]
 > Make sure the tool manifest file is stored in a controlled location. The .NET CLI launches local tools with `dotnet tool run` based on the contents of the tool manifest. If the manifest is modified by an untrusted party, it could cause the CLI to run malicious code.
@@ -122,7 +122,7 @@ The command output shows in which manifest file the newly installed tool is pres
 You can invoke the tool from this directory using the following command:
 dotnet tool run dotnetsay
 Tool 'dotnetsay' (version '2.1.4') was successfully installed.
-Entry is added to the manifest file /home/name/botsay/.config/dotnet-tools.json.
+Entry is added to the manifest file /home/name/botsay/dotnet-tools.json.
 ```
 
 The following example shows a manifest file with two local tools installed:
@@ -189,8 +189,8 @@ The output shows each tool's version and command, similar to the following examp
 ```console
 Package Id      Version      Commands       Manifest
 -------------------------------------------------------------------------------------------
-botsay          1.0.0        botsay         /home/name/repository/.config/dotnet-tools.json
-dotnetsay       2.1.3        dotnetsay      /home/name/repository/.config/dotnet-tools.json
+botsay          1.0.0        botsay         /home/name/repository/dotnet-tools.json
+dotnetsay       2.1.3        dotnetsay      /home/name/repository/dotnet-tools.json
 ```
 
 As shown in the preceding example, the list shows local tools. To see global tools, use the `--global` option. To see tool-path tools, use the `--tool-path` option.
@@ -206,7 +206,7 @@ The output will only list that tool if it's installed, similar to the following 
 ```console
 Package Id      Version      Commands       Manifest
 -------------------------------------------------------------------------------------------
-dotnetsay       2.1.3        dotnetsay      /home/name/repository/.config/dotnet-tools.json
+dotnetsay       2.1.3        dotnetsay      /home/name/repository/dotnet-tools.json
 ```
 
 ### Invoke a global tool

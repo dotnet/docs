@@ -54,6 +54,10 @@ Microsoft.Data.Sqlite has a lot fewer [connection string](connection-strings.md)
 | Uri              | Use the Data Source keyword                         |
 | UseUTF16Encoding | Send `PRAGMA encoding = 'UTF-16'`                   |
 
+Run `PRAGMA` statements as SQL commands after you open the connection. For example, to enable write-ahead logging (WAL), omit `Journal Mode` from the connection string and run `PRAGMA journal_mode = 'wal'` as shown here:
+
+[!code-csharp[](../../../../samples/snippets/standard/data/sqlite/AsyncSample/Program.cs?name=snippet_WAL)]
+
 ## Authorization
 
 Microsoft.Data.Sqlite doesn't have any API exposing SQLite's authorization callback. Use issue [#13835](https://github.com/dotnet/efcore/issues/13835) to provide feedback about this feature.

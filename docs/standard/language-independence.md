@@ -526,10 +526,10 @@ To compile the C# source code file into a module, use this command:
 csc /t:module NumberUtil.cs
 ```
 
-You then use the [Linker options](/cpp/build/reference/linker-options) to compile the two modules into an assembly:
+For .NET Framework, use the [Assembly Linker (Al.exe)](../framework/tools/al-exe-assembly-linker.md) to create an assembly manifest for the two modules. Distribute both `.netmodule` files with `UtilityLib.dll`.
 
 ```console
-link numberutil.netmodule stringutil.netmodule /out:UtilityLib.dll /dll
+al NumberUtil.netmodule StringUtil.netmodule /out:UtilityLib.dll /target:lib
 ```
 
 The following example then calls the `NumericLib.NearZero` and `StringLib.ToTitleCase` methods. Both the Visual Basic code and the C# code are able to access the methods in both classes.

@@ -1,7 +1,7 @@
 ---
 title: dotnet tool install command
 description: The dotnet tool install command installs the specified .NET tool on your machine.
-ms.date: 11/12/2025
+ms.date: 01/02/2027
 ---
 # dotnet tool install
 
@@ -80,11 +80,13 @@ Tools with explicit tool paths are stored wherever you specified the `--tool-pat
 
 Local tools are stored in the NuGet global directory, whatever you've set that to be. There are shim files in `$HOME/.dotnet/toolResolverCache` for each local tool that point to where the tools are within that location.
 
-References to local tools are added to a *dotnet-tools.json* file in a *.config* directory under the current directory. Starting in .NET 10, if a manifest file doesn't exist yet, one is created automatically. You can also create one manually by running the following command:
+References to local tools are added to a *dotnet-tools.json* manifest file. Starting in .NET 10, if a manifest file doesn't exist yet, one is created automatically. You can also create one manually by running the following command:
 
 ```dotnetcli
 dotnet new tool-manifest
 ```
+
+Starting in .NET 10, `dotnet new tool-manifest` creates the file in the current directory, and `dotnet tool install` creates it in the folder described in [`--create-manifest-if-needed`](#options). Earlier SDK versions create the file in a *.config* subdirectory of that folder. The SDK finds manifest files in both locations.
 
 For more information, see [Install a local tool](global-tools.md#install-a-local-tool).
 
@@ -120,9 +122,8 @@ For more information, see [Install a local tool](global-tools.md#install-a-local
 
   If a tool-manifest can't be found and the `--create-manifest-if-needed` option is set to `true` (or, in .NET 10 and later versions, when not specified), the tool creates a manifest automatically. It chooses a folder for the manifest as follows:
 
-  - Walk up the directory tree searching for a directory that has a `.git` subfolder. If one is found, create the manifest in that directory.
-  - If the previous step doesn't find a directory, walk up the directory tree searching for a directory that has a `.sln` or `.git` file. If one is found, create the manifest in that directory.
-  - If neither of the previous two steps finds a directory, create the manifest in the current working directory.
+  - Walk up the directory tree, starting from the current working directory. Choose the first directory that has a `.git` subfolder or a `.sln`, `.slnx` (.NET SDK 9.0.300 and later), or `.git` file.
+  - If the previous step doesn't find a directory, choose the current working directory.
 
   For more information on how manifests are located, see [Install a local tool](global-tools.md#install-a-local-tool).
 

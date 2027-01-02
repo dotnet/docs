@@ -32,6 +32,8 @@ Unhandled exceptions in thread pool threads terminate the process. There are thr
 
 For more information, see [Exceptions in Managed Threads](exceptions-in-managed-threads.md).
 
+When a delegate passed to `Task.Run` throws an exception, the task captures it before it can escape the thread pool thread. If you `await` the task, the exception is rethrown at the `await` expression. For more information, see [Exception handling in the Task Parallel Library](../parallel-programming/exception-handling-task-parallel-library.md).
+
 ### Maximum number of thread pool threads
 
 The number of operations that can be queued to the thread pool is limited only by available memory. However, the thread pool limits the number of threads that can be active in the process simultaneously. If all thread pool threads are busy, additional work items are queued until threads to execute them become available. The default size of the thread pool for a process depends on several factors, such as the size of the virtual address space. A process can call the <xref:System.Threading.ThreadPool.GetMaxThreads*?displayProperty=nameWithType> method to determine the number of threads.

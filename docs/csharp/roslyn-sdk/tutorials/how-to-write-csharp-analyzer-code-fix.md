@@ -449,3 +449,5 @@ Congratulations! You created your first .NET Compiler Platform extension that pe
 
 - [Get started with syntax analysis](../get-started/syntax-analysis.md)
 - [Get started with semantic analysis](../get-started/semantic-analysis.md)
+- [Roslyn analyzer documentation](https://github.com/dotnet/roslyn/tree/main/docs/analyzers)
+- [Choose a Fix All strategy for your code fix provider](https://github.com/dotnet/roslyn/blob/main/docs/analyzers/FixAllProvider.md)
